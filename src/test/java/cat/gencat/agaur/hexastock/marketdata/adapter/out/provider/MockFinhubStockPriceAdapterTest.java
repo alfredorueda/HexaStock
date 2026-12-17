@@ -1,6 +1,6 @@
-package cat.gencat.agaur.hexastock.adapter.out.rest;
+package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider;
 
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

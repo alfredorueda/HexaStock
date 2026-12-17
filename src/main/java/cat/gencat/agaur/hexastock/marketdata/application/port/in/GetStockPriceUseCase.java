@@ -1,6 +1,6 @@
-package cat.gencat.agaur.hexastock.application.port.in;
+package cat.gencat.agaur.hexastock.marketdata.application.port.in;
 
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 
 /**

@@ -1,6 +1,6 @@
-package cat.gencat.agaur.hexastock.adapter.in;
+package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 
 import java.time.Instant;
 

@@ -2,9 +2,9 @@ package cat.gencat.agaur.hexastock.adapter.in;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
-import cat.gencat.agaur.hexastock.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import io.restassured.RestAssured;
 import io.restassured.config.JsonConfig;

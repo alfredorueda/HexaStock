@@ -1,10 +1,10 @@
-package cat.gencat.agaur.hexastock.adapter.in;
+package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
-import cat.gencat.agaur.hexastock.application.port.in.GetStockPriceUseCase;
-import cat.gencat.agaur.hexastock.model.ExternalApiException;
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import org.junit.jupiter.api.DisplayName;

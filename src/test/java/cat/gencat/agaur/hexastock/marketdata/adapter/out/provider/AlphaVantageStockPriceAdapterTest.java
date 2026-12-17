@@ -1,7 +1,7 @@
-package cat.gencat.agaur.hexastock.adapter.out.rest;
+package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider;
 
-import cat.gencat.agaur.hexastock.model.ExternalApiException;
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import com.github.tomakehurst.wiremock.junit5.WireMockRuntimeInfo;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;

@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.model;
+package cat.gencat.agaur.hexastock.marketdata.domain;
 
 /**
  * Exception thrown when there is an error communicating with an external API (e.g., Finnhub).
