@@ -37,7 +37,7 @@ This example assumes 10 shares bought at 150.00 and a quote of 160.00.
 | `quantity` | Total shares purchased in the recorded PURCHASE history. |
 | `remaining` | Shares currently held in the domain holding. |
 | `averagePurchasePrice` | Total historical purchase cost divided by historical purchased quantity, rounded to two decimals. |
-| `currentPrice` | Provider quote, which may be cached. |
+| `currentPrice` | Provider quote, fetched on each request (this lookup skips the quote cache). |
 | `unrealizedGain` | Current value minus purchase cost of remaining lots. |
 | `realizedGain` | Sum of profit recorded on SALE transactions for the ticker. |
 

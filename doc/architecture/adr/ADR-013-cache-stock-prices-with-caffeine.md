@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Stock price lookups are frequent operations (every buy, sell, and performance calculation requires a provider quote, potentially served from cache). External API calls to Finnhub or AlphaVantage have latency, rate limits, and quota constraints. Redundant API calls for the same ticker within a short window waste resources and risk hitting rate limits.
+Stock price lookups are frequent operations (every buy, sell, and performance calculation requires a provider quote). External API calls to Finnhub or AlphaVantage have latency, rate limits, and quota constraints. Redundant API calls for the same ticker within a short window waste resources and risk hitting rate limits.
 
 ## Decision
 
@@ -37,6 +37,7 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 - Entries may be reused for up to five minutes after insertion; the provider quote may already be older.
 - Cache is local to the JVM instance (no sharing across instances).
 - Cache eviction policy (size-based + time-based) may evict actively traded tickers.
+- Only calls that enter through the Spring proxy are cached. The set-based `fetchStockPrice(Set)` default method calls the single-ticker method inside the adapter, so the holdings report skips the cache.
 
 ## Repository evidence
 

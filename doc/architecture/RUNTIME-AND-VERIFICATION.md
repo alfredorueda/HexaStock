@@ -44,7 +44,7 @@ Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) b
 
 ## Quote freshness and failures
 
-The real provider adapters cache by ticker. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
+The real provider adapters cache by ticker. Single-ticker lookups (buy, sell, `GET /api/stocks/{symbol}`) use that cache; the holdings report's set-based lookup skips it. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
 
 Three handlers map eight known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of `portfolio`, `marketdata` or `shared`. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
 
