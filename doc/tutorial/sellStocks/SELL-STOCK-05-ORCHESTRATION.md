@@ -6,13 +6,13 @@
 
 ## Read the use-case contract
 
-The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alfredorueda/HexaStock/blob/main/application/src/main/java/cat/gencat/agaur/hexastock/application/port/in/PortfolioStockOperationsUseCase.java) is:
+The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/in/PortfolioStockOperationsUseCase.java) is:
 
 ```java
 SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
 ```
 
-The contract names the operation using domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/application/src/main/java/cat/gencat/agaur/hexastock/application/service/PortfolioStockOperationsService.java), coordinates three outbound ports:
+The contract names the operation using domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three outbound ports:
 
 | Port | What the use case needs |
 | --- | --- |
@@ -67,7 +67,7 @@ The intended operation is the single call `portfolio.sell(ticker, quantity, pric
 
 The current flow records the sale directly. A future domain-event design could decouple other reactions, but an in-memory domain event alone would not guarantee atomic delivery to external services. That would require an explicit delivery and consistency design.
 
-**Wiring:** [SpringAppConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/main/java/cat/gencat/agaur/hexastock/config/SpringAppConfig.java) creates the service bean and injects the selected port implementations.
+**Wiring:** [SpringAppConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) creates the service bean and injects the selected port implementations.
 
 ## Checkpoint
 

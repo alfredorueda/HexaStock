@@ -34,7 +34,7 @@ The external quote request is not part of the database's atomic commit. A local 
 
 ## JPA: serialize access to the portfolio
 
-The committed JPA lookup in [JpaPortfolioSpringDataRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/adapters-outbound-persistence-jpa/src/main/java/cat/gencat/agaur/hexastock/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) uses:
+The committed JPA lookup in [JpaPortfolioSpringDataRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) uses:
 
 ```java
 @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -52,7 +52,7 @@ This implementation fetches the market quote after loading and locking the portf
 
 The MongoDB adapter uses `@Version` on `PortfolioDocument` and retains the loaded version in transaction-scoped context. A stale write can fail instead of silently replacing newer state. `MongoPersistenceConfig` supplies a `MongoTransactionManager`; the configured MongoDB deployment needs replica-set support for transactions across portfolio and history documents.
 
-`@RetryOnWriteConflict` marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/main/java/cat/gencat/agaur/hexastock/config/RetryOnWriteConflictAspect.java) wraps the transaction interceptor, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save.
+`@RetryOnWriteConflict` marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction interceptor, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save.
 
 The marker defaults to **3 total attempts**, with a 50 ms fixed backoff in the aspect. The actual retry policy includes Spring concurrency failures and `MongoException`; it is broader than only version mismatches. It does not promise success after all attempts are exhausted.
 

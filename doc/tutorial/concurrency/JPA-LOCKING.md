@@ -48,7 +48,7 @@ Run the adapter tests after installing sibling modules:
 ./mvnw -pl adapters-outbound-persistence-jpa test
 ```
 
-Use the [source repository](https://github.com/alfredorueda/HexaStock/blob/main/adapters-outbound-persistence-jpa/src/main/java/cat/gencat/agaur/hexastock/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) to inspect the active query rather than disabling it in the learning application.
+Use the [source repository](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) to inspect the active query rather than disabling it in the learning application.
 
 ## Checkpoint
 

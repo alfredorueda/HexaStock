@@ -20,7 +20,7 @@ These tests complement each other. A passing example provides evidence for its a
 
 ## Make the price sequence deterministic
 
-The [trading integration test](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/adapter/in/PortfolioTradingRestIntegrationTest.java) imports a `@TestConfiguration` containing a `@Primary` price adapter. The actual bean constructor requires a fallback price:
+The [trading integration test](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java) imports a `@TestConfiguration` containing a `@Primary` price adapter. The actual bean constructor requires a fallback price:
 
 ```java
 @Bean

@@ -31,7 +31,7 @@ The sell path uses `SellResult.of(proceeds, costBasis)` to derive profit. The re
 
 ## Turn the scenario into a test
 
-The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/test/java/cat/gencat/agaur/hexastock/model/portfolio/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with `US-07.FIFO-2`. Read that method first.
+The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with `US-07.FIFO-2`. Read that method first.
 
 For a standalone version without hidden test fixtures, this complete class can be placed in `domain/src/test/java/SellStockTutorialTest.java` in a practice checkout:
 
@@ -89,7 +89,7 @@ If you created the standalone class, run it with `./mvnw -pl domain -Dtest=SellS
 
 The aggregate test checks cash and inventory together. `HoldingTest` isolates lot consumption. Neither test starts a database or proves transaction rollback under concurrent HTTP requests; those are separate concerns.
 
-**Source to inspect:** [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Portfolio.java).
+**Source to inspect:** [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java).
 
 ## Checkpoint
 

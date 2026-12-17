@@ -218,7 +218,7 @@ Write at least some tests proving:
 
 **Goal:** Implement a **new outbound adapter** for market data that plugs into the existing port:
 
-* `application/src/main/java/cat/gencat/agaur/hexastock/application/port/out/StockPriceProviderPort.java`
+* `src/main/java/cat/gencat/agaur/hexastock/marketdata/application/port/out/StockPriceProviderPort.java`
 
 …and demonstrate that the **domain and application core, as well as the existing REST controllers** remain unchanged.
 

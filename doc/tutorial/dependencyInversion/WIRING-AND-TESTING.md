@@ -15,7 +15,7 @@ public PortfolioStockOperationsService(
         TransactionPort transactionPort)
 ```
 
-This signature is an excerpt, not a complete class. The full implementation is in [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/application/src/main/java/cat/gencat/agaur/hexastock/application/service/PortfolioStockOperationsService.java).
+This signature is an excerpt, not a complete class. The full implementation is in [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java).
 
 `SpringAppConfig` creates the service using `@Bean`. Profiles select the concrete adapters. Choose one persistence profile and one price profile:
 

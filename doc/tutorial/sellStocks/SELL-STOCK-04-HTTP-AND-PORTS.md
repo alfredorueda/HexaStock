@@ -47,7 +47,7 @@ Endpoint: **`POST /api/portfolios/{id}/sales`**. Assume the portfolio already co
 }
 ```
 
-The sell endpoint in [PortfolioRestController.java](https://github.com/alfredorueda/HexaStock/blob/main/adapters-inbound-rest/src/main/java/cat/gencat/agaur/hexastock/adapter/in/PortfolioRestController.java):
+The sell endpoint in [PortfolioRestController.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioRestController.java):
 
 ```java
 @PostMapping("/{id}/sales")
@@ -85,7 +85,7 @@ The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port*
 
 `example-portfolio-id` is a placeholder for the actual created portfolio ID. The exact numeric result requires the stated purchase history and controlled provider price; calling a live provider cannot guarantee it.
 
-**Source to inspect:** [SaleResponseDTO.java](https://github.com/alfredorueda/HexaStock/blob/main/adapters-inbound-rest/src/main/java/cat/gencat/agaur/hexastock/adapter/in/webmodel/SaleResponseDTO.java).
+**Source to inspect:** [SaleResponseDTO.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/SaleResponseDTO.java).
 
 ## Checkpoint
 
