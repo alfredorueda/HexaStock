@@ -66,7 +66,8 @@ class AlphaVantageStockPriceAdapterTest {
                         """)));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("missing or malformed price data");
     }
 
     @Test
@@ -78,7 +79,8 @@ class AlphaVantageStockPriceAdapterTest {
                         """)));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("missing or malformed price data");
     }
 
     @Test
@@ -88,7 +90,8 @@ class AlphaVantageStockPriceAdapterTest {
                 .willReturn(serverError()));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("Error communicating with Alpha Vantage API");
     }
 
     @Test
@@ -100,6 +103,7 @@ class AlphaVantageStockPriceAdapterTest {
                         """)));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("Could not parse price");
     }
 }
