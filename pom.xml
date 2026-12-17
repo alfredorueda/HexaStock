@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.3</version>
+        <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>cat.gencat.agaur</groupId>
@@ -34,7 +34,7 @@
         <java.version>25</java.version>
         <!-- Empty default so @{argLine} resolves even when JaCoCo is skipped -->
         <argLine/>
-        <springdoc-openapi.version>3.1.1</springdoc-openapi.version>
+        <springdoc-openapi.version>3.3.0</springdoc-openapi.version>
         <rest-assured.version>6.3.0</rest-assured.version>
         <archunit.version>1.5.1</archunit.version>
         <wiremock.version>3.13.3</wiremock.version>
