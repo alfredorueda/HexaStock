@@ -34,4 +34,4 @@ Replace `{id}` with the ID returned by creation. Generated IDs are UUID strings,
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/get-portfolio.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-03: List All Portfolios](US-03-LIST-PORTFOLIOS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

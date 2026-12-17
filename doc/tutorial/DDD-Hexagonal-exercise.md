@@ -1,8 +1,8 @@
 # Exercise: extend lot selection policies
 
-**Level:** intermediate, after the [domain-only FIFO lessons](sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md). **Baseline:** `main` implements FIFO. LIFO, HIFO and specific-lot selection below are assignment requirements, not existing features or claims about permitted tax treatment.
-
 The teaching scenario is a product team requesting alternative lot-selection policies for simulations. Your task is to add those policies while keeping business decisions in the domain and making the necessary contract and persistence changes explicit.
+
+**Level:** intermediate, after the [domain-only FIFO lessons](sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md). **Baseline:** `main` implements FIFO. LIFO, HIFO and specific-lot selection below are assignment requirements, not existing features or claims about permitted tax treatment.
 
 ## 1. Define the behavior before choosing a pattern
 
@@ -39,6 +39,10 @@ Use three chronologically ordered lots and sell 12 shares at $150:
 | FIFO | 10 oldest + 2 middle | $1,260 | $1,800 | $540 |
 | LIFO | 5 newest + 7 middle | $1,460 | $1,800 | $340 |
 | HIFO | 8 middle + 4 newest | $1,480 | $1,800 | $320 |
+
+![FIFO, LIFO and HIFO on the same three lots: cost basis $1,260, $1,460 and $1,480](../../.gitbook/assets/lot-selection-policies.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/lotSelection/diagrams/Rendered/lot-selection-policies.svg)
 
 All three leave 11 shares and credit $1,800. Their remaining lots and cost basis differ. Verify the calculations manually before implementing a strategy.
 

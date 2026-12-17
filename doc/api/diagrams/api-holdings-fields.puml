@@ -1,0 +1,66 @@
+@startuml api-holdings-fields
+!include ../../diagrams/style/hexastock-style.puml
+$title("API / US-09", "Each holdings field has its own source")
+left to right direction
+skinparam nodesep 22
+skinparam ranksep 110
+skinparam LineType polyline
+skinparam object {
+  BackgroundColor $DOMAIN_FILL
+  BorderColor $DOMAIN_LINE
+  BorderThickness 1.4
+  FontColor $INK
+  FontStyle bold
+  AttributeFontColor $INK_SOFT
+  AttributeFontSize 13
+  AttributeFontStyle plain
+}
+skinparam object<<quote>> {
+  BackgroundColor $FEATURE_FILL
+  BorderColor $FEATURE_LINE
+}
+hide <<quote>> stereotype
+skinparam map {
+  BackgroundColor $PAPER
+  BorderColor $IN_LINE
+  BorderThickness 1.8
+  FontColor $INK
+}
+
+object "<b>PURCHASE records</b>" as Buys {
+  all shares ever bought
+  via TransactionPort
+}
+object "<b>Current lots</b>" as Lots {
+  what the Holding still owns
+  via PortfolioPort
+}
+object "<b>Quote</b>" as Quote <<quote>> {
+  latest price from marketdata
+  via GetStockPriceUseCase
+}
+object "<b>SALE records</b>" as Sales {
+  profit of past sales
+  via TransactionPort
+}
+
+map "GET /{id}/holdings" as R {
+  ticker => AAPL
+  quantity => 10
+  remaining => 10
+  averagePurchasePrice => 150.00
+  currentPrice => 160.00
+  unrealizedGain => 100.00
+  realizedGain => 0.00
+}
+
+Buys --> R::quantity
+Buys --> R::averagePurchasePrice
+Lots --> R::remaining
+Lots -[$KEY]-> R::unrealizedGain
+Quote --> R::currentPrice
+Quote -[$KEY]-> R::unrealizedGain
+Sales --> R::realizedGain
+
+caption Example: 10 AAPL bought at 150.00, quote 160.00. unrealizedGain = 10 × 160.00 − 10 × 150.00.
+@enduml

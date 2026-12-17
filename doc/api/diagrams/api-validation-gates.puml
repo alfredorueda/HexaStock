@@ -1,0 +1,46 @@
+@startuml api-validation-gates
+!include ../../diagrams/style/hexastock-style.puml
+$title("API / ERRORS", "A request stops at the first gate that fails")
+top to bottom direction
+skinparam nodesep 22
+skinparam ranksep 34
+
+rectangle "<b>Trade</b>\nPOST …/purchases · …/sales" as TR <<external>>
+rectangle "<b>1 · Convert input</b>\nTicker · <b>positive</b> ShareQuantity" as T1 <<adapter_in>>
+rectangle "<b>2 · Load portfolio</b>\nPortfolioPort" as T2 <<application>>
+rectangle "<b>3 · Get a quote</b>\nGetStockPriceUseCase" as T3 <<feature>>
+rectangle "<b>4 · Apply the rule</b>\nPortfolio.buy · Portfolio.sell" as T4 <<domain>>
+rectangle "<b>200 OK</b>" as TOK <<highlight>>
+
+rectangle "<b>400</b> Invalid Ticker\n<b>400</b> Invalid Quantity\n<size:12>SharedExceptionHandler</size>" as TE1 <<warning>>
+rectangle "<b>404</b> Portfolio Not Found\n<size:12>PortfolioExceptionHandler</size>" as TE2 <<warning>>
+rectangle "<b>503</b> External API Error\n<size:12>MarketDataExceptionHandler</size>" as TE3 <<warning>>
+rectangle "buy: <b>409</b> Insufficient Funds\nsell: <b>404</b> Holding Not Found\nsell: <b>409</b> Conflict Quantity\n<size:12>PortfolioExceptionHandler</size>" as TE4 <<warning>>
+
+rectangle "<b>Cash</b>\nPOST …/deposits · …/withdrawals" as CR <<external>>
+rectangle "<b>1 · Convert input</b>\nMoney, sign not checked yet" as C1 <<adapter_in>>
+rectangle "<b>2 · Load portfolio</b>\nPortfolioPort" as C2 <<application>>
+rectangle "<b>3 · Apply the rule</b>\nPortfolio.deposit / withdraw" as C3 <<domain>>
+rectangle "<b>200 OK</b>" as COK <<highlight>>
+
+rectangle "<b>404</b> Portfolio Not Found\n<size:12>PortfolioExceptionHandler</size>" as CE2 <<warning>>
+rectangle "<b>400</b> Invalid Amount\n<size:12>SharedExceptionHandler</size>\nwithdraw: <b>409</b> Insufficient Funds\n<size:12>PortfolioExceptionHandler</size>" as CE3 <<warning>>
+
+TR -down-> T1
+T1 -[$OK]down-> T2
+T2 -[$OK]down-> T3
+T3 -[$OK]down-> T4
+T4 -[$OK]down-> TOK
+TE1 <-[$ERR]right- T1
+TE2 <-[$ERR]right- T2
+TE3 <-[$ERR]right- T3
+TE4 <-[$ERR]right- T4
+
+CR -down-> C1
+C1 -[$OK]down-> C2
+C2 -[$OK]down-> C3
+C3 -[$OK]down-> COK
+C2 -[$ERR]right-> CE2
+C3 -[$ERR]right-> CE3
+T1 -[hidden]right- C1
+@enduml

@@ -33,7 +33,11 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 The `Location` URI is derived from the incoming request. With the default local server it begins `http://localhost:8081/api/portfolios/`.
 
-`CreatePortfolioResponseDTO` uses `cashBalance`. The lookup DTO uses `balance`; clients should not assume both responses have identical fields.
+{% hint style="warning" %}
+
+**Two field names.** `CreatePortfolioResponseDTO` uses `cashBalance`. The lookup DTO uses `balance`; clients should not assume both responses have identical fields.
+
+{% endhint %}
 
 Owner-name validation is limited: the domain constructor rejects null, but the request DTO has no Bean Validation annotations defining a complete blank-name error contract. Do not assume every malformed creation request produces the custom 400 response used for monetary validation.
 
@@ -43,4 +47,4 @@ Owner-name validation is limited: the domain constructor rejects null, but the r
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/create-portfolio.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-02: Get Portfolio](US-02-GET-PORTFOLIO.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

@@ -1,0 +1,32 @@
+@startuml api-endpoint-map
+!include ../../diagrams/style/hexastock-style.puml
+$title("API / REFERENCE", "Ten endpoints, two controllers")
+left to right direction
+skinparam nodesep 16
+skinparam ranksep 70
+skinparam LineType polyline
+
+!$GET = "<back:#2F6FC4><color:#FFFFFF><b> GET </b></color></back>"
+!$POST = "<back:#1E7D47><color:#FFFFFF><b> POST </b></color></back>"
+!$H = "<size:13><color:#3F536A><b>"
+
+rectangle "<b>Client</b>\nlocalhost:8081\n<size:12>calls.http · tests · curl</size>" as C <<external>>
+rectangle "<b>PortfolioRestController</b>\n/api/portfolios" as PR <<adapter_in>>
+rectangle "<b>StockRestController</b>\n/api/stocks" as SR <<adapter_in>>
+
+rectangle "$H PORTFOLIOS</b></color></size>\n<#transparent,transparent>| $POST | <b>/</b> | US-01 · create |\n| $GET | <b>/</b> | US-03 · list all |\n| $GET | <b>/{id}</b> | US-02 · get one |" as Life
+rectangle "$H CASH</b></color></size>\n<#transparent,transparent>| $POST | <b>/{id}/deposits</b> | US-04 · deposit |\n| $POST | <b>/{id}/withdrawals</b> | US-05 · withdraw |" as Cash
+rectangle "$H TRADES</b></color></size>\n<#transparent,transparent>| $POST | <b>/{id}/purchases</b> | US-06 · buy |\n| $POST | <b>/{id}/sales</b> | US-07 · sell |" as Trades
+rectangle "$H HISTORY AND REPORTS</b></color></size>\n<#transparent,transparent>| $GET | <b>/{id}/transactions</b> | US-08 · history |\n| $GET | <b>/{id}/holdings</b> | US-09 · performance |" as Reports
+rectangle "$H MARKET DATA</b></color></size>\n<#transparent,transparent>| $GET | <b>/{symbol}</b> | US-10 · stock price |" as Market
+
+caption $POST changes state      $GET only reads
+
+C --> PR
+C --> SR
+PR --> Reports
+PR --> Trades
+PR --> Cash
+PR --> Life
+SR --> Market
+@enduml

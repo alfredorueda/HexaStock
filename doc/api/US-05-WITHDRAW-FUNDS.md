@@ -27,7 +27,11 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 A successful withdrawal changes cash and records the operation in the same database transaction. The amount must be positive after the domain value object's rounding and must not exceed the current balance.
 
-Concurrent requests also need persistence coordination. The arithmetic check alone does not protect two requests that both read the same starting balance. See [the concurrency introduction](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md).
+{% hint style="warning" %}
+
+**Two requests at once.** Concurrent requests also need persistence coordination. The arithmetic check alone does not protect two requests that both read the same starting balance. See [the concurrency introduction](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md).
+
+{% endhint %}
 
 ## Trace to the code
 
@@ -35,4 +39,4 @@ Concurrent requests also need persistence coordination. The arithmetic check alo
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/withdraw-funds.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-06: Buy Stocks](US-06-BUY-STOCKS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

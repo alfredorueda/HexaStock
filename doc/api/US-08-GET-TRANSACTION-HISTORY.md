@@ -35,7 +35,11 @@ The REST controller maps domain records through `TransactionDTO.from`; the servi
 
 There is no pagination, date/ticker filtering or guaranteed ordering contract. The `type` string is not validated against an enum by the controller. For an unknown non-blank portfolio ID, the service queries transactions without checking portfolio existence, producing an empty list when none exist.
 
-The annotated integration test for the type parameter checks that records return. It does not establish filtering support. A future filtering feature must change the contract, implementation and assertions together.
+{% hint style="warning" %}
+
+**A passing test is not a filter.** The annotated integration test for the type parameter checks that records return. It does not establish filtering support. A future filtering feature must change the contract, implementation and assertions together.
+
+{% endhint %}
 
 ## Trace to the code
 
@@ -43,4 +47,4 @@ The annotated integration test for the type parameter checks that records return
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/get-transaction-history.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-09: Get Holdings Performance](US-09-GET-HOLDINGS-PERFORMANCE.md) · [Back to the API reference](../stock-portfolio-api-specification.md)
