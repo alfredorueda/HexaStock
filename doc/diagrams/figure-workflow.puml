@@ -1,0 +1,22 @@
+@startuml figure-workflow
+!include style/hexastock-style.puml
+$title("DIAGRAMS / WORKFLOW", "From one source to one figure")
+top to bottom direction
+skinparam nodesep 60
+skinparam ranksep 44
+skinparam LineType polyline
+
+rectangle "<b>name.puml</b>\nsource, includes\nthe shared style" as Src
+rectangle "<b>Rendered/name.svg</b>\nfull-size view" as Svg
+rectangle "<b>Rendered/name.png</b>\nraster copy" as Png
+rectangle "<b>.gitbook/assets/name.png</b>\nwhat the book embeds" as Asset
+rectangle "<b>page.md</b>\nimage on its own line,\nfull-size link below it" as Page <<highlight>>
+
+Src -[$KEY]-> Svg : -tsvg
+Src -[$KEY]-> Png : -tpng
+Png --> Asset : copy
+Asset --> Page : relative image path
+Svg ..> Page : raw.githubusercontent.com\nlink
+
+caption Commit all four files together, after you have looked at the PNG.
+@enduml

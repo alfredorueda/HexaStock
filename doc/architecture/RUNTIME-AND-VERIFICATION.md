@@ -38,7 +38,11 @@ The application transaction coordinates portfolio changes and the separate trans
 
 JPA's single-portfolio lookup is also used by reading/reporting services; there is no distinct unlocked adapter lookup. MongoDB uses a transaction-scoped version map for loaded portfolios, with a current-version fallback when no original version is recorded. That fallback is not a universal stale-object check.
 
-The retry aspect in the `bootstrap` package can classify concurrency errors from either adapter. It uses the retry support built into Spring Framework (`org.springframework.core.retry`); there is no Spring Retry library. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first attempt. Repeating the use case may obtain a different quote or reject the operation after re-reading state. This mechanism does not make repeated HTTP requests idempotent.
+![The retry aspect wraps the transactional use case: load, quote, decide, save; a write conflict rolls back and tries again](../../.gitbook/assets/arch-retry-around-transaction.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-retry-around-transaction.svg)
+
+The retry aspect in `bootstrap` recognises concurrency errors from either adapter. It uses Spring Framework's built-in retry support (`org.springframework.core.retry`), not the Spring Retry library. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first. A repeated attempt may get a different quote or reject the operation after re-reading state. Retry does not make repeated HTTP requests idempotent.
 
 Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) before changing this behavior.
 
@@ -50,17 +54,41 @@ Three handlers map eight known exceptions to Problem Detail responses: `Portfoli
 
 ## Verification and its limits
 
+{% hint style="info" %}
+
 Run the fast tests first with `./mvnw test -Dgroups=fast`. They need no Docker. The complete `./mvnw clean verify` requires Docker for database-backed tests.
 
-Surefire runs every test class whose name ends in `Test` or `Tests`, so `*IntegrationTest` classes run there too. There is no Failsafe step. JUnit tags choose a subset: `-Dgroups=fast` runs the tests tagged `fast`, and `-Dgroups=architecture` runs only the ArchUnit rules. Tests without the `fast` tag (Spring slices, Testcontainers and REST integration tests) run only in a build without `-Dgroups`, such as `./mvnw clean verify`.
+{% endhint %}
+
+![Three nested test commands: clean verify runs everything, -Dgroups=fast runs tagged tests without Docker, -Dgroups=architecture runs only ArchUnit](../../.gitbook/assets/arch-test-commands.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-test-commands.svg)
+
+Surefire runs every test class whose name ends in `Test` or `Tests`, so `*IntegrationTest` classes run there too; there is no Failsafe step. JUnit tags choose a subset. Tests without the `fast` tag run only in a build without `-Dgroups`, such as `./mvnw clean verify`.
 
 Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. All code is in one module, so a forbidden import still compiles; the ArchUnit rules make the build fail when the tests run (see [the architecture map](ARCHITECTURE-MAP.md)). None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
 
+<details>
+
+<summary>Reports, CI artifacts and SonarCloud</summary>
+
 `./mvnw verify` writes the JaCoCo report to `target/site/jacoco/`. CI uploads that folder and `target/surefire-reports/`. The checked-in workflow has no Sonar scanner step; SonarCloud uses its automatic analysis, which does not import coverage. See [CI configuration](../../CI_SETUP.md) before interpreting uploaded artifacts or badges. Protection settings are hosted on GitHub and can change independently of repository files.
+
+</details>
 
 ## Checkpoint
 
 A sale is rolled back after a write conflict. Which objects must be reloaded on retry? Which external lookup can change? Which test would establish rollback of both portfolio and transaction record?
+
+<details>
+
+<summary>Check your answer</summary>
+
+* **Reload:** the whole `Portfolio` aggregate (cash, holdings and lots). The retry starts a new transaction and reuses nothing from the failed attempt.
+* **Can change:** the quote. The retry asks `GetStockPriceUseCase` again, so the price may differ.
+* **Test:** an integration test against a real database (Testcontainers). Make the sale fail after the portfolio write, then reload the portfolio and the transaction history and check that neither changed. `RetryOnWriteConflictJpaIntegrationTest` and `RetryOnWriteConflictMongoIntegrationTest` use that kind of setup for concurrent writes. A service test with mocks cannot show a rollback.
+
+</details>
 
 **Source evidence:** [configuration](https://github.com/alfredorueda/HexaStock/tree/main/src/main/resources), [JPA adapter](https://github.com/alfredorueda/HexaStock/tree/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa), [MongoDB adapter](https://github.com/alfredorueda/HexaStock/tree/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb), [retry aspect](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java), [pom.xml](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml).
 

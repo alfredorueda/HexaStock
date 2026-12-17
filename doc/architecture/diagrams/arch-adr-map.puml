@@ -1,0 +1,70 @@
+@startuml arch-adr-map
+!include ../../diagrams/style/hexastock-style.puml
+$title("ARCHITECTURE DECISIONS", "Eighteen decisions, grouped by topic")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 26
+skinparam ranksep 38
+skinparam LineType polyline
+' Straight lines keep each "replaces" or "in part" label beside its own arrow.
+skinparam rectangle {
+  FontSize 13
+}
+skinparam ArrowFontSize 12
+' Supersession is history, not an error: slate arrows, not the red error colour.
+!$SUP = "#4F6F8F,thickness=2"
+
+package "Platform" as Plat <<bootstrap>> {
+  rectangle "<b>018</b>\nJava 25 and\nSpring Boot 4" as A18 <<application>>
+  rectangle "<b>001</b>\nJava 21\n<i>superseded</i>" as A01 <<external>> $PROPOSED
+  rectangle "<b>002</b>\nSpring Boot 3\n<i>superseded</i>" as A02 <<external>> $PROPOSED
+}
+package "Architecture" as Arch <<bootstrap>> {
+  rectangle "<b>017</b>\nFeature first,\none Maven module" as A17 <<highlight>>
+  rectangle "<b>003</b>\nHexagonal\narchitecture" as A03 <<highlight>>
+  rectangle "<b>010</b>\nArchUnit\nfitness tests" as A10 <<application>>
+  rectangle "<b>015</b>\nExplicit bean\nwiring" as A15 <<application>>
+  rectangle "<b>006</b>\nMulti-module\nMaven build\n<i>superseded</i>" as A06 <<external>> $PROPOSED
+}
+package "Domain and API" as Dom <<bootstrap>> {
+  rectangle "<b>004</b>\nRich domain\nmodel (DDD)" as A04 <<highlight>>
+  rectangle "<b>007</b>\nDomain free of\nframeworks" as A07 <<domain>>
+  rectangle "<b>011</b>\nFIFO lot\naccounting" as A11 <<domain>>
+  rectangle "<b>005</b>\nREST with\nRFC 7807 errors" as A05 <<adapter_in>>
+}
+package "Data and runtime" as Data <<bootstrap>> {
+  rectangle "<b>008</b>\nMySQL, JPA and\nexplicit mapping" as A08 <<adapter_out>>
+  rectangle "<b>012</b>\nJPA pessimistic\nlock" as A12 <<adapter_out>>
+  rectangle "<b>016</b>\nMongoDB conflicts\nand retry" as A16 <<adapter_out>>
+  rectangle "<b>013</b>\nCaffeine quote\ncache" as A13 <<adapter_out>>
+}
+package "Testing" as Test <<bootstrap>> {
+  rectangle "<b>009</b>\nTestcontainers\ninstead of H2" as A09 <<test>>
+  rectangle "<b>014</b>\n@SpecificationRef\ntraceability" as A14 <<test>>
+}
+
+A18 -[$SUP]-> A01 : replaces
+A18 -[$SUP]-> A02 : replaces
+A17 -[$SUP]-> A06 : replaces
+A17 -[$SUP,dashed]-> A03 : in part
+A17 -[$SUP,dashed]-> A10 : in part
+A17 -[hidden]right- A15
+A04 -[hidden]right- A07
+A04 -[hidden]down- A11
+A07 -[hidden]down- A05
+A11 -[hidden]right- A05
+A08 -[hidden]right- A12
+A08 -[hidden]down- A16
+A12 -[hidden]down- A13
+A16 -[hidden]right- A13
+A09 -[hidden]down- A14
+A15 -[hidden]right- A04
+A03 -[hidden]down- A18
+A18 -[hidden]right- A08
+A12 -[hidden]right- A09
+
+legend bottom
+  <back:#FFF6B5> yellow </back> start here: 017, 003, 004      grey dashed: superseded, kept as history      "in part": still accepted, partly updated by 017
+endlegend
+@enduml

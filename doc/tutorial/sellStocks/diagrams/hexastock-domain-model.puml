@@ -1,15 +1,18 @@
 @startuml "HexaStock Domain Model"
+!include ../../../diagrams/style/hexastock-style.puml
+' Large reference diagram: a lower resolution keeps the PNG within PlantUML's size limit.
+skinparam dpi 96
+skinparam LineType polyline
+$title("REFERENCE / DOMAIN MODEL", "Every domain class, by package")
 
-' Style definitions
-skinparam classAttributeIconSize 0
+' Style: every class is domain code except the application exception.
 skinparam class {
-  BackgroundColor White
-  BorderColor Black
-  ArrowColor Black
+  BackgroundColor $DOMAIN_FILL
+  BorderColor $DOMAIN_LINE
 }
 
 ' Packages (feature first: portfolio, shared kernel, market data)
-package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain {
+package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domain>> {
 
   ' Core Entities
   class Portfolio {
@@ -188,7 +191,7 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain {
 }
 
 ' Shared kernel: value objects and exceptions used by every feature
-package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain {
+package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain <<domain>> {
   class Money <<record>> {
     -amount: BigDecimal
     +{static} ZERO: Money
@@ -250,7 +253,7 @@ package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain {
 }
 
 ' Market data feature: quotes (portfolio.domain works only with Price values)
-package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain {
+package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain <<domain>> {
   class StockPrice <<record>> {
     -ticker: Ticker
     -price: Price
@@ -260,8 +263,8 @@ package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain {
 }
 
 ' Application-layer exception (not part of the domain model)
-package "cat.gencat.agaur.hexastock.portfolio.application.exception" as appexceptions {
-  class PortfolioNotFoundException {
+package "cat.gencat.agaur.hexastock.portfolio.application.exception" as appexceptions <<application>> {
+  class PortfolioNotFoundException <<application>> {
   }
 }
 

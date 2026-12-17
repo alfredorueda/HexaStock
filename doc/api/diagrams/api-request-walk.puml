@@ -1,0 +1,37 @@
+@startuml api-request-walk
+!include ../../diagrams/style/hexastock-style.puml
+$title("API / TRY IT", "One portfolio's life in calls.http")
+skinparam ParticipantPadding 40
+skinparam sequence {
+  MessageAlign left
+}
+
+!$GET = "<back:#2F6FC4><color:#FFFFFF><b> GET </b></color></back>"
+!$POST = "<back:#1E7D47><color:#FFFFFF><b> POST </b></color></back>"
+
+participant "calls.http\n(your client)" as C <<external>>
+participant "HexaStock API\nlocalhost:8081" as A <<adapter_in>>
+
+== Set up ==
+C -> A : $POST /api/portfolios  <color:#3F536A>US-01</color>
+A --> C : 201 Created · id saved as {{portfolioId}}
+C -> A : $GET /{id}  <color:#3F536A>US-02</color>
+C -> A : $POST /{id}/deposits  1000000.00  <color:#3F536A>US-04</color>
+== Trade ==
+C -> A : $POST /{id}/purchases  GOOGL 20 · AAPL 10 · AAPL 20  <color:#3F536A>US-06 ×3</color>
+C -[$KEY_COLOR]> A : $POST /{id}/sales  AAPL 15  <color:#3F536A>US-07</color>
+A --> C : 200 OK · proceeds, costBasis, profit
+note right of A
+  FIFO: the older AAPL lot (10)
+  is used up, then 5 come from
+  the lot of 20. 15 AAPL remain.
+end note
+C -> A : $POST /{id}/withdrawals  10000.00  <color:#3F536A>US-05</color>
+== Inspect ==
+C -> A : $GET /{id}/transactions  <color:#3F536A>US-08</color>
+A --> C : 6 records: 1 deposit, 3 purchases, 1 sale, 1 withdrawal
+C -> A : $GET /{id}/holdings  <color:#3F536A>US-09</color>
+A --> C : GOOGL 20 remaining · AAPL 15 remaining
+
+caption With the mockfinhub profile, prices are random, so amounts change on every run.
+@enduml

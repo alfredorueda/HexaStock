@@ -15,15 +15,19 @@ These terms answer related but different questions. Domain-Driven Design helps a
 
 A **bounded context** is a boundary within which a model and its language have a specific meaning. An **aggregate** is a consistency boundary for changes to related domain objects. These are different concepts: a context can contain many aggregates.
 
-A **port** describes an interaction. A **source dependency** means one piece of code refers to another. A runtime call can go outward to a database adapter while the adapter's source depends inward on a core-owned interface. That distinction explains dependency inversion.
+A **port** describes an interaction. A **source dependency** means one piece of code refers to another. A runtime call can go outward to a database adapter while the adapter's source depends inward on a core-owned interface. That distinction explains [dependency inversion](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md).
 
 ## 2. Trace the same sale through four perspectives
+
+![The same classes seen four ways: DDD aggregate, hexagonal ports and adapters, onion rings and Clean Architecture circles](../../.gitbook/assets/arch-four-lenses.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-four-lenses.svg)
 
 From a DDD perspective, `Portfolio`, `Holding` and `Lot` express ownership and FIFO accounting. `Money`, `Price`, `ShareQuantity` and `Ticker` distinguish concepts that primitive numbers and strings would blur. A lot has identity and mutable remaining quantity; it is not an immutable purchase record. Historical `Transaction` records are separate.
 
 From a hexagonal perspective, the HTTP controller invokes `PortfolioStockOperationsUseCase`. The service uses `PortfolioPort` and `TransactionPort`, declared in `portfolio.application.port.out`, and gets prices from the `marketdata` feature through its input port `GetStockPriceUseCase`. JPA and MongoDB adapters implement the portfolio ports; quote clients implement market data's `StockPriceProviderPort`. An inbound controller invokes an input port; it does not have to implement that interface itself.
 
-From an onion perspective, the domain sits inside application coordination, with infrastructure outside. From a Clean Architecture perspective, the domain and use cases express policy while transport and persistence are mechanisms. These are useful readings of the same code; the project does not implement four independent architectures.
+Onion: the domain sits inside application coordination, with infrastructure outside. Clean Architecture: the domain and use cases express policy; transport and persistence are mechanisms. These are readings of the same code, not four independent architectures.
 
 The concrete [architecture map](ARCHITECTURE-MAP.md) is the authoritative description of HexaStock: one Maven module, feature packages first, a hexagon inside each feature. It includes Jakarta transaction declarations in application code, explicit Spring wiring in the `bootstrap` package, and a small set of narrowly defined ArchUnit rules. Students coming from a layered LAI project can compare the two shapes in [From LAI to DSI](LAI-TO-DSI.md). Public mutable child access also limits how completely the aggregate boundary is enforced.
 

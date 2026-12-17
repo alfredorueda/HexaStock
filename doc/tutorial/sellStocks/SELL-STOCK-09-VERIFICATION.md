@@ -1,20 +1,18 @@
+---
+description: Connect deterministic HTTP tests to the specification.
+---
+
 # 9. Verify the complete flow
 
-**Goal:** Connect deterministic HTTP tests to the specification.
+![Stage 9 of 9](../../../.gitbook/assets/sell-path-9.png)
 
 **Time:** 15–20 min.
 
 ## Choose the test that answers the question
 
-| Layer | Existing test | Evidence provided |
-| --- | --- | --- |
-| Lot algorithm | `HoldingTest` | FIFO cost and remaining lots |
-| Aggregate | `PortfolioTest` | Cash and inventory change together in memory |
-| Application | `PortfolioStockOperationsServiceTest` | Orchestration through port doubles |
-| REST adapter | `PortfolioRestControllerTest` | HTTP mapping with mocked use cases |
-| Persistence | `JpaPortfolioRepositoryContractTest`, `MongoPortfolioRepositoryContractTest` | Port behaviour against real storage |
-| Full request | `PortfolioTradingRestIntegrationTest` | HTTP, wiring, domain and MySQL round trips |
-| Architecture | `HexagonalArchitectureTest`, `FeatureBoundariesTest`, `ArchitectureCoverageTest` | Dependency rules inside and between features |
+![What each test covers, from HoldingTest (domain only) to the full HTTP-to-MySQL test](../../../.gitbook/assets/sell-test-scope.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-test-scope.svg)
 
 Each test is evidence for its own assertions, not proof of every input, failure or concurrency schedule.
 
@@ -94,9 +92,13 @@ US-07 acceptance criteria
   → assertions against production behaviour
 ```
 
-`@SpecificationRef` ([Stage 1](SELL-STOCK-01-BEHAVIOUR.md)) is only a label: it runs nothing, so check that the assertions really match the scenario.
+{% hint style="warning" %}
 
-The three architecture test classes in the first table run the rules listed in section 4 of the [architecture map](../../architecture/ARCHITECTURE-MAP.md). The [boundaries lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md) shows one of them failing.
+**`@SpecificationRef` ([Stage 1](SELL-STOCK-01-BEHAVIOUR.md)) is only a label:** it runs nothing, so check that the assertions really match the scenario.
+
+{% endhint %}
+
+The three architecture test classes at the bottom of the figure run the rules listed in section 4 of the [architecture map](../../architecture/ARCHITECTURE-MAP.md). The [boundaries lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md) shows one of them failing.
 
 You can now follow a sale from HTTP request to committed response. For deeper study, use the [references](SELL-STOCK-REFERENCE.md) or choose an [exercise](SELL-STOCK-EXERCISES.md).
 
@@ -104,7 +106,13 @@ You can now follow a sale from HTTP request to committed response. For deeper st
 
 What would a passing 1240.00 cost-basis assertion miss if it were the only assertion? Name one domain check and one infrastructure check needed to complement it.
 
-**Check your answer:** It could miss an incorrect cash update or incorrectly retained lots. Assert cash and surviving lot state through the aggregate; use persistence/HTTP tests for save-and-reload behaviour and dedicated transactional/concurrency tests for rollback and competing writes.
+<details>
+
+<summary>Check your answer</summary>
+
+It could miss an incorrect cash update or incorrectly retained lots. Assert cash and surviving lot state through the aggregate; use persistence/HTTP tests for save-and-reload behaviour and dedicated transactional/concurrency tests for rollback and competing writes.
+
+</details>
 
 ---
 

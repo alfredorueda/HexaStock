@@ -1,15 +1,15 @@
 @startuml sell-error-invalid-quantity
-!include sell-style.puml
-title <size:12><color:#087F8C>08 / ERROR PATH · 400</color></size>\nReject zero before entering the use case
+!include ../../../diagrams/style/hexastock-style.puml
+$title("08 / ERROR PATH · 400", "Reject zero before entering the use case")
 
-actor Client #F3F7FA
-participant "REST controller" as C
-participant "SharedExceptionHandler" as E #FFF5DF
+actor Client <<external>>
+participant "REST controller" as C <<adapter_in>>
+participant "SharedExceptionHandler" as E <<adapter_in>>
 Client -> C : POST sale · quantity 0
 activate C
 C -> C : ShareQuantity.positive(0)
 C -> C : throws InvalidQuantityException
-C --[#B64D4D]> E : exception resolved by Spring MVC
+C --[$ERR_COLOR]> E : exception resolved by Spring MVC
 deactivate C
 activate E
 E --> Client : 400 · Invalid Quantity\n"Quantity must be positive: 0"

@@ -50,4 +50,8 @@ Also test equality at the threshold, no active alerts, all thresholds matched, a
 
 **Checkpoint:** a quote was below the threshold between polls but above it at both observations. The polling design cannot guarantee detection of that transient match.
 
-Next: [persist and verify](03-PERSISTENCE-AND-TESTS.md).
+![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/watchlist-missed-between-polls.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
+
+[Previous: commands](01-WATCHLIST-COMMANDS.md) · Next: [persist and verify](03-PERSISTENCE-AND-TESTS.md).

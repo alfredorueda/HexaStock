@@ -1,0 +1,344 @@
+' ============================================================================
+' HexaStock visual language: one shared style for every book diagram.
+'
+' Include it once, right after @startuml, with a path relative to the diagram:
+'   !include ../../diagrams/style/hexastock-style.puml
+'
+' 1. Colour by MEANING: add one role stereotype to an element.
+'      <<domain>>       rules, aggregates, entities, value objects   green
+'      <<application>>  application services (use-case code)        blue
+'      <<port>>         inbound and outbound port interfaces        blue pill
+'      <<adapter_in>>   driving adapters: REST, scheduler, handlers amber
+'      <<adapter_out>>  driven adapters: JPA, MongoDB, quote APIs   violet
+'      <<external>>     databases, outside services, people         grey
+'      <<feature>>      a whole feature seen from outside           steel
+'      <<bootstrap>>    composition root that wires adapters        slate
+'      <<test>>         tests and test doubles                      teal
+'      <<warning>>      errors, defects, forbidden things           coral
+'      <<highlight>>    the one idea or outcome the figure is about yellow
+'    Example:  rectangle "PortfolioPort" as Port <<port>>
+'    The role word itself is hidden; write the role in the label when it
+'    matters, so colour is never the only clue.
+'    Mark proposed (not yet implemented) elements with a dashed border:
+'      rectangle "Watchlist" as W <<domain>> $PROPOSED
+'
+' 2. Arrows:
+'      A --> B          calls / uses at run time            (solid)
+'      A ..> B          depends on, in source code          (dashed)
+'      A ..|> B         implements (realises an interface)  (dashed, hollow head)
+'      A -[$OK]->  B    allowed path, passing check         (green)
+'      A -[$ERR]-> B    error path, forbidden dependency    (coral red)
+'      A -[$KEY]-> B    the arrow the figure is about       (teal, thick)
+'    Sequence diagrams take a colour only:      A -[$ERR_COLOR]> B
+'    Combine a token with a style:              A -[$KEY,dashed]-> B
+'
+' 3. Titles: one small kicker line (CHAPTER / TOPIC) above a short claim.
+'      $title("04 / PORTS AND ADAPTERS", "Dependencies point toward the core")
+'
+' 4. Activity steps and creole text can use the fill variables directly:
+'      $DOMAIN_FILL:Apply the rule;      <back:$KEY_FILL> text </back>
+' ============================================================================
+
+' ---------- Neutrals ----------
+!$INK        = "#1B2B3C"
+!$INK_SOFT   = "#3F536A"
+!$LINE       = "#566B84"
+!$LINE_SOFT  = "#B4C2D0"
+!$PAPER      = "#FFFFFF"
+!$SURFACE    = "#F5F8FB"
+!$BRAND      = "#0A7584"
+
+' ---------- Roles: fill / border / label text (text passes WCAG AA on fill) ----------
+!$DOMAIN_FILL    = "#DFF3E5"
+!$DOMAIN_LINE    = "#2E9A5C"
+!$DOMAIN_TEXT    = "#155E35"
+!$APP_FILL       = "#E1ECFB"
+!$APP_LINE       = "#3A76CF"
+!$APP_TEXT       = "#1B4A90"
+!$PORT_FILL      = "#F6F9FF"
+!$PORT_LINE      = "#3A76CF"
+!$PORT_TEXT      = "#1B4A90"
+!$IN_FILL        = "#FFE8D0"
+!$IN_LINE        = "#E07A12"
+!$IN_TEXT        = "#8A4300"
+!$OUT_FILL       = "#EEE6FC"
+!$OUT_LINE       = "#8556D0"
+!$OUT_TEXT       = "#55309A"
+!$EXT_FILL       = "#EDF0F3"
+!$EXT_LINE       = "#85929F"
+!$EXT_TEXT       = "#434F5C"
+!$FEATURE_FILL   = "#E9F0F7"
+!$FEATURE_LINE   = "#4F6F8F"
+!$FEATURE_TEXT   = "#30465C"
+!$BOOT_FILL      = "#DCE3EB"
+!$BOOT_LINE      = "#3F5468"
+!$BOOT_TEXT      = "#2B3B4D"
+!$TEST_FILL      = "#D8F1F2"
+!$TEST_LINE      = "#11939A"
+!$TEST_TEXT      = "#0A5F64"
+!$WARN_FILL      = "#FCE4DE"
+!$WARN_LINE      = "#DA5741"
+!$WARN_TEXT      = "#9E2C1B"
+!$KEY_FILL       = "#FFF6B5"
+!$KEY_LINE       = "#A68400"
+!$KEY_TEXT       = "#665000"
+
+' ---------- Arrow tokens ----------
+!$OK_COLOR  = "#23884F"
+!$ERR_COLOR = "#C8372D"
+!$KEY_COLOR = "#0A7584"
+!$OK   = "#23884F,thickness=2"
+!$ERR  = "#C8372D,thickness=2"
+!$KEY  = "#0A7584,thickness=3"
+!$PROPOSED = "#line.dashed"
+
+' ---------- Title with a small coloured kicker ----------
+!procedure $title($kicker, $text)
+title <size:13><color:$BRAND><b>$kicker</b></color></size>\n$text
+!endprocedure
+
+' ---------- Global look ----------
+skinparam backgroundColor $PAPER
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 14
+skinparam defaultFontColor $INK
+skinparam shadowing false
+skinparam dpi 180
+skinparam roundcorner 14
+skinparam LineType ortho
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam Padding 6
+skinparam packageStyle rectangle
+
+skinparam ArrowColor $LINE
+skinparam ArrowThickness 1.5
+skinparam ArrowFontColor $INK_SOFT
+skinparam ArrowFontSize 13
+
+skinparam TitleFontSize 22
+skinparam TitleFontColor #102A43
+skinparam TitleFontStyle bold
+skinparam TitleBorderThickness 0
+skinparam TitleBackgroundColor transparent
+skinparam CaptionFontColor $INK_SOFT
+skinparam CaptionFontSize 13
+skinparam CaptionFontStyle italic
+
+skinparam note {
+  BackgroundColor $SURFACE
+  BorderColor #CFDAE5
+  FontColor $INK_SOFT
+  FontSize 13
+}
+skinparam legend {
+  BackgroundColor $PAPER
+  BorderColor #CFDAE5
+  FontColor $INK_SOFT
+  FontSize 12
+}
+
+' Defaults for elements without a role: quiet neutral boxes.
+skinparam rectangle {
+  BackgroundColor $SURFACE
+  BorderColor #A9B8C7
+  BorderThickness 1.4
+  FontColor $INK
+  StereotypeFontColor $INK_SOFT
+  StereotypeFontSize 12
+}
+skinparam component {
+  BackgroundColor $SURFACE
+  BorderColor #A9B8C7
+  BorderThickness 1.4
+  FontColor $INK
+}
+skinparam hexagon {
+  BackgroundColor $SURFACE
+  BorderColor #A9B8C7
+  BorderThickness 1.6
+  FontColor $INK
+}
+skinparam package {
+  BackgroundColor #FAFCFD
+  BorderColor #C3D0DD
+  BorderThickness 1.2
+  FontColor $INK_SOFT
+  FontStyle bold
+  FontSize 13
+}
+skinparam frame {
+  BackgroundColor #FAFCFD
+  BorderColor #C3D0DD
+  FontColor $INK_SOFT
+}
+skinparam interface {
+  BackgroundColor $PORT_FILL
+  BorderColor $PORT_LINE
+  FontColor $INK
+}
+skinparam database {
+  BackgroundColor $EXT_FILL
+  BorderColor $EXT_LINE
+  FontColor $INK
+}
+skinparam cloud {
+  BackgroundColor $EXT_FILL
+  BorderColor $EXT_LINE
+  FontColor $INK
+}
+skinparam queue {
+  BackgroundColor $EXT_FILL
+  BorderColor $EXT_LINE
+  FontColor $INK
+}
+skinparam actor {
+  BackgroundColor $EXT_FILL
+  BorderColor $EXT_LINE
+  FontColor $INK
+}
+
+' Classes (UML stereotypes such as <<entity>> stay visible).
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor $PAPER
+  BorderColor #A9B8C7
+  BorderThickness 1.4
+  FontColor $INK
+  FontStyle bold
+  AttributeFontColor $INK
+  StereotypeFontColor $INK_SOFT
+  StereotypeFontSize 12
+  ArrowColor $LINE
+}
+
+' Activity diagrams.
+skinparam activity {
+  BackgroundColor $SURFACE
+  BorderColor #A9B8C7
+  FontColor $INK
+  DiamondBackgroundColor $PAPER
+  DiamondBorderColor #7F93A8
+  DiamondFontColor $INK_SOFT
+  StartColor $DOMAIN_LINE
+  EndColor $INK
+  BarColor $INK
+}
+skinparam swimlane {
+  BorderColor #C3D0DD
+  BorderThickness 1.2
+  TitleFontColor $INK
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+
+' Sequence diagrams.
+skinparam ParticipantPadding 14
+skinparam BoxPadding 10
+skinparam sequence {
+  ParticipantBackgroundColor $SURFACE
+  ParticipantBorderColor #A9B8C7
+  ParticipantBorderThickness 1.4
+  ParticipantFontColor $INK
+  ParticipantFontStyle bold
+  ActorBackgroundColor $EXT_FILL
+  ActorBorderColor $EXT_LINE
+  ActorFontColor $INK
+  ActorFontStyle bold
+  LifeLineBorderColor $LINE_SOFT
+  LifeLineBackgroundColor #EDF2F7
+  ArrowColor $LINE
+  ArrowThickness 1.4
+  ArrowFontColor $INK
+  ArrowFontSize 13
+  MessageAlign left
+  GroupBackgroundColor #E9EFF5
+  GroupBorderColor $LINE_SOFT
+  GroupFontColor $INK
+  GroupHeaderFontColor $INK
+  GroupBodyBackgroundColor transparent
+  DividerBackgroundColor #E9EFF5
+  DividerBorderColor $LINE_SOFT
+  DividerFontColor $INK
+  DividerFontStyle bold
+  ReferenceBackgroundColor $SURFACE
+  ReferenceBorderColor $LINE_SOFT
+  DelayFontColor $INK_SOFT
+}
+hide footbox
+
+' ---------- Role stereotypes ----------
+!procedure $role($name, $fill, $line, $text)
+skinparam rectangle<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam component<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam hexagon<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam card<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam node<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam database<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam package<<$name>> {
+  BackgroundColor $PAPER
+  BorderColor $line
+  BorderThickness 1.6
+  FontColor $text
+}
+skinparam class<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+skinparam participant<<$name>> {
+  BackgroundColor $fill
+  BorderColor $line
+  FontColor $INK
+}
+hide <<$name>> stereotype
+!endprocedure
+
+$role("domain", $DOMAIN_FILL, $DOMAIN_LINE, $DOMAIN_TEXT)
+$role("application", $APP_FILL, $APP_LINE, $APP_TEXT)
+$role("port", $PORT_FILL, $PORT_LINE, $PORT_TEXT)
+$role("adapter_in", $IN_FILL, $IN_LINE, $IN_TEXT)
+$role("adapter_out", $OUT_FILL, $OUT_LINE, $OUT_TEXT)
+$role("external", $EXT_FILL, $EXT_LINE, $EXT_TEXT)
+$role("feature", $FEATURE_FILL, $FEATURE_LINE, $FEATURE_TEXT)
+$role("bootstrap", $BOOT_FILL, $BOOT_LINE, $BOOT_TEXT)
+$role("test", $TEST_FILL, $TEST_LINE, $TEST_TEXT)
+$role("warning", $WARN_FILL, $WARN_LINE, $WARN_TEXT)
+$role("highlight", $KEY_FILL, $KEY_LINE, $KEY_TEXT)
+
+' Ports are interfaces: a pill shape with a heavier blue outline.
+skinparam rectangle<<port>> {
+  RoundCorner 40
+  BorderThickness 2
+}
+skinparam participant<<port>> {
+  BorderThickness 2
+}
+' The focus element gets a heavier outline.
+skinparam rectangle<<highlight>> {
+  BorderThickness 2
+}

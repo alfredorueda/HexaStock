@@ -1,6 +1,6 @@
 # API Behavior, Limits and Extension Exercises
 
-This page distinguishes the implemented baseline from work that would require a new contract and implementation.
+**Goal:** distinguish the implemented baseline from work that would require a new contract and implementation.
 
 ## Representation conventions
 
@@ -33,9 +33,13 @@ Choose one exercise at a time:
 2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed.
 3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation.
 4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage.
-5. **Alternative business rules:** define fees, settlement eligibility or lot selection in a separate extension contract.
+5. **Alternative business rules:** define fees or lot selection in a separate extension contract.
 
-Watchlists, settlement, reservations, fee accounting, tax reports and benchmark comparisons are not baseline endpoints. Advanced design documents may discuss them; their presence in documentation or feature files is not implementation evidence.
+{% hint style="warning" %}
+
+**Discussed is not built.** Watchlists, fee accounting, tax reports and benchmark comparisons are not baseline endpoints. Advanced design documents may discuss them; their presence in documentation or feature files is not implementation evidence.
+
+{% endhint %}
 
 If you build one as a new feature, give it its own package, for example `watchlist/` with `domain`, `application.port.in`, `application.port.out`, `application.service`, `adapter.in.web` and `adapter.out.persistence`. Add the new feature on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features. See [the architecture map](../architecture/ARCHITECTURE-MAP.md).
 

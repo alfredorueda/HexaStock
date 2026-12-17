@@ -18,9 +18,9 @@ It would work. Why is it a bad idea?
 
 Inside every feature, dependencies point **towards the core**. The controller (an inbound adapter) may call a use-case interface in `application/port/in`.
 
-![Inside portfolio: adapter.in.web calls application.port.in](../../.gitbook/assets/hexagon-inside-a-feature.png)
+![Java compiles the shortcut; Rule 5 rejects it](../../.gitbook/assets/guard-the-boundaries.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexagon-inside-a-feature.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/guard-the-boundaries.svg)
 
 All code is in one Maven module, so Java **will compile** the shortcut. The guard is a test: rule 5 in `ArchitectureRules`.
 
@@ -82,7 +82,13 @@ Now try a border **between features**. In `PortfolioStockOperationsService`, add
 2. Name the package a controller is allowed to call.
 3. ArchUnit reads compiled classes. Give one kind of dependency it cannot see.
 
-**Answers:** (1) Yes: all code shares one classpath. Only the test run rejects it. (2) `application.port.in`, the use-case interfaces. (3) Reflection, a class name in a string, or a `static final` constant (the compiler copies its value into your class). Exercise: rules 3, 4 and 9 (rule 9 guards the border between features). Use `GetStockPriceUseCase`, so the service never depends on a concrete provider.
+<details>
+
+<summary>Check your answers</summary>
+
+(1) Yes: all code shares one classpath. Only the test run rejects it. (2) `application.port.in`, the use-case interfaces. (3) Reflection, a class name in a string, or a `static final` constant (the compiler copies its value into your class). Exercise: rules 3, 4 and 9 (rule 9 guards the border between features). Use `GetStockPriceUseCase`, so the service never depends on a concrete provider.
+
+</details>
 
 ## Go further
 

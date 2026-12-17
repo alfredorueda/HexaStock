@@ -1,0 +1,30 @@
+@startuml review-one-transaction
+!include ../../diagrams/style/hexastock-style.puml
+$title("REVIEW 2 / MODEL ALTERNATIVES", "Two separate records, one local transaction")
+top to bottom direction
+skinparam nodesep 50
+skinparam ranksep 46
+skinparam LineType polyline
+
+package "one database transaction: both saves commit or roll back together" as TX <<highlight>> {
+  rectangle "<b>PortfolioStockOperationsService</b>\nsells, then saves both records" as S <<application>>
+  rectangle "<b>PortfolioPort</b>\nsavePortfolio" as PP <<port>>
+  rectangle "<b>TransactionPort</b>\nsave" as TP <<port>>
+}
+
+package "Portfolio aggregate: current state" as AGG <<domain>> {
+  rectangle "<b>Portfolio</b>\ncash" as P <<domain>>
+  rectangle "<b>Holding</b>\none per ticker" as H <<domain>>
+  rectangle "<b>Lot</b>\nremaining shares" as L <<domain>>
+}
+rectangle "<b>SaleTransaction</b>\nhistory record, stored apart;\nrefers to the portfolio by ID" as T <<domain>>
+
+S -[$KEY]-> PP
+S -[$KEY]-> TP
+PP --> P : stores
+TP --> T : stores
+P -right-> H : *
+H -right-> L : *
+
+caption Separate storage does not mean eventual consistency.
+@enduml

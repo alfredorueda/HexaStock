@@ -1,6 +1,10 @@
+---
+description: Locate each failure and explain its HTTP response.
+---
+
 # 8. Trace failures
 
-**Goal:** Locate each failure and explain its HTTP response.
+![Stage 8 of 9](../../../.gitbook/assets/sell-path-8.png)
 
 **Time:** 10–15 min.
 
@@ -8,7 +12,11 @@
 
 Error order matters. The controller builds value objects first; then the service loads the portfolio, fetches a price and calls the aggregate. The first failure stops the path.
 
-Three `@ControllerAdvice` classes, each in the web adapter of the code that owns the exception, return `ProblemDetail` responses (RFC 9457): [SharedExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java), [PortfolioExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java) and [MarketDataExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java). Every `@ControllerAdvice` applies to all controllers, so a quote failure during a sale gets 503 from the market data handler.
+![Five checks in order; the first one that fails picks the HTTP error](../../../.gitbook/assets/sell-error-gates.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-gates.svg)
+
+Three `@ControllerAdvice` classes, one in each owner's web adapter, return `ProblemDetail` responses (RFC 9457, which replaced RFC 7807): [SharedExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java), [PortfolioExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java) and [MarketDataExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java). Every `@ControllerAdvice` applies to all controllers, so a quote failure during a sale gets 503 from the market data handler.
 
 | Condition | Origin | Exception | HTTP / title | Handler |
 | --- | --- | --- | --- | --- |
@@ -25,17 +33,17 @@ A missing portfolio is an **application exception**: there is no aggregate to ca
 
 `ShareQuantity.positive(0)` throws with detail `Quantity must be positive: 0`. There is no repository or price-provider call.
 
-![Zero quantity is rejected in the controller before the use case; SharedExceptionHandler returns HTTP 400](../../../.gitbook/assets/sell-error-invalid-quantity.png)
+![The controller rejects zero quantity with HTTP 400; the use case is never called](../../../.gitbook/assets/sell-error-invalid-quantity.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-invalid-quantity.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-error-invalid-quantity.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-invalid-quantity.svg)
 
 ## Missing portfolio: stop before the provider
 
 The lookup is empty, so the service throws `PortfolioNotFoundException` with detail `Portfolio not found with id: <id>`. There is no price lookup, domain sale or save.
 
-![An empty portfolio lookup raises an application exception; PortfolioExceptionHandler returns HTTP 404 before price retrieval](../../../.gitbook/assets/sell-error-portfolio-not-found.png)
+![A missing portfolio raises an application exception: HTTP 404, no price lookup](../../../.gitbook/assets/sell-error-portfolio-not-found.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-portfolio-not-found.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-error-portfolio-not-found.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-portfolio-not-found.svg)
 
 ## Overselling: stop before mutation
 
@@ -49,9 +57,9 @@ Assume the portfolio owns **10 AAPL shares** and the request sells **100**. Afte
 }
 ```
 
-![Holding rejects 100 requested shares when 10 are available; no mutation occurs and PortfolioExceptionHandler returns HTTP 409](../../../.gitbook/assets/sell-error-sell-more-than-owned.png)
+![Holding rejects 100 shares when 10 are available: nothing changes, HTTP 409](../../../.gitbook/assets/sell-error-sell-more-than-owned.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-sell-more-than-owned.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-error-sell-more-than-owned.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-sell-more-than-owned.svg)
 
 `sellMoreThanOwned_returns409` in `PortfolioTradingRestIntegrationTest` buys 5 shares and requests 10: same exception, same contract.
 
@@ -63,7 +71,13 @@ Failures not in the table, such as malformed JSON, are left to Spring, not to th
 
 For a valid request with both a missing portfolio and an unavailable provider, which error is reached? Repeat the reasoning for an existing portfolio with too few shares and an unavailable provider.
 
-**Check your answer:** A missing portfolio produces **404** before any provider call. For an existing portfolio, the provider is called before the inventory check; if it throws `ExternalApiException`, the response is **503**, even though the shares would also be insufficient.
+<details>
+
+<summary>Check your answer</summary>
+
+A missing portfolio produces **404** before any provider call. For an existing portfolio, the provider is called before the inventory check; if it throws `ExternalApiException`, the response is **503**, even though the shares would also be insufficient.
+
+</details>
 
 ---
 

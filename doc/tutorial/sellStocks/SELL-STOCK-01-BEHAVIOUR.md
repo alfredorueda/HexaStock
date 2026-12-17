@@ -1,6 +1,10 @@
+---
+description: Calculate the result before reading implementation code.
+---
+
 # 1. Specify the sale
 
-**Goal:** Calculate the result before reading implementation code.
+![Stage 1 of 9](../../../.gitbook/assets/sell-path-1.png)
 
 **Time:** 10–15 min.
 
@@ -8,13 +12,13 @@
 
 A sale changes both shares and cash, so specify what a successful sale must produce before choosing controllers or repositories. The canonical source is [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../stock-portfolio-api-specification.md#27-us-07--sell-stocks).
 
-The feature file is a readable specification. **Cucumber does not execute it in this repository.** JUnit tests are the executable checks, and `@SpecificationRef` names the scenario a test covers.
+The feature file is a readable specification, written in Gherkin (Given/When/Then). **No tool runs it here.** JUnit tests are the executable checks, and `@SpecificationRef` names the scenario a test covers.
 
 ## Use one vocabulary
 
 | Term | Meaning in this use case |
 | --- | --- |
-| Portfolio | An investor's cash and stock holdings; the aggregate root |
+| Portfolio | An investor's cash and stock holdings |
 | Holding | All shares of one ticker within a portfolio |
 | Lot | A purchase batch with its price, time and remaining shares |
 | FIFO | Consume the oldest available purchase lots first |
@@ -26,19 +30,16 @@ The same words appear in the specification, the Java methods and the JSON: that 
 
 ## Work the example by hand
 
-Each scenario starts fresh from these lots, with a sale price of **150.00**:
+Each scenario starts fresh from two lots, with a sale price of **150.00**. Here is `US-07.FIFO-2`, a sale of 12 shares:
 
-| Purchase order | Shares | Purchase price |
-| --- | ---: | ---: |
-| Lot 1 — oldest | 10 | 100.00 |
-| Lot 2 — newest | 5 | 120.00 |
+![Lot 1 (10 at 100.00) is sold out and Lot 2 (5 at 120.00) gives 2; proceeds 1800.00 = cost basis 1240.00 + profit 560.00](../../../.gitbook/assets/sell-alice-sale.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-alice-sale.svg)
 
 | Scenario | Shares sold | Proceeds | Cost basis | Profit | Shares left |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `US-07.FIFO-1` | 8 | 1200.00 | 800.00 | 400.00 | 7 |
 | `US-07.FIFO-2` | 12 | 1800.00 | 1240.00 | 560.00 | 3 |
-
-For 12 shares, FIFO takes `min(10, 12) = 10` from Lot 1, then `min(5, 2) = 2` from Lot 2:
 
 ```text
 proceeds   = 12 × 150.00                  = 1800.00
@@ -46,7 +47,11 @@ cost basis = 10 × 100.00 + 2 × 120.00      = 1240.00
 profit     = 1800.00 − 1240.00             =  560.00
 ```
 
-Cash increases by **proceeds**, not profit. Cost basis describes money spent at purchase time; subtracting it from cash again would charge for the same shares twice.
+{% hint style="warning" %}
+
+**Cash increases by proceeds, not profit.** Cost basis describes money spent at purchase time; subtracting it from cash again would charge for the same shares twice.
+
+{% endhint %}
 
 ## Read the scenario
 
@@ -71,7 +76,13 @@ The acceptance criteria also cover failures. [Stage 8](SELL-STOCK-08-ERRORS.md) 
 
 From a fresh starting state, sell 11 shares at 150.00. Calculate proceeds, cost basis, profit and the remaining lots. Explain which amount increases cash.
 
-**Check your answer:** Proceeds are **1650.00**, cost basis **1120.00**, and profit **530.00**. Lot 1 is removed; Lot 2 retains **4 shares**. Cash increases by **1650.00**.
+<details>
+
+<summary>Check your answer</summary>
+
+Proceeds are **1650.00**, cost basis **1120.00**, and profit **530.00**. Lot 1 is removed; Lot 2 retains **4 shares**. Cash increases by **1650.00**.
+
+</details>
 
 ---
 

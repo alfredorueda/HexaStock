@@ -1,0 +1,21 @@
+@startuml kata-four-exercises
+!include ../../doc/diagrams/style/hexastock-style.puml
+$title("SELF-PACED KATA", "One sale, built four ways")
+top to bottom direction
+skinparam nodesep 60
+skinparam ranksep 60
+skinparam LineType polyline
+
+rectangle "<b>1 · From a prompt</b>\n<size:12>start: empty folder</size>\n\nvague brief → code\n\n<i>learn:</i> code can pass\nits own tests and\nstill be wrong" as E1 <<warning>>
+rectangle "<b>2 · From a spec</b>\n<size:12>start: empty folder</size>\n\nsell from a spec,\nthen <i>buy</i> from yours\n\n<i>learn:</i> criteria →\ntests → code" as E2 <<test>>
+rectangle "<b>3 · Plan and review</b>\n<size:12>start: Copilot workspace</size>\n\nplanner, implementer\nand reviewer agents\n\n<i>learn:</i> approve the plan;\nsomeone else reviews" as E3 <<domain>>
+rectangle "<b>4 · REST + JPA</b>\n<size:12>start: your Ex 2 domain</size>\n\nSpring Boot · JPA · H2\n\n<i>learn:</i> feature first,\nlayers inside (LAI)" as E4 <<adapter_in>>
+hexagon "<b>HexaStock</b>\n\na hexagon inside\nthe feature (DSI)" as HX <<feature>>
+
+E1 -[$KEY]right-> E2
+E2 -[$KEY]right-> E3
+E3 -[$KEY]down-> E4
+HX <-[$KEY]left- E4
+E2 .[$OK].> E4 : reuse your\ndomain code
+
+@enduml

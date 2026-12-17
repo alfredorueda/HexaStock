@@ -36,4 +36,4 @@ External adapters cache quotes under the configured policy. The `mockfinhub` pro
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/get-stock-price.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [Behavior and extension exercises](BEHAVIOUR-AND-EXTENSIONS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

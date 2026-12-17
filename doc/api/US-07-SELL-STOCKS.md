@@ -42,7 +42,15 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 The example response assumes two lots of 10 at 100.00 and 5 at 120.00, and a sale quote of 150.00. It matches `US-07.FIFO-2`: consume 10 from the first lot and 2 from the second; 3 remain. `US-07.FIFO-1` is the single-lot case in AC-2.
 
-`proceeds = quantity × sale price`; `costBasis` sums the original cost of the consumed shares; `profit = proceeds − costBasis`. Cash increases by proceeds, not profit. The baseline has no settlement gate or fee deduction.
+![US-07.FIFO-2: sell 12 at 150.00 from lots of 10 and 5](../../.gitbook/assets/sell-domain-fifo.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
+
+{% hint style="info" %}
+
+**Cash grows by proceeds, not profit.** `proceeds = quantity × sale price`; `costBasis` sums the original cost of the consumed shares; `profit = proceeds − costBasis`. The baseline has no fee deduction.
+
+{% endhint %}
 
 Malformed ticker syntax returns **400**, title `Invalid Ticker`, during controller conversion. After a complete sale, depleted lots are removed but the empty holding remains. A subsequent positive sale from it fails for insufficient quantity if quote retrieval succeeds. These observed behaviors resolve ambiguities in the former specification; they do not imply every case already has a dedicated annotated test.
 
@@ -54,4 +62,4 @@ For the algorithm, diagrams and checkpoints, use [the staged sale tutorial](../t
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-08: Get Transaction History](US-08-GET-TRANSACTION-HISTORY.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

@@ -46,6 +46,12 @@ Do not infer that every possible portfolio state is valid merely because it has 
 
 Must the portfolio load its entire transaction history to reject a sale of 20 shares when it holds 15?
 
-**Answer:** no. Current holdings provide the necessary quantity. The application still records a successful sale consistently with the state change, but history is not required for this availability decision.
+<details>
+
+<summary>Check your answer</summary>
+
+No. Current holdings provide the necessary quantity. The application still records a successful sale consistently with the state change, but history is not required for this availability decision.
+
+</details>
 
 [Back to the learning path](../../DDD%20Portfolio%20and%20Transactions.md) · [Next: history and scale](02-HISTORY-AND-SCALE.md)

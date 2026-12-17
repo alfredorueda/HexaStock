@@ -8,9 +8,14 @@
 
 A portfolio has cash and shares. Buying shares reduces cash and creates a purchase lot. Selling shares increases cash and consumes lots in purchase order. This First In, First Out (FIFO) rule determines the cost basis used to calculate profit.
 
-HexaStock implements portfolio creation and lookup, deposits, withdrawals, purchases, sales, transaction history and holdings reports. Quotes can come from external providers or a demonstration adapter. Cached quotes are not a guarantee of a live exchange price. Settlement, fees and watchlists are advanced extensions, not features of the current baseline.
+* **Implemented:** portfolio creation and lookup, deposits, withdrawals, purchases, sales, transaction history and holdings reports. Quotes come from external providers or a demonstration adapter; a cached quote is not guaranteed to be a live exchange price.
+* **Not in the baseline:** fees and watchlists. Watchlists are a lab assignment.
 
 ## Three questions organize the design
+
+![Domain inside application inside adapters, each answering one question](../../../.gitbook/assets/three-questions-three-places.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/three-questions-three-places.svg)
 
 1. **What must always be true?** The domain model enforces business rules, such as not selling more shares than are available.
 2. **What must happen to complete a request?** An application service obtains data, invokes the domain and coordinates persistence.
@@ -21,6 +26,10 @@ Domain-Driven Design (DDD) helps name and model the business concepts. Hexagonal
 ## Features first, a hexagon inside
 
 The code is one Maven module. Under `cat.gencat.agaur.hexastock`, the first-level packages are business features (`portfolio`, `marketdata`), plus `shared` and `bootstrap`. Each feature has a small hexagon inside.
+
+![Two features, portfolio and marketdata, each a hexagon between clients, databases and quote APIs](../../../.gitbook/assets/hexastock-at-a-glance.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexastock-at-a-glance.svg)
 
 | Package | Responsibility | Start by locating |
 |---|---|---|
@@ -37,7 +46,13 @@ The code is one Maven module. Under `cat.gencat.agaur.hexastock`, the first-leve
 
 The domain packages use plain Java only (the JDK and other domain classes), not Spring or database APIs. Application services use Jakarta transaction annotations and application-owned ports. Bootstrap connects those interfaces to concrete adapters.
 
-Choose `jpa` or `mongodb` at startup. Both adapters implement the same persistence ports, but their concurrency mechanisms differ: JPA uses pessimistic write locking; MongoDB combines version checks, transactions and retries. Interchangeable interfaces do not make database behavior identical.
+Choose `jpa` or `mongodb` at startup. Both adapters implement the same persistence ports.
+
+{% hint style="warning" %}
+
+**Same port, different behaviour.** The concurrency mechanisms differ: JPA uses pessimistic write locking; MongoDB combines version checks, transactions and retries. Interchangeable interfaces do not make database behavior identical.
+
+{% endhint %}
 
 ## Follow one request
 
@@ -77,7 +92,13 @@ All code shares one Maven module, so a wrong import still compiles. ArchUnit rul
 
 A new quote provider becomes available. Which code should change?
 
-**Answer:** add a class in `marketdata.adapter.out.provider` that implements `StockPriceProviderPort`, switched on by its own Spring profile. The FIFO rule in `Holding` should remain unchanged because selecting purchase lots does not depend on the provider's HTTP protocol.
+<details>
+
+<summary>Check your answer</summary>
+
+Add a class in `marketdata.adapter.out.provider` that implements `StockPriceProviderPort`, switched on by its own Spring profile. The FIFO rule in `Holding` should remain unchanged because selecting purchase lots does not depend on the provider's HTTP protocol.
+
+</details>
 
 Continue with the [domain vocabulary](UBIQUITOUS-LANGUAGE.md) or [the staged sale tutorial](SELL-STOCK-TUTORIAL.md).
 

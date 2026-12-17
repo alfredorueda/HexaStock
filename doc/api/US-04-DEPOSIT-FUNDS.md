@@ -33,4 +33,4 @@ Use `GET /api/portfolios/{id}` to see the updated `balance`. Empty success bodie
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/deposit-funds.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-05: Withdraw Funds](US-05-WITHDRAW-FUNDS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

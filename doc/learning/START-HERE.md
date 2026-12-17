@@ -8,6 +8,10 @@ You need no experience with Domain-Driven Design (DDD), Hexagonal Architecture o
 
 Alice keeps track of cash and shares she owns. She buys 10 AAPL shares at 100.00 each, then another 5 at 120.00. Later she sells 12 at 150.00.
 
+![FIFO sells 10 shares from Lot 1, then 2 from Lot 2](../../.gitbook/assets/alice-sale-at-a-glance.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/alice-sale-at-a-glance.svg)
+
 The application must answer three questions:
 
 1. How much cash does Alice receive? **1800.00**: 12 × 150.00.
@@ -18,7 +22,7 @@ Cash, shares and history must change together. The architecture organizes that w
 
 ## Learn the vocabulary when you need it
 
-| Word | Plain-language meaning | In this project |
+| Word | Meaning | In this project |
 | --- | --- | --- |
 | Domain | The subject the program models | Cash, holdings, purchases and sales |
 | Business rule | A condition the operation must respect | Do not sell more shares than are owned |
@@ -32,19 +36,29 @@ You will meet *aggregate*, *value object*, *transaction* and *dependency inversi
 
 ## Follow one path, not the entire library
 
-| Step | Read or do | You are ready to continue when… |
+| Inside the sell tutorial | Read or do | You are ready when you can… |
 | --- | --- | --- |
-| 1. Understand the behaviour | [Sell tutorial, Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) | You can calculate the example by hand |
-| 2. Test a Java object | [Stage 2](../tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md) | You can identify setup, action and assertions |
-| 3. Follow the rule | [Stage 3](../tutorial/sellStocks/SELL-STOCK-03-FIFO.md) | You can trace which lots are consumed |
-| 4. Connect the application | [Stages 4–6](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | You can distinguish HTTP, orchestration and storage |
-| 5. Handle failure and competition | [Stages 7–9](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) | You can explain rollback, concurrency and test scope |
+| Understand the behaviour | [Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) | calculate the example by hand |
+| Test a Java object | [Stage 2](../tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md) | identify setup, action and assertions |
+| Follow the rule | [Stage 3](../tutorial/sellStocks/SELL-STOCK-03-FIFO.md) | trace which lots are consumed |
+| Connect the application | [Stages 4–6](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | distinguish HTTP, orchestration and storage |
+| Handle failure and competition | [Stages 7–9](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) | explain rollback, concurrency and test scope |
 
 The [complete learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) gives study times and optional exercises.
 
 ## Run the smallest useful check
 
-Install **JDK 25** and clone the repository. No Maven install is needed; the project includes a Maven wrapper:
+{% stepper %}
+{% step %}
+
+### Install JDK 25
+
+No Maven install is needed: the project includes a Maven wrapper.
+
+{% endstep %}
+{% step %}
+
+### Clone and run the fast tests
 
 ```bash
 git clone https://github.com/alfredorueda/HexaStock.git
@@ -54,7 +68,14 @@ cd HexaStock
 
 This runs the fast tests (business rules, use cases and architecture rules) without starting the Spring Boot application, a database or a real market-price service. The first run needs network access to download dependencies. On Windows, use `mvnw.cmd` instead of `./mvnw`.
 
+{% endstep %}
+{% endstepper %}
+
+{% hint style="success" %}
+
 **Expected result:** Maven reports `BUILD SUCCESS`. If it fails, check `java -version` and the first error.
+
+{% endhint %}
 
 For HTTP and databases, see the repository [setup instructions](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application).
 
@@ -81,6 +102,12 @@ Each feature has `domain` (rules), `application` (use cases) and `adapter` (web,
 
 If Alice receives 1800.00 and makes 560.00 profit, which amount increases her cash balance? Explain why.
 
-**Answer:** cash increases by **1800.00**. The purchase cost was paid earlier; profit compares the proceeds with that historical cost.
+<details>
+
+<summary>Check your answer</summary>
+
+Cash increases by **1800.00**. The purchase cost was paid earlier; profit compares the proceeds with that historical cost.
+
+</details>
 
 Next: [From LAI to DSI](../architecture/LAI-TO-DSI.md) maps what you know from LAI. Then start the [sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).

@@ -1,31 +1,38 @@
 @startuml lai-to-dsi
-!include ../../tutorial/sellStocks/diagrams/sell-style.puml
-title <size:12><color:#087F8C>FROM LAI TO DSI</color></size>\nSame first level (features), new shape inside
+!include ../../diagrams/style/hexastock-style.puml
+$title("FROM LAI TO DSI", "Same features, new shape inside: the persistence arrow turns around")
 
-left to right direction
+top to bottom direction
+skinparam nodesep 46
+skinparam ranksep 60
+skinparam defaultTextAlignment center
+
 package "LAI: layers inside a feature" as LAI {
-  rectangle "<b>web</b>\ncontrollers, DTOs" as LWeb #FFF6E5
-  rectangle "<b>application</b>\nservices" as LApp #E6F3F1
-  rectangle "<b>domain</b>\nentities, rules" as LDom #E6F3F1
-  rectangle "<b>persistence</b>\nrepositories" as LPer #FFF6E5
-  LWeb -down-> LApp
-  LApp -down-> LDom
-  LApp -down-> LPer
+  rectangle "<b>web</b>\n<size:12>controllers, DTOs</size>" as LWeb <<adapter_in>>
+  rectangle "<b>application</b>\n<size:12>services</size>" as LApp <<application>>
+  rectangle "<b>domain</b>\n<size:12>entities, rules</size>" as LDom <<domain>>
+  rectangle "<b>persistence</b>\n<size:12>repositories</size>" as LPer <<adapter_out>>
+  LWeb ..> LApp
+  LApp .right.> LDom
+  LApp -[$ERR,dashed]down-> LPer : <color:#9E2C1B><b>imports</b>
 }
+
 package "DSI: a hexagon inside a feature" as DSI {
-  rectangle "<b>adapter.in.web</b>\ncontrollers, DTOs" as DWeb #FFF6E5
-  rectangle "<b>application.port.in</b>\nuse-case interfaces\n+ <b>application.service</b>" as DApp #E6F3F1
-  rectangle "<b>domain</b>\naggregates, rules" as DDom #E6F3F1
-  rectangle "<b>application.port.out</b>\ninterfaces owned\nby the core" as DPort #E6F3F1
-  rectangle "<b>adapter.out.persistence</b>\nimplements the port" as DPer #FFF6E5
-  DWeb -down-> DApp
-  DApp -down-> DDom
-  DApp -down-> DPort
-  DPer -up-> DPort
+  rectangle "<b>adapter.in.web</b>\n<size:12>controllers, DTOs</size>" as DWeb <<adapter_in>>
+  rectangle "<b>application.port.in</b>\n<size:12>+ application.service</size>" as DApp <<application>>
+  rectangle "<b>domain</b>\n<size:12>aggregates, rules</size>" as DDom <<domain>>
+  rectangle "<b>application.port.out</b>\n<size:12>PortfolioPort, owned by the core</size>" as DPort <<port>>
+  rectangle "<b>adapter.out.persistence</b>\n<size:12>JpaPortfolioRepository</size>" as DPer <<adapter_out>>
+  DWeb ..> DApp
+  DApp .right.> DDom
+  DApp ..> DPort
+  DPer -[$OK,dashed]up-|> DPort : <color:#155E35><b>implements</b>
 }
-note bottom of DSI
-  The big change: the persistence arrow turns around.
-  In LAI the service depends on the repository.
-  In DSI the repository depends on a port the core owns.
-end note
+
+
+legend bottom
+  Dashed arrows are source-code dependencies.
+  <color:#9E2C1B><b>LAI:</b></color> the business code depends on the database code.
+  <color:#155E35><b>DSI:</b></color> the database code depends on a port that the core owns.
+endlegend
 @enduml

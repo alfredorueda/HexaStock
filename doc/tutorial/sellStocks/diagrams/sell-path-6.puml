@@ -1,0 +1,4 @@
+@startuml sell-path-6
+!$STAGE = 6
+!include sell-path-template.iuml
+@enduml

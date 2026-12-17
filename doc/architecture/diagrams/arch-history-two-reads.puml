@@ -1,0 +1,38 @@
+@startuml arch-history-two-reads
+!include ../../diagrams/style/hexastock-style.puml
+$title("AGGREGATES / HISTORY", "A sale loads current state; the history screen queries records")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 70
+skinparam ranksep 40
+
+rectangle "<b>A sale</b>\nPOST …/sales" as Sale <<adapter_in>>
+rectangle "<b>The history screen</b>\nGET …/transactions" as Screen <<adapter_in>>
+
+rectangle "<b>PortfolioPort</b>\ngetPortfolioById(id)\n<size:12>builds Portfolio, holdings and lots</size>" as PP <<port>>
+rectangle "<b>TransactionPort</b>\ngetTransactionsByPortfolioId(id)\n<size:12>returns the full list today</size>" as TP <<port>>
+
+package "<b>Portfolio aggregate</b>\ncurrent state, loaded whole" as Agg <<domain>> {
+  rectangle "<b>Portfolio</b>\ncash" as P <<domain>>
+  rectangle "<b>Holding</b>\none per ticker" as H <<domain>>
+  rectangle "<b>Lot</b>\nremaining shares" as L <<domain>>
+  P -down-> "*" H
+  H -down-> "*" L
+}
+
+package "<b>Transaction records</b>\npast operations, outside the aggregate" as Hist <<domain>> {
+  rectangle "<b>SaleTransaction</b> rows\nand the other record types,\neach with a <b>PortfolioId</b>" as T <<domain>>
+  rectangle "filters and pages\n<i>proposed extension</i>" as Page <<highlight>> $PROPOSED
+  T -[hidden]down- Page
+}
+
+Sale -[$KEY]down-> PP : load
+PP -[$KEY]down-> Agg
+Screen -[$KEY]down-> TP : query
+TP -[$KEY]down-> Hist
+
+legend bottom
+  The history query never builds the aggregate. Keeping history outside it does not cap how many lots the aggregate holds.
+endlegend
+@enduml

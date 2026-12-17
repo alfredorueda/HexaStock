@@ -6,6 +6,10 @@
 
 The REST integration tests start Spring Boot, send HTTP requests with RestAssured and use a database created by Testcontainers. The trading scenarios check sale amounts and remaining holdings after purchases and sales.
 
+![The trading integration test: real HTTP, Spring and MySQL, with a fixed-price test adapter](../../../.gitbook/assets/testing-integration-run.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-integration-run.svg)
+
 The price provider is controlled rather than live. A full application test therefore exercises the selected assembly; it is not a test of every production service or every profile combination. Separate MongoDB concurrency integration tests exercise that adapter's transactional behavior.
 
 When a domain test passes and an integration test fails, investigate mapping, setup, transactions and wiring. Do not assume wiring is the only possible cause: the tests may use different inputs or expectations.
@@ -37,7 +41,7 @@ To watch a rule fail on purpose, follow [Lesson: let the build guard the boundar
 
 `@SpecificationRef` associates a test with a requirement identifier. It is metadata, not a runner or coverage guarantee. The Gherkin files are not executed by Cucumber.
 
-There are ten baseline feature files and five advanced extension files. Settlement, reservations and fees described in the latter are not implemented baseline features merely because a specification exists.
+There are ten feature files, one per user story.
 
 A concrete gap illustrates why references need review: the transaction-history integration test supplies a `type` parameter and asserts that at least one record returns. It does not assert that all returned records have the requested type. `TransactionService` currently ignores that parameter. A passing annotated test therefore does not establish filtering support.
 
@@ -53,6 +57,12 @@ For a useful test report, record the revision, command, environment, failures an
 
 A test carries `@SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION)` but only checks that a list is nonempty. What should a reviewer do?
 
-**Answer:** compare the requirement with the assertions. If the requirement is filtering, add checks for inclusion and exclusion of transaction types when implementing that behavior. The annotation alone is insufficient evidence.
+<details>
+
+<summary>Check your answer</summary>
+
+Compare the requirement with the assertions. If the requirement is filtering, add checks for inclusion and exclusion of transaction types when implementing that behavior. The annotation alone is insufficient evidence.
+
+</details>
 
 [Previous: adapters](02-ADAPTER-CONTRACTS.md) · [Back to the test map](../TESTING-STRATEGY.md) · [Traceability guide](../README.md)

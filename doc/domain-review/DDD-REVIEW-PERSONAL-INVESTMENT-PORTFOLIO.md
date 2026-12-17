@@ -2,7 +2,15 @@
 
 An architectural review should distinguish observed behavior, a possible weakness, and a proposed change. This route applies that distinction to HexaStock's `main` branch. It is an educational review, not a production certification or a workload benchmark.
 
-Complete the [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) first. Review one concern per session rather than reading an exhaustive verdict in one sitting.
+![Observed behavior, possible weakness and proposed change, kept apart](../../.gitbook/assets/review-three-claims.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-three-claims.svg)
+
+{% hint style="info" %}
+
+**Before you start:** complete the [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). Review one concern per session rather than reading an exhaustive verdict in one sitting. Allow 30–45 minutes per lesson. No runtime changes are made by this review.
+
+{% endhint %}
 
 | Lesson | Review question | Deliverable |
 |---|---|---|
@@ -10,8 +18,6 @@ Complete the [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md
 | [2. Compare model alternatives](02-MODEL-ALTERNATIVES.md) | What requirement would justify a different model? | A decision with costs and verification |
 | [3. Plan runtime improvements](domain-model-constructive-strategy-review.md) | What would change in transactions, queries, and adapters? | A small, testable proposal |
 | [4. Measure aggregate size](AGGREGATE-SIZE-GUIDELINES.md) | Which resource limits the workload? | A reproducible measurement plan |
-
-Allow 30–45 minutes per lesson. No runtime changes are made by this review.
 
 ## Baseline and evidence
 
@@ -23,4 +29,4 @@ DDD aggregate boundaries and hexagonal dependency boundaries are different conce
 
 The useful findings in this project are concrete: FIFO is visible in `Holding.sell`, adapters translate representations, and ports support focused tests. The useful limitations are equally concrete: exposed mutable children, unbounded history reads, quote retrieval inside transactions, and contracts whose edge cases need explicit decisions.
 
-[Book home](../BOOK-HOME.md)
+Next: [1. Inspect invariants](01-INVARIANTS-AND-LIMITS.md) · [Book home](../BOOK-HOME.md)

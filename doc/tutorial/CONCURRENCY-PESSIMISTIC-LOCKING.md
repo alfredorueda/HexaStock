@@ -8,11 +8,9 @@
 
 A portfolio starts with 100.00. Two requests each deposit 50.00:
 
-| Step | Request A | Request B |
-|---|---|---|
-| Read | Sees 100.00 | Sees 100.00 |
-| Calculate | Computes 150.00 | Computes 150.00 |
-| Save without coordination | Writes 150.00 | Overwrites with 150.00 |
+![Lost update: both requests read 100.00 and write 150.00; B overwrites A](../../.gitbook/assets/concurrency-lost-update.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-lost-update.svg)
 
 The expected balance is 200.00, but one update has been lost. Both calculations were individually correct. The problem is the relationship between the reads and writes.
 
@@ -20,11 +18,36 @@ A database transaction groups operations for commit or rollback. The isolation a
 
 ## Study two strategies
 
-| Stage | Mechanism | What to learn |
-|---|---|---|
-| [1. JPA and MySQL](concurrency/JPA-LOCKING.md) | Lock the portfolio row before updating. | Why a second writer waits, and what can still fail. |
-| [2. MongoDB and retries](concurrency/MONGODB-RETRIES.md) | Detect a stale write and repeat the use case. | Why a retry must reload state inside a fresh transaction. |
-| [Adapter reference](../mongodb-adapter-optimistic-write-and-retry.md) | Version context, mappers and configuration. | How the MongoDB implementation preserves the expected version. |
+<table data-view="cards">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th data-hidden data-card-target data-type="content-ref"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. JPA and MySQL</strong></td>
+<td>Lock the portfolio row before updating.</td>
+<td>Why a second writer waits, and what can still fail.</td>
+<td><a href="concurrency/JPA-LOCKING.md">JPA-LOCKING.md</a></td>
+</tr>
+<tr>
+<td><strong>2. MongoDB and retries</strong></td>
+<td>Detect a stale write and repeat the use case.</td>
+<td>Why a retry must reload state inside a fresh transaction.</td>
+<td><a href="concurrency/MONGODB-RETRIES.md">MONGODB-RETRIES.md</a></td>
+</tr>
+<tr>
+<td><strong>Adapter reference</strong></td>
+<td>Version context, mappers and configuration.</td>
+<td>How the MongoDB implementation preserves the expected version.</td>
+<td><a href="../mongodb-adapter-optimistic-write-and-retry.md">mongodb-adapter-optimistic-write-and-retry.md</a></td>
+</tr>
+</tbody>
+</table>
 
 Both adapters implement `PortfolioPort`. They live in `portfolio/adapter/out/persistence/jpa` and `portfolio/adapter/out/persistence/mongodb`. The domain's FIFO calculation contains no database lock or version field. The application declares a transaction boundary and uses a custom retry annotation (`@RetryOnWriteConflict`, in `shared.application`). The `bootstrap` package and the persistence adapters implement those mechanisms.
 
@@ -52,7 +75,13 @@ Do not equate one passing schedule with proof of every concurrent execution. Rea
 
 If a stale write is rejected, should the application simply save the same calculated balance again with a newer version?
 
-**Answer:** no. That balance was calculated from old state. Reload the portfolio and rerun the business operation so the new result includes the other committed change.
+<details>
+
+<summary>Check your answer</summary>
+
+No. That balance was calculated from old state. Reload the portfolio and rerun the business operation so the new result includes the other committed change.
+
+</details>
 
 [Continue: JPA locking](concurrency/JPA-LOCKING.md)
 

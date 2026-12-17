@@ -1,6 +1,10 @@
+---
+description: Express the sale as an observable domain behaviour.
+---
+
 # 2. Model and test the aggregate
 
-**Goal:** Express the sale as an observable domain behaviour.
+![Stage 2 of 9](../../../.gitbook/assets/sell-path-2.png)
 
 **Time:** 15–20 min.
 
@@ -12,7 +16,7 @@ An **aggregate** is a group of objects that must stay consistent together; other
 
 ![Portfolio contains holdings and lots; Transaction is a separate historical aggregate](../../../.gitbook/assets/sell-domain-model.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-domain-model.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg)
 
 ## Read the types before the algorithm
 
@@ -95,7 +99,13 @@ The aggregate test checks cash and lots together; `HoldingTest` checks lot consu
 
 Explain why a test of `Holding.sell(...)` alone cannot verify the complete sale. Then identify the assertions that distinguish the two purchase lots.
 
-**Check your answer:** A holding cannot observe or credit portfolio cash. The aggregate test checks that cash increases by proceeds and that the surviving lot has price **120.00** and **3 shares**, connecting the financial result to the actual lot state.
+<details>
+
+<summary>Check your answer</summary>
+
+A holding cannot observe or credit portfolio cash. The aggregate test checks that cash increases by proceeds and that the surviving lot has price **120.00** and **3 shares**, connecting the financial result to the actual lot state.
+
+</details>
 
 ---
 

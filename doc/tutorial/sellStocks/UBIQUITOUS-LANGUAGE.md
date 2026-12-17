@@ -1,12 +1,18 @@
-# A Shared Vocabulary for HexaStock
+---
+description: Explain a sale using the same terms as the code.
+---
 
-**Goal:** explain a sale using the same terms as the code.
+# A Shared Vocabulary for HexaStock
 
 **Prerequisite:** none beyond the [first portfolio example](../../learning/START-HERE.md). **Reading time:** about 6 minutes.
 
 ## Start with the business words
 
 Suppose a portfolio buys 10 shares at 100.00 each, then 5 shares at 120.00 each. It later sells 12 shares at 150.00 each.
+
+![Selling 12 at 150.00: FIFO takes 10 shares from Lot 1 and 2 from Lot 2; proceeds 1800.00 = cost basis 1240.00 + profit 560.00](../../../.gitbook/assets/sell-alice-sale.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-alice-sale.svg)
 
 | Term | Meaning in this project | Example |
 |---|---|---|
@@ -31,6 +37,10 @@ A **value object** represents a value rather than an independent identity. `Mone
 
 An **aggregate** is a group of objects updated together to protect business rules. Here, `Portfolio` is its **root**, and `Holding` and `Lot` are children. The intended update path begins at the root.
 
+![Domain model: Portfolio contains holdings and lots; Transaction is a separate historical aggregate](../../../.gitbook/assets/sell-domain-model.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg)
+
 An **invariant** is a condition that must hold after a successful operation. For example, a sale must not make the remaining share quantity negative.
 
 A **use case** is an action the application offers, such as selling shares. A **port** is an interface describing an interaction with the application or a capability it needs. An **adapter** connects such an interface to HTTP, a database or another external technology.
@@ -47,7 +57,11 @@ For a sale, the same three quantities appear in `SellResult`, the REST response 
 
 A **financial transaction** records a deposit, withdrawal, purchase or sale. A **database transaction** groups persistence operations so that they commit or roll back together. A single database transaction may update the portfolio and store one financial transaction record.
 
-Use the qualifier when discussing both concepts. Neither term needs to disappear from the model to avoid confusion.
+{% hint style="info" %}
+
+**Say which transaction you mean.** Use the qualifier when discussing both concepts. Neither term needs to disappear from the model to avoid confusion.
+
+{% endhint %}
 
 ## Trace an example to evidence
 
@@ -59,7 +73,13 @@ When reviewing a change, compare the input quantities, calculation and resulting
 
 Does a profit of 560.00 mean that cash increases by 560.00?
 
-**Answer:** no. Cash increases by the proceeds, 1800.00. Profit subtracts the historical cost of the shares sold; that cost was paid when the shares were purchased.
+<details>
+
+<summary>Check your answer</summary>
+
+No. Cash increases by the proceeds, 1800.00. Profit subtracts the historical cost of the shares sold; that cost was paid when the shares were purchased.
+
+</details>
 
 Continue with [Stage 1: specify the sale](SELL-STOCK-01-BEHAVIOUR.md).
 

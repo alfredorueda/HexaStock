@@ -1,11 +1,11 @@
 @startuml sell-persistence-adapter
-!include sell-style.puml
-title <size:12><color:#087F8C>06 / PERSISTENCE</color></size>\nMap the aggregate, preserve its identity
+!include ../../../diagrams/style/hexastock-style.puml
+$title("06 / PERSISTENCE", "Map the aggregate, preserve its identity")
 
-participant "JPA adapter\nJpaPortfolioRepository" as A
-participant "PortfolioMapper" as M #E6F3F1
-participant "Spring Data /\nHibernate" as R
-database "MySQL" as DB #FFF5DF
+participant "JPA adapter\nJpaPortfolioRepository" as A <<adapter_out>>
+participant "PortfolioMapper" as M <<adapter_out>>
+participant "Spring Data /\nHibernate" as R <<external>>
+database "MySQL" as DB <<external>>
 activate A
 A -> M : toJpaEntity(portfolio)
 activate M

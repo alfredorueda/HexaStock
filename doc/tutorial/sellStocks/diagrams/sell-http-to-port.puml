@@ -1,10 +1,10 @@
 @startuml sell-http-to-port
-!include sell-style.puml
-title <size:12><color:#087F8C>04 / INBOUND ADAPTER</color></size>\nTranslate at the HTTP boundary
+!include ../../../diagrams/style/hexastock-style.puml
+$title("04 / INBOUND ADAPTER", "Translate at the HTTP boundary")
 
-actor Client #F3F7FA
-participant "REST controller" as C
-participant "Use case\nvia inbound port" as U #E6F3F1
+actor Client <<external>>
+participant "REST controller" as C <<adapter_in>>
+participant "Use case\nvia inbound port" as U <<port>>
 Client -> C : POST /api/portfolios/{id}/sales\nAAPL · quantity 12
 activate C
 C -> C : PortfolioId.of(id)\nTicker.of("AAPL")\nShareQuantity.positive(12)

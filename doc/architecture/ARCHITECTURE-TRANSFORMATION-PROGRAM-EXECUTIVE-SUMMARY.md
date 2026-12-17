@@ -13,6 +13,10 @@ Participants should know basic Java, unit tests and HTTP. They can begin with do
 - A small extension with an explicit port contract and verification evidence.
 - A short design decision explaining benefits, costs and limits.
 
+![Six sessions: describe a rule, test it, trace a use case, compare persistence, extend behavior, review a trade-off; each ends with something to hand in](../../.gitbook/assets/arch-program-roadmap.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-program-roadmap.svg)
+
 The sequence starts with one domain rule, then crosses HTTP and persistence boundaries. Concurrency and reporting projections come later. Instructors can select sessions independently once prerequisites are met.
 
 ## What the repository demonstrates

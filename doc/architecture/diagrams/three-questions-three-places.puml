@@ -1,0 +1,15 @@
+@startuml three-questions-three-places
+!include ../../diagrams/style/hexastock-style.puml
+$title("PROJECT OVERVIEW", "Three questions, three places in the code")
+
+skinparam defaultTextAlignment center
+skinparam rectangle {
+  FontSize 15
+}
+
+rectangle "<b>ADAPTERS</b>  ·  How does the application talk to a technology?\n<size:12>PortfolioRestController · JpaPortfolioRepository · MongoPortfolioRepository · FinhubStockPriceAdapter</size>" as Adapters #F3F6F9;line:566B84;line.bold {
+  rectangle "<b>APPLICATION</b>  ·  What must happen to complete a request?\n<size:12>PortfolioStockOperationsService · PortfolioPort · GetStockPriceUseCase</size>" as Application #E9F1FC;line:3A76CF;line.bold {
+    rectangle "<b>DOMAIN</b>  ·  What must always be true?\n<size:12>Portfolio · Holding · Lot · Money · ShareQuantity</size>\n\n<size:12><i>Example: never sell more shares than you own.</i></size>" as Domain <<domain>>
+  }
+}
+@enduml

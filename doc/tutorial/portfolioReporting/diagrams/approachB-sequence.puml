@@ -1,11 +1,11 @@
 @startuml approachB-sequence
-!include ../../sellStocks/diagrams/sell-style.puml
-title Query-side reporting
+!include ../../../diagrams/style/hexastock-style.puml
+$title("HOLDINGS PERFORMANCE / PROPOSED B", "Query-side reporting")
 caption Proposed approach B — not implemented
-participant "Reporting use case" as S
-participant "Query adapter" as Q
-participant "Database" as D
-participant "GetStockPriceUseCase\n(market data)" as P
+participant "Reporting use case" as S <<application>>
+participant "Query adapter" as Q <<adapter_out>>
+participant "Database" as D <<external>>
+participant "GetStockPriceUseCase\n(market data)" as P <<feature>>
 S -> Q: Request metrics for portfolio
 Q -> D: Aggregate history and holding state
 note over D

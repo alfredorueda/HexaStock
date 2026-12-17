@@ -18,11 +18,9 @@ The service's Jakarta `@Transactional` annotation is interpreted by Spring trans
 
 ## Follow two deposits
 
-1. Request A loads the portfolio with the locking query.
-2. Request B tries to acquire a conflicting lock on the same portfolio and waits.
-3. A updates cash, saves the portfolio and records the deposit.
-4. A's transaction commits or rolls back, releasing its locks.
-5. B can proceed using the state available to its locking read.
+![Two deposits under JPA: A locks the row, B waits until A commits, then reads 150.00 and stores 200.00](../../../.gitbook/assets/concurrency-jpa-lock-wait.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-jpa-lock-wait.svg)
 
 For an existing row located by a unique-key equality condition, InnoDB locks the index record rather than necessarily taking a next-key lock. Range searches and missing-key cases can have different locking behavior. See [MySQL's lock rules](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html).
 
@@ -56,6 +54,12 @@ Use the [source repository](https://github.com/alfredorueda/HexaStock/blob/main/
 
 Does the lock end when the repository method returns?
 
-**Answer:** no. It is held by the surrounding database transaction until completion, including the later domain calculation and persistence work.
+<details>
+
+<summary>Check your answer</summary>
+
+No. It is held by the surrounding database transaction until completion, including the later domain calculation and persistence work.
+
+</details>
 
 [Back to the concurrency introduction](../CONCURRENCY-PESSIMISTIC-LOCKING.md) · [Next: MongoDB retries](MONGODB-RETRIES.md)

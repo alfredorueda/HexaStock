@@ -1,17 +1,17 @@
 @startuml sell-architecture-overview
-!include sell-style.puml
-title <size:12><color:#087F8C>04 / PORTS AND ADAPTERS</color></size>\nDependencies point toward the core
+!include ../../../diagrams/style/hexastock-style.puml
+$title("04 / PORTS AND ADAPTERS", "Dependencies point toward the core")
 
 top to bottom direction
-rectangle "<b>REST adapter</b>\n<size:12>portfolio.adapter.in.web</size>\nCalls inbound ports" as Rest
-rectangle "<b>Persistence adapters</b>\n<size:12>JPA / MySQL or MongoDB</size>\nImplements outbound ports" as Storage
-rectangle "<b>Application</b>\n<size:12>portfolio.application</size>\n\nInbound ports: use-case contracts\nServices: orchestration\nOutbound ports: portfolios and transactions" as App #E6F3F1
-rectangle "<b>Market data feature</b>\n<size:12>marketdata</size>\nGetStockPriceUseCase supplies quotes\nFinnhub / Alpha Vantage sit behind it" as Market
-rectangle "<b>Domain</b>\n<size:12>portfolio.domain + shared.domain</size>\n\nPortfolio · Holding · Lot\nMoney · Price · ShareQuantity\nFIFO rules and sale outcome" as Domain #E6F3F1
-Rest -down-> App
-Storage -down-> App
-App -right-> Market
-App -down-> Domain
+rectangle "<b>REST adapter</b>\n<size:12>portfolio.adapter.in.web</size>\nCalls inbound ports" as Rest <<adapter_in>>
+rectangle "<b>Persistence adapters</b>\n<size:12>JPA / MySQL or MongoDB</size>\nImplements outbound ports" as Storage <<adapter_out>>
+rectangle "<b>Application</b>\n<size:12>portfolio.application</size>\n\nInbound ports: use-case contracts\nServices: orchestration\nOutbound ports: portfolios and transactions" as App <<application>>
+rectangle "<b>Market data feature</b>\n<size:12>marketdata</size>\nGetStockPriceUseCase supplies quotes\nFinnhub / Alpha Vantage sit behind it" as Market <<feature>>
+rectangle "<b>Domain</b>\n<size:12>portfolio.domain + shared.domain</size>\n\nPortfolio · Holding · Lot\nMoney · Price · ShareQuantity\nFIFO rules and sale outcome" as Domain <<domain>>
+Rest .down.> App
+Storage .down.> App
+App .right.> Market
+App .down.> Domain
 note bottom of Domain
   Arrows show source-code dependencies.
   At runtime, services call outbound ports.

@@ -1,0 +1,28 @@
+@startuml concurrency-mongo-retry
+!include ../../../diagrams/style/hexastock-style.puml
+$title("CONCURRENCY / MONGODB", "Retry the whole use case, not the save")
+
+participant "Request A\ndeposit 50.00" as A <<application>>
+database "MongoDB\nportfolio document" as DB <<external>>
+participant "Request B\ndeposit 50.00" as B <<application>>
+
+== Attempt 1: both read version 4 ==
+A -> DB : read
+DB --> A : 100.00, version 4
+B -> DB : read
+DB --> B : 100.00, version 4
+rnote over A : 100.00 + 50.00\n<U+003D> <b>150.00</b>
+/ rnote over B : 100.00 + 50.00\n<U+003D> <b>150.00</b>
+A -[$OK_COLOR]> DB : save 150.00 <b>if version is 4</b>\nand commit: now version 5
+B -[$ERR_COLOR]> DB : save 150.00 <b>if version is 4</b>
+DB -[$ERR_COLOR]-> B : <color:$ERR_COLOR><b>conflict</b>: version is 5</color>
+rnote over B #FCE4DE : roll back,\nwait 50 ms
+== Attempt 2: B runs the use case again in a new transaction ==
+B -[$KEY_COLOR]> DB : <b>read again</b>
+DB --> B : 150.00, version 5
+rnote over B : 150.00 + 50.00\n<U+003D> <b>200.00</b>
+B -[$OK_COLOR]> DB : save 200.00 <b>if version is 5</b>\nand commit: now version 6
+rnote over DB #DFF3E5
+  <color:#155E35><b>Stored 200.00</b></color>
+endrnote
+@enduml

@@ -43,13 +43,12 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 - `Holding.java`: `sell()` method implements the FIFO algorithm - loops through lots oldest-first, reduces quantities, accumulates cost basis, removes depleted lots
 - `sell-stocks.feature`: Two worked scenarios, US-07.FIFO-1 and US-07.FIFO-2, illustrate FIFO; they are not an exhaustive proof
-- `fifo-settlement-selling.feature`: Proposed extension scenarios with settlement considerations, not implemented by the baseline
 - `PortfolioTradingRestIntegrationTest.java`: `GherkinFifoScenarios` nested class with `@SpecificationRef` values `US-07.FIFO-1` and `US-07.FIFO-2`, using `FixedPriceStockPriceAdapter` for deterministic price control
 - `SellResult.java`: record containing `proceeds`, `costBasis`, `profit` returned from sell operations
 - `PortfolioTest.java`, `HoldingTest.java`: domain-level tests verifying FIFO behaviour
 
 ## Relation to other specifications
 
-- **Gherkin:** This ADR documents the decision behind the current FIFO policy in `sell-stocks.feature`; the settlement feature proposes additional rules in behavioural terms. The Gherkin scenarios provide the acceptance criteria; this ADR provides the rationale.
+- **Gherkin:** This ADR documents the decision behind the current FIFO policy in `sell-stocks.feature`. The Gherkin scenarios provide the acceptance criteria; this ADR provides the rationale.
 - **OpenAPI:** The `SaleResponse` schema in `openapi.yaml` returns `costBasis`, `proceeds`, and `profit` fields that are computed by the FIFO algorithm.
 - **PlantUML:** Sequence diagrams under `doc/tutorial/sellStocks/diagrams/` trace the sell flow through `Portfolio.sell()` → `Holding.sell()` → lot iteration.

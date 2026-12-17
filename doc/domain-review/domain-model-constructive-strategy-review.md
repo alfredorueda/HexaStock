@@ -18,6 +18,10 @@ Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) b
 
 ## Proposal A: shorten a trading transaction
 
+![Today the JPA row lock is held while the quote is fetched](../../.gitbook/assets/review-lock-window.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-lock-window.svg)
+
 Fetching a quote before opening the database transaction may reduce lock-held network time. It also changes quote age, retry semantics, and failure order: an unavailable provider could fail before an unknown portfolio is detected. Decide those contracts first.
 
 A safe design sketch is an unannotated coordinator calling a **separate proxied transactional collaborator**, or an infrastructure transaction wrapper, which loads current state, checks rules, and persists both records. Merely moving annotated code into another method of the same object does not activate Spring's proxy interception on self-invocation. See [Spring's transaction annotation documentation](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html).
@@ -50,6 +54,10 @@ A per-call sleep is not a global rate limiter. Parallel requests and several app
 
 Before adding concurrency, measure provider latency and quota requirements, define partial failure behavior, and choose bounded dispatch. A shared cache, circuit breaker, or asynchronous pipeline should answer a specific requirement rather than appear as a mandatory architecture upgrade.
 
+{% hint style="success" %}
+
 **Checkpoint:** choose one proposal and state its observable behavior changes, required tests, measurement method, and rollback plan. Do not claim a percentage speedup before measuring it.
+
+{% endhint %}
 
 Next: [measure aggregate size](AGGREGATE-SIZE-GUIDELINES.md).

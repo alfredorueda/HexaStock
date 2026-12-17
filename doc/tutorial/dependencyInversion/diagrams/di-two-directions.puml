@@ -1,0 +1,44 @@
+@startuml di-two-directions
+!include ../../../diagrams/style/hexastock-style.puml
+$title("DEPENDENCY INVERSION", "Imports point at interfaces; calls flow out to the provider")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 60
+skinparam ranksep 52
+skinparam rectangle<<head>> {
+  BackgroundColor transparent
+  BorderColor transparent
+  FontSize 14
+}
+hide <<head>> stereotype
+
+package " " as Src {
+  rectangle "<size:18><b>Source code</b></size>\nwho imports whom" as H1 <<head>>
+  rectangle "<b>PortfolioStockOperationsService</b>\nportfolio.application.service" as S1 <<application>>
+  rectangle "<b>GetStockPriceUseCase</b>\nmarketdata.application.port.in" as U1 <<port>>
+  rectangle "<b>GetStockPriceService</b>\nmarketdata.application.service" as G1 <<application>>
+  rectangle "<b>StockPriceProviderPort</b>\nmarketdata.application.port.out" as P1 <<port>>
+  rectangle "<b>FinhubStockPriceAdapter</b>\nmarketdata.adapter.out.provider" as F1 <<adapter_out>>
+  H1 -[hidden]down- S1
+  S1 ..> U1 : uses
+  G1 .up.|> U1 : implements
+  G1 ..> P1 : uses
+  F1 -[$KEY,dashed]up-|> P1 : <color:$KEY_COLOR><b>implements</b></color>
+}
+
+package "  " as Run {
+  rectangle "<size:18><b>Run time</b></size>\nwho calls whom" as H2 <<head>>
+  rectangle "<b>PortfolioStockOperationsService</b>\nsells the shares" as S2 <<application>>
+  rectangle "<b>GetStockPriceService</b>\nmarket data's use case" as G2 <<application>>
+  rectangle "<b>FinhubStockPriceAdapter</b>\nbuilds the HTTP request" as F2 <<adapter_out>>
+  rectangle "<b>Finnhub API</b>\nexternal service" as X2 <<external>>
+  H2 -[hidden]down- S2
+  S2 --> G2 : getPrice(ticker)
+  G2 --> F2 : fetchStockPrice(ticker)
+  F2 -[$KEY]-> X2 : HTTP
+}
+
+H1 -[hidden]right- H2
+caption The adapter's import points up, toward the core; its runtime call points out, toward Finnhub.
+@enduml

@@ -1,0 +1,64 @@
+@startuml sell-exercise-menu
+!include ../../../diagrams/style/hexastock-style.puml
+$title("SELL STOCK EXERCISES", "Try each exercise after its stage")
+skinparam defaultTextAlignment center
+skinparam nodesep 14
+skinparam ranksep 34
+skinparam linetype polyline
+
+skinparam rectangle<<stage>> {
+  BackgroundColor $PAPER
+  BorderColor $LINE
+  BorderThickness 1.6
+  FontColor $INK_SOFT
+}
+hide <<stage>> stereotype
+skinparam rectangle<<reasoning>> {
+  BackgroundColor $APP_FILL
+  BorderColor $APP_LINE
+  FontColor $INK
+}
+hide <<reasoning>> stereotype
+skinparam rectangle<<coding>> {
+  BackgroundColor $KEY_FILL
+  BorderColor $KEY_LINE
+  BorderThickness 2
+  FontColor $INK
+}
+hide <<coding>> stereotype
+
+rectangle "<size:20><b>1</b></size>\nSpecify" as S1 <<stage>>
+rectangle "<size:20><b>2</b></size>\nDomain test" as S2 <<stage>>
+rectangle "<size:20><b>3</b></size>\nFIFO" as S3 <<stage>>
+rectangle "<size:20><b>4</b></size>\nHTTP" as S4 <<stage>>
+rectangle "<size:20><b>5</b></size>\nService" as S5 <<stage>>
+rectangle "<size:20><b>6</b></size>\nPersistence" as S6 <<stage>>
+rectangle "<size:20><b>7</b></size>\nConsistency" as S7 <<stage>>
+rectangle "<size:20><b>8</b></size>\nErrors" as S8 <<stage>>
+rectangle "<size:20><b>9</b></size>\nVerify" as S9 <<stage>>
+
+S1 -[$LINE_SOFT,thickness=5]right- S2
+S2 -[$LINE_SOFT,thickness=5]right- S3
+S3 -[$LINE_SOFT,thickness=5]right- S4
+S4 -[$LINE_SOFT,thickness=5]right- S5
+S5 -[$LINE_SOFT,thickness=5]right- S6
+S6 -[$LINE_SOFT,thickness=5]right- S7
+S7 -[$LINE_SOFT,thickness=5]right- S8
+S8 -[$LINE_SOFT,thickness=5]right- S9
+
+rectangle "<b>Ex 2</b>\naggregate\nboundaries\n<size:12><i>reasoning</i></size>" as E2 <<reasoning>>
+rectangle "<b>Ex 6</b>\nentities and\nvalue objects\n<size:12><i>reasoning</i></size>" as E6 <<reasoning>>
+rectangle "<b>Ex 1</b>\ntrace the\nbuy flow\n<size:12><i>reasoning</i></size>" as E1 <<reasoning>>
+rectangle "<b>Ex 4</b>\ntransactions\n<size:12><i>reasoning</i></size>" as E4 <<reasoning>>
+rectangle "<b>Ex 3</b>\nexceptions\nto HTTP\n<size:12><i>reasoning</i></size>" as E3 <<reasoning>>
+rectangle "<b>Ex 5</b>\nnew sale\ninvariant\n<size:12><i>coding</i></size>" as E5 <<coding>>
+rectangle "<b>Ex 7</b>\nnew price\nprovider\n<size:12><i>coding</i></size>" as E7 <<coding>>
+
+S3 -[$KEY]down-> E2
+S3 -[$KEY]down-> E6
+S5 -[$KEY]down-> E1
+S7 -[$KEY]down-> E4
+S8 -[$KEY]down-> E3
+S9 -[$KEY]down-> E5
+S9 -[$KEY]down-> E7
+@enduml

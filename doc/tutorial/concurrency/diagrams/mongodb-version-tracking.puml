@@ -1,0 +1,28 @@
+@startuml mongodb-version-tracking
+!include ../../../diagrams/style/hexastock-style.puml
+$title("MONGODB ADAPTER / REFERENCE", "The adapter remembers the version it read")
+
+participant "Service\n<size:12>in a transaction</size>" as S <<application>>
+participant "MongoPortfolioRepository" as R <<adapter_out>>
+participant "Version context\n<size:12>one map per transaction</size>" as C <<adapter_out>>
+participant "PortfolioDocumentMapper" as M <<adapter_out>>
+database "MongoDB" as DB <<external>>
+
+S -> R : getPortfolioById(id)
+R -> DB : findById
+DB --> R : PortfolioDocument, <b>version 4</b>
+R -[$KEY_COLOR]> C : <b>remember</b> id → 4
+R -> M : toModelEntity(document)
+M --> R : Portfolio <i>(no version field)</i>
+R --> S : Portfolio
+rnote over S : domain update,\ne.g. a deposit
+S -> R : savePortfolio(portfolio)
+R -[$KEY_COLOR]> C : <b>expected version</b> for id?
+C --> R : 4
+R -> M : toDocument(portfolio, 4)
+R -> DB : save <b>only if version is 4</b>
+DB --> R : saved, version 5
+R -> C : remember id → 5
+== The transaction commits or rolls back ==
+C -> C : unbind the context
+@enduml

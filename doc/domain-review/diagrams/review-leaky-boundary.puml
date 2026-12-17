@@ -1,0 +1,32 @@
+@startuml review-leaky-boundary
+!include ../../diagrams/style/hexastock-style.puml
+$title("REVIEW 1 / INVARIANTS", "Through the root, or around it")
+skinparam ParticipantPadding 30
+
+participant "Caller\n(application code)" as C <<application>>
+participant "Portfolio\n(root)" as P <<domain>>
+participant "Holding AAPL" as H <<domain>>
+
+group Supported path: through the root
+  C -> P : sell(AAPL, 12, 150.00)
+  P -> H : sell(12, 150.00)
+  H --> P : SellResult · lots consumed
+  P -[$OK_COLOR]> P : balance = balance.add(proceeds)
+  P --> C : SellResult
+  note right of H
+    <color:$DOMAIN_TEXT><b>✓ shares and cash</b></color>
+    <color:$DOMAIN_TEXT><b>change together</b></color>
+  end note
+end
+
+group Escape path: around the root
+  C -> P : getHolding(AAPL)
+  P --> C : the real, mutable Holding
+  C -[$ERR_COLOR]> H : sell(12, 150.00)
+  H --> C : SellResult · lots consumed
+  note right of H
+    <color:$WARN_TEXT><b>✗ shares fall,</b></color>
+    <color:$WARN_TEXT><b>cash does not rise</b></color>
+  end note
+end
+@enduml
