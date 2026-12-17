@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
-import cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict;
+import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;

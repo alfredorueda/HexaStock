@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.application.annotation;
+package cat.gencat.agaur.hexastock.shared.application;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

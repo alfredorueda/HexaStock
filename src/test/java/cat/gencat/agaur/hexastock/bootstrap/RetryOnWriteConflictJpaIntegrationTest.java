@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.bootstrap;
 
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;

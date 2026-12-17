@@ -1,16 +1,16 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.bootstrap;
 
-import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.service.GetStockPriceService;
+import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.application.service.CashManagementService;
-import cat.gencat.agaur.hexastock.marketdata.application.service.GetStockPriceService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioLifecycleService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioStockOperationsService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.ReportingService;
@@ -21,8 +21,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Spring application configuration, making Spring beans from services defined in application
- * module.
+ * Composition root of HexaStock.
+ *
+ * <p>Creates the application services of every feature as Spring beans and
+ * connects them to their ports. The services themselves carry no Spring
+ * annotations; only this bootstrap package knows how the features are wired
+ * together. For example, portfolio services receive the market-data
+ * {@link GetStockPriceUseCase} here.</p>
  *
  * @author Francisco José Nebrera Rodríguez
  */
