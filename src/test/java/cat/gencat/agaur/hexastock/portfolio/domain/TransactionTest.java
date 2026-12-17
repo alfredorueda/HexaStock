@@ -200,10 +200,10 @@ class TransactionTest {
 
             for (Transaction tx : txs) {
                 String label = switch (tx) {
-                    case DepositTransaction d -> "DEPOSIT";
-                    case WithdrawalTransaction w -> "WITHDRAWAL";
-                    case PurchaseTransaction p -> "PURCHASE";
-                    case SaleTransaction s -> "SALE";
+                    case DepositTransaction _ -> "DEPOSIT";
+                    case WithdrawalTransaction _ -> "WITHDRAWAL";
+                    case PurchaseTransaction _ -> "PURCHASE";
+                    case SaleTransaction _ -> "SALE";
                 };
                 assertEquals(tx.type().name(), label);
             }

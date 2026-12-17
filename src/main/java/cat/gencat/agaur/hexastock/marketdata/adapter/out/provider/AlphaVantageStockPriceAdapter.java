@@ -44,7 +44,7 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
     private void throttle() {
         try {
             Thread.sleep(THROTTLE_MS);
-        } catch (InterruptedException ie) {
+        } catch (InterruptedException _) {
             // Restore the interrupted status so higher-level code can react if needed.
             Thread.currentThread().interrupt();
             // Optionally log the interruption; we do NOT rethrow to avoid breaking the call path.

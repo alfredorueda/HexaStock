@@ -3,7 +3,6 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.reposit
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.entity.PortfolioJpaEntity;
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.mapper.PortfolioMapper;
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.springdatarepository.JpaPortfolioSpringDataRepository;
-import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
