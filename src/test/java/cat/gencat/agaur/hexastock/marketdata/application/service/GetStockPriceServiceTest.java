@@ -9,6 +9,8 @@ import cat.gencat.agaur.hexastock.shared.domain.Price;
 import org.junit.jupiter.api.*;
 
 import java.time.Instant;
+import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -55,5 +57,20 @@ class GetStockPriceServiceTest {
                 .thenThrow(new RuntimeException("Provider unavailable"));
 
         assertThrows(RuntimeException.class, () -> service.getPrice(AAPL));
+    }
+
+    @Test
+    @DisplayName("should delegate a set of tickers to the provider port")
+    void delegatesSetOfTickersToPort() {
+        Ticker msft = Ticker.of("MSFT");
+        Map<Ticker, StockPrice> expected = Map.of(
+                AAPL, new StockPrice(AAPL, Price.of("150.00"), Instant.now()),
+                msft, new StockPrice(msft, Price.of("300.00"), Instant.now()));
+        when(stockPriceProviderPort.fetchStockPrice(Set.of(AAPL, msft))).thenReturn(expected);
+
+        Map<Ticker, StockPrice> result = service.getPrices(Set.of(AAPL, msft));
+
+        assertSame(expected, result);
+        verify(stockPriceProviderPort).fetchStockPrice(Set.of(AAPL, msft));
     }
 }

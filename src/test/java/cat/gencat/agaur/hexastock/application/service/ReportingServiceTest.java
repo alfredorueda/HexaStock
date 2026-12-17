@@ -3,7 +3,7 @@ package cat.gencat.agaur.hexastock.application.service;
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingPerformanceCalculator;
 import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
@@ -28,7 +28,7 @@ import static org.mockito.Mockito.*;
  * Unit tests for {@link ReportingService}.
  *
  * <p>This is an <strong>application-layer</strong> test: the three outgoing ports
- * ({@link PortfolioPort}, {@link TransactionPort}, {@link StockPriceProviderPort})
+ * ({@link PortfolioPort}, {@link TransactionPort}, {@link GetStockPriceUseCase})
  * are mocked so that no I/O takes place.  The real
  * {@link HoldingPerformanceCalculator} is used because it is a pure domain
  * service with no side effects — using the real implementation gives higher
@@ -40,7 +40,7 @@ class ReportingServiceTest {
     // ── Mocks for the three outgoing ports ──────────────────────────────
     private PortfolioPort portfolioPort;
     private TransactionPort transactionPort;
-    private StockPriceProviderPort stockPriceProviderPort;
+    private GetStockPriceUseCase getStockPriceUseCase;
 
     // ── Real domain service (no I/O, safe to use directly) ──────────────
     private HoldingPerformanceCalculator calculator;
@@ -54,11 +54,11 @@ class ReportingServiceTest {
     void setUp() {
         portfolioPort = mock(PortfolioPort.class);
         transactionPort = mock(TransactionPort.class);
-        stockPriceProviderPort = mock(StockPriceProviderPort.class);
+        getStockPriceUseCase = mock(GetStockPriceUseCase.class);
         calculator = new HoldingPerformanceCalculator();
 
         reportingService = new ReportingService(
-                transactionPort, stockPriceProviderPort,
+                transactionPort, getStockPriceUseCase,
                 portfolioPort, calculator);
     }
 
@@ -81,7 +81,7 @@ class ReportingServiceTest {
 
             // Verify no further port calls were made
             verifyNoInteractions(transactionPort);
-            verifyNoInteractions(stockPriceProviderPort);
+            verifyNoInteractions(getStockPriceUseCase);
         }
     }
 
@@ -98,7 +98,7 @@ class ReportingServiceTest {
 
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of());
-            when(stockPriceProviderPort.fetchStockPrice(Set.of())).thenReturn(Map.of());
+            when(getStockPriceUseCase.getPrices(Set.of())).thenReturn(Map.of());
 
             var result = reportingService.getHoldingsPerformance(id.value());
 
@@ -120,7 +120,7 @@ class ReportingServiceTest {
 
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of(purchase));
-            when(stockPriceProviderPort.fetchStockPrice(Set.of(AAPL)))
+            when(getStockPriceUseCase.getPrices(Set.of(AAPL)))
                     .thenReturn(Map.of(AAPL, livePrice));
 
             var result = reportingService.getHoldingsPerformance(id.value());
@@ -146,15 +146,15 @@ class ReportingServiceTest {
 
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of());
-            when(stockPriceProviderPort.fetchStockPrice(anySet())).thenReturn(Map.of());
+            when(getStockPriceUseCase.getPrices(anySet())).thenReturn(Map.of());
 
             reportingService.getHoldingsPerformance(id.value());
 
             // Verify ordering: portfolio first, then transactions, then prices
-            var inOrder = inOrder(portfolioPort, transactionPort, stockPriceProviderPort);
+            var inOrder = inOrder(portfolioPort, transactionPort, getStockPriceUseCase);
             inOrder.verify(portfolioPort).getPortfolioById(id);
             inOrder.verify(transactionPort).getTransactionsByPortfolioId(id);
-            inOrder.verify(stockPriceProviderPort).fetchStockPrice(anySet());
+            inOrder.verify(getStockPriceUseCase).getPrices(anySet());
         }
     }
 }

@@ -3,7 +3,7 @@ package cat.gencat.agaur.hexastock.application.service;
 import cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict;
 import cat.gencat.agaur.hexastock.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.model.portfolio.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
@@ -24,14 +24,14 @@ import jakarta.transaction.Transactional;
  * <p>In hexagonal architecture terms, this is an <strong>application service</strong> that:
  * <ul>
  *   <li>Implements a primary port ({@link PortfolioStockOperationsUseCase}) to be used by driving adapters</li>
- *   <li>Uses secondary ports ({@link PortfolioPort}, {@link TransactionPort}, and {@link StockPriceProviderPort}) 
+ *   <li>Uses secondary ports ({@link PortfolioPort}, {@link TransactionPort}) and the market-data contract ({@link GetStockPriceUseCase}) 
  *       to communicate with driven adapters</li>
  * </ul>
  * </p>
  * 
  * <p>This service orchestrates stock trading operations by:
  * <ul>
- *   <li>Retrieving current stock prices from external providers</li>
+ *   <li>Retrieving current stock prices from the market-data feature</li>
  *   <li>Executing buy and sell operations on portfolios</li>
  *   <li>Recording transactions for auditing and tracking purposes</li>
  *   <li>Calculating profits/losses for sell operations using FIFO accounting</li>
@@ -58,18 +58,18 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
     /**
      * The secondary port used to retrieve current stock prices.
      */
-    private final StockPriceProviderPort stockPriceProviderPort;
+    private final GetStockPriceUseCase getStockPriceUseCase;
 
     /**
      * Constructs a new PortfolioStockOperationsService with the required secondary ports.
      * 
      * @param portfolioPort The port for portfolio persistence operations
-     * @param stockPriceProviderPort The port for retrieving stock prices
+     * @param getStockPriceUseCase The market-data use case that supplies current stock prices
      * @param transactionPort The port for transaction recording operations
      */
-    public PortfolioStockOperationsService(PortfolioPort portfolioPort, StockPriceProviderPort stockPriceProviderPort, TransactionPort transactionPort) {
+    public PortfolioStockOperationsService(PortfolioPort portfolioPort, GetStockPriceUseCase getStockPriceUseCase, TransactionPort transactionPort) {
         this.portfolioPort = portfolioPort;
-        this.stockPriceProviderPort = stockPriceProviderPort;
+        this.getStockPriceUseCase = getStockPriceUseCase;
         this.transactionPort = transactionPort;
     }
 
@@ -99,7 +99,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
         Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)
                 .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
 
-        StockPrice stockPrice = stockPriceProviderPort.fetchStockPrice(ticker);
+        StockPrice stockPrice = getStockPriceUseCase.getPrice(ticker);
         Price price = stockPrice.price();
 
         portfolio.buy(ticker, quantity, price);
@@ -141,7 +141,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
         Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)
                 .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
 
-        StockPrice stockPrice = stockPriceProviderPort.fetchStockPrice(ticker);
+        StockPrice stockPrice = getStockPriceUseCase.getPrice(ticker);
         Price price = stockPrice.price();
 
         SellResult sellResult = portfolio.sell(ticker, quantity, price);
