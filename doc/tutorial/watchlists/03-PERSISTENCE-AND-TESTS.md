@@ -33,6 +33,8 @@ Indexes belong to tables: `active` and `ticker` are in different tables here, so
 
 ## Verify the adapter contract
 
+Put the adapters in `watchlist/adapter/out/persistence/jpa`. Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolioPortContractTest`) and one subclass per database (like `JpaPortfolioRepositoryContractTest`). These tests use Testcontainers, so run them with `./mvnw clean verify` while Docker is running.
+
 | Check | Evidence |
 |---|---|
 | Round trip | Identity, names, state, and all alert values survive save/reload |

@@ -44,27 +44,31 @@ All three leave 11 shares and credit $1,800. Their remaining lots and cost basis
 
 Add tests for a single lot, partial consumption, a sale spanning lots, exact depletion, ordering ties, an unknown policy at the input boundary, a missing holding, and an excessive quantity. A rejected sale must leave cash and lots unchanged. Do not remove a partially consumed lot or mutate the stored list's canonical order accidentally while selecting candidates.
 
-Run domain tests without infrastructure:
+Run the fast tests (domain included) without infrastructure:
 
 ```bash
-./mvnw -pl domain test
+./mvnw test -Dgroups=fast
 ```
+
+Put new domain tests in `src/test/java/.../portfolio/domain` and tag the class `@Tag("fast")`, like `PortfolioTest`. Without the tag, `-Dgroups=fast` skips it.
 
 ## 3. Implement and connect the policy
 
 The domain chooses and consumes lots. You may use a strategy interface, enum behavior or another cohesive design; justify the abstraction with the policies it supports. Avoid repeating policy switches in controllers, services and mappers.
 
-| Layer | Expected change |
-|---|---|
-| Domain | Policy state, selection behavior and invariants |
-| Application | Carry the creation choice and coordinate existing use cases |
-| REST | Translate the new creation field and define invalid-value responses |
-| Persistence adapters | Map and restore the policy without choosing the business algorithm |
-| Bootstrap | Wiring changes only if the chosen design needs them |
+| Layer | Package | Expected change |
+|---|---|---|
+| Domain | `portfolio/domain` | Policy state, selection behavior and invariants |
+| Application | `portfolio/application` | Carry the creation choice and coordinate existing use cases |
+| REST | `portfolio/adapter/in/web` | Translate the new creation field and define invalid-value responses |
+| Persistence adapters | `portfolio/adapter/out/persistence/jpa` and `.../mongodb` | Map and restore the policy without choosing the business algorithm |
+| Bootstrap | `bootstrap` (`SpringAppConfig`) | Wiring changes only if the chosen design needs them |
+
+A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: rule 12 allows sub-packages inside a known layer.
 
 A business change can legitimately affect DTOs and persistence mappings when it adds state. “Rules belong in the domain” does not mean that every other file must remain unchanged. Define how old persisted portfolios receive FIFO and how new data remains readable; the local `create-drop` setup is not a data migration strategy.
 
-The domain must not acquire Spring, JPA or MongoDB dependencies. Production port interfaces are in `application`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
+The domain must not acquire Spring, JPA or MongoDB dependencies. Such an import would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
 
 **Checkpoint:** save a non-FIFO portfolio, reload it and show that the next sale still uses its original policy.
 
@@ -80,7 +84,7 @@ This is an optional extension. Assess it separately from the mandatory three-pol
 
 `main` already contains JPA/MySQL and MongoDB adapters. The updated exercise is to extend their mappings for policy state and compare save/reload behavior, rather than add MongoDB from scratch.
 
-Choose one persistence profile at runtime: `jpa` or `mongodb`. Reuse the existing portfolio and transaction ports, keep technology-specific types in adapters and run the relevant shared contracts. Domain tests remain independent of the selected storage technology.
+Choose one persistence profile at runtime: `jpa` or `mongodb`. Reuse the existing portfolio and transaction ports, keep technology-specific types in adapters and run the relevant shared contracts (for example `JpaPortfolioRepositoryContractTest` and `MongoPortfolioRepositoryContractTest`) with `./mvnw clean verify`; Docker must be running. Domain tests remain independent of the selected storage technology.
 
 Also explain the different concurrency mechanisms: JPA uses a locking portfolio lookup; MongoDB uses version checks and transactions, with bounded application retry. Passing the same round-trip contract does not prove identical locking behavior. See [the concurrency lessons](CONCURRENCY-PESSIMISTIC-LOCKING.md).
 
