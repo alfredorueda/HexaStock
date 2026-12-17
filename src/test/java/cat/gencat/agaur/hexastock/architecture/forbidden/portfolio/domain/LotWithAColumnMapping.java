@@ -3,7 +3,7 @@ package cat.gencat.agaur.hexastock.architecture.forbidden.portfolio.domain;
 import jakarta.persistence.Column;
 
 /**
- * ALLOWED (rules 5 and 7): the domain may use JPA mapping annotations, because the
+ * ALLOWED (rules 5 and 8): the domain may use JPA mapping annotations, because the
  * entities are also the database mapping.
  *
  * <p>A real entity would also have {@code @Entity}; it is left out here so that

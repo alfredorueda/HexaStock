@@ -111,45 +111,69 @@ class ArchitectureRulesCatchViolationsTest {
         }
 
         @Test
-        @DisplayName("Rule 7 rejects a service that uses the EntityManager")
-        void rule07RejectsJpaInAService() {
-            assertViolation(ArchitectureRules.RULE_07_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE, "ServiceThatUsesTheEntityManager");
+        @DisplayName("Rule 7 rejects a service that calls Finnhub with its own HTTP client")
+        void rule07RejectsAServiceThatCallsAnHttpService() {
+            assertViolation(ArchitectureRules.RULE_07_ONLY_INFRASTRUCTURE_CALLS_HTTP_SERVICES,
+                    "ServiceThatCallsFinnhubDirectly");
         }
 
         @Test
-        @DisplayName("Rule 7 rejects a controller that chooses the database lock")
-        void rule07RejectsJpaInAController() {
-            assertViolation(ArchitectureRules.RULE_07_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE, "ControllerThatLocksTheRow");
+        @DisplayName("Rule 7 rejects a controller that calls Finnhub with its own HTTP client")
+        void rule07RejectsAControllerThatCallsAnHttpService() {
+            // Rule 6 allows Spring Web in a controller, so only rule 7 catches this one.
+            assertViolation(ArchitectureRules.RULE_07_ONLY_INFRASTRUCTURE_CALLS_HTTP_SERVICES,
+                    "ControllerThatCallsFinnhubDirectly");
+            assertNoViolationFor(ArchitectureRules.RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE,
+                    "ControllerThatCallsFinnhubDirectly");
         }
 
         @Test
-        @DisplayName("Rule 7 accepts JPA mapping annotations in the domain")
-        void rule07AcceptsJpaAnnotationsInTheDomain() {
-            assertNoViolationFor(ArchitectureRules.RULE_07_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE, "LotWithAColumnMapping");
+        @DisplayName("Rules 6 and 7 accept the HTTP client in a price provider")
+        void rules06And07AcceptTheHttpClientInInfrastructure() {
+            assertNoViolationFor(ArchitectureRules.RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE, "QuoteProvider");
+            assertNoViolationFor(ArchitectureRules.RULE_07_ONLY_INFRASTRUCTURE_CALLS_HTTP_SERVICES, "QuoteProvider");
         }
 
         @Test
-        @DisplayName("Rule 8 rejects a service whose method uses Spring Data paging")
-        void rule08RejectsSpringDataInAService() {
-            assertViolation(ArchitectureRules.RULE_08_SPRING_DATA_ONLY_IN_PERSISTENCE, "ServiceThatPagesTheHistory");
+        @DisplayName("Rule 8 rejects a service that uses the EntityManager")
+        void rule08RejectsJpaInAService() {
+            assertViolation(ArchitectureRules.RULE_08_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE, "ServiceThatUsesTheEntityManager");
         }
 
         @Test
-        @DisplayName("Rule 8 rejects a domain class that extends a Spring Data class")
-        void rule08RejectsSpringDataInTheDomain() {
-            assertViolation(ArchitectureRules.RULE_08_SPRING_DATA_ONLY_IN_PERSISTENCE, "PortfolioThatUsesSpringData");
+        @DisplayName("Rule 8 rejects a controller that chooses the database lock")
+        void rule08RejectsJpaInAController() {
+            assertViolation(ArchitectureRules.RULE_08_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE, "ControllerThatLocksTheRow");
         }
 
         @Test
-        @DisplayName("Rule 8 accepts Spring Data in the persistence layer")
-        void rule08AcceptsSpringDataInPersistence() {
-            assertNoViolationFor(ArchitectureRules.RULE_08_SPRING_DATA_ONLY_IN_PERSISTENCE, "SortedPortfolioQuery");
+        @DisplayName("Rule 8 accepts JPA mapping annotations in the domain")
+        void rule08AcceptsJpaAnnotationsInTheDomain() {
+            assertNoViolationFor(ArchitectureRules.RULE_08_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE, "LotWithAColumnMapping");
         }
 
         @Test
-        @DisplayName("Rule 9 rejects a class that depends on configuration")
-        void rule09RejectsADependencyOnConfiguration() {
-            assertViolation(ArchitectureRules.RULE_09_NOTHING_DEPENDS_ON_CONFIGURATION, "SharedServiceThatKnowsConfiguration");
+        @DisplayName("Rule 9 rejects a service whose method uses Spring Data paging")
+        void rule09RejectsSpringDataInAService() {
+            assertViolation(ArchitectureRules.RULE_09_SPRING_DATA_ONLY_IN_PERSISTENCE, "ServiceThatPagesTheHistory");
+        }
+
+        @Test
+        @DisplayName("Rule 9 rejects a domain class that extends a Spring Data class")
+        void rule09RejectsSpringDataInTheDomain() {
+            assertViolation(ArchitectureRules.RULE_09_SPRING_DATA_ONLY_IN_PERSISTENCE, "PortfolioThatUsesSpringData");
+        }
+
+        @Test
+        @DisplayName("Rule 9 accepts Spring Data in the persistence layer")
+        void rule09AcceptsSpringDataInPersistence() {
+            assertNoViolationFor(ArchitectureRules.RULE_09_SPRING_DATA_ONLY_IN_PERSISTENCE, "SortedPortfolioQuery");
+        }
+
+        @Test
+        @DisplayName("Rule 10 rejects a class that depends on configuration")
+        void rule10RejectsADependencyOnConfiguration() {
+            assertViolation(ArchitectureRules.RULE_10_NOTHING_DEPENDS_ON_CONFIGURATION, "SharedServiceThatKnowsConfiguration");
         }
     }
 
@@ -158,70 +182,70 @@ class ArchitectureRulesCatchViolationsTest {
     class Features {
 
         @Test
-        @DisplayName("Rule 10 rejects market data code that knows portfolios")
-        void rule10RejectsMarketDataDependingOnPortfolio() {
-            assertViolation(ArchitectureRules.RULE_10_MARKETDATA_DOES_NOT_KNOW_PORTFOLIO, "QuoteServiceThatKnowsPortfolios");
+        @DisplayName("Rule 11 rejects market data code that knows portfolios")
+        void rule11RejectsMarketDataDependingOnPortfolio() {
+            assertViolation(ArchitectureRules.RULE_11_MARKETDATA_DOES_NOT_KNOW_PORTFOLIO, "QuoteServiceThatKnowsPortfolios");
         }
 
         @Test
-        @DisplayName("Rule 11 rejects portfolio code that calls a market-data provider")
-        void rule11RejectsPortfolioBypassingTheService() {
-            assertViolation(ArchitectureRules.RULE_11_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
+        @DisplayName("Rule 12 rejects portfolio code that calls a market-data provider")
+        void rule12RejectsPortfolioBypassingTheService() {
+            assertViolation(ArchitectureRules.RULE_12_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
                     "SellServiceThatCallsTheProvider");
         }
 
         @Test
-        @DisplayName("Rule 11 also protects a brand-new feature")
-        void rule11CoversNewFeatures() {
-            assertViolation(ArchitectureRules.RULE_11_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
+        @DisplayName("Rule 12 also protects a brand-new feature")
+        void rule12CoversNewFeatures() {
+            assertViolation(ArchitectureRules.RULE_12_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
                     "WatchlistServiceThatCallsTheQuoteProvider");
         }
 
         @Test
-        @DisplayName("Rule 11 accepts a service that uses another feature's service and domain")
-        void rule11AcceptsApplicationAndDomain() {
-            assertNoViolationFor(ArchitectureRules.RULE_11_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
+        @DisplayName("Rule 12 accepts a service that uses another feature's service and domain")
+        void rule12AcceptsApplicationAndDomain() {
+            assertNoViolationFor(ArchitectureRules.RULE_12_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
                     "SellServiceThatUsesTheQuoteService");
         }
 
         @Test
-        @DisplayName("Rule 12 rejects an entity that uses another feature")
-        void rule12RejectsDomainUsingAnotherFeature() {
-            assertViolation(ArchitectureRules.RULE_12_ONLY_SERVICES_USE_OTHER_FEATURES, "HoldingThatKnowsQuotes");
+        @DisplayName("Rule 13 rejects an entity that uses another feature")
+        void rule13RejectsDomainUsingAnotherFeature() {
+            assertViolation(ArchitectureRules.RULE_13_ONLY_SERVICES_USE_OTHER_FEATURES, "HoldingThatKnowsQuotes");
         }
 
         @Test
-        @DisplayName("Rule 12 rejects a controller that uses another feature")
-        void rule12RejectsWebUsingAnotherFeature() {
-            assertViolation(ArchitectureRules.RULE_12_ONLY_SERVICES_USE_OTHER_FEATURES, "ControllerThatUsesTheQuoteService");
+        @DisplayName("Rule 13 rejects a controller that uses another feature")
+        void rule13RejectsWebUsingAnotherFeature() {
+            assertViolation(ArchitectureRules.RULE_13_ONLY_SERVICES_USE_OTHER_FEATURES, "ControllerThatUsesTheQuoteService");
         }
 
         @Test
-        @DisplayName("Rules 11 and 12 do not mistake Spring Data for another feature")
-        void rules11And12IgnoreLibraryPackages() {
-            assertNoViolationFor(ArchitectureRules.RULE_11_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
+        @DisplayName("Rules 12 and 13 do not mistake Spring Data for another feature")
+        void rules12And13IgnoreLibraryPackages() {
+            assertNoViolationFor(ArchitectureRules.RULE_12_FEATURES_MEET_THROUGH_APPLICATION_AND_DOMAIN,
                     "SortedPortfolioQuery");
-            assertNoViolationFor(ArchitectureRules.RULE_12_ONLY_SERVICES_USE_OTHER_FEATURES, "SortedPortfolioQuery");
+            assertNoViolationFor(ArchitectureRules.RULE_13_ONLY_SERVICES_USE_OTHER_FEATURES, "SortedPortfolioQuery");
         }
 
         @Test
-        @DisplayName("Rule 13 rejects shared code that knows a feature")
-        void rule13RejectsSharedDependingOnAFeature() {
-            assertViolation(ArchitectureRules.RULE_13_SHARED_DOES_NOT_KNOW_FEATURES, "MoneyThatKnowsPortfolios");
+        @DisplayName("Rule 14 rejects shared code that knows a feature")
+        void rule14RejectsSharedDependingOnAFeature() {
+            assertViolation(ArchitectureRules.RULE_14_SHARED_DOES_NOT_KNOW_FEATURES, "MoneyThatKnowsPortfolios");
         }
 
         @Test
-        @DisplayName("Rule 13 rejects shared code that knows configuration")
-        void rule13RejectsSharedDependingOnConfiguration() {
-            assertViolation(ArchitectureRules.RULE_13_SHARED_DOES_NOT_KNOW_FEATURES, "SharedServiceThatKnowsConfiguration");
+        @DisplayName("Rule 14 rejects shared code that knows configuration")
+        void rule14RejectsSharedDependingOnConfiguration() {
+            assertViolation(ArchitectureRules.RULE_14_SHARED_DOES_NOT_KNOW_FEATURES, "SharedServiceThatKnowsConfiguration");
         }
 
         @Test
-        @DisplayName("Rule 14 rejects two features that depend on each other")
-        void rule14RejectsACycleBetweenFeatures() {
+        @DisplayName("Rule 15 rejects two features that depend on each other")
+        void rule15RejectsACycleBetweenFeatures() {
             // portfolio -> marketdata: SellServiceThatUsesTheQuoteService (allowed on its own)
             // marketdata -> portfolio: QuoteServiceThatKnowsPortfolios (closes the cycle)
-            assertViolation(ArchitectureRules.RULE_14_FEATURES_ARE_FREE_OF_CYCLES, "QuoteServiceThatKnowsPortfolios");
+            assertViolation(ArchitectureRules.RULE_15_FEATURES_ARE_FREE_OF_CYCLES, "QuoteServiceThatKnowsPortfolios");
         }
     }
 
@@ -229,19 +253,19 @@ class ArchitectureRulesCatchViolationsTest {
     @DisplayName("Coverage")
     class Coverage {
 
-        private final ArchRule rule15 = ArchitectureRules.everyClassHasAKnownPlaceUnder(FORBIDDEN_PACKAGE);
+        private final ArchRule rule16 = ArchitectureRules.everyClassHasAKnownPlaceUnder(FORBIDDEN_PACKAGE);
 
         @Test
-        @DisplayName("Rule 15 rejects a class in a package that no rule knows")
-        void rule15RejectsAnUnknownPackage() {
-            assertViolation(rule15, "PortfolioServiceInTheWrongPackage");
+        @DisplayName("Rule 16 rejects a class in a package that no rule knows")
+        void rule16RejectsAnUnknownPackage() {
+            assertViolation(rule16, "PortfolioServiceInTheWrongPackage");
         }
 
         @Test
-        @DisplayName("Rule 15 accepts classes in the known layers")
-        void rule15AcceptsTheKnownLayers() {
-            assertNoViolationFor(rule15, "SellServiceThatUsesTheQuoteService");
-            assertNoViolationFor(rule15, "PortfolioThatSavesItself");
+        @DisplayName("Rule 16 accepts classes in the known layers")
+        void rule16AcceptsTheKnownLayers() {
+            assertNoViolationFor(rule16, "SellServiceThatUsesTheQuoteService");
+            assertNoViolationFor(rule16, "PortfolioThatSavesItself");
         }
     }
 

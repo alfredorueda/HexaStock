@@ -2,7 +2,7 @@ package cat.gencat.agaur.hexastock.architecture.forbidden.portfolio.web;
 
 import jakarta.persistence.LockModeType;
 
-/** FORBIDDEN (rule 7): a controller that decides how the database row is locked. */
+/** FORBIDDEN (rule 8): a controller that decides how the database row is locked. */
 public class ControllerThatLocksTheRow {
 
     private LockModeType lock = LockModeType.PESSIMISTIC_WRITE;

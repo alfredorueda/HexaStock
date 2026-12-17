@@ -11,7 +11,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Rule 15 and a safety net for the other rules.
+ * Rule 16 and a safety net for the other rules.
  *
  * <p>If a package is renamed, a rule such as "classes in {@code ..domain..}
  * must ..." could suddenly select no classes and pass without checking
@@ -31,9 +31,9 @@ class ArchitectureCoverageTest {
     }
 
     @Test
-    @DisplayName("Rule 15: every production class lives in a known feature layer, shared or configuration")
+    @DisplayName("Rule 16: every production class lives in a known feature layer, shared or configuration")
     void everyClassHasAKnownPlace() {
-        ArchitectureRules.RULE_15_EVERY_CLASS_HAS_A_KNOWN_PLACE.check(production);
+        ArchitectureRules.RULE_16_EVERY_CLASS_HAS_A_KNOWN_PLACE.check(production);
     }
 
     @ParameterizedTest(name = "{0} contains classes")

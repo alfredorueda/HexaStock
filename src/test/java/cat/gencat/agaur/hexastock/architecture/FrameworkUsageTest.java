@@ -7,11 +7,12 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * Rules 6&ndash;9: each framework stays in the layer that needs it.
+ * Rules 6&ndash;10: each framework stays in the layer that needs it.
  *
  * <ul>
  *   <li>Spring Web, HTTP and the servlet API: {@code web}, plus the HTTP client of the
  *       price providers in {@code infrastructure}.</li>
+ *   <li>Calls to external HTTP services: {@code infrastructure} only.</li>
  *   <li>JPA: {@code domain} (the entity mapping) and {@code persistence}.</li>
  *   <li>Spring Data: {@code persistence}.</li>
  *   <li>Cache and retry setup: {@code configuration}, which nobody calls.</li>
@@ -36,20 +37,26 @@ class FrameworkUsageTest {
     }
 
     @Test
-    @DisplayName("Rule 7: only the domain and the persistence layer use JPA")
-    void rule07JpaOnlyInDomainAndPersistence() {
-        ArchitectureRules.RULE_07_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE.check(production);
+    @DisplayName("Rule 7: only infrastructure calls external HTTP services")
+    void rule07OnlyInfrastructureCallsHttpServices() {
+        ArchitectureRules.RULE_07_ONLY_INFRASTRUCTURE_CALLS_HTTP_SERVICES.check(production);
     }
 
     @Test
-    @DisplayName("Rule 8: only the persistence layer uses Spring Data")
-    void rule08SpringDataOnlyInPersistence() {
-        ArchitectureRules.RULE_08_SPRING_DATA_ONLY_IN_PERSISTENCE.check(production);
+    @DisplayName("Rule 8: only the domain and the persistence layer use JPA")
+    void rule08JpaOnlyInDomainAndPersistence() {
+        ArchitectureRules.RULE_08_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE.check(production);
     }
 
     @Test
-    @DisplayName("Rule 9: nothing depends on configuration")
-    void rule09NothingDependsOnConfiguration() {
-        ArchitectureRules.RULE_09_NOTHING_DEPENDS_ON_CONFIGURATION.check(production);
+    @DisplayName("Rule 9: only the persistence layer uses Spring Data")
+    void rule09SpringDataOnlyInPersistence() {
+        ArchitectureRules.RULE_09_SPRING_DATA_ONLY_IN_PERSISTENCE.check(production);
+    }
+
+    @Test
+    @DisplayName("Rule 10: nothing depends on configuration")
+    void rule10NothingDependsOnConfiguration() {
+        ArchitectureRules.RULE_10_NOTHING_DEPENDS_ON_CONFIGURATION.check(production);
     }
 }
