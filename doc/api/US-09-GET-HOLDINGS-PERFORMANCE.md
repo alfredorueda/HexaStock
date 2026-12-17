@@ -20,10 +20,10 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
     "ticker": "AAPL",
     "quantity": 10,
     "remaining": 10,
-    "averagePurchasePrice": 150.0,
-    "currentPrice": 160.0,
-    "unrealizedGain": 100.0,
-    "realizedGain": 0.0
+    "averagePurchasePrice": 150.00,
+    "currentPrice": 160.00,
+    "unrealizedGain": 100.00,
+    "realizedGain": 0.00
   }
 ]
 ```

@@ -35,7 +35,7 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 - Module boundaries make dependency violations visible at build time (compilation fails when an imported type is absent from the resolved classpath).
 
 **Negative:**
-- More modules and more files than a flat structure.
+- More packages and more files than a flat structure (before issue #50, also more Maven modules).
 - Mapping between domain objects and adapter objects (DTOs, JPA entities) requires explicit mappers.
 - Contributors must understand the architectural constraints before contributing.
 

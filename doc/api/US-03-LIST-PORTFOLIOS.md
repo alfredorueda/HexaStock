@@ -18,7 +18,7 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
   {
     "id": "portfolio-alice",
     "ownerName": "Alice",
-    "balance": 1000.0,
+    "balance": 1000.00,
     "createdAt": "2025-01-15T10:30:00"
   }
 ]
