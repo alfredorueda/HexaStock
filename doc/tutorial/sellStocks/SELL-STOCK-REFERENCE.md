@@ -23,7 +23,7 @@ Some companion studies introduce extensions or alternative implementations. Use 
 
 ## Source map
 
-All links below target `main`. The code is one Maven module, organised by feature first (`portfolio`, `marketdata`, `shared`, `bootstrap`). Package names are relative to `cat.gencat.agaur.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
+All links below target `main`. The code is one Maven module, organised by feature first (`portfolio`, `marketdata`), plus the `shared` kernel and the `bootstrap` wiring package. Package names are relative to `cat.gencat.agaur.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
 
 | Concern | Package |
 | --- | --- |

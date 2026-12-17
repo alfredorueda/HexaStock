@@ -14,7 +14,7 @@ Open `src/main/java/cat/gencat/agaur/hexastock`. The folders are business capabi
 |---|---|
 | `portfolio` | Portfolios, cash, buying and selling, transaction history, holdings performance |
 | `marketdata` | Stock quotes from Finnhub, Alpha Vantage or a mock |
-| `shared` | Small values every feature needs: `Money`, `Price`, `ShareQuantity`, `Ticker` |
+| `shared` | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker` |
 | `bootstrap` | The composition root: creates the services and plugs in the adapters |
 
 Everything is **one Maven module**: one `pom.xml`, one `src` folder. See [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) for why.

@@ -83,7 +83,7 @@ The code is **one Maven module**, organized **by feature first** and **hexagonal
 |---|---|
 | [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
 | [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration adapter. Other features use it only through `GetStockPriceUseCase`. |
-| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values every feature needs: `Money`, `Price`, `ShareQuantity`, `Ticker`. |
+| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`. |
 | [`bootstrap`](src/main/java/cat/gencat/agaur/hexastock/bootstrap) | Wires services and adapters together (the composition root). |
 
 Inside each feature: `domain` (business rules, plain Java), `application` (use cases and the ports they need) and `adapter` (web, persistence, providers). Tests sit in the same packages under `src/test/java`.

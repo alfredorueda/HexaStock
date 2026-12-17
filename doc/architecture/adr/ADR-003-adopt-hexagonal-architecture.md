@@ -10,7 +10,7 @@ The project models a financial domain with multiple external dependencies (REST 
 
 ## Decision
 
-> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`, `shared`, `bootstrap`), with a hexagon inside each feature (`domain`, `application`, `adapter`). All code shares one classpath, so a forbidden import now compiles. Twelve ArchUnit rules catch it when the tests run and fail the build. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
+> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`), with a hexagon inside each feature (`domain`, `application`, `adapter`), plus the `shared` kernel and the `bootstrap` wiring package. All code shares one classpath, so a forbidden import now compiles. Twelve ArchUnit rules catch it when the tests run and fail the build. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
 
 Adopt Hexagonal Architecture (Ports and Adapters) as the primary architectural style. Enforce the dependency rule at three levels:
 
