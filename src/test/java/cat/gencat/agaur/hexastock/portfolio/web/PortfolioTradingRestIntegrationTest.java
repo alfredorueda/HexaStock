@@ -31,15 +31,15 @@ import static org.hamcrest.Matchers.*;
  * buying shares, selling shares, multi-step trading flows,
  * and Gherkin-aligned FIFO verification.
  *
- * <p>Uses a {@link FixedPriceStockPriceAdapter} ({@code @Primary}) that overrides the mock
- * stock price adapter. Non-Gherkin tests use the fallback price (150.00); Gherkin tests
+ * <p>Uses a {@link FixedPriceStockPriceProvider} ({@code @Primary}) that overrides the mock
+ * stock price provider. Non-Gherkin tests use the fallback price (150.00); Gherkin tests
  * configure a price queue mapping each operation to the exact Gherkin scenario prices.</p>
  */
 @Import(PortfolioTradingRestIntegrationTest.FixedPriceConfiguration.class)
 class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrationTest {
 
     @org.springframework.beans.factory.annotation.Autowired
-    FixedPriceStockPriceAdapter fixedPriceAdapter;
+    FixedPriceStockPriceProvider fixedPriceProvider;
 
     @Nested
     class WhenPortfolioExists {
@@ -294,7 +294,7 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
     // ═══════════════════════════════════════════════════════════════════
 
     /**
-     * A test-only stock price adapter that returns prices from a pre-configured queue.
+     * A test-only stock price provider that returns prices from a pre-configured queue.
      * Each call to {@link #fetchStockPrice} polls the next price from the queue.
      * If the queue is empty, returns a default fallback price.
      *
@@ -303,12 +303,12 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
      * integration tests can verify exact financial outcomes (proceeds, costBasis,
      * profit) matching the Gherkin specification.</p>
      */
-    static class FixedPriceStockPriceAdapter implements StockPriceProvider {
+    static class FixedPriceStockPriceProvider implements StockPriceProvider {
 
         private final ConcurrentLinkedQueue<Price> priceQueue = new ConcurrentLinkedQueue<>();
         private final Price fallbackPrice;
 
-        FixedPriceStockPriceAdapter(Price fallbackPrice) {
+        FixedPriceStockPriceProvider(Price fallbackPrice) {
             this.fallbackPrice = fallbackPrice;
         }
 
@@ -337,16 +337,16 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
     }
 
     /**
-     * Provides a {@link FixedPriceStockPriceAdapter} as a {@code @Primary} bean,
-     * overriding the mockfinhub adapter for tests that need deterministic prices.
+     * Provides a {@link FixedPriceStockPriceProvider} as a {@code @Primary} bean,
+     * overriding the mockfinhub provider for tests that need deterministic prices.
      */
     @TestConfiguration
     static class FixedPriceConfiguration {
 
         @Bean
         @Primary
-        FixedPriceStockPriceAdapter fixedPriceStockPriceAdapter() {
-            return new FixedPriceStockPriceAdapter(Price.of("150.00"));
+        FixedPriceStockPriceProvider fixedPriceStockPriceProvider() {
+            return new FixedPriceStockPriceProvider(Price.of("150.00"));
         }
     }
 
@@ -357,7 +357,7 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
      * and verify the exact financial results from the Gherkin scenarios in
      * {@code doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md}.</p>
      *
-     * <p>A {@link FixedPriceStockPriceAdapter} is used to control stock prices,
+     * <p>A {@link FixedPriceStockPriceProvider} is used to control stock prices,
      * making the tests deterministic and allowing verification of exact FIFO calculations.</p>
      *
      * @see <a href="doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md">Sell Stock Tutorial — Functional Specification</a>
@@ -371,18 +371,18 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
         @BeforeEach
         void setUpGherkinScenario() {
             // Reset the price queue for each test
-            fixedPriceAdapter.clear();
+            fixedPriceProvider.clear();
 
             // Background: create portfolio for "Alice" and deposit sufficient funds
             portfolioId = createPortfolio("Alice");
             deposit(portfolioId, 100_000);
 
             // Background: buy 10 shares of AAPL @ 100.00 (Lot #1)
-            fixedPriceAdapter.enqueuePrice(Price.of("100.00"));
+            fixedPriceProvider.enqueuePrice(Price.of("100.00"));
             buy(portfolioId, "AAPL", 10);
 
             // Background: buy 5 shares of AAPL @ 120.00 (Lot #2)
-            fixedPriceAdapter.enqueuePrice(Price.of("120.00"));
+            fixedPriceProvider.enqueuePrice(Price.of("120.00"));
             buy(portfolioId, "AAPL", 5);
         }
 
@@ -408,7 +408,7 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
         @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.INTEGRATION, feature = "sell-stocks.feature")
         void sellSharesConsumedFromSingleLot_FIFOGherkinScenario() {
             // When: sell 8 shares of AAPL at market price 150.00
-            fixedPriceAdapter.enqueuePrice(Price.of("150.00"));
+            fixedPriceProvider.enqueuePrice(Price.of("150.00"));
 
             sellPrecise(portfolioId, "AAPL", 8)
                     .statusCode(200)
@@ -440,7 +440,7 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
         @SpecificationRef(value = "US-07.FIFO-2", level = TestLevel.INTEGRATION, feature = "sell-stocks.feature")
         void sellSharesAcrossMultipleLots_FIFOGherkinScenario() {
             // When: sell 12 shares of AAPL at market price 150.00
-            fixedPriceAdapter.enqueuePrice(Price.of("150.00"));
+            fixedPriceProvider.enqueuePrice(Price.of("150.00"));
 
             sellPrecise(portfolioId, "AAPL", 12)
                     .statusCode(200)

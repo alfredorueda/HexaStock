@@ -44,8 +44,9 @@ jobs:
       - name: Architecture rules
         run: ./mvnw -B -U -ntp test -Dgroups=architecture
 
-      # 2. Fast tests: domain, application services, mappers, provider adapters
-      #    and architecture. No Docker, no Spring context, no API keys.
+      # 2. Fast tests: domain, application services, persistence mapping without a
+      #    database, price providers and architecture. No Docker, no Spring
+      #    context, no API keys.
       - name: Fast tests
         run: ./mvnw -B -ntp test -Dgroups=fast
 

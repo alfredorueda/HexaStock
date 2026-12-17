@@ -18,7 +18,7 @@ import static org.hamcrest.Matchers.*;
  * and reusable helper methods for REST operations. Concrete test classes extend this base
  * and focus on specific use-case concerns: lifecycle, trading, or error handling.</p>
  *
- * <p>Uses the <b>mockfinhub</b> profile (mocked stock-price adapter returning random yet reasonable prices)
+ * <p>Uses the <b>mockfinhub</b> profile (mocked stock-price provider returning random yet reasonable prices)
  * so contributors can run the full suite without a real Finnhub API key.
  * <b>Testcontainers</b> automatically starts a MySQL instance when Docker is available.</p>
  *

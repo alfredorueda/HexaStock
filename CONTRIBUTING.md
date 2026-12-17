@@ -24,7 +24,7 @@ Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so
 # 1. Architecture rules (ArchUnit) only: a few seconds, no Docker
 ./mvnw test -Dgroups=architecture
 
-# 2. Fast tests: domain, services, mappers, provider adapters, architecture. No Docker
+# 2. Fast tests: domain, services, persistence mapping, price providers, architecture. No Docker
 ./mvnw test -Dgroups=fast
 
 # 3. Everything, including Testcontainers tests. Docker must be running
