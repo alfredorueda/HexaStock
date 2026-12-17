@@ -120,15 +120,21 @@ final class ArchitectureRules {
 
     // ── Where each framework may be used ─────────────────────────────────────
 
-    static final ArchRule RULE_06_SPRING_MVC_ONLY_IN_WEB =
-            noClasses().that().resideOutsideOfPackages(ROOT + "..web..", ROOT + "..configuration..")
+    // Whole package trees on purpose: listing a few sub-packages (web.bind, web.servlet)
+    // would let ResponseStatusException (web.server) or RequestContextHolder
+    // (web.context.request) slip through.
+    static final ArchRule RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE =
+            noClasses().that().resideOutsideOfPackages(
+                            ROOT + "..web..", ROOT + "..infrastructure..", ROOT + "..configuration..")
                     .should().dependOnClassesThat().resideInAnyPackage(
-                            "org.springframework.web.bind..", "org.springframework.web.servlet..",
-                            "org.springframework.http", "jakarta.servlet..")
-                    .as("Rule 6: Spring MVC, HTTP responses and the servlet API are used only in the web layer")
-                    .because("status codes and response bodies are the controller's business; a "
-                            + "service reports a problem with an exception. The HTTP client of the "
-                            + "price providers (org.springframework.web.client) is not part of this rule");
+                            "org.springframework.web..", "org.springframework.http..", "jakarta.servlet..")
+                    .as("Rule 6: Spring Web, HTTP and the servlet API are used only in the web layer "
+                            + "and in infrastructure")
+                    .because("requests, responses and status codes are the controller's business: a "
+                            + "service reports a problem with its own exception, never with a "
+                            + "ResponseStatusException or by reading the current request. "
+                            + "Infrastructure is allowed because the price providers use Spring's "
+                            + "HTTP client");
 
     static final ArchRule RULE_07_JPA_ONLY_IN_DOMAIN_AND_PERSISTENCE =
             noClasses().that().resideOutsideOfPackages(ROOT + "..domain..", ROOT + "..persistence..")

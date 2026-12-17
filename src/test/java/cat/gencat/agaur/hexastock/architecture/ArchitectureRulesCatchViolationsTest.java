@@ -92,7 +92,22 @@ class ArchitectureRulesCatchViolationsTest {
         @Test
         @DisplayName("Rule 6 rejects a service that builds HTTP responses")
         void rule06RejectsHttpResponsesInAService() {
-            assertViolation(ArchitectureRules.RULE_06_SPRING_MVC_ONLY_IN_WEB, "ServiceThatAnswersHttp");
+            assertViolation(ArchitectureRules.RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE,
+                    "ServiceThatAnswersHttp");
+        }
+
+        @Test
+        @DisplayName("Rule 6 rejects an application exception that extends ResponseStatusException")
+        void rule06RejectsAnExceptionThatCarriesAnHttpStatus() {
+            assertViolation(ArchitectureRules.RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE,
+                    "ExceptionThatCarriesAnHttpStatus");
+        }
+
+        @Test
+        @DisplayName("Rule 6 rejects a service that reads the current HTTP request")
+        void rule06RejectsAServiceThatReadsTheCurrentRequest() {
+            assertViolation(ArchitectureRules.RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE,
+                    "ServiceThatReadsTheCurrentRequest");
         }
 
         @Test

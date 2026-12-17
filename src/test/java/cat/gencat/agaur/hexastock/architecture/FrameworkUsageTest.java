@@ -10,7 +10,8 @@ import org.junit.jupiter.api.Test;
  * Rules 6&ndash;9: each framework stays in the layer that needs it.
  *
  * <ul>
- *   <li>Spring MVC and HTTP responses: {@code web}.</li>
+ *   <li>Spring Web, HTTP and the servlet API: {@code web}, plus the HTTP client of the
+ *       price providers in {@code infrastructure}.</li>
  *   <li>JPA: {@code domain} (the entity mapping) and {@code persistence}.</li>
  *   <li>Spring Data: {@code persistence}.</li>
  *   <li>Cache and retry setup: {@code configuration}, which nobody calls.</li>
@@ -29,9 +30,9 @@ class FrameworkUsageTest {
     }
 
     @Test
-    @DisplayName("Rule 6: Spring MVC, HTTP responses and the servlet API are used only in the web layer")
-    void rule06SpringMvcOnlyInWeb() {
-        ArchitectureRules.RULE_06_SPRING_MVC_ONLY_IN_WEB.check(production);
+    @DisplayName("Rule 6: Spring Web, HTTP and the servlet API are used only in the web layer and in infrastructure")
+    void rule06SpringWebOnlyInWebAndInfrastructure() {
+        ArchitectureRules.RULE_06_SPRING_WEB_ONLY_IN_WEB_AND_INFRASTRUCTURE.check(production);
     }
 
     @Test
