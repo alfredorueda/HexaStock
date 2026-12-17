@@ -1,0 +1,137 @@
+package cat.gencat.agaur.hexastock.portfolio.web;
+
+import cat.gencat.agaur.hexastock.portfolio.application.CashManagementService;
+import cat.gencat.agaur.hexastock.portfolio.application.CreatePortfolioResponse;
+import cat.gencat.agaur.hexastock.portfolio.application.HoldingPerformanceResponse;
+import cat.gencat.agaur.hexastock.portfolio.application.PortfolioLifecycleService;
+import cat.gencat.agaur.hexastock.portfolio.application.PortfolioResponse;
+import cat.gencat.agaur.hexastock.portfolio.application.PortfolioStockOperationsService;
+import cat.gencat.agaur.hexastock.portfolio.application.ReportingService;
+import cat.gencat.agaur.hexastock.portfolio.application.SaleResponse;
+import cat.gencat.agaur.hexastock.portfolio.application.TransactionResponse;
+import cat.gencat.agaur.hexastock.portfolio.application.TransactionService;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * REST endpoints of the portfolio feature, under {@code /api/portfolios}.
+ *
+ * <p>The controller only deals with HTTP: it reads the request, turns its values into
+ * domain value objects ({@link Money}, {@link Ticker}, {@link ShareQuantity}), calls one
+ * service and returns the response with the right status code. An invalid value fails
+ * here, before any service runs, with {@code 400 Bad Request}.</p>
+ *
+ * <p>Errors become RFC 7807 Problem Details in {@link PortfolioExceptionHandler} and the
+ * other {@code @ControllerAdvice} classes.</p>
+ */
+@RestController
+@RequestMapping("/api/portfolios")
+public class PortfolioController {
+
+    private final PortfolioLifecycleService portfolioLifecycleService;
+    private final CashManagementService cashManagementService;
+    private final PortfolioStockOperationsService stockOperationsService;
+    private final TransactionService transactionService;
+    private final ReportingService reportingService;
+
+    public PortfolioController(PortfolioLifecycleService portfolioLifecycleService,
+                               CashManagementService cashManagementService,
+                               PortfolioStockOperationsService stockOperationsService,
+                               TransactionService transactionService,
+                               ReportingService reportingService) {
+        this.portfolioLifecycleService = portfolioLifecycleService;
+        this.cashManagementService = cashManagementService;
+        this.stockOperationsService = stockOperationsService;
+        this.transactionService = transactionService;
+        this.reportingService = reportingService;
+    }
+
+    /**
+     * {@code POST /api/portfolios}: 201 Created, with a {@code Location} header that
+     * points to the new portfolio.
+     */
+    @PostMapping
+    public ResponseEntity<CreatePortfolioResponse> createPortfolio(@RequestBody CreatePortfolioRequest request) {
+        CreatePortfolioResponse created = portfolioLifecycleService.createPortfolio(request.ownerName());
+
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(created.id())
+                .toUri();
+
+        return ResponseEntity.created(location).body(created);
+    }
+
+    /** {@code GET /api/portfolios/{id}}: 200, or 404 if there is no such portfolio. */
+    @GetMapping("/{id}")
+    public ResponseEntity<PortfolioResponse> getPortfolio(@PathVariable String id) {
+        return ResponseEntity.ok(portfolioLifecycleService.getPortfolio(id));
+    }
+
+    /** {@code GET /api/portfolios}: every portfolio. */
+    @GetMapping
+    public ResponseEntity<List<PortfolioResponse>> getAllPortfolios() {
+        return ResponseEntity.ok(portfolioLifecycleService.getAllPortfolios());
+    }
+
+    /** {@code POST /api/portfolios/{id}/deposits}: 200 with an empty body. */
+    @PostMapping("/{id}/deposits")
+    public ResponseEntity<Void> deposit(@PathVariable String id, @RequestBody DepositRequest request) {
+        cashManagementService.deposit(id, Money.of(request.amount()));
+        return ResponseEntity.ok().build();
+    }
+
+    /** {@code POST /api/portfolios/{id}/withdrawals}: 200 with an empty body. */
+    @PostMapping("/{id}/withdrawals")
+    public ResponseEntity<Void> withdraw(@PathVariable String id, @RequestBody WithdrawalRequest request) {
+        cashManagementService.withdraw(id, Money.of(request.amount()));
+        return ResponseEntity.ok().build();
+    }
+
+    /** {@code POST /api/portfolios/{id}/purchases}: buys at the current price; 200 with an empty body. */
+    @PostMapping("/{id}/purchases")
+    public ResponseEntity<Void> buyStock(@PathVariable String id, @RequestBody PurchaseRequest request) {
+        stockOperationsService.buyStock(id, Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+        return ResponseEntity.ok().build();
+    }
+
+    /** {@code POST /api/portfolios/{id}/sales}: sells at the current price (FIFO); 200 with the result. */
+    @PostMapping("/{id}/sales")
+    public ResponseEntity<SaleResponse> sellStock(@PathVariable String id, @RequestBody SaleRequest request) {
+        SaleResponse sale = stockOperationsService.sellStock(
+                id, Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+        return ResponseEntity.ok(sale);
+    }
+
+    /**
+     * {@code GET /api/portfolios/{id}/transactions?type=...}: the history.
+     * The {@code type} filter is accepted but not applied yet.
+     */
+    @GetMapping("/{id}/transactions")
+    public ResponseEntity<List<TransactionResponse>> getTransactions(
+            @PathVariable String id,
+            @RequestParam(required = false) String type) {
+        return ResponseEntity.ok(transactionService.getTransactions(id, Optional.ofNullable(type)));
+    }
+
+    /** {@code GET /api/portfolios/{id}/holdings}: the holdings performance report. */
+    @GetMapping("/{id}/holdings")
+    public ResponseEntity<List<HoldingPerformanceResponse>> getHoldings(@PathVariable String id) {
+        return ResponseEntity.ok(reportingService.getHoldingsPerformance(id));
+    }
+}
