@@ -52,9 +52,9 @@ This implementation fetches the market quote after loading and locking the portf
 
 The MongoDB adapter uses `@Version` on `PortfolioDocument` and retains the loaded version in transaction-scoped context. A stale write can fail instead of silently replacing newer state. `MongoPersistenceConfig` supplies a `MongoTransactionManager`; the configured MongoDB deployment needs replica-set support for transactions across portfolio and history documents.
 
-`@RetryOnWriteConflict` marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction interceptor, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save.
+`@RetryOnWriteConflict` (a plain annotation in `shared.application`) marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction interceptor, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save.
 
-The marker defaults to **3 total attempts**, with a 50 ms fixed backoff in the aspect. The actual retry policy includes Spring concurrency failures and `MongoException`; it is broader than only version mismatches. It does not promise success after all attempts are exhausted.
+The marker defaults to **3 total attempts**, with a 50 ms fixed backoff in the aspect. The aspect uses Spring Framework's built-in retry support (`RetryPolicy` and `RetryTemplate`); no extra retry library is needed. The actual retry policy includes Spring concurrency failures and `MongoException`; it is broader than only version mismatches. It does not promise success after all attempts are exhausted.
 
 A retry may fetch a different market price. It is also different from HTTP idempotency: repeating a successfully committed client request can execute a second sale. This use case has no idempotency-key mechanism.
 

@@ -19,41 +19,43 @@ This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to 
 | Specification and AI | [Specification-Driven Development with AI](../specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md) |
 | Architecture origins | [Reference sources and diagrams](HEXAGONAL-ARCHITECTURE-REFERENCE-DIAGRAMS.md) |
 
-Some companion studies introduce extensions or alternative implementations. Use the main Java modules to distinguish implemented behaviour from an exercise or proposal.
+Some companion studies introduce extensions or alternative implementations. Use the code under `src/main/java` to distinguish implemented behaviour from an exercise or proposal.
 
 ## Source map
 
-All links below target `main`. Package names are relative to `cat.gencat.agaur.hexastock`.
+All links below target `main`. The code is one Maven module, organised by feature first (`portfolio`, `marketdata`, `shared`, `bootstrap`). Package names are relative to `cat.gencat.agaur.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
 
-| Concern | Module and package |
+| Concern | Package |
 | --- | --- |
-| Aggregate, holding, lot and sale result | `domain` / `model.portfolio` |
-| Money, price and quantity | `domain` / `model.money` |
-| Ticker and market quote | `domain` / `model.market` |
-| Transaction history | `domain` / `model.transaction` |
-| Use cases and ports | `application` / `application.service`, `application.port.in`, `application.port.out` |
-| HTTP | `adapters-inbound-rest` / `adapter.in` |
-| Relational storage | `adapters-outbound-persistence-jpa` / `adapter.out.persistence.jpa` |
-| Document storage | `adapters-outbound-persistence-mongodb` / `adapter.out.persistence.mongodb` |
-| Application wiring and retry aspect | `bootstrap` / `config` |
+| Aggregate, holding, lot and sale result | `portfolio.domain` |
+| Money, price, quantity and ticker | `shared.domain` |
+| Market quote (`StockPrice`) | `marketdata.domain` |
+| Transaction history | `portfolio.domain` |
+| Use cases and ports | `portfolio.application.service`, `portfolio.application.port.in`, `portfolio.application.port.out` |
+| Price use case used by the sale | `marketdata.application.port.in` (`GetStockPriceUseCase`) |
+| HTTP | `portfolio.adapter.in.web`, `marketdata.adapter.in.web`, `shared.adapter.in.web` (errors for invalid values) |
+| Relational storage | `portfolio.adapter.out.persistence.jpa` |
+| Document storage | `portfolio.adapter.out.persistence.mongodb` |
+| Quote providers | `marketdata.adapter.out.provider` |
+| Application wiring and retry aspect | `bootstrap` |
 
 * [Domain scenario tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java)
 * [Holding algorithm tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/HoldingTest.java)
-* [Domain traceability annotation](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java)
+* [Domain traceability annotation](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java)
 * [HTTP test base](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/AbstractPortfolioRestIntegrationTest.java)
 * [Trading integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java)
 * [Missing-portfolio integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioErrorHandlingRestIntegrationTest.java)
-* [Architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/HexagonalArchitectureTest.java)
+* [Architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java)
 
 ## Toolchain in context
 
 | Tool | Role |
 | --- | --- |
-| Java 21, Maven wrapper | Compile the seven-module application and run checks |
-| Spring Boot 3.5 | Compose adapters and services; host HTTP and transaction infrastructure |
-| JUnit, REST Assured | Check domain behaviour and HTTP contracts |
+| Java 25, Maven wrapper | Compile the single-module application and run checks |
+| Spring Boot 4.1 | Compose adapters and services; host HTTP and transaction infrastructure |
+| JUnit 6, REST Assured | Check domain behaviour and HTTP contracts |
 | Testcontainers | Supply real databases for integration and adapter tests |
-| ArchUnit | Check the seven dependency rules described in Stage 9 |
+| ArchUnit | Check the twelve architecture rules listed in the [architecture map](../../architecture/ARCHITECTURE-MAP.md) |
 | Hibernate / MySQL, Spring Data MongoDB | Alternative persistence implementations |
 | SpringDoc | Generate OpenAPI documentation from controller metadata |
 | Gherkin and `@SpecificationRef` | Link readable scenarios to JUnit tests |
@@ -98,6 +100,7 @@ The API behaviour is specified in project documents; SpringDoc generates the run
 ### Standards and Specifications
 
 * Nottingham, M. and Wilde, E. "Problem Details for HTTP APIs." RFC 7807, IETF, March 2016. https://www.rfc-editor.org/rfc/rfc7807
+* Nottingham, M., Wilde, E. and Dalal, S. "Problem Details for HTTP APIs." RFC 9457, IETF, July 2023. https://www.rfc-editor.org/rfc/rfc9457 (replaces RFC 7807; cited in [Stage 8](SELL-STOCK-08-ERRORS.md)).
 * OpenAPI Initiative. _OpenAPI Specification, Version 3.0.3._ 2021. https://spec.openapis.org/oas/v3.0.3
 
 

@@ -6,7 +6,7 @@
 
 ## Follow the JPA adapter
 
-`PortfolioPort` belongs to the **application module**, not the domain module. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates database operations to `JpaPortfolioSpringDataRepository`.
+`PortfolioPort` lives in the **portfolio application package** (`portfolio.application.port.out`), not in the domain package. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java), in `portfolio.adapter.out.persistence.jpa.repository`, implements it. It delegates database operations to `JpaPortfolioSpringDataRepository`.
 
 The save method is short:
 
@@ -57,7 +57,7 @@ The JPA collections use `cascade = ALL` and `orphanRemoval = true`. When the sav
 
 Reconstruction visits every holding and every lot. With lazy collections and no batching, a cold load can require one portfolio query, one holdings query and one lots query per holding: **2 + H** for **H** holdings.
 
-Both collections declare `@BatchSize(size = 30)`. Hibernate can load several uninitialized collections of the same role together, reducing round trips. A useful teaching estimate is **2 + ceil(H / 30)** when all relevant collections are available for batching. This is **not a guaranteed SQL count**: persistence-context contents, cache state and fetch behaviour affect the queries actually issued. Measure SQL for the workload before asserting a bound. See the [Hibernate batch-fetching documentation](https://docs.hibernate.org/orm/6.6/userguide/html_single/#fetching-batch).
+Both collections declare `@BatchSize(size = 30)`. Hibernate can load several uninitialized collections of the same role together, reducing round trips. A useful teaching estimate is **2 + ceil(H / 30)** when all relevant collections are available for batching. This is **not a guaranteed SQL count**: persistence-context contents, cache state and fetch behaviour affect the queries actually issued. Measure SQL for the workload before asserting a bound. See the [Hibernate batch-fetching documentation](https://docs.hibernate.org/orm/7.4/userguide/html_single/#fetching-batch).
 
 Fetching the nested chain portfolio → holdings → lots with a join repeats parent columns for each lot. It does not create every possible holding–lot combination: each lot belongs to one holding. A true Cartesian multiplication is a particular risk when independently fetching multiple sibling collections. Join fetching and batching have different trade-offs; neither is universally best.
 

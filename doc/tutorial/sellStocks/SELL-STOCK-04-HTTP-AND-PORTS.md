@@ -1,6 +1,6 @@
 # 4. Cross the HTTP boundary
 
-**Goal:** Map a request onto the ports and Maven modules.
+**Goal:** Map a request onto the ports and feature packages.
 
 **Study time:** 10–15 minutes, including the checkpoint. **Before starting:** complete [Stage 3](SELL-STOCK-03-FIFO.md).
 
@@ -14,25 +14,36 @@ This original overview places the application core inside the hexagon, with the 
 
 *Original diagram developed with the collaboration of Víctor García. Use the full-size link to inspect the smaller labels.*
 
-The image retains its original labels and shows the JPA/MySQL configuration. In the current code, the persistence adapters are named `JpaPortfolioRepository` and `JpaTransactionRepository`, and the Finnhub implementation is `FinhubStockPriceAdapter`. The module map below also includes the alternative MongoDB adapter.
+The image retains its original labels and shows the JPA/MySQL configuration. Compare it with the current code:
 
-## Map the modules to responsibilities
+* The persistence adapters are named `JpaPortfolioRepository` and `JpaTransactionRepository`, and the Finnhub implementation is `FinhubStockPriceAdapter`.
+* In the image, the service uses `StockPriceProviderPort`. Today, prices belong to the `marketdata` feature, and the service asks for them through `GetStockPriceUseCase` ([Stage 5](SELL-STOCK-05-ORCHESTRATION.md)).
+* The package map below also includes the alternative MongoDB adapter.
+
+## Map the packages to responsibilities
 
 The domain behaviour already works without HTTP. Hexagonal Architecture connects it to the outside world through ports owned by the application core.
 
-| Maven module | Responsibility |
+All code is one Maven module. Under `cat.gencat.agaur.hexastock`, the packages are organised by feature first, with a hexagon inside each feature:
+
+| Package | Responsibility in the sale |
 | --- | --- |
-| `domain` | Business objects and rules, with no production framework imports |
-| `application` | Use cases, orchestration and port interfaces |
-| `adapters-inbound-rest` | Controllers, DTOs and HTTP error mapping |
-| `adapters-outbound-persistence-jpa` | JPA mapping and MySQL persistence |
-| `adapters-outbound-persistence-mongodb` | MongoDB mapping and persistence |
-| `adapters-outbound-market` | Market-price providers |
-| `bootstrap` | Spring Boot startup, wiring and infrastructure policies |
+| `portfolio.domain` | `Portfolio`, `Holding`, `Lot` and `SellResult`: business rules in plain Java |
+| `shared.domain` | `Money`, `Price`, `ShareQuantity` and `Ticker`: shared values any feature can use |
+| `portfolio.application` | The use case (`port.in`), the service, and the ports it needs (`port.out`) |
+| `portfolio.adapter.in.web` | Controller, DTOs and HTTP error mapping for portfolio errors |
+| `portfolio.adapter.out.persistence.jpa` | JPA mapping and MySQL persistence |
+| `portfolio.adapter.out.persistence.mongodb` | MongoDB mapping and persistence |
+| `marketdata` | Stock prices: `GetStockPriceUseCase` and the providers in `adapter.out.provider` |
+| `bootstrap` | Wiring (`SpringAppConfig`) and the retry aspect |
 
-The dependency direction and runtime call direction are different. The service calls a persistence adapter at runtime, but the adapter's source code depends on the application's port interface. Maven expresses module dependencies; ArchUnit checks selected package-level rules in [Stage 9](SELL-STOCK-09-VERIFICATION.md).
+The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full package tree.
 
-![Dependency map: REST and outbound adapters depend on application ports; application depends on domain; bootstrap composes them](../../../.gitbook/assets/sell-architecture-overview.png)
+The dependency direction and runtime call direction are different. The service calls a persistence adapter at runtime, but the adapter's source code depends on the application's port interface.
+
+Because everything is one module, a wrong import still compiles. ArchUnit rules fail the build when the tests run (`./mvnw test -Dgroups=architecture` runs only them). The twelve rules are listed in the [architecture map](../../architecture/ARCHITECTURE-MAP.md); [Stage 9](SELL-STOCK-09-VERIFICATION.md) returns to them.
+
+![Dependency map: REST and persistence adapters depend on the portfolio application; the application depends on the domain and on market data's GetStockPriceUseCase; bootstrap wires them](../../../.gitbook/assets/sell-architecture-overview.png)
 
 [Open the scalable diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-architecture-overview.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-architecture-overview.puml)
 

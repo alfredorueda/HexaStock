@@ -6,7 +6,7 @@
 
 ## Enter through Portfolio
 
-The production method in [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java) is shown below with explanatory comments omitted:
+The production method in [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java) is shown below without its Javadoc:
 
 ```java
 public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {

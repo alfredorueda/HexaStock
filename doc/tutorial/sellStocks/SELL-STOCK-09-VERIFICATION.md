@@ -14,7 +14,7 @@
 | REST adapter | `PortfolioRestControllerTest` | HTTP mapping with mocked use cases |
 | Persistence | `JpaPortfolioRepositoryContractTest`, `MongoPortfolioRepositoryContractTest` | Port behaviour against real storage |
 | Full request | `PortfolioTradingRestIntegrationTest` | HTTP, wiring, domain and MySQL round trips |
-| Architecture | `HexagonalArchitectureTest` | Selected dependency constraints |
+| Architecture | `HexagonalArchitectureTest`, `FeatureBoundariesTest`, `ArchitectureCoverageTest` | Dependency rules inside and between features |
 
 These tests complement each other. A passing example provides evidence for its assertions, not a proof of every invariant, failure mode or concurrency schedule.
 
@@ -34,7 +34,7 @@ Each fetch consumes the next queued price, or uses 150.00 when the queue is empt
 
 Before **each** Gherkin scenario, the fixture clears the queue, creates Alice's portfolio, deposits 100000, then queues and consumes **100.00** for the 10-share purchase and **120.00** for the 5-share purchase. The test queues **150.00** for its sale. The deposit differs from the domain example, but the sale result and cash increase are identical.
 
-This is adapter substitution through `StockPriceProviderPort`: the domain and use case stay unchanged. It demonstrates this replacement, not that every possible provider automatically satisfies the contract.
+This is adapter substitution through `StockPriceProviderPort`, the outbound port of the `marketdata` feature. The portfolio use case still asks `GetStockPriceUseCase` for a price; `GetStockPriceService` passes the call to whichever adapter is wired. The domain and the use cases stay unchanged. This demonstrates the replacement, not that every possible provider automatically satisfies the contract.
 
 ## Assert exact financial results
 
@@ -64,14 +64,20 @@ For these lots, FIFO cost is **1240.00**; LIFO cost would be **1300.00** (`5 × 
 
 ## Run checks in increasing scope
 
-From the repository root, with **JDK 21**:
+From the repository root, with **JDK 25**:
 
 ```bash
-# Domain, application and REST adapter tests; no database required
-./mvnw -pl domain,application,adapters-inbound-rest -am test
+# Architecture rules only (a few seconds)
+./mvnw test -Dgroups=architecture
+
+# Fast tests: domain, application services, architecture and more; no Docker, no Spring context
+./mvnw test -Dgroups=fast
+
+# REST adapter slice test with mocked use cases; no database
+./mvnw test -Dtest=PortfolioRestControllerTest
 ```
 
-For the full build, start a Docker-compatible engine first:
+The project is one Maven module, so you do not need `-pl` or an `install` step. For the full build (all tests), start a Docker-compatible engine first:
 
 ```bash
 ./mvnw clean verify
@@ -90,7 +96,15 @@ US-07 acceptance criteria
 
 `@SpecificationRef` is metadata, not a test runner or a coverage guarantee. Its presence does not verify that assertions are adequate; review those assertions against the scenario.
 
-`HexagonalArchitectureTest` contains **seven** rules: domain must not depend on application, adapters or Spring; application must not depend on adapters or Spring; inbound and outbound adapters must not depend on each other. These checks inspect class dependencies. They do not enforce every architectural property, and the current rules do not prohibit dependencies between different outbound adapters.
+The architecture tests run the ArchUnit rules defined once in `ArchitectureRules`:
+
+| Test class | Rules | What it checks |
+| --- | --- | --- |
+| `HexagonalArchitectureTest` | 1–7 | Inside each feature, dependencies point inwards. For example, the domain is plain Java and controllers call use cases, never services. |
+| `FeatureBoundariesTest` | 8–11b | Between features: `marketdata` never uses `portfolio`; `portfolio` uses `marketdata` only through its public contract (`application.port.in` and `domain`, for example `GetStockPriceUseCase`); `shared` knows no feature; there are no cycles. |
+| `ArchitectureCoverageTest` | 12 | Every production class lives in a known layer, so no class escapes the rules. |
+
+Everything is one Maven module, so a forbidden import still compiles; these tests fail the build when they run. They inspect compiled class dependencies only. They do not enforce every architectural property; for example, no rule stops one outbound adapter from using another inside the same feature. The full list is in section 4 of the [architecture map](../../architecture/ARCHITECTURE-MAP.md). To watch a rule fail on purpose, try the [boundaries lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md).
 
 You can now explain the complete path: HTTP translation → use-case orchestration → domain sale → persistence and history → commit → response. For deeper study, use the [references](SELL-STOCK-REFERENCE.md) or choose an [exercise](SELL-STOCK-EXERCISES.md).
 
