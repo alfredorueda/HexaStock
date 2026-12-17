@@ -1,5 +1,7 @@
 # Contributing to HexaStock
 
+> **You are on the layered teaching branch.** This guide describes `main`, the hexagonal version, where the book and most contributions go. The package table under [Preserve the design's responsibilities](#preserve-the-designs-responsibilities) is `main`'s; for the `web`, `application`, `domain` and `persistence` layers of this branch, read [TEACHING-BRANCH.md](TEACHING-BRANCH.md). A fix to the layered code itself goes in a pull request against `teaching/lai-to-dsi-layered`; CI checks those pull requests too.
+
 HexaStock is a Java 25 and Spring Boot 4 learning project. Contributions should improve both the working example and a student's ability to understand it. Bug reports, clearer explanations, tests and small exercises are as useful as new features.
 
 If you are new to the project, begin with [Start Here](doc/learning/START-HERE.md) and follow one sale through the [staged tutorial](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). You do not need to read the entire book before fixing a typo or improving an example.

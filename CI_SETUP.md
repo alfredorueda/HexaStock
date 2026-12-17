@@ -4,7 +4,7 @@
 
 ## The checked-in workflow
 
-[build.yml](https://github.com/alfredorueda/HexaStock/blob/main/.github/workflows/build.yml) defines one job, `build-and-test`. It runs for pushes to `main` and pull requests targeting `main`.
+[build.yml](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/.github/workflows/build.yml) defines one job, `build-and-test`. It runs for pushes to `main` and to the layered teaching branch, `teaching/lai-to-dsi-layered`, and for pull requests targeting either of them.
 
 The job checks out the repository, installs Temurin JDK 25 and prints Docker diagnostics. Then it runs three steps, cheapest first:
 
@@ -14,7 +14,7 @@ The job checks out the repository, installs Temurin JDK 25 and prints Docker dia
 | Fast tests | `./mvnw -B -ntp test -Dgroups=fast` | No |
 | Full build and tests | `./mvnw -B -ntp clean verify` | Yes |
 
-If a step fails, the later test steps do not run. Testcontainers supplies MySQL and MongoDB for the last step. The workflow has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
+If a step fails, the later test steps do not run. Testcontainers supplies MySQL for the last step; this branch has no MongoDB. The workflow has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
 
 ## Find the reports
 
