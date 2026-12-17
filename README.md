@@ -36,7 +36,7 @@ The application starts on http://localhost:8081. The book describes `main`: read
 
 # HexaStock
 
-Learn to separate business rules from databases and HTTP by building a stock portfolio application. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates.
+Build a stock portfolio application in the layered style you know from LAI, with the business rules in rich JPA entities, and compare it with the hexagonal version on `main`, which keeps those rules apart from databases and HTTP. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates.
 
 You need basic Java and unit-testing knowledge to begin. You do not need prior experience with Domain-Driven Design (DDD) or hexagonal architecture.
 
