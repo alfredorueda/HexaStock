@@ -1,3 +1,7 @@
+---
+description: Deeper readings, a source map and the bibliography for the Sell Stock tutorial.
+---
+
 # References and Further Reading
 
 This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to continue the staged tutorial. The bibliography below preserves the original tutorial's sources; the stages link directly to current implementation evidence where behaviour matters.
@@ -16,7 +20,6 @@ This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to 
 | Reporting scale | [Holdings Performance at Scale](../portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) |
 | Additional features | [Watchlists and Market Sentinel](../watchlists/WATCHLISTS-MARKET-SENTINEL.md) |
 | Alternative lot policies | [Lot Selection Strategies](../DDD-Hexagonal-exercise.md) |
-| Specification and AI | [Specification-Driven Development with AI](../specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md) |
 | Architecture origins | [Reference sources and diagrams](HEXAGONAL-ARCHITECTURE-REFERENCE-DIAGRAMS.md) |
 
 Some companion studies introduce extensions or alternative implementations. Use the code under `src/main/java` to distinguish implemented behaviour from an exercise or proposal.

@@ -1,23 +1,12 @@
+---
+description: Map a request onto the ports and feature packages.
+---
+
 # 4. Cross the HTTP boundary
 
-**Goal:** Map a request onto the ports and feature packages.
+![Stage 4 of 9](../../../.gitbook/assets/sell-path-4.png)
 
 **Time:** 10–15 min.
-
-## The original hexagonal view
-
-Ports sit on the edge of the hexagon. The REST adapter is on the left; persistence and market adapters are on the right.
-
-![Original HexaStock hexagonal architecture: application core, inbound and outbound ports, domain model and external adapters](../../../.gitbook/assets/hexastock-hexagonal-code-dependencies.png)
-
-[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
-
-*Original diagram developed with the collaboration of Víctor García.*
-
-Some labels are older than the current code:
-
-* The adapters are now `JpaPortfolioRepository`, `JpaTransactionRepository` and `FinhubStockPriceAdapter`.
-* The service gets prices through `GetStockPriceUseCase` from `marketdata`, not through `StockPriceProviderPort` ([Stage 5](SELL-STOCK-05-ORCHESTRATION.md)).
 
 ## Map the packages to responsibilities
 
@@ -35,9 +24,9 @@ The sale uses these packages under `cat.gencat.agaur.hexastock` (full tree: [arc
 
 The dependency direction and runtime call direction are different. The service calls a persistence adapter at runtime, but the adapter's source code depends on the application's port interface.
 
-![Dependency map: REST and persistence adapters depend on the portfolio application; the application depends on the domain and on market data's GetStockPriceUseCase; bootstrap wires them](../../../.gitbook/assets/sell-architecture-overview.png)
+![Dependency map: adapters depend on the portfolio application, which depends on the domain and on market data's GetStockPriceUseCase](../../../.gitbook/assets/sell-architecture-overview.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-architecture-overview.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-architecture-overview.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-architecture-overview.svg)
 
 ## Translate one request
 
@@ -67,9 +56,9 @@ public ResponseEntity<SaleResponseDTO> sellStock(@PathVariable String id,
 
 The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port**. Spring injects the service behind it.
 
-![REST controller validates value objects, calls the inbound port and maps SellResult to a 200 response](../../../.gitbook/assets/sell-http-to-port.png)
+![The controller builds value objects, calls the inbound port and maps SellResult to 200](../../../.gitbook/assets/sell-http-to-port.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-http-to-port.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-http-to-port.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-http-to-port.svg)
 
 ## Translate the result back
 
@@ -90,11 +79,33 @@ The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port*
 
 **Source to inspect:** [SaleResponseDTO.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/SaleResponseDTO.java).
 
+## The original hexagonal view
+
+Ports sit on the edge of the hexagon. The REST adapter is on the left; persistence and market adapters are on the right.
+
+![The original HexaStock hexagon: core, ports, domain model and adapters](../../../.gitbook/assets/hexastock-hexagonal-code-dependencies.png)
+
+[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
+
+*Original diagram developed with the collaboration of Víctor García.*
+
+{% hint style="info" %}
+
+**Some labels are older than the code.** The adapters are now `JpaPortfolioRepository`, `JpaTransactionRepository` and `FinhubStockPriceAdapter`. The service gets prices through `GetStockPriceUseCase` from `marketdata`, not `StockPriceProviderPort` ([Stage 5](SELL-STOCK-05-ORCHESTRATION.md)).
+
+{% endhint %}
+
 ## Checkpoint
 
 A client sends quantity `0`. Does the service load a portfolio? Where is the quantity rejected, and why does the domain retain its own check?
 
-**Check your answer:** `ShareQuantity.positive(...)` throws before the inbound-port call, so the service does not load anything. The aggregate retains its check because another adapter or a Java caller could pass `ShareQuantity.ZERO`.
+<details>
+
+<summary>Check your answer</summary>
+
+`ShareQuantity.positive(...)` throws before the inbound-port call, so the service does not load anything. The aggregate retains its check because another adapter or a Java caller could pass `ShareQuantity.ZERO`.
+
+</details>
 
 ---
 

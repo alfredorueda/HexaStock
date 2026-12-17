@@ -1,6 +1,11 @@
+---
+description: Learn the sale rules in three short sessions, using plain Java objects and JUnit.
+icon: cube
+---
+
 # Sell Stock: The Domain-Only Learning Path
 
-Learn the sale rules in three short sessions, using plain Java objects and JUnit. No database, web server or API key is needed.
+This path covers Stages 1–3 of the [Sell Stock Deep Dive](SELL-STOCK-TUTORIAL.md). No database, web server or API key is needed.
 
 **Prerequisites:** Java classes, interfaces and basic assertions. If the business terms are new, read the [shared vocabulary](UBIQUITOUS-LANGUAGE.md) first.
 
@@ -22,19 +27,27 @@ To run every fast test (domain, application services and architecture rules; no 
 
 `Portfolio` is the aggregate root. `Holding` and `Lot` are child entities. They live in the portfolio domain package (`portfolio.domain`); their tests use the same package, under `src/test/java/.../portfolio/domain/`. The aggregate-level test checks the sale result and the cash update together; a holding-level test can check FIFO without observing portfolio cash.
 
+![Domain model: Portfolio contains holdings and purchase lots](../../../.gitbook/assets/sell-domain-model.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg)
+
 A successful unit test demonstrates the assertions made for its inputs. It does not establish database atomicity, concurrent-request safety or that every public mutation path preserves every invariant.
 
 ## 3. Trace the FIFO loop
 
 Read [Stage 3: follow the FIFO algorithm](SELL-STOCK-03-FIFO.md). Use the diagram to predict the remaining quantity after each iteration, then compare your prediction with the code.
 
-![Domain model: Portfolio contains holdings and purchase lots](../../../.gitbook/assets/sell-domain-model.png)
+![FIFO sale of 12 shares: check availability, consume 10 from Lot 1 and 2 from Lot 2, leaving 3 shares](../../../.gitbook/assets/sell-domain-fifo.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
 
 Depleted lots are removed during the loop. The empty holding itself remains in the portfolio after a complete sale. Rehydration inserts lots by purchase time; equal timestamps do not have an explicit secondary ordering rule.
 
+{% hint style="success" %}
+
 **Stop here for a first lesson.** You can explain and test the business operation without studying HTTP or persistence. When ready, [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) connects this model to the rest of the application.
+
+{% endhint %}
 
 ## Practice at increasing difficulty
 
@@ -58,9 +71,15 @@ This is an **exercise**, not a rule of the current application:
 - A sale of more than 10 shares may consume at most 50% of the holding.
 - Existing availability checks still apply.
 
+![Allowed and forbidden sales by shares held and shares to sell: up to 10 is always allowed, above 10 the limit is half the holding](../../../.gitbook/assets/sell-max-sale-rule.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-max-sale-rule.svg)
+
 Choose a place for the rule, justify the choice and add an `ExcessiveSaleException`. Put it in the portfolio domain package (`portfolio.domain`), next to `ConflictQuantityException`, and make it extend `DomainException` (from `shared.domain`) like the other domain exceptions. Test a holding of 30 shares: selling 10 succeeds, selling 15 succeeds, and selling 16 fails without changing cash or lots. Also test an insufficient-shares request and zero quantity.
 
 For each test, start from a fresh portfolio. Do not let an earlier sale change the preconditions of the next example.
+
+Full statement and deliverables: [Exercise 5](SELL-STOCK-EXERCISES.md#exercise-5-add-a-maximum-sell-percentage-invariant). The 30-share cases above are extra test ideas for it.
 
 ## Further study
 
@@ -76,3 +95,7 @@ For each test, start from a fresh portfolio. Do not let an earlier sale change t
 * Fowler, Martin. _Refactoring: Improving the Design of Existing Code._ 2nd ed., Addison-Wesley, 2018. (Primitive Obsession code smell.)
 * North, Dan. "Introducing BDD." _Better Software_, March 2006. https://dannorth.net/introducing-bdd/
 * Vernon, Vaughn. _Implementing Domain-Driven Design._ Addison-Wesley, 2013.
+
+---
+
+[Learning path](SELL-STOCK-TUTORIAL.md) · [Next: Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md)

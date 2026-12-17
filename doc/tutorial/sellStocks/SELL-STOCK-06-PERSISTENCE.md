@@ -1,6 +1,10 @@
+---
+description: Explain mapping, identity, FIFO order and query costs.
+---
+
 # 6. Save and reload the aggregate
 
-**Goal:** Explain mapping, identity, FIFO order and query costs.
+![Stage 6 of 9](../../../.gitbook/assets/sell-path-6.png)
 
 **Time:** 15–20 min.
 
@@ -21,7 +25,7 @@ The adapter maps the domain object into a separate JPA object graph. Domain clas
 
 ![JPA adapter maps Portfolio to PortfolioJpaEntity and saves through Spring Data; SQL reaches MySQL inside the surrounding transaction](../../../.gitbook/assets/sell-persistence-adapter.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-persistence-adapter.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-persistence-adapter.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-persistence-adapter.svg)
 
 ## Preserve meaning across the boundary
 
@@ -67,7 +71,13 @@ Shared port contract tests run the same checks against both adapters.
 
 After selling 12 shares, list the state that must survive save and reload. Explain why testing only the mapper would be insufficient.
 
-**Check your answer:** Cash must include **1800.00** proceeds; Lot 1 must be absent; Lot 2 must keep its identity, price **120.00** and **3 remaining shares**. A mapper-only test cannot verify cascade/orphan removal, SQL ordering, transaction boundaries or database concurrency.
+<details>
+
+<summary>Check your answer</summary>
+
+Cash must include **1800.00** proceeds; Lot 1 must be absent; Lot 2 must keep its identity, price **120.00** and **3 remaining shares**. A mapper-only test cannot verify cascade/orphan removal, SQL ordering, transaction boundaries or database concurrency.
+
+</details>
 
 ---
 

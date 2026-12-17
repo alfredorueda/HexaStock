@@ -1,0 +1,57 @@
+' "You are here" strip for the Sell Stock stages.
+' Each sell-path-N.puml sets !$STAGE = N and includes this file.
+' A stop keeps the colour of the hexagon area it studies (see the hub's
+' journey map, sell-journey-map.puml); the current stop is filled.
+!include ../../../diagrams/style/hexastock-style.puml
+skinparam defaultTextAlignment center
+skinparam nodesep 16
+skinparam ranksep 24
+skinparam Padding 5
+
+!procedure $faded($name, $line)
+skinparam rectangle<<$name>> {
+  BackgroundColor $PAPER
+  BorderColor $line
+  BorderThickness 1.6
+  FontColor $INK_SOFT
+}
+hide <<$name>> stereotype
+!endprocedure
+$faded("f_external", $EXT_LINE)
+$faded("f_domain", $DOMAIN_LINE)
+$faded("f_adapter_in", $IN_LINE)
+$faded("f_application", $APP_LINE)
+$faded("f_adapter_out", $OUT_LINE)
+$faded("f_bootstrap", $BOOT_LINE)
+$faded("f_warning", $WARN_LINE)
+$faded("f_test", $TEST_LINE)
+
+!procedure $stop($n, $label, $role)
+!if ($n == $STAGE)
+rectangle "<size:12><color:$BRAND><b>YOU ARE HERE</b></color></size>\n<size:24><b>$n</b></size>\n<size:17><b>$label</b></size>" as S$n <<$role>>
+skinparam rectangle<<$role>> {
+  BorderThickness 3.5
+}
+!else
+rectangle "<size:21><b>$n</b></size>\n<size:16>$label</size>" as S$n <<f_$role>>
+!endif
+!endprocedure
+
+left to right direction
+$stop(1, "Specify", "external")
+$stop(2, "Domain test", "domain")
+$stop(3, "FIFO", "domain")
+$stop(4, "HTTP", "adapter_in")
+$stop(5, "Service", "application")
+$stop(6, "Persistence", "adapter_out")
+$stop(7, "Consistency", "bootstrap")
+$stop(8, "Errors", "warning")
+$stop(9, "Verify", "test")
+S1 -[$LINE_SOFT,thickness=5]- S2
+S2 -[$LINE_SOFT,thickness=5]- S3
+S3 -[$LINE_SOFT,thickness=5]- S4
+S4 -[$LINE_SOFT,thickness=5]- S5
+S5 -[$LINE_SOFT,thickness=5]- S6
+S6 -[$LINE_SOFT,thickness=5]- S7
+S7 -[$LINE_SOFT,thickness=5]- S8
+S8 -[$LINE_SOFT,thickness=5]- S9

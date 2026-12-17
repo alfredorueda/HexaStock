@@ -1,6 +1,10 @@
+---
+description: Separate application orchestration from domain decisions.
+---
+
 # 5. Coordinate the use case
 
-**Goal:** Separate application orchestration from domain decisions.
+![Stage 5 of 9](../../../.gitbook/assets/sell-path-5.png)
 
 **Time:** 10–15 min.
 
@@ -51,17 +55,21 @@ The service coordinates the use case, including what to do when a portfolio is m
 
 ![Application service loads portfolio, obtains price, delegates the sale, saves portfolio and records the transaction](../../../.gitbook/assets/sell-application-service.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-application-service.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-application-service.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-application-service.svg)
 
 ## Keep orchestration out of the algorithm
 
-A tempting shortcut: loop over `portfolio.getHolding(ticker).getLots()` in the service, call `lot.reduce(...)`, then `portfolio.deposit(...)`. This copies the FIFO rule and splits the share update from its cash update. The service could credit cash for more shares than the loop sold.
+{% hint style="warning" %}
+
+**A tempting shortcut:** loop over `portfolio.getHolding(ticker).getLots()` in the service, call `lot.reduce(...)`, then `portfolio.deposit(...)`. This copies the FIFO rule and splits the share update from its cash update. The service could credit cash for more shares than the loop sold.
+
+{% endhint %}
 
 Use the single call `portfolio.sell(ticker, quantity, price)`: it keeps both updates in one domain operation.
 
 ![Responsibility split: service coordinates ports; Portfolio credits cash; Holding chooses FIFO lots; Lot checks and reduces its quantity](../../../.gitbook/assets/sell-orchestrator-vs-aggregate.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-orchestrator-vs-aggregate.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-orchestrator-vs-aggregate.puml)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-orchestrator-vs-aggregate.svg)
 
 ## Distinguish an outcome from a historical record
 
@@ -73,7 +81,13 @@ Use the single call `portfolio.sell(ticker, quantity, price)`: it keeps both upd
 
 If `transactionPort.save(...)` fails after `savePortfolio(...)` returns, is the sale safely complete? Identify the domain responsibility and the infrastructure responsibility.
 
-**Check your answer:** The domain has calculated and applied the in-memory sale, but completion depends on the surrounding transaction. The persistence writes must commit together or roll back together; a successful repository method return alone does not mean commit.
+<details>
+
+<summary>Check your answer</summary>
+
+The domain has calculated and applied the in-memory sale, but completion depends on the surrounding transaction. The persistence writes must commit together or roll back together; a successful repository method return alone does not mean commit.
+
+</details>
 
 ---
 
