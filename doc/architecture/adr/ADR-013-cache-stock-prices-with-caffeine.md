@@ -13,10 +13,10 @@ Stock price lookups are frequent operations (every buy, sell, and performance ca
 Cache stock price responses using Spring Cache backed by Caffeine. Configuration:
 
 - **Cache name:** `stockPrices`
-- **Time-to-live:** 5 minutes (`expireAfterWrite=300s`)
+- **Time-to-live:** 5 minutes (`expireAfterWrite=5m`)
 - **Maximum entries:** 1,000
 - **Cache annotation:** `@Cacheable("stockPrices")` on the stock price provider adapter method
-- **Placement:** Adapter annotations use Spring Cache; bootstrap enables caching and supplies configuration
+- **Placement:** Adapter annotations use Spring Cache; `SpringAppConfig` in the `bootstrap` package enables caching, and `application.properties` supplies the settings
 
 ## Alternatives considered
 
@@ -40,10 +40,10 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 
 ## Repository evidence
 
-- `adapters-outbound-market/pom.xml`: `spring-boot-starter-cache`, `com.github.ben-manes.caffeine:caffeine`
-- `application.properties`: `spring.cache.type=caffeine`, `spring.cache.caffeine.spec=maximumSize=1000,expireAfterWrite=300s`, `spring.cache.cache-names=stockPrices`
+- Root `pom.xml`: `spring-boot-starter-cache`, `com.github.ben-manes.caffeine:caffeine`
+- `application.properties`: `spring.cache.type=caffeine`, `spring.cache.cache-names=stockPrices`, `spring.cache.caffeine.spec=expireAfterWrite=5m,maximumSize=1000`
 - `SpringAppConfig.java`: `@EnableCaching`
-- `FinhubStockPriceAdapter.java` and `AlphaVantageStockPriceAdapter.java`: `@Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)`. The random mock adapter is not cached by these annotations.
+- `FinhubStockPriceAdapter.java` and `AlphaVantageStockPriceAdapter.java` (package `marketdata.adapter.out.provider`): `@Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)`. The random mock adapter is not cached by these annotations.
 - `README.md`: provider profile setup
 
 ## Relation to other specifications

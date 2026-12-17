@@ -43,11 +43,12 @@ Key implementation decisions:
 
 ## Repository evidence
 
-- `docker-compose.yml`: `image: mysql:8.0.32`, port `3307:3306`, database `hexastock_db`
-- `application.properties`: `spring.datasource.url=jdbc:mysql://localhost:3307/hexastock_db`, `spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect`
-- `adapters-outbound-persistence-jpa/pom.xml`: `spring-boot-starter-data-jpa`, `mysql-connector-j` version `8.2.0`
-- `JpaPortfolioRepository.java`: implements `PortfolioPort`, annotated `@Component @Profile("jpa")`
-- `PortfolioJpaEntity.java`: `@Entity @Table(name = "portfolios")`, `@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)`
+- Package: `portfolio.adapter.out.persistence.jpa` (`entity`, `mapper`, `repository`, `springdatarepository`). Before issue #50 this code was the `adapters-outbound-persistence-jpa` Maven module.
+- `docker-compose.yml`: `image: mysql:8.0.32`, port `3307:3306`
+- `application.properties`: `spring.datasource.url=jdbc:mysql://localhost:3307/hexaStock?createDatabaseIfNotExist=true`
+- Root `pom.xml`: `spring-boot-starter-data-jpa`, `mysql-connector-j` (runtime scope, version managed by Spring Boot)
+- [`JpaPortfolioRepository.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java): implements `PortfolioPort`, annotated `@Component @Profile("jpa")`
+- `PortfolioJpaEntity.java`: `@Entity @Table(name = "portfolio")`, `@OneToMany(cascade = ALL, orphanRemoval = true)`
 - `PortfolioMapper.java`: static `toModelEntity()` and `toJpaEntity()` methods
 - `JpaPortfolioSpringDataRepository.java`: extends `JpaRepository<PortfolioJpaEntity, String>`
 
