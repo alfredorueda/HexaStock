@@ -11,12 +11,14 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("fast")
 @DisplayName("Portfolio Domain Tests")
 class PortfolioTest {
 

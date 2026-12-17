@@ -2,6 +2,7 @@ package cat.gencat.agaur.hexastock.shared.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -12,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Unit tests for the Money value object.
  * Tests focus on ensuring immutability, proper validation, and correct financial calculations.
  */
+@Tag("fast")
 @DisplayName("Money Value Object Tests")
 class MoneyTest {
 

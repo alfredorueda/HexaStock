@@ -23,6 +23,7 @@ import static org.mockito.Mockito.*;
  * <p>The outgoing port ({@link TransactionPort}) is mocked.
  * Tests verify delegation and filtering behaviour.</p>
  */
+@Tag("fast")
 @DisplayName("TransactionService")
 class TransactionServiceTest {
 

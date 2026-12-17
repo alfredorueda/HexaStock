@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * default accessor behaviour, factory methods, and exhaustive
  * switch coverage for the four subtypes.</p>
  */
+@Tag("fast")
 @DisplayName("Transaction sealed hierarchy")
 class TransactionTest {
 

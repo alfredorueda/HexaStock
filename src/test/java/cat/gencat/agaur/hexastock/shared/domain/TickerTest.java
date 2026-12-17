@@ -1,6 +1,7 @@
 package cat.gencat.agaur.hexastock.shared.domain;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -11,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Unit tests for the Ticker value object.
  * Tests focus on validating the ticker symbol format and immutability.
  */
+@Tag("fast")
 @DisplayName("Ticker Value Object Tests")
 class TickerTest {
 

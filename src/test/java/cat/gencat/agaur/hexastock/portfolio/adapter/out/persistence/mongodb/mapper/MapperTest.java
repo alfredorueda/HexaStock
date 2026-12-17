@@ -19,6 +19,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.TransactionType;
 import cat.gencat.agaur.hexastock.portfolio.domain.TransactionId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -27,6 +28,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("fast")
 @DisplayName("Persistence mappers – unit tests (MongoDB)")
 class MapperTest {
 

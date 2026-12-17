@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * imports below compile without errors. Only these checks stop them.</p>
  */
 @Tag("fast")
+@Tag("architecture")
 @DisplayName("Architecture rules catch forbidden dependencies")
 class ArchitectureRulesCatchViolationsTest {
 

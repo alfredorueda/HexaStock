@@ -34,6 +34,7 @@ import static org.mockito.Mockito.*;
  * service with no side effects — using the real implementation gives higher
  * confidence than mocking it.</p>
  */
+@Tag("fast")
 @DisplayName("ReportingService")
 class ReportingServiceTest {
 
