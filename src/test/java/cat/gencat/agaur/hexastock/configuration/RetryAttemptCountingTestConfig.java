@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.configuration;
 
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;

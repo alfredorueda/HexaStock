@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
  *   <li>Spring MVC and HTTP responses: {@code web}.</li>
  *   <li>JPA: {@code domain} (the entity mapping) and {@code persistence}.</li>
  *   <li>Spring Data: {@code persistence}.</li>
- *   <li>Cache and retry setup: {@code config}, which nobody calls.</li>
+ *   <li>Cache and retry setup: {@code configuration}, which nobody calls.</li>
  * </ul>
  */
 @Tag("fast")
@@ -47,8 +47,8 @@ class FrameworkUsageTest {
     }
 
     @Test
-    @DisplayName("Rule 9: nothing depends on config")
-    void rule09NothingDependsOnConfig() {
-        ArchitectureRules.RULE_09_NOTHING_DEPENDS_ON_CONFIG.check(production);
+    @DisplayName("Rule 9: nothing depends on configuration")
+    void rule09NothingDependsOnConfiguration() {
+        ArchitectureRules.RULE_09_NOTHING_DEPENDS_ON_CONFIGURATION.check(production);
     }
 }

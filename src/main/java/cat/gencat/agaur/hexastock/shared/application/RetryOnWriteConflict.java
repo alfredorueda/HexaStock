@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
  *
  * <p>The whole unit of work is repeated (read the portfolio, apply the business rule,
  * write), because retrying only the final write would reuse stale data. The retry
- * itself lives in {@code config.RetryOnWriteConflictAspect}.</p>
+ * itself lives in {@code configuration.RetryOnWriteConflictAspect}.</p>
  *
  * <p><strong>Together with {@code @Transactional}.</strong> Each attempt must run in a
  * <em>new</em> transaction: once a transaction has hit a conflict it can only roll

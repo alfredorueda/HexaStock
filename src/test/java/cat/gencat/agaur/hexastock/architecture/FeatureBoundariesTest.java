@@ -50,13 +50,13 @@ class FeatureBoundariesTest {
     }
 
     @Test
-    @DisplayName("Rule 13: shared does not depend on any feature or on config")
+    @DisplayName("Rule 13: shared does not depend on any feature or on configuration")
     void rule13SharedDoesNotKnowFeatures() {
         ArchitectureRules.RULE_13_SHARED_DOES_NOT_KNOW_FEATURES.check(production);
     }
 
     @Test
-    @DisplayName("Rule 14: features, shared and config have no dependency cycles")
+    @DisplayName("Rule 14: features, shared and configuration have no dependency cycles")
     void rule14NoCycles() {
         ArchitectureRules.RULE_14_FEATURES_ARE_FREE_OF_CYCLES.check(production);
     }

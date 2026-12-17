@@ -37,8 +37,8 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  *
  * <p>Dependencies only go down. The domain classes are also the JPA entities, so the
  * domain may use JPA annotations, but nothing else from a framework. {@code shared}
- * holds what every feature uses and {@code config} holds the technical setup
- * (cache, retry).</p>
+ * holds what every feature uses and {@code configuration} holds the technical setup
+ * (cache, retry), as in LAI.</p>
  *
  * <p>The rules use package patterns such as {@code ROOT + "..domain.."}: any
  * {@code domain} package inside HexaStock, so every feature follows the same rules.
@@ -99,7 +99,7 @@ final class ArchitectureRules {
             noClasses().that().resideInAPackage(ROOT + "..domain..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             ROOT + "..web..", ROOT + "..application..", ROOT + "..persistence..",
-                            ROOT + "..provider..", ROOT + "..config..")
+                            ROOT + "..provider..", ROOT + "..configuration..")
                     .as("Rule 4: the domain does not depend on any other layer")
                     .because("the entities hold the business rules; they must work the same "
                             + "whoever calls them and wherever they are stored");
@@ -117,7 +117,7 @@ final class ArchitectureRules {
     // ── Where each framework may be used ─────────────────────────────────────
 
     static final ArchRule RULE_06_SPRING_MVC_ONLY_IN_WEB =
-            noClasses().that().resideOutsideOfPackages(ROOT + "..web..", ROOT + "..config..")
+            noClasses().that().resideOutsideOfPackages(ROOT + "..web..", ROOT + "..configuration..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             "org.springframework.web.bind..", "org.springframework.web.servlet..",
                             "org.springframework.http", "jakarta.servlet..")
@@ -141,12 +141,13 @@ final class ArchitectureRules {
                     .because("services call the repository methods; Spring Data types such as Page, "
                             + "Pageable or Sort stay inside the persistence layer");
 
-    static final ArchRule RULE_09_NOTHING_DEPENDS_ON_CONFIG =
-            noClasses().that().resideOutsideOfPackage(ROOT + "..config..")
-                    .should().dependOnClassesThat().resideInAPackage(ROOT + "..config..")
-                    .as("Rule 9: nothing depends on config")
-                    .because("config sets up technical concerns (cache, retry) around the features; "
-                            + "a feature asks for them with an annotation, it never calls config");
+    static final ArchRule RULE_09_NOTHING_DEPENDS_ON_CONFIGURATION =
+            noClasses().that().resideOutsideOfPackage(ROOT + "..configuration..")
+                    .should().dependOnClassesThat().resideInAPackage(ROOT + "..configuration..")
+                    .as("Rule 9: nothing depends on configuration")
+                    .because("configuration sets up technical concerns (cache, retry) around the "
+                            + "features; a feature asks for them with an annotation, it never calls "
+                            + "configuration");
 
     // ── Between features ─────────────────────────────────────────────────────
 
@@ -177,14 +178,14 @@ final class ArchitectureRules {
     static final ArchRule RULE_13_SHARED_DOES_NOT_KNOW_FEATURES =
             classes().that().resideInAPackage(ROOT + "..shared..")
                     .should(notDependOnOtherFeatures())
-                    .andShould().onlyDependOnClassesThat(DescribedPredicate.not(resideInAPackage(ROOT + "..config..")))
-                    .as("Rule 13: shared does not depend on any feature or on config")
+                    .andShould().onlyDependOnClassesThat(DescribedPredicate.not(resideInAPackage(ROOT + "..configuration..")))
+                    .as("Rule 13: shared does not depend on any feature or on configuration")
                     .because("shared code is used by every feature, so it must not point back to one of them");
 
     static final ArchRule RULE_14_FEATURES_ARE_FREE_OF_CYCLES =
-            slices().assignedFrom(featuresSharedAndConfig())
+            slices().assignedFrom(featuresSharedAndConfiguration())
                     .should().beFreeOfCycles()
-                    .as("Rule 14: features, shared and config have no dependency cycles")
+                    .as("Rule 14: features, shared and configuration have no dependency cycles")
                     .because("if two features need each other, neither can be understood, tested "
                             + "or changed on its own");
 
@@ -198,7 +199,7 @@ final class ArchitectureRules {
      */
     static ArchRule everyClassHasAKnownPlaceUnder(String base) {
         return classes().should().resideInAnyPackage(
-                        base + ".config..",
+                        base + ".configuration..",
                         base + ".shared.domain..",
                         base + ".shared.application..",
                         base + ".shared.persistence..",
@@ -212,7 +213,7 @@ final class ArchitectureRules {
                         base + ".marketdata.domain..",
                         base + ".marketdata.provider..")
                 .orShould().haveFullyQualifiedName(base + ".HexaStockApplication")
-                .as("Rule 15: every production class lives in a known feature layer, shared or config")
+                .as("Rule 15: every production class lives in a known feature layer, shared or configuration")
                 .because("a class in an unexpected package would silently escape rules 1-14; "
                         + "sub-packages inside a layer are fine, but a new feature or layer "
                         + "must be added here on purpose. Only HexaStockApplication lives in "
@@ -288,9 +289,9 @@ final class ArchitectureRules {
 
     /**
      * Groups the classes for rule 14: one group per feature, one for shared and one for
-     * config. Other classes (HexaStockApplication) are left out.
+     * configuration. Other classes (HexaStockApplication) are left out.
      */
-    private static SliceAssignment featuresSharedAndConfig() {
+    private static SliceAssignment featuresSharedAndConfiguration() {
         return new SliceAssignment() {
             @Override
             public SliceIdentifier getIdentifierOf(JavaClass javaClass) {
@@ -301,15 +302,15 @@ final class ArchitectureRules {
                 if (resideInAPackage(ROOT + "..shared..").test(javaClass)) {
                     return SliceIdentifier.of("shared");
                 }
-                if (resideInAPackage(ROOT + "..config..").test(javaClass)) {
-                    return SliceIdentifier.of("config");
+                if (resideInAPackage(ROOT + "..configuration..").test(javaClass)) {
+                    return SliceIdentifier.of("configuration");
                 }
                 return SliceIdentifier.ignore();
             }
 
             @Override
             public String getDescription() {
-                return "features, shared and config";
+                return "features, shared and configuration";
             }
         };
     }

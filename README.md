@@ -8,7 +8,7 @@ The hexagonal version, and the book that explains it, live on **[`main`](https:/
 portfolio    web, application, domain, persistence   portfolios, cash, buying, selling (FIFO), history, reports
 marketdata   web, application, domain, provider      stock prices from Finnhub, Alpha Vantage or a mock, with a cache
 shared       domain, application, persistence, web   Money, Price, ShareQuantity, Ticker and their JPA converters
-config                                               Spring setup: the quote cache and the retry aspect
+configuration                                        Spring setup: the quote cache and the retry aspect
 ```
 
 Run it with the same commands as on `main`, minus the database profile. This branch only has MySQL, so there is no `mongodb` (or `jpa`) profile: you only choose the price provider.
@@ -111,7 +111,7 @@ The code is **one Maven module**, organized **by feature first** and **in layers
 | [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
 | [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration provider. Other features use it only through `StockPriceService`. |
 | [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use (`Money`, `Price`, `ShareQuantity`, `Ticker`), the JPA converters that store them, and the shared error handling. |
-| [`config`](src/main/java/cat/gencat/agaur/hexastock/config) | Spring setup: switches on the quote cache and retries a write that hit a database conflict. |
+| [`configuration`](src/main/java/cat/gencat/agaur/hexastock/configuration) | Spring setup, as in LAI's `configuration` package: switches on the quote cache and retries a write that hit a database conflict. |
 
 Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `provider` in place of `persistence`, because its data comes from an HTTP API. Tests sit in the same packages under `src/test/java`.
 

@@ -31,7 +31,7 @@ class ArchitectureCoverageTest {
     }
 
     @Test
-    @DisplayName("Rule 15: every production class lives in a known feature layer, shared or config")
+    @DisplayName("Rule 15: every production class lives in a known feature layer, shared or configuration")
     void everyClassHasAKnownPlace() {
         ArchitectureRules.RULE_15_EVERY_CLASS_HAS_A_KNOWN_PLACE.check(production);
     }
@@ -50,7 +50,7 @@ class ArchitectureCoverageTest {
             "shared.application",
             "shared.persistence",
             "shared.web",
-            "config"
+            "configuration"
     })
     @DisplayName("Each expected layer still contains classes")
     void expectedLayerIsNotEmpty(String relativePackage) {

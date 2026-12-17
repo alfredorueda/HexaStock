@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.configuration;
 
 import cat.gencat.agaur.hexastock.portfolio.application.CashManagementService;
 import cat.gencat.agaur.hexastock.portfolio.application.PortfolioLifecycleService;

@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * <p>It stays in the root package so that component scanning, JPA entity scanning and
  * Spring Data repository scanning cover every feature ({@code portfolio},
- * {@code marketdata}) and the {@code shared} and {@code config} packages. Inside each
+ * {@code marketdata}) and the {@code shared} and {@code configuration} packages. Inside each
  * feature the code is organised in layers, as in LAI: {@code web}, {@code application},
  * {@code domain} and {@code persistence}. Spring finds and wires the controllers,
  * services and repositories by their annotations.</p>

@@ -132,9 +132,9 @@ class ArchitectureRulesCatchViolationsTest {
         }
 
         @Test
-        @DisplayName("Rule 9 rejects a class that depends on config")
-        void rule09RejectsADependencyOnConfig() {
-            assertViolation(ArchitectureRules.RULE_09_NOTHING_DEPENDS_ON_CONFIG, "SharedServiceThatKnowsConfig");
+        @DisplayName("Rule 9 rejects a class that depends on configuration")
+        void rule09RejectsADependencyOnConfiguration() {
+            assertViolation(ArchitectureRules.RULE_09_NOTHING_DEPENDS_ON_CONFIGURATION, "SharedServiceThatKnowsConfiguration");
         }
     }
 
@@ -196,9 +196,9 @@ class ArchitectureRulesCatchViolationsTest {
         }
 
         @Test
-        @DisplayName("Rule 13 rejects shared code that knows config")
-        void rule13RejectsSharedDependingOnConfig() {
-            assertViolation(ArchitectureRules.RULE_13_SHARED_DOES_NOT_KNOW_FEATURES, "SharedServiceThatKnowsConfig");
+        @DisplayName("Rule 13 rejects shared code that knows configuration")
+        void rule13RejectsSharedDependingOnConfiguration() {
+            assertViolation(ArchitectureRules.RULE_13_SHARED_DOES_NOT_KNOW_FEATURES, "SharedServiceThatKnowsConfiguration");
         }
 
         @Test
