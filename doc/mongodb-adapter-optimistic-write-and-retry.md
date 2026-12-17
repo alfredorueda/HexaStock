@@ -4,16 +4,18 @@
 
 ## Locate each responsibility
 
+The MongoDB classes live in `portfolio/adapter/out/persistence/mongodb`, split into `config`, `document`, `mapper`, `repository` and `springdatarepository` sub-packages.
+
 | Location | Responsibility |
 |---|---|
-| `application.port.out.PortfolioPort` | Portfolio persistence capability. |
-| `application.port.out.TransactionPort` | Financial transaction persistence capability. |
+| `portfolio.application.port.out.PortfolioPort` | Portfolio persistence capability. |
+| `portfolio.application.port.out.TransactionPort` | Financial transaction persistence capability. |
 | `MongoPortfolioRepository` | Implements the portfolio port and tracks expected versions. |
 | `MongoTransactionRepository` | Implements the transaction-record port. |
 | `PortfolioDocument` | Persisted portfolio, including Spring Data `@Version`. |
 | `PortfolioDocumentMapper` | Converts domain state to and from documents; accepts an explicit version for saving. |
 | `MongoPersistenceConfig` | Supplies `MongoTransactionManager` under the `mongodb` profile. |
-| `RetryOnWriteConflictAspect` | Repeats annotated use-case invocations according to the configured policy. |
+| `RetryOnWriteConflictAspect` (`bootstrap`) | Repeats annotated use-case invocations according to the configured policy. |
 
 Documents embed holdings and lots; financial transactions use their own representation. The domain remains unaware of MongoDB version fields.
 
@@ -38,21 +40,21 @@ The concurrency reasoning therefore relies on the normal transactional use-case 
 
 ## Retry policy and wiring
 
-`@RetryOnWriteConflict` is a custom application annotation. The application has no Spring Retry dependency, although it does use Jakarta `@Transactional`. Bootstrap implements the retry with Spring Retry and orders it outside the transaction interceptor.
+`@RetryOnWriteConflict` is a custom annotation in `shared.application`. It has no framework imports; the use cases also use Jakarta `@Transactional`. `RetryOnWriteConflictAspect`, in the `bootstrap` package, implements the retry and orders it outside the transaction interceptor. It uses `RetryPolicy` and `RetryTemplate` from Spring Framework 7 (`org.springframework.core.retry`). The project no longer depends on Spring Retry.
 
-The default is **three total attempts**, with **50 ms fixed backoff**. The exception families include Spring concurrency failures and all `MongoException` instances, traversing causes. This is broader than retrying only transient write-conflict labels.
+The default is **three total attempts**, with **50 ms fixed backoff**. The exception families include Spring concurrency failures and all `MongoException` instances, also when they are the cause of another exception. This is broader than retrying only transient write-conflict labels. When all attempts fail, the last exception is rethrown unchanged.
 
 An annotation does not establish replay safety on its own. Review external effects, quote freshness, transaction propagation and the behavior when attempts are exhausted. The current mechanism is not HTTP request deduplication.
 
 ## Runtime configuration
 
-Activate `mongodb` with one price-provider profile, for example `mongodb,mockfinhub`. The profile disables relational auto-configuration and uses the default URI:
+Activate `mongodb` with one price-provider profile, for example `mongodb,mockfinhub`. The profile disables relational auto-configuration. It sets `spring.mongodb.uri` (the Spring Boot 4 name; it was `spring.data.mongodb.uri`) to this default:
 
 ```text
 mongodb://localhost:27017/hexaStock?replicaSet=rs0
 ```
 
-Override it with `SPRING_DATA_MONGODB_URI`. The bundled Compose service uses MongoDB 7.0 and initializes `rs0`; tests use a Testcontainers replica set. These learning configurations are distinct from a deployment and availability design.
+Override it with the `SPRING_DATA_MONGODB_URI` environment variable. The bundled Compose service uses MongoDB 7.0 and initializes `rs0`; tests use a Testcontainers replica set. These learning configurations are distinct from a deployment and availability design.
 
 ## Evidence to inspect
 
@@ -68,13 +70,14 @@ Override it with `SPRING_DATA_MONGODB_URI`. The bundled Compose service uses Mon
 
 Equal test counts do not imply equal confidence. Compare exercised behaviors and assertions, especially rollback and failure cases.
 
-With JDK 21 and Docker running:
+With JDK 25 and Docker running, from the repository root:
 
 ```bash
-./mvnw install -DskipTests
-./mvnw -pl adapters-outbound-persistence-mongodb test
-./mvnw -pl bootstrap -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictMongoIntegrationTest,RetryOnWriteConflictJpaIntegrationTest test
+./mvnw test -Dtest='Mongo*Test'
+./mvnw test -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictMongoIntegrationTest,RetryOnWriteConflictJpaIntegrationTest
 ```
+
+The first command runs the three MongoDB tests whose names start with `Mongo`. It does not run the MongoDB `MapperTest`. That test and `RetryOnWriteConflictAspectTest` need no Docker; both run with `./mvnw test -Dgroups=fast`.
 
 ## Review or reproduce the design
 
