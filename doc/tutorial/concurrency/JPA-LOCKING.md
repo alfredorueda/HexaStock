@@ -24,7 +24,7 @@ The service's Jakarta `@Transactional` annotation is interpreted by Spring trans
 4. A's transaction commits or rolls back, releasing its locks.
 5. B can proceed using the state available to its locking read.
 
-For an existing row located by a unique-key equality condition, InnoDB locks the index record rather than necessarily taking a next-key lock. Range searches and missing-key cases can have different locking behavior. See [MySQL's lock rules](https://dev.mysql.com/doc/refman/8.0/en/innodb-locks-set.html).
+For an existing row located by a unique-key equality condition, InnoDB locks the index record rather than necessarily taking a next-key lock. Range searches and missing-key cases can have different locking behavior. See [MySQL's lock rules](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html).
 
 The portfolio-row lock coordinates operations that follow this protocol. It is not a magical lock on every child object or every possible database access path. Direct writes that bypass the protocol need separate analysis.
 

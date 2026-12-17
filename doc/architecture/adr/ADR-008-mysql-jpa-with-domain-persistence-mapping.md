@@ -10,7 +10,7 @@ The system manages financial portfolio data (portfolios, holdings, lots, transac
 
 ## Decision
 
-Use MySQL 8.0.32 as the relational database, accessed via Spring Data JPA with Hibernate. Maintain a separate JPA entity model with explicit mapper classes that convert between domain objects and persistence entities.
+Use MySQL 8.4 LTS (image `mysql:8.4.13`) as the relational database, accessed via Spring Data JPA with Hibernate. Maintain a separate JPA entity model with explicit mapper classes that convert between domain objects and persistence entities.
 
 Key implementation decisions:
 
@@ -44,7 +44,8 @@ Key implementation decisions:
 ## Repository evidence
 
 - Package: `portfolio.adapter.out.persistence.jpa` (`entity`, `mapper`, `repository`, `springdatarepository`). Before issue #50 this code was the `adapters-outbound-persistence-jpa` Maven module.
-- `docker-compose.yml`: `image: mysql:8.0.32`, port `3307:3306`
+- `docker-compose.yml`: `image: mysql:8.4.13`, port `3307:3306`
+- Version history: the project started on MySQL 8.0.32. It moved to the 8.4 long-term-support line in December 2026, because MySQL 8.0 reached end of life in April 2026. No schema or query change was needed.
 - `application.properties`: `spring.datasource.url=jdbc:mysql://localhost:3307/hexaStock?createDatabaseIfNotExist=true`
 - Root `pom.xml`: `spring-boot-starter-data-jpa`, `mysql-connector-j` (runtime scope, version managed by Spring Boot)
 - [`JpaPortfolioRepository.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java): implements `PortfolioPort`, annotated `@Component @Profile("jpa")`

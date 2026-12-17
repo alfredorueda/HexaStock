@@ -11,7 +11,7 @@
 | Persistence selection | Choose `jpa` or `mongodb` |
 | Quote selection | Choose `finhub`, `alphaVantage` or `mockfinhub` |
 | Local HTTP port | 8081 |
-| MySQL | Compose image 8.0.32, host port 3307 |
+| MySQL | Compose and Testcontainers image 8.4.13 (8.4 LTS), host port 3307 |
 | MongoDB | Replica-set configuration for multi-document transactions; connection property `spring.mongodb.uri` |
 | Quote cache | Caffeine, 1,000 entries, expiration 300 seconds after insertion |
 | Test infrastructure | JUnit 6 (Jupiter API), REST Assured 6.3.0, Testcontainers 2.0.5, WireMock 3.13.3 and ArchUnit 1.5.1 |
@@ -56,7 +56,7 @@ Surefire runs every test class whose name ends in `Test` or `Tests`, so `*Integr
 
 Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. All code is in one module, so a forbidden import still compiles; the ArchUnit rules make the build fail when the tests run (see [the architecture map](ARCHITECTURE-MAP.md)). None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
 
-`./mvnw verify` writes the JaCoCo report to `target/site/jacoco/`. CI uploads that folder and `target/surefire-reports/`. The checked-in workflow has no Sonar scanner step. See [CI configuration](../../CI_SETUP.md) before interpreting uploaded artifacts or badges. Protection settings are hosted on GitHub and can change independently of repository files.
+`./mvnw verify` writes the JaCoCo report to `target/site/jacoco/`. CI uploads that folder and `target/surefire-reports/`. The checked-in workflow has no Sonar scanner step; SonarCloud uses its automatic analysis, which does not import coverage. See [CI configuration](../../CI_SETUP.md) before interpreting uploaded artifacts or badges. Protection settings are hosted on GitHub and can change independently of repository files.
 
 ## Checkpoint
 

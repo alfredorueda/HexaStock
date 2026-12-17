@@ -68,7 +68,7 @@ If a stale write is rejected, should the application simply save the same calcul
 
 * _Hibernate ORM User Guide_ — § "Locking". https://docs.jboss.org/hibernate/orm/current/userguide/html\_single/Hibernate\_User\_Guide.html
 * _Jakarta Persistence (JPA) Specification_ — § "Lock Modes". https://jakarta.ee/specifications/persistence/
-* _MySQL 8.0 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html , https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html
+* _MySQL 8.4 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html , https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html
 * _Spring Data MongoDB Reference Documentation_ — § "Optimistic Locking". https://docs.spring.io/spring-data/mongodb/reference/mongodb/template-crud-operations.html
 * _MongoDB Manual_ — § "Transactions" (replica-set requirement, retryable writes). https://www.mongodb.com/docs/manual/core/transactions/
 * _Spring Framework Reference Documentation — Data Access_ — § "Declarative transaction management". https://docs.spring.io/spring-framework/reference/data-access/transaction.html
