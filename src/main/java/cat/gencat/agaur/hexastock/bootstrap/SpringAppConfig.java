@@ -14,7 +14,6 @@ import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioStockOp
 import cat.gencat.agaur.hexastock.portfolio.application.service.ReportingService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.TransactionService;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformanceCalculator;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -30,7 +29,6 @@ import org.springframework.context.annotation.Configuration;
  * @author Francisco José Nebrera Rodríguez
  */
 @Configuration
-@EnableCaching
 public class SpringAppConfig {
 
   private final TransactionPort transactionPort;

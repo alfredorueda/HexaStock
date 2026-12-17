@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.bootstrap;
+package cat.gencat.agaur.hexastock.config;
 
 import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -20,10 +20,18 @@ import java.lang.reflect.Method;
 import java.time.Duration;
 
 /**
- * Infrastructure-level implementation for {@link RetryOnWriteConflict}.
+ * Runs a service method marked with {@link RetryOnWriteConflict} again when the
+ * database reports a write conflict.
  *
- * <p>Retries are applied around the full use-case method, so each attempt reruns
- * the complete read-modify-write flow in a fresh transaction.</p>
+ * <p>Retries wrap the whole service method, so each attempt reruns the complete
+ * read-modify-write flow. {@code @Order(HIGHEST_PRECEDENCE)} puts this aspect
+ * <em>outside</em> Spring's {@code @Transactional} interceptor, so every attempt
+ * gets a brand-new transaction.</p>
+ *
+ * <p>With MySQL the services lock the portfolio row ({@code SELECT ... FOR UPDATE}),
+ * so concurrent writes wait for each other instead of failing. A retry is only
+ * needed for the rare database-level conflicts such as a deadlock or a lock
+ * timeout, which Spring reports as a {@link ConcurrencyFailureException}.</p>
  *
  * <p>It uses the retry support built into Spring Framework
  * ({@code org.springframework.core.retry}). A write conflict is retried when it is
