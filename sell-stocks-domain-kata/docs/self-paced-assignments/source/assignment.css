@@ -87,7 +87,7 @@ blockquote p:last-child { margin: 0; }
 
 /* Tables */
 table {
-  width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.6pt;
+  width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.3pt;
   line-height: 1.4; text-align: left;
 }
 thead { display: table-header-group; }
@@ -97,7 +97,7 @@ th {
   font-weight: bold; font-size: 7.4pt; letter-spacing: 0.08em; text-transform: uppercase;
   color: #1a1a1a; padding: 2.2mm 2.4mm; border: 0.75px solid #ddd6c5; vertical-align: bottom;
 }
-td { padding: 2.2mm 2.4mm; border: 0.75px solid #ddd6c5; vertical-align: top; background: #fffdf8; }
+td { padding: 1.8mm 2.4mm; border: 0.75px solid #ddd6c5; vertical-align: top; background: #fffdf8; }
 td code { font-size: 0.86em; }
 .checks td:first-child, .checks th:first-child { width: 6mm; }
 .checks td:last-child, .checks th:last-child { width: 22mm; }
