@@ -61,17 +61,31 @@ class GetStockPriceServiceTest {
     }
 
     @Test
-    @DisplayName("should delegate a set of tickers to the provider port")
-    void delegatesSetOfTickersToPort() {
+    @DisplayName("should ask the provider port once per ticker of a set")
+    void quotesEachTickerOfASetThroughTheSingleTickerPortMethod() {
         Ticker msft = Ticker.of("MSFT");
-        Map<Ticker, StockPrice> expected = Map.of(
-                AAPL, new StockPrice(AAPL, Price.of("150.00"), Instant.now()),
-                msft, new StockPrice(msft, Price.of("300.00"), Instant.now()));
-        when(stockPriceProviderPort.fetchStockPrice(Set.of(AAPL, msft))).thenReturn(expected);
+        StockPrice aapl = new StockPrice(AAPL, Price.of("150.00"), Instant.now());
+        StockPrice microsoft = new StockPrice(msft, Price.of("300.00"), Instant.now());
+        when(stockPriceProviderPort.fetchStockPrice(AAPL)).thenReturn(aapl);
+        when(stockPriceProviderPort.fetchStockPrice(msft)).thenReturn(microsoft);
 
         Map<Ticker, StockPrice> result = service.getPrices(Set.of(AAPL, msft));
 
-        assertSame(expected, result);
-        verify(stockPriceProviderPort).fetchStockPrice(Set.of(AAPL, msft));
+        assertEquals(Map.of(AAPL, aapl, msft, microsoft), result);
+        verify(stockPriceProviderPort).fetchStockPrice(AAPL);
+        verify(stockPriceProviderPort).fetchStockPrice(msft);
+        verifyNoMoreInteractions(stockPriceProviderPort);
+    }
+
+    @Test
+    @DisplayName("should propagate a provider failure for any ticker of a set")
+    void propagatesFailureForAnyTickerOfASet() {
+        Ticker msft = Ticker.of("MSFT");
+        when(stockPriceProviderPort.fetchStockPrice(AAPL))
+                .thenReturn(new StockPrice(AAPL, Price.of("150.00"), Instant.now()));
+        when(stockPriceProviderPort.fetchStockPrice(msft))
+                .thenThrow(new RuntimeException("Provider unavailable"));
+
+        assertThrows(RuntimeException.class, () -> service.getPrices(Set.of(AAPL, msft)));
     }
 }

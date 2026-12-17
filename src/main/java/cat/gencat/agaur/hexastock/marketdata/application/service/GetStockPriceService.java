@@ -7,6 +7,8 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * GetStockPriceService implements the use case for retrieving stock price information.
@@ -62,14 +64,20 @@ public class GetStockPriceService implements GetStockPriceUseCase {
     }
 
     /**
-     * Retrieves the current price of several tickers by delegating to the
-     * provider port's set-based method.
+     * Retrieves the current price of several tickers, asking the provider port
+     * once per ticker.
+     *
+     * <p>Each lookup is a separate call on the port, so a caching adapter (the real
+     * providers cache quotes by ticker) answers repeated tickers from its cache,
+     * exactly as it does for {@link #getPrice(Ticker)}. The lookups run one after
+     * another; the first failure propagates and no partial result is returned.</p>
      *
      * @param tickers the ticker symbols to quote
      * @return one quote per requested ticker
      */
     @Override
     public Map<Ticker, StockPrice> getPrices(Set<Ticker> tickers) {
-        return stockPriceProviderPort.fetchStockPrice(tickers);
+        return tickers.stream()
+                .collect(Collectors.toMap(Function.identity(), stockPriceProviderPort::fetchStockPrice));
     }
 }

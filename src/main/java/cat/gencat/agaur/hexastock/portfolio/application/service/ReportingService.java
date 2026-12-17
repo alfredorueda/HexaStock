@@ -21,10 +21,9 @@ import java.util.stream.Collectors;
  * Coordinates portfolio/history loading and quote lookup, then delegates
  * reporting arithmetic to {@link HoldingPerformanceCalculator}.
  *
- * <p>The default set-based quote method calls providers sequentially. That alone
- * is not rate limiting. Real provider adapters cache single-ticker lookups, but
- * the set-based default method calls them from inside the adapter, so this path
- * skips the stockPrices cache. Provider exceptions propagate.</p>
+ * <p>Market data quotes the tickers one after another. That alone is not rate
+ * limiting. Real provider adapters cache each ticker in the stockPrices cache,
+ * so a repeated report reuses recent quotes. Provider exceptions propagate.</p>
  *
  * <p>The request loads full history and the portfolio graph. Performance depends
  * on their sizes, quote/cache behavior, database work, contention and concurrent
