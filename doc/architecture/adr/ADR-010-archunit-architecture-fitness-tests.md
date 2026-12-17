@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Superseded in part by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md): the seven layer rules below were replaced by twelve numbered rules for features and layers. The current list is in [the architecture map](../ARCHITECTURE-MAP.md). The decision to use ArchUnit stands.
 
 ## Context
 
