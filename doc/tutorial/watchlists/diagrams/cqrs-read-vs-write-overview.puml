@@ -9,7 +9,7 @@ database "Shared database" as DB #FFF3E0
 rectangle "Detection service" as D #E8F5EF
 rectangle "Scheduler" as S #E8F5EF
 rectangle "Query adapter\nActive threshold projection" as Q #E8F5EF
-rectangle "Quote adapter\nPrice port" as P #FFF3E0
+rectangle "Market data feature\nGetStockPriceUseCase" as P #FFF3E0
 rectangle "Console adapter\nNotification port" as N #FFF3E0
 U --> C
 C --> W
@@ -21,6 +21,7 @@ D --> P
 D --> N
 note bottom of DB
   All watchlist-specific components are proposed.
+  New feature package: watchlist (add it to ArchUnit rule 12).
   No separate read store or event sourcing required.
 end note
 @enduml
