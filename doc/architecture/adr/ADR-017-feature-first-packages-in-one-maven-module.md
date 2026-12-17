@@ -24,7 +24,7 @@ The build was also heavier than needed: sibling modules had to be installed befo
    * `shared`: a small shared kernel (`Money`, `Price`, `ShareQuantity`, `Ticker`, their exceptions, the `@RetryOnWriteConflict` marker and the HTTP mapping of their errors).
    * `bootstrap`: the composition root (`SpringAppConfig`, the retry aspect).
 3. **Hexagonal inside each feature.** Each feature has `domain`, `application.port.in`, `application.port.out`, `application.service` and `adapter.in.web` / `adapter.out.*`. No empty layers are created for symmetry.
-4. **One published contract between features.** `portfolio` asks for prices through `marketdata.application.port.in.GetStockPriceUseCase` and uses `marketdata.domain` types. It never touches market-data services, ports or adapters. `marketdata` never depends on `portfolio`.
+4. **Features meet through public contracts.** A feature may use another feature only through its `application.port.in` and `domain` packages, and only from its application layer. Today this means `portfolio` asks for prices through `marketdata.application.port.in.GetStockPriceUseCase`. It never touches market-data services, ports or adapters. `marketdata` never depends on `portfolio`.
 5. **ArchUnit is the guard.** Twelve numbered rules check the layers inside each feature, the borders between features, cycles and package coverage. They run in CI as their own step. See [the architecture map](../ARCHITECTURE-MAP.md).
 
 We named the inbound adapter package `adapter.in.web` (not `rest`) so that it lines up with the `web` layer students know from LAI.
@@ -48,7 +48,7 @@ We named the inbound adapter package `adapter.in.web` (not `rest`) so that it li
 
 * All code shares one classpath. A forbidden import (for example, Spring in the domain) **still compiles**. ArchUnit detects it when the tests run and fails the build; it is not a compiler error.
 * ArchUnit checks compiled dependencies only. It cannot see reflection or class names written in strings.
-* The rules must be updated on purpose when a new feature or layer appears. `ArchitectureCoverageTest` fails if a class lives in an unknown package or an expected layer becomes empty, so a rename cannot silently switch a rule off.
+* Rules 9 and 10 recognise features by their layers, so a new feature is checked automatically. Rule 12 and `ArchitectureCoverageTest` list the known layers: a new feature must be added there on purpose. They fail if a class lives in an unknown package or an expected layer becomes empty, so a rename cannot silently switch a rule off.
 
 ## Repository evidence
 

@@ -9,15 +9,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Proves that the architecture rules really fail the build.
  *
  * <p>The package {@code architecture.forbidden} contains small classes that break
- * the rules on purpose. Each test runs one real rule against them and expects a
- * violation that names the offending class. If someone weakens a rule by
- * mistake, the matching test here turns red.</p>
+ * the rules on purpose (and one that follows them, for contrast). Each test runs one
+ * real rule against them and expects a violation that names the offending class.
+ * If someone weakens a rule by mistake, the matching test here turns red.</p>
  *
  * <p>Why this matters: all features share one classpath, so the forbidden
  * imports below compile without errors. Only these checks stop them.</p>
@@ -56,7 +57,28 @@ class ArchitectureRulesCatchViolationsTest {
     @Test
     @DisplayName("Rule 9 rejects portfolio code that calls a market-data adapter")
     void rule09RejectsPortfolioBypassingTheContract() {
-        assertViolation(ArchitectureRules.RULE_09_PORTFOLIO_USES_MARKETDATA_CONTRACT, "SellServiceThatCallsTheProvider");
+        assertViolation(ArchitectureRules.RULE_09_FEATURES_MEET_THROUGH_PUBLIC_CONTRACTS, "SellServiceThatCallsTheProvider");
+    }
+
+    @Test
+    @DisplayName("Rule 9 also protects a brand-new feature")
+    void rule09CoversNewFeatures() {
+        assertViolation(ArchitectureRules.RULE_09_FEATURES_MEET_THROUGH_PUBLIC_CONTRACTS,
+                "WatchlistServiceThatCallsQuoteInternals");
+    }
+
+    @Test
+    @DisplayName("Rule 9 accepts application code that uses another feature's use case")
+    void rule09AcceptsThePublicContract() {
+        String report = report(ArchitectureRules.RULE_09_FEATURES_MEET_THROUGH_PUBLIC_CONTRACTS);
+        assertFalse(report.contains("SellServiceThatUsesTheContract"),
+                "The public contract must be allowed, but the report was:\n" + report);
+    }
+
+    @Test
+    @DisplayName("Rule 10 rejects a domain class that uses another feature")
+    void rule10RejectsDomainUsingAnotherFeature() {
+        assertViolation(ArchitectureRules.RULE_10_ONLY_APPLICATION_CODE_USES_OTHER_FEATURES, "HoldingThatFetchesQuotes");
     }
 
     @Test
@@ -68,8 +90,12 @@ class ArchitectureRulesCatchViolationsTest {
     private static void assertViolation(ArchRule rule, String offendingClass) {
         EvaluationResult result = rule.evaluate(forbidden);
         assertTrue(result.hasViolation(), "Expected a violation of: " + rule.getDescription());
-        String report = String.join("\n", result.getFailureReport().getDetails());
+        String report = report(rule);
         assertTrue(report.contains(offendingClass),
                 "Expected the report to name " + offendingClass + " but it was:\n" + report);
+    }
+
+    private static String report(ArchRule rule) {
+        return String.join("\n", rule.evaluate(forbidden).getFailureReport().getDetails());
     }
 }

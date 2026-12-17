@@ -41,7 +41,7 @@ static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
    ./mvnw test -Dgroups=architecture
    ```
 
-   **Expected:** `Tests run: 33, Failures: 0` and `BUILD SUCCESS`.
+   **Expected:** `Tests run: 36, Failures: 0` and `BUILD SUCCESS`.
 
 2. Open `src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioRestController.java`. Add the shortcut field just below the class line:
 

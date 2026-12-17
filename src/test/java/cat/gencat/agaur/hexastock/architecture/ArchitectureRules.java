@@ -1,9 +1,19 @@
 package cat.gencat.agaur.hexastock.architecture;
 
+import com.tngtech.archunit.base.DescribedPredicate;
+import com.tngtech.archunit.core.domain.Dependency;
+import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.ConditionEvents;
+import com.tngtech.archunit.lang.SimpleConditionEvent;
+
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
@@ -22,8 +32,9 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  *
  * <p>The rules use relative package patterns such as {@code ..domain..}, so every
  * feature follows the same rules. Rules 1&ndash;7 protect the layers inside a feature,
- * rules 8&ndash;11 protect the borders between features and rule 12 makes sure no
- * class escapes the checks by living in an unexpected package.</p>
+ * rules 8&ndash;11b protect the borders between features and rule 12 makes sure no
+ * class escapes the checks by living in an unexpected package. Rules 9 and 10 find
+ * features by their layers, so a new feature is checked without editing them.</p>
  *
  * <p>Important: all features share one Maven module and one classpath, so a
  * forbidden import still <em>compiles</em>. These rules run as JUnit tests and make
@@ -103,24 +114,26 @@ final class ArchitectureRules {
                     .as("Rule 8: market data does not depend on portfolio")
                     .because("quotes are useful without portfolios; the dependency goes one way only");
 
-    static final ArchRule RULE_09_PORTFOLIO_USES_MARKETDATA_CONTRACT =
-            noClasses().that().resideInAPackage("..portfolio..")
-                    .should().dependOnClassesThat(resideInAPackage("..marketdata..")
-                            .and(not(resideInAnyPackage("..marketdata.application.port.in..", "..marketdata.domain.."))))
-                    .as("Rule 9: portfolio uses market data only through its public contract "
-                            + "(GetStockPriceUseCase and its domain types)")
-                    .because("the services, ports and adapters of market data are its own business");
+    static final ArchRule RULE_09_FEATURES_MEET_THROUGH_PUBLIC_CONTRACTS =
+            classes().that(belongToAFeature())
+                    .should(onlyUseOtherFeaturesThroughTheirPublicContract())
+                    .as("Rule 9: a feature uses another feature only through its public contract "
+                            + "(application.port.in and domain)")
+                    .because("the services, ports and adapters of a feature are its own business; "
+                            + "for example, portfolio asks for prices through GetStockPriceUseCase");
 
-    static final ArchRule RULE_10_ONLY_PORTFOLIO_APPLICATION_ASKS_MARKETDATA =
-            noClasses().that().resideInAnyPackage("..portfolio.domain..", "..portfolio.adapter..")
-                    .should().dependOnClassesThat().resideInAPackage("..marketdata..")
-                    .as("Rule 10: only portfolio application code may ask market data for prices")
-                    .because("the portfolio domain works with Price values; its use cases fetch the quotes");
+    static final ArchRule RULE_10_ONLY_APPLICATION_CODE_USES_OTHER_FEATURES =
+            classes().that(belongToAFeature()).and(resideInAnyPackage("..domain..", "..adapter.."))
+                    .should(notDependOnOtherFeatures())
+                    .as("Rule 10: inside a feature, only the application layer uses other features")
+                    .because("the domain works with its own values and adapters translate technology; "
+                            + "use cases are the place that coordinates features");
 
     static final ArchRule RULE_11_SHARED_KERNEL_DOES_NOT_KNOW_FEATURES =
-            noClasses().that().resideInAPackage("..shared..")
-                    .should().dependOnClassesThat().resideInAnyPackage("..portfolio..", "..marketdata..", "..bootstrap..")
-                    .as("Rule 11: the shared kernel does not depend on any feature")
+            classes().that().resideInAPackage("..shared..")
+                    .should(notDependOnOtherFeatures())
+                    .andShould().onlyDependOnClassesThat(not(resideInAPackage("..bootstrap..")))
+                    .as("Rule 11: the shared kernel does not depend on any feature or on bootstrap")
                     .because("shared code is used by every feature, so it must not point back to one of them");
 
     static final ArchRule RULE_11B_FEATURES_ARE_FREE_OF_CYCLES =
@@ -133,25 +146,91 @@ final class ArchitectureRules {
     static final ArchRule RULE_12_EVERY_CLASS_HAS_A_KNOWN_PLACE =
             classes().should().resideInAnyPackage(
                             ROOT,
-                            ROOT + ".bootstrap",
-                            ROOT + ".shared.domain",
-                            ROOT + ".shared.application",
-                            ROOT + ".shared.adapter.in.web",
-                            ROOT + ".portfolio.domain",
-                            ROOT + ".portfolio.application.port.in",
-                            ROOT + ".portfolio.application.port.out",
-                            ROOT + ".portfolio.application.service",
-                            ROOT + ".portfolio.application.exception",
-                            ROOT + ".portfolio.adapter.in.web",
+                            ROOT + ".bootstrap..",
+                            ROOT + ".shared.domain..",
+                            ROOT + ".shared.application..",
+                            ROOT + ".shared.adapter.in.web..",
+                            ROOT + ".portfolio.domain..",
+                            ROOT + ".portfolio.application.port.in..",
+                            ROOT + ".portfolio.application.port.out..",
+                            ROOT + ".portfolio.application.service..",
+                            ROOT + ".portfolio.application.exception..",
+                            ROOT + ".portfolio.adapter.in.web..",
                             ROOT + ".portfolio.adapter.out.persistence.jpa..",
                             ROOT + ".portfolio.adapter.out.persistence.mongodb..",
-                            ROOT + ".marketdata.domain",
-                            ROOT + ".marketdata.application.port.in",
-                            ROOT + ".marketdata.application.port.out",
-                            ROOT + ".marketdata.application.service",
-                            ROOT + ".marketdata.adapter.in.web",
-                            ROOT + ".marketdata.adapter.out.provider")
+                            ROOT + ".marketdata.domain..",
+                            ROOT + ".marketdata.application.port.in..",
+                            ROOT + ".marketdata.application.port.out..",
+                            ROOT + ".marketdata.application.service..",
+                            ROOT + ".marketdata.adapter.in.web..",
+                            ROOT + ".marketdata.adapter.out.provider..")
                     .as("Rule 12: every production class lives in a known feature layer, shared or bootstrap")
                     .because("a class in an unexpected package would silently escape rules 1-11; "
-                            + "add new packages here on purpose");
+                            + "sub-packages inside a layer are fine, but a new feature or layer "
+                            + "must be added here on purpose");
+
+    // ── What is a feature? ───────────────────────────────────────────────────
+    //
+    // A feature is a package that contains the hexagonal layers: the part of the
+    // package name before ".domain", ".application" or ".adapter". For example
+    // cat.gencat.agaur.hexastock.portfolio. "shared" has layers too, but it is the
+    // shared kernel, not a feature. A new feature (say, watchlist) is picked up
+    // automatically by rules 9 and 10.
+
+    private static final Pattern LAYERED_PACKAGE = Pattern.compile("^(.+?)\\.(domain|application|adapter)(\\..*)?$");
+
+    /** The feature package of a class, or empty when the class is not inside a feature. */
+    static Optional<String> featureOf(JavaClass javaClass) {
+        Matcher matcher = LAYERED_PACKAGE.matcher(javaClass.getPackageName());
+        if (!matcher.matches() || matcher.group(1).endsWith(".shared")) {
+            return Optional.empty();
+        }
+        return Optional.of(matcher.group(1));
+    }
+
+    private static boolean isPublicContractOf(String feature, JavaClass target) {
+        String pkg = target.getPackageName();
+        return pkg.equals(feature + ".domain") || pkg.startsWith(feature + ".domain.")
+                || pkg.equals(feature + ".application.port.in") || pkg.startsWith(feature + ".application.port.in.");
+    }
+
+    private static DescribedPredicate<JavaClass> belongToAFeature() {
+        return new DescribedPredicate<>("belong to a feature") {
+            @Override
+            public boolean test(JavaClass javaClass) {
+                return featureOf(javaClass).isPresent();
+            }
+        };
+    }
+
+    private static ArchCondition<JavaClass> onlyUseOtherFeaturesThroughTheirPublicContract() {
+        return new ArchCondition<>("only use other features through their public contract") {
+            @Override
+            public void check(JavaClass origin, ConditionEvents events) {
+                Optional<String> own = featureOf(origin);
+                for (Dependency dependency : origin.getDirectDependenciesFromSelf()) {
+                    JavaClass target = dependency.getTargetClass();
+                    Optional<String> other = featureOf(target);
+                    if (other.isPresent() && !other.equals(own) && !isPublicContractOf(other.get(), target)) {
+                        events.add(SimpleConditionEvent.violated(dependency, dependency.getDescription()));
+                    }
+                }
+            }
+        };
+    }
+
+    private static ArchCondition<JavaClass> notDependOnOtherFeatures() {
+        return new ArchCondition<>("not depend on other features") {
+            @Override
+            public void check(JavaClass origin, ConditionEvents events) {
+                Optional<String> own = featureOf(origin);
+                for (Dependency dependency : origin.getDirectDependenciesFromSelf()) {
+                    Optional<String> other = featureOf(dependency.getTargetClass());
+                    if (other.isPresent() && !other.equals(own)) {
+                        events.add(SimpleConditionEvent.violated(dependency, dependency.getDescription()));
+                    }
+                }
+            }
+        };
+    }
 }
