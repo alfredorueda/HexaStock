@@ -9,7 +9,7 @@
 If 12 shares are sold from lots of 10 at 100.00 and 5 at 120.00, is the cost basis 1240.00? A domain test can answer this without starting a database or web server:
 
 ```bash
-./mvnw -pl domain test
+./mvnw test -Dtest=HoldingTest
 ```
 
 That test cannot tell us whether JSON fields are correct, the database mapper preserves lot order, or Spring selects the intended adapter. Those are different questions for other tests.
@@ -26,43 +26,40 @@ Allow about 10 minutes per session, plus time to run the examples. The sessions 
 
 ## The test map
 
-| Boundary | Typical tools | Main evidence |
-|---|---|---|
-| Domain | JUnit, AssertJ | Arithmetic, state changes and invalid operations. |
-| Application | JUnit, Mockito | Coordination of domain objects and ports. |
-| Inbound REST | `@WebMvcTest`, MockMvc | Input conversion, response JSON and error translation. |
-| Market adapter | WireMock | Requests and parsing against controlled HTTP responses. |
-| Persistence adapters | Mapper tests, Testcontainers | Representation round trips and selected database behavior. |
-| Assembled application | `@SpringBootTest`, RestAssured | Wiring and complete request flows in a configured environment. |
-| Architecture | ArchUnit | Seven explicit package dependency rules. |
+| Boundary | Typical tools | Main evidence | Fast group? |
+|---|---|---|---|
+| Domain | JUnit | Arithmetic, state changes and invalid operations. | Yes |
+| Application | JUnit, Mockito | Coordination of domain objects and ports. | Yes |
+| Inbound REST | `@WebMvcTest`, MockMvc | Input conversion, response JSON and error translation. | No |
+| Market-data adapters | WireMock | Requests and parsing against controlled HTTP responses. | Yes |
+| Persistence adapters | Mapper tests, Testcontainers | Representation round trips and selected database behavior. | Mappers yes, database tests no |
+| Assembled application | `@SpringBootTest`, RestAssured | Wiring and complete request flows in a configured environment. | No |
+| Architecture | ArchUnit | Rules 1–12: layers inside each feature, borders between features, no class outside a known layer. | Yes |
+
+Test classes live in the same feature package as the code they test. For example, `PortfolioTest` is in `src/test/java/.../portfolio/domain/`.
 
 These scopes overlap deliberately. An integration test may detect an arithmetic error too; a domain test usually makes that error easier to isolate. No layer has exclusive ownership of every defect category.
 
 ## Run a focused test or the complete build
 
-Use JDK 21. For modules that depend on siblings, install the reactor artifacts first:
+Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no `-pl`. Run every command from the repository root:
 
-```bash
-./mvnw install -DskipTests
-./mvnw -pl application test
-./mvnw -pl adapters-inbound-rest test
-./mvnw -pl adapters-outbound-market test
-```
+| Command | What runs | Docker? |
+|---|---|---|
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (219 tests, about 15 s). | No |
+| `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (36 tests, a few seconds). | No |
+| `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
+| `./mvnw verify` | All 303 tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
-For database-backed tests, start Docker. Testcontainers creates the databases; separate Compose startup is unnecessary.
+A new test class runs under `-Dgroups=fast` only if it has `@Tag("fast")`. Leave the tag off any test that needs Docker; `./mvnw verify` runs every test either way.
 
-```bash
-./mvnw -pl adapters-outbound-persistence-jpa test
-./mvnw -pl adapters-outbound-persistence-mongodb test
-./mvnw -pl bootstrap test
+For database-backed tests, start Docker. Testcontainers creates the databases; you do not need `docker compose`.
 
-# Full verification, as used by CI
-./mvnw clean verify
-```
+CI runs the same steps in this order: `test -Dgroups=architecture`, `test -Dgroups=fast`, then `clean verify`.
 
-Surefire runs names matching `*Test` and `*Tests`, including `*IntegrationTest`. Failsafe is configured for `*IT`. The Maven phase name alone does not describe a test's infrastructure needs.
+Surefire runs names matching `*Test` and `*Tests`, including `*IntegrationTest`. There is no Failsafe configuration. The Maven phase name alone does not describe a test's infrastructure needs. The `fast` tag does: a fast test needs no Docker, no Spring context and no API key.
 
-Reports are produced under each module's `target/surefire-reports` or `target/failsafe-reports`. The aggregate JaCoCo report is under `bootstrap/target/site/jacoco-aggregate` after verification. Obtain current counts from those reports: test-method counts, parameterized invocations and nested classes are different measures.
+Test results are in `target/surefire-reports/`. The JaCoCo report is in `target/site/jacoco/` after `./mvnw verify`. The totals above change as tests are added, so read current counts from the reports. Test-method counts, parameterized invocations and nested classes are different measures.
 
 ## References
 
@@ -80,7 +77,7 @@ Reports are produced under each module's `target/surefire-reports` or `target/fa
 
 ### Testing Framework Documentation
 
-- **JUnit 5:** https://junit.org/junit5/docs/current/user-guide/
+- **JUnit 6 (Jupiter API, same annotations as JUnit 5):** https://docs.junit.org/current/user-guide/
 - **Mockito:** https://site.mockito.org/
 - **AssertJ:** https://assertj.github.io/doc/
 - **Testcontainers:** https://testcontainers.com/
@@ -101,6 +98,7 @@ Reports are produced under each module's `target/surefire-reports` or `target/fa
 - [Stock Portfolio API Specification](../stock-portfolio-api-specification.md) — all 10 use cases with acceptance criteria
 - [Gherkin Feature Files](../features/) — 15 `.feature` files describing behavior; executed indirectly through separately authored JUnit tests
 - [Concurrency Control: Pessimistic Locking and Optimistic Concurrency](CONCURRENCY-PESSIMISTIC-LOCKING.md) — race-condition demonstrations with real tests
+- [Architecture map](../architecture/ARCHITECTURE-MAP.md) — the feature packages and the architecture rules the ArchUnit tests check
 
 ---
 
