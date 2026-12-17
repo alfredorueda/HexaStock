@@ -1,7 +1,8 @@
 package cat.gencat.agaur.hexastock.model.portfolio;
 
-import cat.gencat.agaur.hexastock.model.transaction.*;
-import cat.gencat.agaur.hexastock.model.market.*;
+import cat.gencat.agaur.hexastock.model.market.Ticker;
+import cat.gencat.agaur.hexastock.model.money.Price;
+import cat.gencat.agaur.hexastock.model.transaction.Transaction;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -9,7 +10,7 @@ import java.util.*;
 
 /**
  * Computes per-ticker performance from historical transactions, remaining lots
- * and a supplied quote map, without infrastructure access.
+ * and a supplied map of current prices, without infrastructure access.
  *
  * <p>A single transaction pass builds a {@code LinkedHashMap} of accumulators.
  * Result construction also visits historical tickers and their remaining lots.
@@ -19,7 +20,7 @@ import java.util.*;
  *
  * <p>Average historical purchase price uses division at scale 2 with HALF_UP.
  * Historical purchased cost is distinct from the remaining lots' cost basis.
- * A missing quote-map entry yields zero current price and unrealized gain;
+ * A missing price-map entry yields zero current price and unrealized gain;
  * the application service does not catch provider exceptions to create this case.</p>
  */
 public class HoldingPerformanceCalculator {
@@ -67,14 +68,14 @@ public class HoldingPerformanceCalculator {
      * @param portfolio     the portfolio aggregate (used to read remaining
      *                      shares and unrealized gain from the domain model)
      * @param transactions  full list of transactions — iterated exactly once
-     * @param tickerPrices  live market prices keyed by ticker
+     * @param currentPrices current market prices keyed by ticker
      * @return immutable list of {@link HoldingPerformance} (one per ticker that had
      *         at least one stock transaction); tickers with a {@code null}
      *         ticker field (deposits / withdrawals) are silently skipped
      */
     public List<HoldingPerformance> getHoldingsPerformance(Portfolio portfolio,
                                                    List<? extends Transaction> transactions,
-                                                   Map<Ticker, StockPrice> tickerPrices) {
+                                                   Map<Ticker, Price> currentPrices) {
 
         // 1. Single-pass aggregation — O(T)
         var accumulators = new LinkedHashMap<Ticker, TickerAccumulator>();
@@ -113,13 +114,13 @@ public class HoldingPerformanceCalculator {
             var remaining = BigDecimal.valueOf(holding.getTotalShares().value());
 
             // A caller may supply a map without this ticker; provider failures propagate upstream.
-            var stockPrice = tickerPrices.get(ticker);
-            var currentPrice = (stockPrice != null)
-                    ? stockPrice.price().value()
+            var price = currentPrices.get(ticker);
+            var currentPrice = (price != null)
+                    ? price.value()
                     : BigDecimal.ZERO.setScale(SCALE, ROUNDING);
 
-            var unrealizedGain = (stockPrice != null)
-                    ? holding.getUnrealizedGain(stockPrice.price()).amount()
+            var unrealizedGain = (price != null)
+                    ? holding.getUnrealizedGain(price).amount()
                     : BigDecimal.ZERO.setScale(SCALE, ROUNDING);
 
             results.add(new HoldingPerformance(
