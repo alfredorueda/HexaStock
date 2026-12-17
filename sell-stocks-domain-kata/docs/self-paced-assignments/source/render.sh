@@ -20,16 +20,18 @@ if [[ ${#names[@]} -eq 0 ]]; then
   names=(exercise-1 exercise-2 exercise-3 exercise-4 spec)
 fi
 
-# The specification has no front matter: its first heading is the title. It uses
-# the handout style of scripts/handouts, which turns that heading into the title.
+# The specification has no front matter: title-from-h1.lua takes its first heading
+# as the title, and the cover says "Specification" instead of "Self-Paced Track".
 build_spec() {
-  local handouts="$HERE/../../../../scripts/handouts" md="$OUT/spec/sell-stocks-spec.md"
-  (cd "$handouts" && HANDOUT_TMP="$TMP" HANDOUT_DIR="$handouts" pandoc "$md" --from gfm --to html5 \
-      --standalone --lua-filter handout.lua --template handout.html --css handout.css \
-      --metadata kicker="Sell Stocks Domain Kata" --embed-resources --output "$TMP/spec.html")
+  (cd "$HERE" && pandoc "$OUT/spec/sell-stocks-spec.md" --from gfm --to html5 --standalone \
+      --lua-filter title-from-h1.lua --template assignment.html --css assignment.css \
+      --metadata kicker="Specification" \
+      --metadata subtitle="Behaviour: preconditions, the FIFO rule, money definitions and acceptance criteria AC-01 to AC-24" \
+      --metadata footer="Sell Stocks Domain Kata — Specification" \
+      --embed-resources --output "$TMP/spec.html")
   "$CHROME" --headless --disable-gpu --no-first-run --user-data-dir="$TMP/profile" \
       --no-pdf-header-footer --print-to-pdf="$TMP/spec.pdf" "file://$TMP/spec.html" 2>/dev/null
-  python3 "$handouts/finish-pdf.py" "$TMP/spec.pdf" "$OUT/spec/sell-stocks-spec.pdf" "$md"
+  python3 "$HERE/set-pdf-metadata.py" "$TMP/spec.pdf" "$OUT/spec/sell-stocks-spec.pdf" "$OUT/spec/sell-stocks-spec.md"
   echo "built $OUT/spec/sell-stocks-spec.pdf"
 }
 

@@ -5,10 +5,11 @@ The four `exercise-N-self-paced-assignment.pdf` files in the folder above are bu
 | File | What it is |
 |---|---|
 | `exercise-1.md` … `exercise-4.md` | The text of each exercise. The front matter holds the title, subtitle and footer. |
-| `assignment.html`, `assignment.css` | Page template and style shared by the four PDFs (A4). |
+| `assignment.html`, `assignment.css` | Page template and style shared by the five PDFs (A4). |
 | `images/` | Figures used by the exercises. |
-| `render.sh` | Builds the PDFs. The specification PDF uses the handout style in `scripts/handouts`. |
-| `set-pdf-metadata.py` | Keeps only the title in the PDF metadata. |
+| `render.sh` | Builds the PDFs. |
+| `title-from-h1.lua` | For the specification, which has no front matter: its first heading becomes the cover title. |
+| `set-pdf-metadata.py` | Keeps only the title in the PDF metadata and adds bookmarks from the headings. |
 
 ## Rebuild
 
