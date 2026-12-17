@@ -1,7 +1,7 @@
-package cat.gencat.agaur.hexastock.adapter.in;
+package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
-import cat.gencat.agaur.hexastock.application.port.in.GetStockPriceUseCase;
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.springframework.web.bind.annotation.*;
 

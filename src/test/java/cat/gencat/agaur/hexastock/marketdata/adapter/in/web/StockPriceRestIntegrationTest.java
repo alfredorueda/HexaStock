@@ -1,10 +1,14 @@
-package cat.gencat.agaur.hexastock.adapter.in;
+package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
 import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.context.ActiveProfiles;
 
 import static org.hamcrest.Matchers.*;
 
@@ -14,9 +18,23 @@ import static org.hamcrest.Matchers.*;
  * <p>Uses the {@code mockfinhub} profile, so the price returned for valid tickers
  * is a random-but-reasonable value. Tests assert on structure (fields present)
  * rather than exact price values.</p>
+ *
+ * <p>The configuration matches the portfolio REST integration tests, so Spring
+ * reuses the same cached application context.</p>
  */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles({"test", "jpa", "mockfinhub"})
 @DisplayName("Stock Price Integration Tests (US-10)")
-class StockPriceRestIntegrationTest extends AbstractPortfolioRestIntegrationTest {
+class StockPriceRestIntegrationTest {
+
+    @LocalServerPort
+    int port;
+
+    @BeforeEach
+    void setUp() {
+        RestAssured.port = port;
+        RestAssured.baseURI = "http://localhost";
+    }
 
     @Test
     @DisplayName("GET /api/stocks/{symbol} with valid ticker returns 200 with price data")

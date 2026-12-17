@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.model.market;
+package cat.gencat.agaur.hexastock.marketdata.domain;
 
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
