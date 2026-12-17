@@ -1,3 +1,32 @@
+## This is the layered teaching branch
+
+Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in LAI**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. The REST API, the business rules and the API tests are the same as on `main`.
+
+The hexagonal version, and the book that explains it, live on **[`main`](https://github.com/alfredorueda/HexaStock)**. Open both and compare the same use case: [TEACHING-BRANCH.md](TEACHING-BRANCH.md) maps every class on `main` to its counterpart here.
+
+```text
+portfolio    web, application, domain, persistence   portfolios, cash, buying, selling (FIFO), history, reports
+marketdata   web, application, domain, provider      stock prices from Finnhub, Alpha Vantage or a mock, with a cache
+shared       domain, application, persistence, web   Money, Price, ShareQuantity, Ticker and their JPA converters
+config                                               Spring setup: the quote cache and the retry aspect
+```
+
+Run it with the same commands as on `main`, minus the database profile. This branch only has MySQL, so there is no `mongodb` (or `jpa`) profile: you only choose the price provider.
+
+```bash
+git clone -b teaching/lai-to-dsi-layered https://github.com/alfredorueda/HexaStock.git
+cd HexaStock                     # already cloned main? run: git switch teaching/lai-to-dsi-layered
+./mvnw test -Dgroups=fast        # business rules and architecture, no Docker
+docker compose up -d mysql
+./mvnw spring-boot:run -Dspring-boot.run.profiles=mockfinhub
+```
+
+The application starts on http://localhost:8081. Everything under `doc/` is the book, and it describes `main`.
+
+**[Back to `main`](https://github.com/alfredorueda/HexaStock)**
+
+---
+
 [![Build Status](https://github.com/alfredorueda/HexaStock/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/alfredorueda/HexaStock/actions/workflows/build.yml?query=branch%3Amain)
 
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=alert_status&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main) [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=security_rating&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main) [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=reliability_rating&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main) [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=sqale_rating&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main)
