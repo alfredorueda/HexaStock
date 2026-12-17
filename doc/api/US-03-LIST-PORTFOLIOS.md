@@ -36,4 +36,4 @@ Charlie can have zero cash without a zero-value deposit: creation already starts
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/list-portfolios.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-04: Deposit Funds](US-04-DEPOSIT-FUNDS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

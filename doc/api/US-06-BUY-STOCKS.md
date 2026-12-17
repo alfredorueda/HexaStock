@@ -38,4 +38,4 @@ The service loads the portfolio, requests the quote from market data through `Ge
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/buy-stocks.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-07: Sell Stocks](US-07-SELL-STOCKS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

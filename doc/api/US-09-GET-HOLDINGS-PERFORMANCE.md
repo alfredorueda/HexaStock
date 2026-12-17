@@ -32,6 +32,10 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 This example assumes 10 shares bought at 150.00 and a quote of 160.00.
 
+![Each holdings field comes from purchases, current lots, the quote or sales](../../.gitbook/assets/api-holdings-fields.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-holdings-fields.svg)
+
 | Field | Meaning |
 |---|---|
 | `quantity` | Total shares purchased in the recorded PURCHASE history. |
@@ -51,4 +55,4 @@ The calculator can use zero price and unrealized gain for a missing quote-map en
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/get-holdings-performance.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-10: Get Stock Price](US-10-GET-STOCK-PRICE.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

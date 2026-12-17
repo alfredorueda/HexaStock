@@ -2,6 +2,10 @@
 
 **Goal:** distinguish an expected business rejection from an infrastructure failure.
 
+![Each request stops at the first gate that fails](../../.gitbook/assets/api-validation-gates.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-validation-gates.svg)
+
 ## Handled application exceptions
 
 Three exception handlers, one each in `portfolio`, `marketdata` and `shared`, map these exception types to `application/problem+json` responses using Spring `ProblemDetail`:
@@ -40,7 +44,13 @@ The handlers do not handle every possible exception. Malformed JSON, missing fie
 
 For a purchase or sale, the controller constructs `PortfolioId`, `Ticker` and a positive `ShareQuantity` before invoking the service. Ticker and quantity conversion failures therefore happen before the portfolio lookup.
 
-The service then loads the portfolio and obtains a quote before invoking the domain trade operation. If the quote provider fails, that failure can be observed before an insufficient-funds or missing-holding check. Acceptance criteria for those business errors assume successful quote retrieval.
+The service then loads the portfolio and obtains a quote before invoking the domain trade operation.
+
+{% hint style="warning" %}
+
+**Quote first, business rule second.** If the quote provider fails, that failure can be observed before an insufficient-funds or missing-holding check. Acceptance criteria for those business errors assume successful quote retrieval.
+
+{% endhint %}
 
 For cash operations, `Money` is constructed before service entry; the service looks up the portfolio before invoking the positive-amount business check. A valid zero amount and a malformed null amount are not the same path.
 
@@ -48,4 +58,4 @@ For cash operations, `Money` is constructed before service entry; the service lo
 
 A REST slice test can verify translation by making a mocked use case throw an exception. An integration test must establish the actual triggering condition. To learn the complete distinction, follow [Stage 8: trace failures](../tutorial/sellStocks/SELL-STOCK-08-ERRORS.md).
 
-[Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-01: Create Portfolio](US-01-CREATE-PORTFOLIO.md) · [Back to the API reference](../stock-portfolio-api-specification.md)
