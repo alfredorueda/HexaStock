@@ -21,7 +21,7 @@ docker compose up -d mysql
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=mockfinhub
 ```
 
-The application starts on http://localhost:8081. Everything under `doc/` is the book, and it describes `main`.
+The application starts on http://localhost:8081. The book describes `main`: read it on [GitBook](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs) or on `main`. The copy under `doc/` on this branch is not kept up to date.
 
 **[Back to `main`](https://github.com/alfredorueda/HexaStock)**
 
@@ -40,7 +40,7 @@ Learn to separate business rules from databases and HTTP by building a stock por
 
 You need basic Java and unit-testing knowledge to begin. You do not need prior experience with Domain-Driven Design (DDD) or hexagonal architecture.
 
-**[Start the learning path](doc/learning/START-HERE.md)** · **[Read the book](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs)** · **[Follow a sale in nine stages](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)**
+**[Start the learning path](https://github.com/alfredorueda/HexaStock/blob/main/doc/learning/START-HERE.md)** · **[Read the book](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs)** · **[Follow a sale in nine stages](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)**
 
 ## First run: business rules only
 
@@ -55,7 +55,7 @@ java -version
 
 Expected result: `BUILD SUCCESS` with about 240 tests in under a minute. These are the **fast tests**: business rules on the entities, services with mocked repositories, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
-Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
+Then read [the sale requirements](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md) in the book on `main`. The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 
 ## Run the HTTP application
 
@@ -115,21 +115,21 @@ The code is **one Maven module**, organized **by feature first** and **in layers
 
 Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `infrastructure` in place of `persistence`, because its prices come from an HTTP API, not from our database. LAI uses the same name for that kind of code (`account/infrastructure`), and `StockPriceProvider` follows the shape of LAI's `PaymentProvider` and `RestPaymentProvider`. Tests sit in the same packages under `src/test/java`.
 
-ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from LAI? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From LAI to DSI](doc/architecture/LAI-TO-DSI.md).
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from LAI? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From LAI to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md).
 
 ## Continue reading
 
 | Your next question | Read |
 |---|---|
-| Where should I begin? | [Beginner learning path](doc/learning/START-HERE.md) |
-| How does one sale work? | [Staged sell-stock tutorial](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) |
-| What does each business term mean? | [Domain vocabulary](doc/tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) |
-| Which HTTP operations exist? | [API specification](doc/stock-portfolio-api-specification.md) and [OpenAPI](doc/openapi.yaml) |
+| Where should I begin? | [Beginner learning path](https://github.com/alfredorueda/HexaStock/blob/main/doc/learning/START-HERE.md) |
+| How does one sale work? | [Staged sell-stock tutorial](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) |
+| What does each business term mean? | [Domain vocabulary](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) |
+| Which HTTP operations exist? | [API specification](https://github.com/alfredorueda/HexaStock/blob/main/doc/stock-portfolio-api-specification.md) and [OpenAPI](doc/openapi.yaml) |
 | How can I contribute? | [Contribution guide](CONTRIBUTING.md) |
-| Where is the rest of the book? | [Table of contents](SUMMARY.md) |
+| Where is the rest of the book? | [Table of contents](https://github.com/alfredorueda/HexaStock/blob/main/SUMMARY.md) |
 | How does this branch differ from `main`? | [The layered teaching branch](TEACHING-BRANCH.md) |
 
-The book under `doc/` describes the hexagonal version on `main`. The business rules and the HTTP API are the same here, but class and package names differ; use [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to translate.
+The book describes the hexagonal version on `main`, so the links above open it there. The business rules and the HTTP API are the same here, but class and package names differ; use [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to translate. The copy under `doc/` on this branch is not kept up to date.
 
 The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists, settlement, fees and alternative lot-selection rules appear in advanced design material or exercises; they are not all implemented features of `main` or of this branch.
 
