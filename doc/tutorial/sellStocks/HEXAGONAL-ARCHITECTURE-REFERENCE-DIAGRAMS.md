@@ -1,10 +1,10 @@
-# Hexagonal Architecture — Reference Sources and Diagrams
-
-**Companion to [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md)**
-
+---
+description: The original source of Hexagonal Architecture and two community diagrams that help teach it.
 ---
 
-This companion document presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualise and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities). Stage 4 also keeps [the original hexagonal view](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view), drawn before the feature-first refactor.
+# Hexagonal Architecture — Reference Sources and Diagrams
+
+This companion to the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md) presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualise and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities). Stage 4 also keeps [the original hexagonal view](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view), drawn before the feature-first refactor.
 
 ---
 
@@ -56,3 +56,7 @@ This diagram extends Cockburn's foundational model into a richer environment whe
 1. **Cockburn, Alistair.** "Hexagonal Architecture (Ports and Adapters)." *alistair.cockburn.us*, 2005. https://alistair.cockburn.us/hexagonal-architecture/ — **The original article that introduced the architectural style.**
 2. **Hombergs, Tom.** *Get Your Hands Dirty on Clean Architecture.* Packt Publishing, 2019. Reference implementation: [BuckPal](https://github.com/thombergs/buckpal).
 3. **Graça, Herberto.** "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." *herbertograca.com*, 2017. https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/
+
+---
+
+[Learning path](SELL-STOCK-TUTORIAL.md) · [Back to Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md)

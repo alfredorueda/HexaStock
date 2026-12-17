@@ -1,6 +1,10 @@
+---
+description: Trace every lot mutation and explain the invariants.
+---
+
 # 3. Follow the FIFO algorithm
 
-**Goal:** Trace every lot mutation and explain the invariants.
+![Stage 3 of 9](../../../.gitbook/assets/sell-path-3.png)
 
 **Time:** 15–20 min.
 
@@ -65,18 +69,13 @@ public SellResult sell(ShareQuantity quantity, Price sellPrice) {
 
 The availability check runs **before any mutation**, so a rejected sale changes no lot.
 
-For the 12-share example:
+For the 12-share example, each iteration takes from one lot:
 
-| Iteration | Take | Cost added | Still to sell | Lot after the step |
-| --- | ---: | ---: | ---: | --- |
-| Lot 1 | 10 | 1000.00 | 2 | Empty; removed immediately |
-| Lot 2 | 2 | 240.00 | 0 | 3 shares remain |
+![Iteration 1 takes all 10 shares of Lot 1 and removes it; iteration 2 takes 2 from Lot 2, leaving 3; cost basis 1240.00](../../../.gitbook/assets/sell-fifo-lot-by-lot.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-fifo-lot-by-lot.svg)
 
 `iterator.remove()` safely removes the current depleted lot during traversal. `Lot.calculateCostBasis(take)` multiplies its purchase price by `take`; `Lot.reduce(take)` rejects a reduction greater than the remaining quantity and subtracts it. These methods live in [Lot.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Lot.java).
-
-![FIFO sale of 12 shares: consume 10 at 100.00 and 2 at 120.00; credit 1800.00 and leave 3 shares](../../../.gitbook/assets/sell-domain-fifo.png)
-
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg) · [PlantUML source](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/sell-domain-fifo.puml)
 
 ## Where does FIFO order come from?
 
@@ -84,7 +83,13 @@ The loop follows the list order; it does not sort during a sale. Ordinary purcha
 
 ## Understand the boundary's limits
 
-The intended entry point is `Portfolio.sell(...)`. But `getHolding()` returns the real `Holding`, so Java cannot stop a service from calling `holding.sell(...)` directly. That would reduce shares without crediting cash. The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) has the full analysis.
+{% hint style="warning" %}
+
+**Use the root.** The intended entry point is `Portfolio.sell(...)`. But `getHolding()` returns the real `Holding`, so Java cannot stop a service from calling `holding.sell(...)` directly. That would reduce shares without crediting cash.
+
+{% endhint %}
+
+The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) has the full analysis.
 
 When the last lot is sold, the loop removes the lot. `Portfolio.sell(...)` does **not** remove the now-empty holding from the portfolio map.
 
@@ -92,7 +97,13 @@ When the last lot is sold, the loop removes the lot. `Portfolio.sell(...)` does 
 
 Trace a request for 16 shares from the initial 15-share holding. Then explain what remains in the portfolio after selling exactly 15 shares.
 
-**Check your answer:** The 16-share request throws `ConflictQuantityException` before any lot or balance changes. Selling 15 removes both lots, credits **2250.00**, and leaves an empty holding in the portfolio.
+<details>
+
+<summary>Check your answer</summary>
+
+The 16-share request throws `ConflictQuantityException` before any lot or balance changes. Selling 15 removes both lots, credits **2250.00**, and leaves an empty holding in the portfolio.
+
+</details>
 
 ---
 

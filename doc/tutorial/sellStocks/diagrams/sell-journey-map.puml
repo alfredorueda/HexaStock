@@ -1,0 +1,48 @@
+@startuml sell-journey-map
+!include ../../../diagrams/style/hexastock-style.puml
+$title("SELL STOCK DEEP DIVE", "One sale, nine stops")
+skinparam defaultTextAlignment center
+skinparam linetype polyline
+skinparam nodesep 18
+skinparam ranksep 34
+
+' A yellow badge with the stage number.
+!function $stop($n)
+!return "<back:" + $KEY_FILL + "><color:" + $KEY_TEXT + "><size:18><b> " + $n + " </b></size></color></back>"
+!endfunction
+
+rectangle "$stop(1)\n<b>Specify</b>\nUS-07, before\nany code" as Spec <<external>>
+
+frame "$stop(9)  Verify: tests check every part" as Tests <<test>> {
+  actor "Client" as Client
+  rectangle "$stop(4)\n<b>HTTP</b>\nPortfolioRest\nController" as Rest <<adapter_in>>
+  rectangle "$stop(8)\n<b>Errors</b>\nexception handlers\n400 · 404 · 409 · 503" as Err <<warning>>
+  hexagon "<b>marketdata</b>\nGetStockPriceUseCase" as MD <<feature>>
+  hexagon " " as Core <<domain>> {
+    label "<size:20><color:$DOMAIN_TEXT><b>portfolio</b></color></size>\n<color:$DOMAIN_TEXT>feature core</color>" as PL
+    rectangle "<i>inbound port</i>\nPortfolioStock\nOperationsUseCase" as In <<port>>
+    rectangle "$stop(5)\n<b>Service</b>\nPortfolioStock\nOperationsService" as Svc <<application>>
+    rectangle "$stop(2)  $stop(3)\n<b>Domain</b>\nPortfolio · Holding · Lot\nFIFO lot by lot" as Dom <<domain>>
+    rectangle "<i>outbound ports</i>\nPortfolioPort\nTransactionPort" as Out <<port>>
+  }
+  rectangle "$stop(6)\n<b>Persistence</b>\nJPA or MongoDB\nadapters" as Pers <<adapter_out>>
+  rectangle "$stop(7)\n<b>Consistency</b>\none transaction\nlock or retry" as Cons <<bootstrap>>
+  database "MySQL\nor MongoDB" as DB <<external>>
+}
+
+Spec -[hidden]right- Client
+Client -down-> Rest : POST /api/portfolios/{id}/sales
+Rest -right-> In
+Svc .left.|> In
+Svc -right-> Out
+Pers .left.|> Out
+Pers -down-> DB
+Svc -down-> Dom : sell
+PL -[hidden]right- Dom
+In -[hidden]down- PL
+Svc -up-> MD : price
+Rest .down. Err
+Dom -[hidden]down- Cons
+Cons .up. Svc
+Cons .up. Pers
+@enduml

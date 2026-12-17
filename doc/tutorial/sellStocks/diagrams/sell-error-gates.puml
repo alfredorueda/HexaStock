@@ -1,0 +1,32 @@
+@startuml sell-error-gates
+!include ../../../diagrams/style/hexastock-style.puml
+$title("08 / ERRORS", "Five checks in order: the first failure answers")
+skinparam defaultTextAlignment center
+skinparam linetype polyline
+skinparam nodesep 16
+skinparam ranksep 46
+
+rectangle "<b>1  Controller</b>\nTicker.of\nShareQuantity.positive" as G1 <<adapter_in>>
+rectangle "<b>2  Service</b>\nload the\nportfolio" as G2 <<application>>
+rectangle "<b>3  marketdata</b>\nget the\nprice" as G3 <<feature>>
+rectangle "<b>4  Portfolio.sell</b>\nis the ticker\nheld?" as G4 <<domain>>
+rectangle "<b>5  Holding.sell</b>\nenough\nshares?" as G5 <<domain>>
+rectangle "<b>200 OK</b>\nproceeds\ncost basis, profit" as Done <<highlight>>
+
+rectangle "<b>400</b>\nInvalid Ticker or\nInvalid Quantity\n<size:13><i>Shared handler</i></size>" as E1 <<warning>>
+rectangle "<b>404</b>\nPortfolio\nNot Found\n<size:13><i>Portfolio handler</i></size>" as E2 <<warning>>
+rectangle "<b>503</b>\nExternal\nAPI Error\n<size:13><i>Market data handler</i></size>" as E3 <<warning>>
+rectangle "<b>404</b>\nHolding\nNot Found\n<size:13><i>Portfolio handler</i></size>" as E4 <<warning>>
+rectangle "<b>409</b>\nConflict\nQuantity\n<size:13><i>Portfolio handler</i></size>" as E5 <<warning>>
+
+G1 -[$OK]right-> G2
+G2 -[$OK]right-> G3
+G3 -[$OK]right-> G4
+G4 -[$OK]right-> G5
+G5 -[$OK]right-> Done
+G1 -[$ERR]down-> E1 : fails
+G2 -[$ERR]down-> E2 : fails
+G3 -[$ERR]down-> E3 : fails
+G4 -[$ERR]down-> E4 : fails
+G5 -[$ERR]down-> E5 : fails
+@enduml
