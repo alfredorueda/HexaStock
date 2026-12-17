@@ -8,7 +8,7 @@
 
 Error order matters. The controller constructs value objects first; the service loads the portfolio, fetches a price, then invokes the aggregate. A failure stops that path at its origin.
 
-[ExceptionHandlingAdvice.java](https://github.com/alfredorueda/HexaStock/blob/main/adapters-inbound-rest/src/main/java/cat/gencat/agaur/hexastock/adapter/in/ExceptionHandlingAdvice.java) maps named exceptions into Spring `ProblemDetail` responses:
+[ExceptionHandlingAdvice.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java) maps named exceptions into Spring `ProblemDetail` responses:
 
 | Condition | Origin | Exception | HTTP / title |
 | --- | --- | --- | --- |

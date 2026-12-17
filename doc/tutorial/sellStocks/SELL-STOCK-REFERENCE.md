@@ -37,13 +37,13 @@ All links below target `main`. Package names are relative to `cat.gencat.agaur.h
 | Document storage | `adapters-outbound-persistence-mongodb` / `adapter.out.persistence.mongodb` |
 | Application wiring and retry aspect | `bootstrap` / `config` |
 
-* [Domain scenario tests](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/test/java/cat/gencat/agaur/hexastock/model/portfolio/PortfolioTest.java)
-* [Holding algorithm tests](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/test/java/cat/gencat/agaur/hexastock/model/portfolio/HoldingTest.java)
+* [Domain scenario tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java)
+* [Holding algorithm tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/HoldingTest.java)
 * [Domain traceability annotation](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java)
-* [HTTP test base](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/adapter/in/AbstractPortfolioRestIntegrationTest.java)
-* [Trading integration tests](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/adapter/in/PortfolioTradingRestIntegrationTest.java)
-* [Missing-portfolio integration tests](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/adapter/in/PortfolioErrorHandlingRestIntegrationTest.java)
-* [Architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/architecture/HexagonalArchitectureTest.java)
+* [HTTP test base](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/AbstractPortfolioRestIntegrationTest.java)
+* [Trading integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java)
+* [Missing-portfolio integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioErrorHandlingRestIntegrationTest.java)
+* [Architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/HexagonalArchitectureTest.java)
 
 ## Toolchain in context
 

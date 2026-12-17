@@ -6,7 +6,7 @@
 
 ## Follow the JPA adapter
 
-`PortfolioPort` belongs to the **application module**, not the domain module. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/adapters-outbound-persistence-jpa/src/main/java/cat/gencat/agaur/hexastock/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates database operations to `JpaPortfolioSpringDataRepository`.
+`PortfolioPort` belongs to the **application module**, not the domain module. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates database operations to `JpaPortfolioSpringDataRepository`.
 
 The save method is short:
 
@@ -32,7 +32,7 @@ The adapter maps the domain object into a separate JPA object graph. Domain clas
 | Holdings indexed by `Ticker` | Collection of `HoldingJpaEntity` |
 | `LotId`, quantities and `Price` | `LotJpaEntity` identity and scalar fields |
 
-Loading reverses this translation. The implementation in [PortfolioMapper.java](https://github.com/alfredorueda/HexaStock/blob/main/adapters-outbound-persistence-jpa/src/main/java/cat/gencat/agaur/hexastock/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) reconstructs the aggregate:
+Loading reverses this translation. The implementation in [PortfolioMapper.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) reconstructs the aggregate:
 
 ```java
 public static Portfolio toModelEntity(PortfolioJpaEntity jpaEntity) {

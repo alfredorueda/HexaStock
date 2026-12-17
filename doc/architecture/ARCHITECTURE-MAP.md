@@ -63,6 +63,6 @@ These tests use package patterns. They do not prohibit every outbound-to-outboun
 
 Suppose a new quote provider is added. Which existing output port can it implement? Why should `Holding.sell()` remain unchanged? Then explain why the composition root must know about infrastructure while the domain should not.
 
-**Source evidence:** [root POM](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml), [ports](https://github.com/alfredorueda/HexaStock/tree/main/application/src/main/java/cat/gencat/agaur/hexastock/application/port), [wiring](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/main/java/cat/gencat/agaur/hexastock/config/SpringAppConfig.java), [architecture tests](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/architecture/HexagonalArchitectureTest.java).
+**Source evidence:** [root POM](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml), [ports](https://github.com/alfredorueda/HexaStock/tree/main/application/src/main/java/cat/gencat/agaur/hexastock/application/port), [wiring](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java), [architecture tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/HexagonalArchitectureTest.java).
 
 Next: [runtime and verification](RUNTIME-AND-VERIFICATION.md). Return to [the reference](TECHNICAL-ARCHITECTURE-SPECIFICATION.md).

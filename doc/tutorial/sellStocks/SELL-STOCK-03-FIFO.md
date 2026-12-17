@@ -6,7 +6,7 @@
 
 ## Enter through Portfolio
 
-The production method in [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Portfolio.java) is shown below with explanatory comments omitted:
+The production method in [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java) is shown below with explanatory comments omitted:
 
 ```java
 public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
@@ -33,7 +33,7 @@ The order matters: reject an invalid quantity, locate the holding, execute the s
 
 ## Trace Holding one iteration at a time
 
-The algorithm in [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Holding.java):
+The algorithm in [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java):
 
 ```java
 public SellResult sell(ShareQuantity quantity, Price sellPrice) {
@@ -72,7 +72,7 @@ For the 12-share example:
 | Lot 1 | 10 | 1000.00 | 2 | Empty; removed immediately |
 | Lot 2 | 2 | 240.00 | 0 | 3 shares remain |
 
-`iterator.remove()` safely removes the current depleted lot during traversal. `Lot.calculateCostBasis(take)` multiplies its purchase price by `take`; `Lot.reduce(take)` rejects a reduction greater than the remaining quantity and subtracts it. These methods live in [Lot.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Lot.java).
+`iterator.remove()` safely removes the current depleted lot during traversal. `Lot.calculateCostBasis(take)` multiplies its purchase price by `take`; `Lot.reduce(take)` rejects a reduction greater than the remaining quantity and subtracts it. These methods live in [Lot.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Lot.java).
 
 ![FIFO sale of 12 shares: consume 10 at 100.00 and 2 at 120.00; credit 1800.00 and leave 3 shares](../../../.gitbook/assets/sell-domain-fifo.png)
 

@@ -23,7 +23,7 @@ Expected baseline: the domain suite passes. Record the current count rather than
 
 ## 2. Introduce one controlled regression
 
-In `domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Portfolio.java`, temporarily comment out this line inside `buy`:
+In `src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java`, temporarily comment out this line inside `buy`:
 
 ```java
 balance = balance.subtract(totalCost);
@@ -40,7 +40,7 @@ Tests checking the purchase balance should fail. Explain the failure before look
 Stage only the intended file and push the exercise branch:
 
 ```bash
-git add domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Portfolio.java
+git add src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java
 git commit -m "Demo: omit purchase cash deduction"
 git push -u origin demo/ci-regression
 ```
@@ -59,7 +59,7 @@ Uncomment the cash-deduction line, then run the domain tests again. Inspect the 
 
 ```bash
 ./mvnw -pl domain test
-git add domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Portfolio.java
+git add src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java
 git commit -m "Demo: restore purchase cash deduction"
 git push
 ```

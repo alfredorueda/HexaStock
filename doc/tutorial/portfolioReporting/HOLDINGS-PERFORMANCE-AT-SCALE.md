@@ -23,8 +23,8 @@ The public response is documented in [US-09](../../api/US-09-GET-HOLDINGS-PERFOR
 
 ## Source and further reading
 
-- [Calculator](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/HoldingPerformanceCalculator.java) and [calculator tests](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/test/java/cat/gencat/agaur/hexastock/model/portfolio/HoldingPerformanceCalculatorTest.java).
-- [Reporting service](https://github.com/alfredorueda/HexaStock/blob/main/application/src/main/java/cat/gencat/agaur/hexastock/application/service/ReportingService.java) and [service tests](https://github.com/alfredorueda/HexaStock/blob/main/application/src/test/java/cat/gencat/agaur/hexastock/application/service/ReportingServiceTest.java).
+- [Calculator](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/HoldingPerformanceCalculator.java) and [calculator tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/HoldingPerformanceCalculatorTest.java).
+- [Reporting service](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/ReportingService.java) and [service tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/application/service/ReportingServiceTest.java).
 - Martin Fowler, [CQRS](https://martinfowler.com/bliki/CQRS.html), for the separation of read and write models and its added complexity.
 - Chris Richardson, [Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html), for durable event publication and duplicate delivery concerns.
 - Oracle, [Java 21 BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html), for decimal arithmetic and explicit rounding.

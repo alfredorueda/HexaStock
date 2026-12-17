@@ -39,7 +39,7 @@ This is why behavior tests and API review remain useful even with a rich model. 
 
 ## Checkpoint
 
-Locate the FIFO loop in [Holding](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Holding.java), then the call in [the application service](https://github.com/alfredorueda/HexaStock/blob/main/application/src/main/java/cat/gencat/agaur/hexastock/application/service/PortfolioStockOperationsService.java). Explain why recording a completed sale is application coordination while selecting lots is a business rule.
+Locate the FIFO loop in [Holding](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), then the call in [the application service](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java). Explain why recording a completed sale is application coordination while selecting lots is a business rule.
 
 For the full walkthrough, use [the domain lessons](../sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md).
 
