@@ -1,12 +1,12 @@
 @startuml invariant-enforcement
-!include ../../sellStocks/diagrams/sell-style.puml
-title Make the accounting identity explicit
+!include ../../../diagrams/style/hexastock-style.puml
+$title("RICH VS ANEMIC / RULE DRIFT", "Make the accounting identity explicit")
 caption Proposed fee exercise — values in USD
-rectangle "Gross proceeds\n1100.00" as G
-rectangle "Fee\n1.10" as F
-rectangle "Net proceeds\n1098.90" as N #E4F3EF
-rectangle "Cost basis\n1000.00" as C
-rectangle "Profit\n98.90" as P #E4F3EF
+rectangle "Gross proceeds\n1100.00" as G <<domain>>
+rectangle "Fee\n1.10" as F <<domain>>
+rectangle "Net proceeds\n1098.90" as N <<highlight>>
+rectangle "Cost basis\n1000.00" as C <<domain>>
+rectangle "Profit\n98.90" as P <<highlight>>
 G -down-> N : subtract fee
 F -left-> N
 N -down-> P : subtract cost basis

@@ -1,12 +1,12 @@
 @startuml sell-error-sell-more-than-owned
-!include sell-style.puml
-title <size:12><color:#087F8C>08 / ERROR PATH · 409</color></size>\nCheck inventory before changing it
+!include ../../../diagrams/style/hexastock-style.puml
+$title("08 / ERROR PATH · 409", "Check inventory before changing it")
 
-actor Client #F3F7FA
-participant "Application service" as S
-participant "Portfolio" as P #E6F3F1
-participant "Holding" as H #E6F3F1
-participant "PortfolioExceptionHandler" as E #FFF5DF
+actor Client <<external>>
+participant "Application service" as S <<application>>
+participant "Portfolio" as P <<domain>>
+participant "Holding" as H <<domain>>
+participant "PortfolioExceptionHandler" as E <<adapter_in>>
 note over S, H
   Separate error fixture: 10 AAPL shares owned.
   Portfolio and quote already retrieved.
@@ -17,11 +17,11 @@ activate P
 P -> H : sell(100, price)
 activate H
 H -> H : available 10 < requested 100
-H --[#B64D4D]> P : ConflictQuantityException
+H --[$ERR_COLOR]> P : ConflictQuantityException
 deactivate H
-P --[#B64D4D]> S : propagate exception
+P --[$ERR_COLOR]> S : propagate exception
 deactivate P
-S --[#B64D4D]> E : propagates through Spring MVC
+S --[$ERR_COLOR]> E : propagates through Spring MVC
 E --> Client : 409 · Conflict Quantity
 note over P, H
   No lot reduction and no cash update.

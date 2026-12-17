@@ -1,20 +1,17 @@
 @startuml domain-class-diagram
-!theme plain
-skinparam backgroundColor #FEFEFE
-skinparam classAttributeIconSize 0
+!include ../../../diagrams/style/hexastock-style.puml
+' Large reference diagram: a lower resolution keeps the PNG a manageable size.
+skinparam dpi 110
+skinparam ranksep 60
+' Every class here is domain code.
 skinparam class {
-  BackgroundColor White
-  BorderColor Black
-  ArrowColor Black
-}
-skinparam note {
-  BackgroundColor #FFFFF0
-  BorderColor #CCCCAA
+  BackgroundColor $DOMAIN_FILL
+  BorderColor $DOMAIN_LINE
 }
 
-title HexaStock Domain Model — Entities and Value Objects
+$title("HEXASTOCK DOMAIN MODEL", "Entities and Value Objects")
 
-package "Domain Model (pure Java — no infrastructure)" {
+package "Domain Model (pure Java — no infrastructure)" <<domain>> {
 
   class Portfolio <<aggregate root>> {
     - id: PortfolioId
@@ -69,7 +66,7 @@ package "Domain Model (pure Java — no infrastructure)" {
   end note
 }
 
-package "Value Objects (immutable, validated at construction)" <<Rectangle>> {
+package "Value Objects (immutable, validated at construction)" <<domain>> {
 
   class Money <<value object>> {
     - amount: BigDecimal

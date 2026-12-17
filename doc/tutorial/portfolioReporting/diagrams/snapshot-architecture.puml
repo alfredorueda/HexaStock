@@ -1,11 +1,11 @@
 @startuml snapshot-architecture
-!include ../../sellStocks/diagrams/sell-style.puml
-title Two ways to maintain a projection
+!include ../../../diagrams/style/hexastock-style.puml
+$title("HOLDINGS PERFORMANCE / PROPOSED", "Two ways to maintain a projection")
 caption Proposed designs — choose transaction semantics explicitly
 start
 :Apply portfolio operation;
 if (Projection update strategy?) then (Synchronous)
-  #E4F3EF:Write portfolio, history
+  $OUT_FILL:Write portfolio, history
 and projection;
   :Commit the shared transaction;
   note right
@@ -13,10 +13,10 @@ and projection;
     the same commit.
   end note
 else (Asynchronous)
-  #E4F3EF:Write portfolio, history
+  $OUT_FILL:Write portfolio, history
 and outbox event;
   :Commit the command transaction;
-  #FFF3D9:Relay event after commit;
+  $KEY_FILL:Relay event after commit;
   :Consume with deduplication
 and ordering/version checks;
   :Commit projection update;

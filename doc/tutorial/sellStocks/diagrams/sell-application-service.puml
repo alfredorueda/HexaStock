@@ -1,12 +1,12 @@
 @startuml sell-application-service
-!include sell-style.puml
-title <size:12><color:#087F8C>05 / APPLICATION</color></size>\nCoordinate one complete sale
+!include ../../../diagrams/style/hexastock-style.puml
+$title("05 / APPLICATION", "Coordinate one complete sale")
 
-participant "Service" as S
-participant "PortfolioPort" as P
-participant "GetStockPriceUseCase\n(market data)" as Q
-participant "Portfolio\naggregate" as A #E6F3F1
-participant "TransactionPort" as T
+participant "Service" as S <<application>>
+participant "PortfolioPort" as P <<port>>
+participant "GetStockPriceUseCase\n(market data)" as Q <<feature>>
+participant "Portfolio\naggregate" as A <<domain>>
+participant "TransactionPort" as T <<port>>
 activate S
 S -> P : 1  getPortfolioById(id)
 P --> S : portfolio
@@ -23,7 +23,7 @@ S -> T : 5  save(transaction)
 T --> S : saved in current transaction
 deactivate S
 note over S, T
-  The transaction commits after the advised method returns.
+  The transaction commits when sellStock returns.
   FIFO and cash arithmetic stay inside the domain.
 end note
 @enduml
