@@ -3,8 +3,8 @@ package cat.gencat.agaur.hexastock.shared.domain;
 /**
  * InvalidQuantityException indicates that a stock operation was attempted with an invalid quantity of shares.
  * 
- * <p>In hexagonal architecture terms, this exception is thrown by application services when
- * a use case is invoked with an invalid share quantity (e.g., zero, negative, or fractional).</p>
+ * <p>The domain throws it (the {@code ShareQuantity} value object and the {@code Portfolio}
+ * and {@code Lot} entities) when an operation receives a zero or negative share quantity.</p>
  * 
  * <p>This exception is typically thrown when:</p>
  * <ul>

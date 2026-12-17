@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.shared.adapter.in.web;
+package cat.gencat.agaur.hexastock.shared.web;
 
 import cat.gencat.agaur.hexastock.shared.domain.InvalidAmountException;
 import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
