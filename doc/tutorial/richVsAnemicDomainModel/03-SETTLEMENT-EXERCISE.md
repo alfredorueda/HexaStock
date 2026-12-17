@@ -46,6 +46,21 @@ Capture the operation time once and pass it into calculations, or inject a clock
 
 A decision about an HTTP eligibility or reservation endpoint is separate from deciding where the rule lives. Define authentication, error mapping, IDs and concurrency requirements before adding a public contract.
 
+## Where new code would go
+
+Settlement belongs to the `portfolio` feature, so you do not need a new feature package.
+
+| Change | Package |
+|---|---|
+| Settlement date, reservation flag, eligibility, fee policy | `portfolio.domain` |
+| New or changed use case | `portfolio.application.port.in` and `portfolio.application.service` |
+| New endpoint and DTOs | `portfolio.adapter.in.web` |
+| New stored fields (entities, documents, mappers) | `portfolio.adapter.out.persistence.jpa` and `portfolio.adapter.out.persistence.mongodb` |
+
+A domain policy shared by several callers also goes in `portfolio.domain`, not in the `shared` kernel: `shared` must not depend on any feature (rule 11).
+
+Sub-packages inside a known layer are fine, for example `portfolio.domain.settlement`. A package outside every known layer, such as `portfolio.application.policy`, is a new layer: rule 12 fails until you add it on purpose to `ArchitectureRules` and `ArchitectureCoverageTest`. Run `./mvnw test -Dgroups=fast` while you work and `./mvnw verify` before you hand in. See the [architecture map](../../architecture/ARCHITECTURE-MAP.md) for all the rules.
+
 ## Scenario sources
 
 The five extension feature files are proposed specifications, not executable Cucumber tests or proof of existing Java coverage: [settlement](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/settlement-aware-selling.feature), [reservations](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/reserved-lot-handling.feature), [fees](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/settlement-fees.feature), [FIFO eligibility](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/fifo-settlement-selling.feature), and [cross-path consistency](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/rule-consistency.feature).

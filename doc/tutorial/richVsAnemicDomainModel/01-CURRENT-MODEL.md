@@ -17,7 +17,7 @@
 | Reduce a lot's remaining shares | `Lot.reduce()` |
 | Derive profit from proceeds and cost basis | `SellResult.of()` |
 
-The service calls ports for infrastructure interactions. It does not import a concrete database adapter or repeat the FIFO loop. Its transaction boundary is part of application coordination; a quote provider and repository supply mechanisms behind those ports.
+To reach storage and quotes, the service uses only interfaces: `PortfolioPort` and `TransactionPort` for storage, and the market-data feature's `GetStockPriceUseCase` for the quote. It does not import a concrete database adapter or quote provider, and it does not repeat the FIFO loop. Its transaction boundary is part of application coordination.
 
 ![Current responsibility map](../../../.gitbook/assets/rich-architecture.png)
 
