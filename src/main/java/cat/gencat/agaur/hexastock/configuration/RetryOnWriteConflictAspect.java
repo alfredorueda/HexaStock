@@ -12,8 +12,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.core.retry.RetryException;
 import org.springframework.core.retry.RetryPolicy;
 import org.springframework.core.retry.RetryTemplate;
-import org.springframework.dao.ConcurrencyFailureException;
-import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Method;
@@ -30,8 +29,11 @@ import java.time.Duration;
  *
  * <p>With MySQL the services lock the portfolio row ({@code SELECT ... FOR UPDATE}),
  * so concurrent writes wait for each other instead of failing. A retry is only
- * needed for the rare database-level conflicts such as a deadlock or a lock
- * timeout, which Spring reports as a {@link ConcurrencyFailureException}.</p>
+ * needed for the rare cases where the database gives up on a lock: a deadlock or a
+ * lock timeout. Spring reports both as a {@link PessimisticLockingFailureException}
+ * (a deadlock, for example, arrives as its subclass {@code CannotAcquireLockException}).
+ * This branch has no optimistic locking (no {@code @Version} field), so there is no
+ * optimistic-lock failure to retry.</p>
  *
  * <p>It uses the retry support built into Spring Framework
  * ({@code org.springframework.core.retry}). A write conflict is retried when it is
@@ -50,8 +52,7 @@ public class RetryOnWriteConflictAspect {
         RetryPolicy policy = RetryPolicy.builder()
                 .maxRetries(maxAttempts - 1L)
                 .delay(Duration.ofMillis(50))
-                .includes(OptimisticLockingFailureException.class,
-                        ConcurrencyFailureException.class)
+                .includes(PessimisticLockingFailureException.class)
                 .build();
 
         try {
