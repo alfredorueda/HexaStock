@@ -8,8 +8,11 @@ import cat.gencat.agaur.hexastock.application.port.out.StockPriceProviderPort;
 import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.model.portfolio.*;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingPerformanceCalculator;
+import cat.gencat.agaur.hexastock.model.market.Ticker;
+import cat.gencat.agaur.hexastock.model.money.Price;
 import jakarta.transaction.Transactional;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -70,9 +73,17 @@ public class ReportingService implements ReportingUseCase {
                 .map(Holding::getTicker)
                 .collect(Collectors.toSet());
 
-        var tickerPrices = stockPriceProviderPort.fetchStockPrice(tickers);
+        var quotes = stockPriceProviderPort.fetchStockPrice(tickers);
+
+        // The domain calculator works with prices only; quote metadata stays here.
+        var currentPrices = new HashMap<Ticker, Price>();
+        quotes.forEach((ticker, quote) -> {
+            if (quote != null) {
+                currentPrices.put(ticker, quote.price());
+            }
+        });
 
         return holdingPerformanceCalculator.getHoldingsPerformance(
-                portfolio, transactions, tickerPrices);
+                portfolio, transactions, currentPrices);
     }
 }

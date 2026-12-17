@@ -12,7 +12,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.Instant;
 import java.util.*;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -84,9 +83,9 @@ class HoldingPerformanceCalculatorTest {
         return p;
     }
 
-    /** Creates a live-price map entry. */
-    private static StockPrice livePrice(Ticker ticker, String price) {
-        return new StockPrice(ticker, Price.of(price), Instant.now());
+    /** Creates a current-price map entry. */
+    private static Price livePrice(String price) {
+        return Price.of(price);
     }
 
     /** Finds a HoldingPerformance by ticker in the result list (order-independent). */
@@ -161,7 +160,7 @@ class HoldingPerformanceCalculatorTest {
                     Transaction.createPurchase(portfolio.getId(), AAPL,
                             ShareQuantity.of(10), Price.of("100.00"))
             );
-            var prices = Map.of(AAPL, livePrice(AAPL, "110.00"));
+            var prices = Map.of(AAPL, livePrice("110.00"));
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
 
@@ -192,7 +191,7 @@ class HoldingPerformanceCalculatorTest {
                     Transaction.createPurchase(portfolio.getId(), MSFT,
                             ShareQuantity.of(5), Price.of("120.00"))
             );
-            var prices = Map.of(MSFT, livePrice(MSFT, "115.00"));
+            var prices = Map.of(MSFT, livePrice("115.00"));
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             var h = result.getFirst();
@@ -232,7 +231,7 @@ class HoldingPerformanceCalculatorTest {
                             ShareQuantity.of(8), Price.of("110.00"),
                             sellResult.proceeds(), sellResult.profit())
             );
-            var prices = Map.of(MSFT, livePrice(MSFT, "120.00"));
+            var prices = Map.of(MSFT, livePrice("120.00"));
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             var h = result.getFirst();
@@ -269,7 +268,7 @@ class HoldingPerformanceCalculatorTest {
                             ShareQuantity.of(22), Price.of("150.00"),
                             sellResult.proceeds(), sellResult.profit())
             );
-            var prices = Map.of(AMZN, livePrice(AMZN, "150.00"));
+            var prices = Map.of(AMZN, livePrice("150.00"));
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             var h = result.getFirst();
@@ -310,7 +309,7 @@ class HoldingPerformanceCalculatorTest {
                             ShareQuantity.of(10), Price.of("130.00"),
                             sellResult.proceeds(), sellResult.profit())
             );
-            var prices = Map.of(AAPL, livePrice(AAPL, "130.00"));
+            var prices = Map.of(AAPL, livePrice("130.00"));
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             var h = result.getFirst();
@@ -354,8 +353,8 @@ class HoldingPerformanceCalculatorTest {
                             msftSell.proceeds(), msftSell.profit())
             );
             var prices = Map.of(
-                    AAPL, livePrice(AAPL, "160.00"),
-                    MSFT, livePrice(MSFT, "320.00")
+                    AAPL, livePrice("160.00"),
+                    MSFT, livePrice("320.00")
             );
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
@@ -410,7 +409,7 @@ class HoldingPerformanceCalculatorTest {
                     Transaction.createPurchase(portfolio.getId(), AAPL,
                             ShareQuantity.of(qty2), Price.of(price2))
             );
-            var prices = Map.of(AAPL, livePrice(AAPL, price1)); // price irrelevant here
+            var prices = Map.of(AAPL, livePrice(price1)); // price irrelevant here
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             assertEquals(bd(expectedAvg), result.getFirst().averagePurchasePrice());
@@ -448,7 +447,7 @@ class HoldingPerformanceCalculatorTest {
                             ShareQuantity.of(10), Price.of("100.00"))
             );
             // Empty price map — simulates provider failure
-            Map<Ticker, StockPrice> prices = Map.of();
+            Map<Ticker, Price> prices = Map.of();
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             var h = result.getFirst();
@@ -483,7 +482,7 @@ class HoldingPerformanceCalculatorTest {
                     Transaction.createPurchase(portfolio.getId(), AAPL,
                             ShareQuantity.of(5), Price.of("100.00"))
             );
-            var prices = Map.of(AAPL, livePrice(AAPL, "110.00"));
+            var prices = Map.of(AAPL, livePrice("110.00"));
 
             assertThrows(HoldingNotFoundException.class,
                     () -> calculator.getHoldingsPerformance(portfolio, txs, prices));
@@ -508,7 +507,7 @@ class HoldingPerformanceCalculatorTest {
                     Transaction.createPurchase(portfolio.getId(), AAPL,
                             ShareQuantity.of(1), Price.of("50.00"))
             );
-            var prices = Map.of(AAPL, livePrice(AAPL, "60.00"));
+            var prices = Map.of(AAPL, livePrice("60.00"));
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
             HoldingPerformance extra = new HoldingPerformance("X", BigDecimal.ZERO,
@@ -547,9 +546,9 @@ class HoldingPerformanceCalculatorTest {
                 }
             }
 
-            var prices = new HashMap<Ticker, StockPrice>();
+            var prices = new HashMap<Ticker, Price>();
             for (var ticker : tickers) {
-                prices.put(ticker, livePrice(ticker, "55.00"));
+                prices.put(ticker, livePrice("55.00"));
             }
 
             var result = calculator.getHoldingsPerformance(
