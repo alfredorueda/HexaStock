@@ -4,7 +4,7 @@
 
 ## Explicit teaching assumptions
 
-The exercise chooses a two-business-day settlement delay, reservation flags and a fee policy. These are hypothetical rules, not a universal description of market practice. The earlier assertion that the SEC currently mandates T+2 was incorrect: the SEC's [settlement-cycle FAQ](https://www.sec.gov/exams/educationhelpguidesfaqs/t1-faq) describes the move to T+1 for covered transactions from May 28, 2024. Market-specific trading eligibility requires its own requirements; a settlement date alone does not justify a universal ban on resale.
+The exercise chooses a two-business-day settlement delay, reservation flags and a fee policy. These are hypothetical rules, not a universal description of market practice. Real US markets moved to T+1 for most covered transactions on May 28, 2024 (see the SEC's [settlement-cycle FAQ](https://www.sec.gov/exams/educationhelpguidesfaqs/t1-faq)); T+2 here is only a teaching assumption. Market-specific trading eligibility requires its own requirements; a settlement date alone does not justify a universal ban on resale.
 
 For reproducible examples, freeze the valuation date at **2026-03-18** and use an exercise calendar containing Monday to Friday with no holidays. T+2 means two business dates after the purchase date. A Friday purchase on March 13 settles on Tuesday March 17; simply adding two calendar days would be wrong. A real calendar, timezone and cutoff policy would require a separate design.
 

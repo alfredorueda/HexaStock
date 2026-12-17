@@ -51,7 +51,7 @@ For a useful test report, record the revision, command, environment, failures an
 
 ## Checkpoint
 
-A test carries `@SpecificationRef("US-08.AC-2")` but only checks that a list is nonempty. What should a reviewer do?
+A test carries `@SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION)` but only checks that a list is nonempty. What should a reviewer do?
 
 **Answer:** compare the requirement with the assertions. If the requirement is filtering, add checks for inclusion and exclusion of transaction types when implementing that behavior. The annotation alone is insufficient evidence.
 

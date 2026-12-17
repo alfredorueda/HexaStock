@@ -230,14 +230,14 @@ Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` an
 
 ### Context (what already exists in HexaStock)
 
-HexaStock already has **two** implementations of the same outbound port (`StockPriceProviderPort`), each calling a different external provider:
+HexaStock already has **two** implementations of the same outbound port (`StockPriceProviderPort`) that call external providers (plus `MockFinhubStockPriceAdapter`, which makes up random demonstration prices):
 
 * **Finnhub adapter**
 * **AlphaVantage adapter**
 
 They are both **driven adapters** (outbound): the application calls them through the port, and the adapter calls an external HTTP API.
 
-Your task is to add a **third adapter**, using a different provider, with the same contract and behavior.
+Your task is to add **another real-provider adapter**, using a different provider, with the same contract and behavior.
 
 Note that `StockPriceProviderPort.fetchStockPrice(Ticker)` returns a `StockPrice` record containing a `Ticker`, a `Price` value object, and an `Instant`. Your adapter must construct this return value using the proper Value Objects.
 
@@ -373,7 +373,7 @@ Write one of these:
 **Option B: Add a dedicated full-stack test with a stubbed provider**
 
 * Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so Docker must be running; `./mvnw verify` runs it.
-* Activate your adapter instead of `mockfinhub` (the base class turns `mockfinhub` on), and point it at a local HTTP stub with deterministic quotes.
+* Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. Then point your adapter at a local HTTP stub with deterministic quotes.
 * Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
 * Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
 

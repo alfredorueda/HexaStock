@@ -4,7 +4,7 @@
 
 ---
 
-This companion document presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualise and teach the architectural style. For the HexaStock-specific architecture diagram showing the project's actual components, see [Stage 4 — the original hexagonal view](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view).
+This companion document presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualise and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities). Stage 4 also keeps [the original hexagonal view](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view), drawn before the feature-first refactor.
 
 ---
 
