@@ -18,7 +18,7 @@ package "Domain Model (pure Java — no infrastructure)" {
 
   class Portfolio <<aggregate root>> {
     - id: PortfolioId
-    - owner: String
+    - ownerName: String
     - balance: Money
     - holdings: Map<Ticker, Holding>
     - createdAt: LocalDateTime
@@ -54,7 +54,7 @@ package "Domain Model (pure Java — no infrastructure)" {
   }
 
   Portfolio "1" *-- "0..*" Holding : contains  >
-  Holding "1" *-- "1..*" Lot : contains\n{ordered FIFO}  >
+  Holding "1" *-- "0..*" Lot : contains\n{ordered FIFO}  >
 
   note right of Portfolio
     **Aggregate Root**
@@ -79,7 +79,7 @@ package "Value Objects (immutable, validated at construction)" <<Rectangle>> {
   }
 
   class Price <<value object>> {
-    - amount: BigDecimal
+    - value: BigDecimal
     __
     + multiply(qty: ShareQuantity): Money
     {rejects non-positive values}
@@ -96,7 +96,7 @@ package "Value Objects (immutable, validated at construction)" <<Rectangle>> {
   }
 
   class Ticker <<value object>> {
-    - symbol: String
+    - value: String
   }
 
   class PortfolioId <<value object>> {

@@ -6,25 +6,30 @@
 
 [build.yml](https://github.com/alfredorueda/HexaStock/blob/main/.github/workflows/build.yml) defines one job, `build-and-test`. It runs for pushes to `main` and pull requests targeting `main`.
 
-The job checks out the repository, installs Temurin JDK 21, prints Docker diagnostics and runs:
+The job checks out the repository, installs Temurin JDK 25 and prints Docker diagnostics. Then it runs three steps, cheapest first:
 
-```bash
-./mvnw -B -U -ntp clean verify
-```
+| Step | Command | Needs Docker? |
+|---|---|---|
+| Architecture rules | `./mvnw -B -U -ntp test -Dgroups=architecture` | No |
+| Fast tests | `./mvnw -B -ntp test -Dgroups=fast` | No |
+| Full build and tests | `./mvnw -B -ntp clean verify` | Yes |
 
-Testcontainers supplies MySQL and MongoDB for database-backed tests. The workflow has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
+If a step fails, the later test steps do not run. Testcontainers supplies MySQL and MongoDB for the last step. The workflow has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
 
-## Find reports in a multi-module build
+## Find the reports
 
-| Evidence | Generated location |
-|---|---|
-| Surefire results | Each module's `target/surefire-reports/` |
-| Failsafe results, when applicable | Each module's `target/failsafe-reports/` |
-| Aggregate coverage | `bootstrap/target/site/jacoco-aggregate/` |
+HexaStock is one Maven module, so every report is under the root `target/` folder.
 
-The current workflow's artifact-upload and failure-diagnostic paths still point to root-level `target` directories, including `target/site/jacoco-merged`. These do not match the module report locations. An upload step completing successfully therefore does not establish that the intended reports were found. Inspect its logs and available artifacts.
+| Evidence | Generated location | Uploaded artifact |
+|---|---|---|
+| Surefire test results | `target/surefire-reports/` | `test-results` |
+| JaCoCo coverage | `target/site/jacoco/` | `jacoco-reports` |
 
-The same obsolete merged-coverage path appears in `sonar-project.properties`. Any scanner-based coverage integration must point to the report actually produced by the Maven build.
+There is no Failsafe step. When the job fails, a diagnostic step prints the Surefire `.txt` reports that mention a failure or an exception.
+
+The upload steps run even after a failure. A green upload step does not prove the report you need is inside, so open the artifact and check.
+
+`sonar-project.properties` points at the same coverage file, `target/site/jacoco/jacoco.xml`.
 
 ## Distinguish Sonar analysis from this workflow
 
@@ -44,9 +49,9 @@ Forking the source does not reproduce the upstream repository's protection setti
 
 ## Verify a setup change
 
-1. Run the documented Maven command locally with JDK 21 and Docker.
+1. Run the three Maven commands above locally with JDK 25 and Docker.
 2. Open a focused pull request and inspect the check for its latest commit.
-3. Read failed-test output or module reports when the build fails.
+3. Read failed-test output or the reports in `target/` when the build fails.
 4. Confirm artifact contents rather than relying on the upload step's status.
 5. Confirm which checks the repository requires before merging.
 

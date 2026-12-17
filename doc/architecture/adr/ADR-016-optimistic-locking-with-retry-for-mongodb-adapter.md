@@ -16,7 +16,7 @@ The MongoDB adapter implements the same portfolio and transaction ports as JPA. 
 
 Cash and trading operations carry the application-owned `@RetryOnWriteConflict`. The bootstrap aspect surrounds the transaction interceptor. For an ordinary call entering the proxied service without an existing transaction, a failed attempt rolls back before a fresh attempt begins. Existing outer transactions can change propagation behavior and must be analysed separately.
 
-Defaults are **three total attempts** and a fixed **50 ms delay**. The implemented classifier walks causes and accepts Spring concurrency failures and `MongoException`; it is broader than optimistic-version failures alone. It is not profile-limited, so qualifying JPA failures can be retried too.
+Defaults are **three total attempts** and a fixed **50 ms delay**. The implemented retry policy also checks the causes of an exception and accepts Spring concurrency failures and `MongoException`; it is broader than optimistic-version failures alone. It is not profile-limited, so qualifying JPA failures can be retried too.
 
 ## Alternatives considered
 
@@ -30,11 +30,13 @@ The attempt re-reads state and re-evaluates business rules. It can fail again or
 
 When no original version is present in the transaction context, the adapter can fall back to the current stored version. That fallback does not prove that an arbitrary detached domain object was based on that version. `getAllPortfolios()` does not populate the same per-portfolio read-version context.
 
-The broad exception classifier and any future non-transactional side effects deserve review before extending retried operations. The annotation alone cannot establish that repeating an operation is safe.
+The broad retry policy and any future non-transactional side effects deserve review before extending retried operations. The annotation alone cannot establish that repeating an operation is safe.
 
 ## Repository evidence
 
 `PortfolioDocument`, `MongoPortfolioRepository`, the repository’s transaction-scoped version map, `RetryOnWriteConflict`, `RetryOnWriteConflictAspect`, and MongoDB transaction configuration define the mechanism. Shared port tests verify selected common behavior; `MongoOptimisticLockingTest` exercises version conflicts.
+
+Since issue #50, [`RetryOnWriteConflictAspect`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) (package `bootstrap`) runs the attempts with the retry support built into Spring Framework 7 (`org.springframework.core.retry`) instead of Spring Retry. The policy is unchanged. The `@RetryOnWriteConflict` annotation lives in `shared.application`. `RetryOnWriteConflictAspectTest` checks the policy without Docker.
 
 ## Relation to other specifications
 

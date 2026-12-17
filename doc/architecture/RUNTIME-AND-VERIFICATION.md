@@ -1,24 +1,24 @@
 # Runtime and verification: separate the guarantees
 
-**Prerequisite:** [the module map](ARCHITECTURE-MAP.md). **Outcome:** distinguish persistence mapping, transaction atomicity, concurrency control and automated evidence.
+**Prerequisite:** [the architecture map](ARCHITECTURE-MAP.md). **Outcome:** distinguish persistence mapping, transaction atomicity, concurrency control and automated evidence.
 
 ## Configuration baseline
 
 | Concern | Repository configuration |
 |---|---|
-| Runtime | Java 21; Spring Boot 3.5.0 |
-| Packaging | Bootstrap WAR; local execution documented through `spring-boot:run` |
+| Runtime | Java 25; Spring Boot 4.1.3 (Spring Framework 7). See [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) |
+| Packaging | One Maven module, executable JAR; run locally with `spring-boot:run` |
 | Persistence selection | Choose `jpa` or `mongodb` |
 | Quote selection | Choose `finhub`, `alphaVantage` or `mockfinhub` |
 | Local HTTP port | 8081 |
 | MySQL | Compose image 8.0.32, host port 3307 |
-| MongoDB | Replica-set configuration for multi-document transactions |
+| MongoDB | Replica-set configuration for multi-document transactions; connection property `spring.mongodb.uri` |
 | Quote cache | Caffeine, 1,000 entries, expiration 300 seconds after insertion |
-| Test infrastructure | JUnit, REST-Assured, Testcontainers 1.21.4 and ArchUnit |
+| Test infrastructure | JUnit 6 (Jupiter API), REST Assured 6.3.0, Testcontainers 2.0.5, WireMock 3.13.3 and ArchUnit 1.5.1 |
 
 These are pinned project choices, not claims about the newest available versions. The `finhub` profile and class spelling has one `n`; the provider is named Finnhub. The random mock avoids a real API key but does not provide a repeatable price. Tests requiring exact prices use a fixed provider.
 
-The default JPA configuration uses `create-drop`. Treat that local database as disposable: the configuration does not preserve application data across normal schema creation/teardown. WAR packaging does not, by itself, establish a production deployment strategy.
+The default JPA configuration uses `create-drop`. Treat that local database as disposable: the configuration does not preserve application data across normal schema creation/teardown. A runnable JAR does not, by itself, establish a production deployment strategy.
 
 ## Mapping is not transaction management
 
@@ -38,28 +38,30 @@ The application transaction coordinates portfolio changes and the separate trans
 
 JPA's single-portfolio lookup is also used by reading/reporting services; there is no distinct unlocked adapter lookup. MongoDB uses a transaction-scoped version map for loaded portfolios, with a current-version fallback when no original version is recorded. That fallback is not a universal stale-object check.
 
-The bootstrap retry aspect can classify concurrency errors from either adapter. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first attempt. Repeating the use case may obtain a different quote or reject the operation after re-reading state. This mechanism does not make repeated HTTP requests idempotent.
+The retry aspect in the `bootstrap` package can classify concurrency errors from either adapter. It uses the retry support built into Spring Framework (`org.springframework.core.retry`); there is no Spring Retry library. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first attempt. Repeating the use case may obtain a different quote or reject the operation after re-reading state. This mechanism does not make repeated HTTP requests idempotent.
 
 Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) before changing this behavior.
 
 ## Quote freshness and failures
 
-The real provider adapters cache by ticker. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
+The real provider adapters cache by ticker. Buy, sell, `GET /api/stocks/{symbol}` and the holdings report all use that cache. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
 
-`ExceptionHandlingAdvice` maps eight known exceptions to Problem Detail responses. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
+Three handlers map eight known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of `portfolio`, `marketdata` or `shared`. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
 
 ## Verification and its limits
 
-Run domain tests first with `./mvnw -pl domain test`. The complete `./mvnw clean verify` requires Docker for database-backed tests. Most existing `*IntegrationTest` classes match Surefire naming; Failsafe uses `*IT`. A test's name and build configuration determine the runner, not its conceptual category alone.
+Run the fast tests first with `./mvnw test -Dgroups=fast`. They need no Docker. The complete `./mvnw clean verify` requires Docker for database-backed tests.
 
-Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
+Surefire runs every test class whose name ends in `Test` or `Tests`, so `*IntegrationTest` classes run there too. There is no Failsafe step. JUnit tags choose a subset: `-Dgroups=fast` runs the tests tagged `fast`, and `-Dgroups=architecture` runs only the ArchUnit rules. Tests without the `fast` tag (Spring slices, Testcontainers and REST integration tests) run only in a build without `-Dgroups`, such as `./mvnw clean verify`.
 
-JaCoCo aggregates under `bootstrap/target/site/jacoco-aggregate`. The checked-in workflow has no Sonar scanner step, and some artifact paths refer to obsolete root-level report locations. See [CI configuration](../../CI_SETUP.md) before interpreting uploaded artifacts or badges. Protection settings are hosted on GitHub and can change independently of repository files.
+Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. All code is in one module, so a forbidden import still compiles; the ArchUnit rules make the build fail when the tests run (see [the architecture map](ARCHITECTURE-MAP.md)). None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
+
+`./mvnw verify` writes the JaCoCo report to `target/site/jacoco/`. CI uploads that folder and `target/surefire-reports/`. The checked-in workflow has no Sonar scanner step. See [CI configuration](../../CI_SETUP.md) before interpreting uploaded artifacts or badges. Protection settings are hosted on GitHub and can change independently of repository files.
 
 ## Checkpoint
 
 A sale is rolled back after a write conflict. Which objects must be reloaded on retry? Which external lookup can change? Which test would establish rollback of both portfolio and transaction record?
 
-**Source evidence:** [configuration](https://github.com/alfredorueda/HexaStock/tree/main/bootstrap/src/main/resources), [JPA adapter](https://github.com/alfredorueda/HexaStock/tree/main/adapters-outbound-persistence-jpa/src/main/java), [MongoDB adapter](https://github.com/alfredorueda/HexaStock/tree/main/adapters-outbound-persistence-mongodb/src/main/java), [bootstrap POM](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/pom.xml).
+**Source evidence:** [configuration](https://github.com/alfredorueda/HexaStock/tree/main/src/main/resources), [JPA adapter](https://github.com/alfredorueda/HexaStock/tree/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa), [MongoDB adapter](https://github.com/alfredorueda/HexaStock/tree/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb), [retry aspect](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java), [pom.xml](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml).
 
 Return to [the technical reference](TECHNICAL-ARCHITECTURE-SPECIFICATION.md) or continue to [decision records](adr/README.md).

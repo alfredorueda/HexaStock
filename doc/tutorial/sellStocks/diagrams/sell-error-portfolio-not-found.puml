@@ -5,7 +5,7 @@ title <size:12><color:#087F8C>08 / ERROR PATH · 404</color></size>\nStop when t
 participant "REST / Spring MVC" as C
 participant "Application service" as S
 participant "PortfolioPort" as P
-participant "Exception advice" as E #FFF5DF
+participant "PortfolioExceptionHandler" as E #FFF5DF
 C -> S : sellStock(id, AAPL, 12)
 activate S
 S -> P : getPortfolioById(id)

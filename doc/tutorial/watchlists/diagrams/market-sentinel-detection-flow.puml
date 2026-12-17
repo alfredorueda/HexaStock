@@ -4,12 +4,12 @@ title Proposed Market Sentinel · one polling cycle
 participant "Scheduler\ninbound adapter" as S
 participant "Detection service\nvia inbound port" as D
 participant "Query adapter\nvia query port" as Q
-participant "Quote adapter\nvia existing port" as P
+participant "GetStockPriceUseCase\n(market data)" as P
 participant "Console adapter\nvia notification port" as N
 S -> D : detectBuySignals()
 D -> Q : distinct active tickers
 Q --> D : ticker set
-D -> P : fetchStockPrice(tickers)
+D -> P : getPrices(tickers)
 note over D, P
   Default: sequential single-ticker calls
   Provider failure aborts collection

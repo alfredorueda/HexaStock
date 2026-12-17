@@ -6,13 +6,15 @@ A watchlist is a named collection of alert conditions. Each threshold alert matc
 
 ## Define the model
 
+Put these types in the new `watchlist/domain` package ([where the code goes](WATCHLISTS-MARKET-SENTINEL.md#where-the-code-goes)).
+
 | Proposed type | Responsibility |
 |---|---|
 | `WatchlistId` | Identity of one watchlist |
 | `Watchlist` | Aggregate with ID, owner name, list name, active flag, and alerts |
 | `AlertEntry` | Immutable ticker and positive threshold amount |
 
-Reuse the existing `Ticker` and `Money` value objects. `Money` permits negative values in other contexts, so the alert must explicitly reject non-positive thresholds after normalization. The exercise assumes a single currency. Owner name is a teaching label, not an authenticated identity.
+Reuse the existing `Ticker` and `Money` value objects from `shared/domain`. `Money` permits negative values in other contexts, so the alert must explicitly reject non-positive thresholds after normalization. The exercise assumes a single currency. Owner name is a teaching label, not an authenticated identity.
 
 Use a `List<AlertEntry>` to preserve insertion order and allow several thresholds for a ticker. A `Map<Ticker, AlertEntry>` would allow only one alert per ticker, but a map to a collection or an ordered set could also model this requirement. The domain rule, not a universally preferred collection, determines the choice.
 
@@ -29,9 +31,9 @@ For Level 1, duplicate means the same normalized ticker and monetary threshold. 
 | Remove all for ticker | Reject when no alert has that ticker |
 | Activate/deactivate | Existing watchlist; repeating the desired state succeeds |
 
-Write these domain tests before persistence work: invalid names, zero/negative threshold, exact duplicate, same ticker at different thresholds, removal of one without removing the others, removal of all for one ticker, and activation transitions. Verify rejected operations leave state unchanged.
+Write these domain tests before persistence work: invalid names, zero/negative threshold, exact duplicate, same ticker at different thresholds, removal of one without removing the others, removal of all for one ticker, and activation transitions. Verify rejected operations leave state unchanged. Tag the test class `@Tag("fast")` and run it with `./mvnw test -Dgroups=fast`; no Docker is needed.
 
-An application service loads the aggregate, invokes its behavior, and saves through a proposed `WatchlistRepositoryPort`. A REST adapter calls an inbound use-case interface. Bootstrap configuration wires the service, following [ADR-015](../../architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md). Define the HTTP contract and error mapping in your assignment before exposing endpoints; no watchlist routes exist in the baseline OpenAPI.
+An application service loads the aggregate, invokes its behavior, and saves through a proposed `WatchlistRepositoryPort`. A REST adapter calls an inbound use-case interface. `SpringAppConfig` in the `bootstrap` package wires the service, following [ADR-015](../../architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md). Define the HTTP contract and error mapping in your assignment before exposing endpoints; no watchlist routes exist in the baseline OpenAPI.
 
 ![Proposed watchlist command flow](../../../.gitbook/assets/watchlist-command-flow.png)
 

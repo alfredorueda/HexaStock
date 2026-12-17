@@ -63,6 +63,8 @@ The baseline files include:
 - A user-story narrative (`As an... / I want to... / So that...`)
 - One or more scenarios with stable identifiers (`US-XX.AC-N`)
 
+`sell-stocks.feature` is the exception: its `Feature:` line has no `US-07`, it has no narrative, and it has only the two FIFO scenarios (`US-07.FIFO-1`, `US-07.FIFO-2`). The other US-07 criteria (`US-07.AC-1` to `US-07.AC-7`) are on the [US-07 API page](../api/US-07-SELL-STOCKS.md).
+
 These files are **not executed by Cucumber or any BDD framework**. They are specification documents — the tests are the executable layer.
 
 ### 3. The `@SpecificationRef` Annotation
@@ -106,7 +108,7 @@ US-{NN}.AC-{N}
 - `US-{NN}` — the use case number (US-01 through US-10)
 - `AC-{N}` — the acceptance criterion number within that use case
 
-The sole exception is US-07, which uses `US-07.FIFO-1` and `US-07.FIFO-2` for its detailed FIFO lot consumption scenarios (in addition to `US-07.AC-1` through `US-07.AC-7` for the standard acceptance criteria).
+The sole exception is US-07, which uses `US-07.FIFO-1` and `US-07.FIFO-2` for its detailed FIFO lot consumption scenarios (the standard criteria `US-07.AC-1` to `US-07.AC-7` are on the US-07 API page, not in the feature file).
 
 Identifiers are **never renumbered**. If a scenario is removed, its identifier is retired rather than reassigned.
 
@@ -124,7 +126,7 @@ This repository includes additional tutorials that complement the traceability a
 
 ## Check one link in the chain
 
-Choose `US-07.FIFO-1`. Find its feature scenario, then search the test sources for the same identifier. Check whether the assertions cover proceeds, cost basis, profit and the remaining lots. A reference without those assertions is incomplete evidence.
+Choose `US-07.FIFO-1`. Find its feature scenario, then search the test sources (`src/test/java`) for the same identifier. Check whether the assertions cover proceeds, cost basis, profit and the remaining lots. A reference without those assertions is incomplete evidence.
 
 `@SpecificationRef` is metadata. The tests execute Java code; the Gherkin is not executed by Cucumber. Keep this distinction when reporting requirement coverage.
 

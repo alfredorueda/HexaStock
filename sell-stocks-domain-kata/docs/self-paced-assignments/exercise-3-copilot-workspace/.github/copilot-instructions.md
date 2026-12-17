@@ -6,7 +6,7 @@
 - Use the `implement-sell-stocks` skill from `.agents/skills/` for this kata.
 - Keep Explore, Plan, Implement, and Review as separate, visible phases.
 - Do not edit code until `plan.md` has explicit human approval.
-- Use Java 21, standalone Maven, and JUnit 5 as the only test-scoped dependency.
+- Use Java 25, standalone Maven, and JUnit 6 (`org.junit.jupiter:junit-jupiter`) as the only test-scoped dependency.
 - Keep the project domain-only and use `BigDecimal` for all money.
 - Run the full test suite before completion. Run the bundled verifier when Bash is available;
   otherwise use its documented review-checklist fallback.

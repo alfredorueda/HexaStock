@@ -1,68 +1,97 @@
-# Architecture map: follow the dependencies
+# Architecture map: features first, a hexagon inside
 
-**Prerequisite:** understand a portfolio, holding and purchase lot from [the vocabulary](../tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md). **Outcome:** identify which module owns each responsibility in a sale.
+**Prerequisite:** the [vocabulary](../tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) of portfolio, holding and lot. **Outcome:** you can find any class of a sale and name the rule that keeps it there.
 
-## Seven modules, four kinds of responsibility
+## 1. First level: features
 
-A Maven module is a separately compiled part of this repository. A port is a Java interface describing an interaction; an adapter implements or invokes that interface using a particular technology.
+Open `src/main/java/cat/gencat/agaur/hexastock`. The folders are business capabilities, not technologies.
 
-| Module | Responsibility | Production dependencies of interest |
-|---|---|---|
-| `domain` | Business types, rules and calculations | JDK; no Spring or persistence framework |
-| `application` | Use-case coordination and port interfaces | Domain and Jakarta Transactions |
-| `adapters-inbound-rest` | HTTP controllers, DTOs and error mapping | Application, Spring MVC, SpringDoc |
-| `adapters-outbound-persistence-jpa` | MySQL persistence and mappings | Application, Spring Data JPA, Hibernate |
-| `adapters-outbound-persistence-mongodb` | Document persistence and mappings | Application, Spring Data MongoDB |
-| `adapters-outbound-market` | Quote providers and adapter caching | Application, HTTP client and cache libraries |
-| `bootstrap` | Entry point, profiles, wiring and integration tests | The six other modules |
+![Top-level packages: bootstrap wires portfolio and marketdata; portfolio uses marketdata only through GetStockPriceUseCase; both use shared](../../.gitbook/assets/feature-first-overview.png)
 
-The parent POM is an eighth POM, not an eighth child module. Test dependencies are scoped separately: the domain inherits the parent's test starter, although domain production code is framework-free.
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/feature-first-overview.svg)
 
-![Module dependency map: adapters depend on application ports, and application depends on the domain](../../.gitbook/assets/sell-architecture-overview.png)
-
-[Open the scalable dependency map](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-architecture-overview.svg)
-
-The [original hand-drawn hexagon and its explanation](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) provide another view of the same boundary. Read arrows according to each diagram's legend: runtime calls and source-code dependencies are different relations.
-
-## Ports name conversations
-
-| Input port | Use case |
+| Package | What lives there |
 |---|---|
-| `PortfolioLifecycleUseCase` | Create, retrieve and list portfolios |
-| `CashManagementUseCase` | Deposit and withdraw cash |
-| `PortfolioStockOperationsUseCase` | Buy and sell shares |
-| `ReportingUseCase` | Compute holdings performance |
-| `GetStockPriceUseCase` | Obtain a quote |
-| `TransactionUseCase` | Retrieve transaction history |
+| `portfolio` | Portfolios, cash, buying and selling, transaction history, holdings performance |
+| `marketdata` | Stock quotes from Finnhub, Alpha Vantage or a mock |
+| `shared` | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker` |
+| `bootstrap` | The composition root: creates the services and plugs in the adapters |
 
-The three output ports are `PortfolioPort`, `TransactionPort` and `StockPriceProviderPort`. They describe the storage and quote interactions the application needs. Their interfaces live in `application.port.out`; they do not prescribe SQL or MongoDB.
+Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains why.
 
-For a sale, the controller calls an input port. The service loads a portfolio, obtains a quote, delegates to `Portfolio.sell()`, then saves the portfolio and transaction. `Holding.sell()` performs FIFO; the service coordinates persistence rather than reimplementing lot selection. See [the orchestration lesson](../tutorial/sellStocks/SELL-STOCK-05-ORCHESTRATION.md).
+## 2. Second level: a hexagon inside each feature
 
-## The composition root
+![Inside portfolio: the web adapter calls port.in; the service implements port.in, uses the domain and calls port.out; the persistence adapter implements port.out](../../.gitbook/assets/hexagon-inside-a-feature.png)
 
-`SpringAppConfig` in bootstrap constructs six use-case services with `@Bean` methods and also supplies `HoldingPerformanceCalculator`. Its constructor receives output ports; profile-selected adapters supply those interfaces.
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexagon-inside-a-feature.svg)
 
-The application uses Jakarta `@Transactional` and its own `@RetryOnWriteConflict`. It has no production Spring import. At runtime Spring interprets those declarations through transaction and retry interceptors. Constructing a service with `new` in a unit test does not activate those interceptors.
+```text
+portfolio/
+├── domain/                     Portfolio, Holding, Lot, Transaction ...   (plain Java)
+├── application/
+│   ├── port/in/                use cases the outside world can call
+│   ├── port/out/               what the core needs: PortfolioPort, TransactionPort
+│   ├── service/                the use-case implementations
+│   └── exception/              PortfolioNotFoundException
+└── adapter/
+    ├── in/web/                 REST controller, DTOs, error mapping
+    └── out/persistence/        jpa/ (MySQL)  and  mongodb/
+```
 
-## What the boundary checks enforce
+`marketdata` has the same shape: `domain`, `application.port.in` (`GetStockPriceUseCase`), `application.port.out` (`StockPriceProviderPort`), `application.service`, `adapter.in.web` and `adapter.out.provider`.
 
-`HexagonalArchitectureTest` imports production bytecode and checks seven restrictions:
+Tests mirror the same folders under `src/test/java`, so `PortfolioTest` sits in `portfolio/domain`.
 
-1. Domain must not depend on application.
-2. Domain must not depend on adapters.
-3. Domain must not depend on Spring.
-4. Application must not depend on adapters.
-5. Application must not depend on Spring.
-6. Inbound adapters must not depend on outbound adapters.
-7. Outbound adapters must not depend on inbound adapters.
+## 3. Follow one sale
 
-These tests use package patterns. They do not prohibit every outbound-to-outbound dependency, inspect diagram arrows, prove runtime behavior or detect every reflective dependency. Maven controls which classes are available to compilation; reviewing POM changes remains necessary.
+1. `PortfolioRestController` (adapter.in.web) receives `POST /api/portfolios/{id}/sales`.
+2. It calls `PortfolioStockOperationsUseCase` (port.in).
+3. `PortfolioStockOperationsService` (service) loads the portfolio (`PortfolioPort`), asks market data for the price (`GetStockPriceUseCase`) and calls `Portfolio.sell(...)`.
+4. `Holding.sell(...)` applies FIFO in the domain.
+5. The service saves the portfolio and a `SaleTransaction` through `PortfolioPort` and `TransactionPort`.
+6. At startup, `bootstrap` plugged in the JPA or MongoDB adapter chosen by the active profile.
+
+Details are in the [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
+
+## 4. The rules that keep it this way
+
+A wrong import **still compiles**; these ArchUnit tests fail the build instead ([why](../learning/LESSON-GUARD-THE-BOUNDARIES.md)). Run them alone with:
+
+```bash
+./mvnw test -Dgroups=architecture
+```
+
+**Inside every feature** (`HexagonalArchitectureTest`):
+
+1. The domain is plain Java.
+2. The domain does not know the application, the adapters or bootstrap.
+3. The application layer uses only Java, domain and application code. Its one framework import is `jakarta.transaction`, for `@Transactional`.
+4. The application layer does not know adapters or bootstrap.
+5. Inbound adapters call use cases (`port.in`), never services, `port.out` or outbound adapters.
+6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. Rule 6b: outbound adapters do not use each other, so the JPA adapter never uses the MongoDB one.
+7. Nothing depends on bootstrap.
+
+**Between features** (`FeatureBoundariesTest`):
+
+8. `marketdata` does not depend on `portfolio`.
+9. A feature uses another feature only through its public contract: `application.port.in` and `domain`. So `portfolio` asks for prices through `GetStockPriceUseCase`.
+10. Inside a feature, only the application layer uses other features; the domain and the adapters never do.
+11. `shared` depends on no feature and not on `bootstrap`. Rule 11b: no cycles between `portfolio`, `marketdata`, `shared` and `bootstrap`.
+
+Rules 9 and 10 recognise a feature by its layers, so a new feature (for example `watchlist`) is checked automatically. Every rule starts at `cat.gencat.agaur.hexastock`, so a library package such as Spring Data's `org.springframework.data.domain` never counts as a HexaStock `domain`.
+
+**Coverage** (`ArchitectureCoverageTest`):
+
+12. Every production class lives in a known layer (sub-packages are fine), and every expected layer still has classes, so a renamed folder cannot quietly switch a rule off. A new feature or layer must be added to the rule on purpose. The one exception is `HexaStockApplication`, the Spring Boot entry point, which sits in the root package.
+
+`ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 against deliberately broken test classes in `architecture/forbidden` to prove they fail when they should.
 
 ## Checkpoint
 
-Suppose a new quote provider is added. Which existing output port can it implement? Why should `Holding.sell()` remain unchanged? Then explain why the composition root must know about infrastructure while the domain should not.
+A classmate adds a new quote provider. In which package does the class go, and which interface does it implement? Then: why may `PortfolioStockOperationsService` call `GetStockPriceUseCase` but not `FinhubStockPriceAdapter`? Which rule fails if it tries?
 
-**Source evidence:** [root POM](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml), [ports](https://github.com/alfredorueda/HexaStock/tree/main/application/src/main/java/cat/gencat/agaur/hexastock/application/port), [wiring](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/main/java/cat/gencat/agaur/hexastock/config/SpringAppConfig.java), [architecture tests](https://github.com/alfredorueda/HexaStock/blob/main/bootstrap/src/test/java/cat/gencat/agaur/hexastock/architecture/HexagonalArchitectureTest.java).
+**Answer:** in `marketdata/adapter/out/provider`, implementing `StockPriceProviderPort`. The portfolio service may only use market data's public contract. Calling the adapter breaks rule 9, and also rules 3 and 4 (the application layer must not know adapters).
 
-Next: [runtime and verification](RUNTIME-AND-VERIFICATION.md). Return to [the reference](TECHNICAL-ARCHITECTURE-SPECIFICATION.md).
+**Source:** [pom.xml](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml), [wiring](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java), [architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java).
+
+Next: [runtime and verification](RUNTIME-AND-VERIFICATION.md).

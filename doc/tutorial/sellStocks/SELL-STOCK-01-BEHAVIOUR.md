@@ -2,13 +2,13 @@
 
 **Goal:** Calculate the result before reading implementation code.
 
-**Study time:** 10–15 minutes, including the checkpoint. **Before starting:** read the [learning path](SELL-STOCK-TUTORIAL.md).
+**Time:** 10–15 min.
 
 ## Start with observable behaviour
 
-A sale changes both inventory and cash. Before choosing controllers or repositories, specify what a successful sale must produce. The canonical source is [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../stock-portfolio-api-specification.md#27-us-07--sell-stocks).
+A sale changes both shares and cash, so specify what a successful sale must produce before choosing controllers or repositories. The canonical source is [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../stock-portfolio-api-specification.md#27-us-07--sell-stocks).
 
-The feature file is a readable specification. **Cucumber does not execute it in this repository.** JUnit tests are the executable layer; `@SpecificationRef` records which scenario a test is intended to cover.
+The feature file is a readable specification. **Cucumber does not execute it in this repository.** JUnit tests are the executable checks, and `@SpecificationRef` names the scenario a test covers.
 
 ## Use one vocabulary
 
@@ -22,11 +22,11 @@ The feature file is a readable specification. **Cucumber does not execute it in 
 | Cost basis | Original purchase cost of the shares consumed |
 | Profit | Proceeds minus cost basis; a negative result is a loss |
 
-These terms appear in the specification, Java methods and response fields. Keeping the meanings stable is the practical purpose of a ubiquitous language.
+The same words appear in the specification, the Java methods and the JSON: that is the ubiquitous language.
 
 ## Work the example by hand
 
-Both scenarios start with these lots and a sale price of **150.00**:
+Each scenario starts fresh from these lots, with a sale price of **150.00**:
 
 | Purchase order | Shares | Purchase price |
 | --- | ---: | ---: |
@@ -38,7 +38,7 @@ Both scenarios start with these lots and a sale price of **150.00**:
 | `US-07.FIFO-1` | 8 | 1200.00 | 800.00 | 400.00 | 7 |
 | `US-07.FIFO-2` | 12 | 1800.00 | 1240.00 | 560.00 | 3 |
 
-For 12 shares, FIFO takes `min(10, 12) = 10` from Lot 1, then `min(5, 2) = 2` from Lot 2. Therefore:
+For 12 shares, FIFO takes `min(10, 12) = 10` from Lot 1, then `min(5, 2) = 2` from Lot 2:
 
 ```text
 proceeds   = 12 × 150.00                  = 1800.00
@@ -50,7 +50,7 @@ Cash increases by **proceeds**, not profit. Cost basis describes money spent at 
 
 ## Read the scenario
 
-This is an abbreviated Gherkin reading of `US-07.FIFO-2`; the canonical file includes the full background and response table:
+A shortened version of `US-07.FIFO-2`:
 
 ```gherkin
 Scenario: Selling shares consumed across multiple lots
@@ -65,15 +65,13 @@ Scenario: Selling shares consumed across multiple lots
   And the portfolio cash balance has increased by 1800.00
 ```
 
-The acceptance criteria also cover failures. Keep those in view, but leave their HTTP mappings until [Stage 8](SELL-STOCK-08-ERRORS.md).
+The acceptance criteria also cover failures. [Stage 8](SELL-STOCK-08-ERRORS.md) maps them to HTTP responses.
 
 ## Checkpoint
 
 From a fresh starting state, sell 11 shares at 150.00. Calculate proceeds, cost basis, profit and the remaining lots. Explain which amount increases cash.
 
 **Check your answer:** Proceeds are **1650.00**, cost basis **1120.00**, and profit **530.00**. Lot 1 is removed; Lot 2 retains **4 shares**. Cash increases by **1650.00**.
-
-**Stop here** when you can explain the answer without looking at the code. You can resume at the next stage later.
 
 ---
 

@@ -16,7 +16,7 @@
 | Depleted lots leave current state | Iterator removal during sale | Empty holdings remain; transactions are separate history |
 | Profit follows selected cost basis | `SellResult.of` computes proceeds minus cost | Public record construction can supply an independent profit |
 
-Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Portfolio.java), [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/domain/src/main/java/cat/gencat/agaur/hexastock/model/portfolio/Holding.java), and their focused tests. An operation path can be well guarded without every public construction or mutation path enforcing the same contract.
+Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java), [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), and their focused tests. An operation path can be well guarded without every public construction or mutation path enforcing the same contract.
 
 ## Encapsulation is more than an unmodifiable collection
 
@@ -28,7 +28,7 @@ A possible hardening exercise is to expose immutable observations and restrict c
 
 `Money`, `Price`, `ShareQuantity`, and `Ticker` distinguish meanings that primitives would conflate. Inspect validation and normalization order: `Price` checks positivity before rounding to two decimals, so a tiny positive input can normalize to zero. Decide whether that is allowed before proposing a behavior change.
 
-Records provide final component fields, not automatic deep immutability or complete validation. A record containing a mutable collection needs defensive handling. A public canonical constructor is still available even if a convenience factory computes derived fields. See the [Java 21 Record contract](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html).
+Records provide final component fields, not automatic deep immutability or complete validation. A record containing a mutable collection needs defensive handling. A public canonical constructor is still available even if a convenience factory computes derived fields. See the [Java 25 Record contract](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html).
 
 ## History and reporting
 

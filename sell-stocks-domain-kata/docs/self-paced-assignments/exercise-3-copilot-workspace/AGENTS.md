@@ -28,9 +28,11 @@ Do not collapse planning, implementation, and review into one unreviewed agent r
 
 ## Technical constraints
 
-- Java 21 and a standalone Maven project with no parent.
-- JUnit 5 is the only dependency and is test-scoped.
-- Package root: `com.neueda.portfolio.domain`.
+- Java 25 and a standalone Maven project with no parent.
+- JUnit 6 (`org.junit.jupiter:junit-jupiter`) is the only dependency and is test-scoped.
+- Package root: `com.neueda.portfolio.domain`, with three sub-packages: `model` (`Portfolio`,
+  `Holding`, `Lot`), `vo` (the value objects, the ids and `SellResult`) and `exception` (the five
+  exceptions). The verifier looks for each class there.
 - Use `BigDecimal` for every monetary amount; never use `double` or `float`.
 - No Spring, REST, persistence, logging framework, DTOs, authentication, or unrelated layers.
 - Follow the class diagram and its construction/accessor clarification in specification section 6.
@@ -39,7 +41,9 @@ Do not collapse planning, implementation, and review into one unreviewed agent r
 
 ## Verification
 
-- Run `mvn test` and require exactly 36 passing tests.
+- Run `mvn test` and require exactly 36 passing tests: one per criterion, except that AC-20 runs
+  once for each of its 9 inputs, AC-21 once for each of its 4 inputs, and AC-22 has a second test
+  for the partial sale (14 of 15 leaves 1 share).
 - Make AC-01 through AC-24 traceable in test names or display names.
 - Run `.agents/skills/implement-sell-stocks/scripts/verify-workspace.sh` when Bash is available.
   Otherwise complete the bundled review checklist and record that fallback in the evidence log.

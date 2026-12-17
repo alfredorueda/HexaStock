@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-018](ADR-018-java-25-and-spring-boot-4.md). HexaStock now uses Java 25. This record is kept as history; the rest of the page describes the old setup.
 
 ## Context
 

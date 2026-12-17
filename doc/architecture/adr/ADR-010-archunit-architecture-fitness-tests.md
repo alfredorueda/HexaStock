@@ -2,13 +2,15 @@
 
 ## Status
 
-Accepted
+Accepted. Superseded in part by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md): the seven layer rules below were replaced by twelve numbered rules (plus 6b and 11b) for features and layers. The current list is in [the architecture map](../ARCHITECTURE-MAP.md). The decision to use ArchUnit stands.
 
 ## Context
 
 Hexagonal architecture dependency rules (ADR-003) must be continuously enforced, not just at code review time. Without automated enforcement, architectural erosion occurs as developers add convenient but rule-violating imports. The project needs a mechanism that fails the build when architectural constraints are violated.
 
 ## Decision
+
+> **Update (issue #50):** The seven rules below are the old list. Today twelve numbered rules (plus rules 6b and 11b) check the layers inside each feature, the borders between features, cycles and package coverage. They are listed in [the architecture map](../ARCHITECTURE-MAP.md) and explained in [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). Everything is now one Maven module, so a forbidden import compiles. These tests are what fail the build. Run them alone with `./mvnw test -Dgroups=architecture`; CI runs them as its own "Architecture rules" step.
 
 Use ArchUnit to express and enforce architectural rules as JUnit tests. These tests run as part of the standard `mvn verify` cycle and fail the build on any violation.
 
@@ -35,7 +37,7 @@ All rules operate on package patterns matching the project's naming convention (
 ## Alternatives considered
 
 - **Code review only:** Human-mediated enforcement that does not scale and is error-prone. Insufficient for a team project. Standard practice, but not sufficient alone.
-- **Java Platform Module System (JPMS):** Provides compile-time and runtime encapsulation. More powerful but harder to configure with Spring Boot, which relies on classpath scanning. The Maven multi-module structure provides build-level separation; ArchUnit adds package-level static analysis. Standard alternative.
+- **Java Platform Module System (JPMS):** Provides compile-time and runtime encapsulation. More powerful but harder to configure with Spring Boot, which relies on classpath scanning. Before issue #50, the Maven multi-module structure also gave build-level separation; today ArchUnit's package-level static analysis is the only automatic architecture check. Standard alternative.
 - **Custom Maven Enforcer rules:** Would provide build-time checks but requires writing custom plugins. ArchUnit provides a more expressive, JUnit-integrated DSL. Standard alternative.
 
 ## Consequences
@@ -52,6 +54,15 @@ All rules operate on package patterns matching the project's naming convention (
 - Static analysis cannot catch all architectural violations (e.g. runtime reflection). These seven rules also do not prohibit dependencies between every pair of outbound adapters.
 
 ## Repository evidence
+
+> **Update (issue #50):** The first two bullets below describe the old layout. Today:
+>
+> - root [`pom.xml`](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml): `com.tngtech.archunit:archunit` version `1.5.1` (test scope);
+> - [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java): every rule, defined once; every package pattern starts at the HexaStock root, so library packages such as `org.springframework.data.domain` are never taken for HexaStock layers;
+> - `HexagonalArchitectureTest` (rules 1–7 and 6b), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12) run the rules on the production classes;
+> - `ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 on deliberately broken classes in `architecture/forbidden/` (test tree only) to prove they fail;
+> - all 43 architecture tests are tagged `architecture` and `fast`;
+> - `.github/workflows/build.yml`: "Architecture rules" step.
 
 - `bootstrap/pom.xml`: `com.tngtech.archunit:archunit-junit5` version `1.3.0` (test scope)
 - `HexagonalArchitectureTest.java`: Full test class with:

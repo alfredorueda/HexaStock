@@ -56,9 +56,9 @@ done
 if [[ -f "$WORKSPACE/pom.xml" ]]; then
   dependency_count="$(grep -c '<dependency>' "$WORKSPACE/pom.xml" || true)"
   if [[ "$dependency_count" == "1" ]] && grep -q 'junit-jupiter' "$WORKSPACE/pom.xml"; then
-    pass "JUnit 5 is the single declared dependency"
+    pass "JUnit Jupiter (JUnit 6) is the single declared dependency"
   else
-    fail "pom.xml must declare exactly one dependency: JUnit 5"
+    fail "pom.xml must declare exactly one dependency: JUnit Jupiter (JUnit 6)"
   fi
 
   if grep -Eqi 'spring|hibernate|jakarta\.persistence|javax\.persistence' "$WORKSPACE/pom.xml"; then
