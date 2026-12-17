@@ -1,0 +1,28 @@
+@startuml watchlist-feature-map
+!include ../../../diagrams/style/hexastock-style.puml
+$title("WATCHLISTS / PROPOSED", "A third feature joins the application")
+
+top to bottom direction
+skinparam nodesep 50
+skinparam ranksep 70
+skinparam defaultTextAlignment center
+
+rectangle "<b>bootstrap</b>\n<size:12>SpringAppConfig wires the new services</size>" as Boot <<bootstrap>>
+hexagon "<b>portfolio</b>\n<size:12>existing feature</size>" as Portfolio <<feature>>
+hexagon "<b>watchlist</b>  <size:12>(proposed)</size>\nWatchlist · AlertEntry\nMarketSentinelUseCase\n<size:12>scheduler · console notifications</size>" as Watch <<feature>> $PROPOSED
+
+package "<U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>marketdata" as MD <<feature>> {
+  rectangle "<b>GetStockPriceUseCase</b>\n<size:12>public contract</size>" as Get <<port>>
+  rectangle "StockPriceProviderPort\n+ provider adapters\n<size:12>internal</size>" as Internal <<adapter_out>>
+}
+rectangle "<b>shared</b>\nTicker · Money" as Shared <<domain>>
+
+Boot ..> Watch : wires
+Portfolio -[hidden]right- Watch
+Portfolio ..> Get
+Watch -[$OK,dashed]-> Get : <color:$OK_COLOR><b>allowed</b></color>
+Watch -[$ERR,dashed]-> Internal : <color:$ERR_COLOR><b>rule 9 fails</b></color>
+Watch ..> Shared
+Get -[hidden]right- Internal
+Internal -[hidden]right- Shared
+@enduml

@@ -1,0 +1,31 @@
+@startuml testing-integration-run
+!include ../../../diagrams/style/hexastock-style.puml
+$title("TESTING / SESSION 3", "Everything is real except the price")
+
+top to bottom direction
+skinparam nodesep 45
+skinparam ranksep 45
+skinparam defaultTextAlignment center
+
+rectangle "<b>PortfolioTradingRestIntegrationTest</b>\n<size:12>RestAssured sends real HTTP requests</size>\n<size:12>profiles test, jpa, mockfinhub</size>" as Test <<test>>
+
+package "Spring Boot application<U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>" {
+  rectangle "PortfolioRestController" as Rest <<adapter_in>>
+  rectangle "PortfolioStockOperationsService" as Service <<application>>
+  rectangle "Portfolio · Holding · Lot" as Domain <<domain>>
+  rectangle "JpaPortfolioRepository\nJpaTransactionRepository" as Jpa <<adapter_out>>
+  rectangle "GetStockPriceUseCase\n<size:12>marketdata public contract</size>" as Get <<port>>
+  rectangle "StockPriceProviderPort" as Provider <<port>>
+}
+database "MySQL\n<size:12>Testcontainers</size>" as MySQL <<external>>
+rectangle "<b>FixedPriceStockPriceAdapter</b>\n<size:12>@Primary test bean: chosen instead of the mockfinhub adapter</size>\n<size:12>queued prices 100.00, 120.00, 150.00</size>" as Fixed <<highlight>>
+
+Test -down-> Rest
+Rest -down-> Service
+Service -down-> Jpa
+Service -down-> Domain
+Service -down-> Get
+Jpa -down-> MySQL
+Get -down-> Provider
+Fixed .up.|> Provider
+@enduml

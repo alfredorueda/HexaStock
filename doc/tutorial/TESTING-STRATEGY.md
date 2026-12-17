@@ -16,11 +16,36 @@ That test cannot tell us whether JSON fields are correct, the database mapper pr
 
 ## A three-session learning path
 
-| Session | Focus | Checkpoint |
-|---|---|---|
-| [1. Test rules and orchestration](testing/01-RULES-AND-ORCHESTRATION.md) | Domain, application and HTTP boundaries | Distinguish a business assertion from an interaction assertion. |
-| [2. Test adapters deterministically](testing/02-ADAPTER-CONTRACTS.md) | WireMock, Testcontainers and shared port contracts | Explain which external behavior is real and which is controlled. |
-| [3. Verify the assembled system](testing/03-INTEGRATION-AND-ARCHITECTURE.md) | Integration, architecture and traceability | State what a passing check actually demonstrates. |
+<table data-view="cards">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th data-hidden data-card-target data-type="content-ref"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Test rules and orchestration</strong></td>
+<td>Domain, application and HTTP boundaries.</td>
+<td>Checkpoint: tell a business assertion from an interaction assertion.</td>
+<td><a href="testing/01-RULES-AND-ORCHESTRATION.md">01-RULES-AND-ORCHESTRATION.md</a></td>
+</tr>
+<tr>
+<td><strong>2. Test adapters deterministically</strong></td>
+<td>WireMock, Testcontainers and shared port contracts.</td>
+<td>Checkpoint: say which external behavior is real and which is controlled.</td>
+<td><a href="testing/02-ADAPTER-CONTRACTS.md">02-ADAPTER-CONTRACTS.md</a></td>
+</tr>
+<tr>
+<td><strong>3. Verify the assembled system</strong></td>
+<td>Integration, architecture and traceability.</td>
+<td>Checkpoint: state what a passing check actually demonstrates.</td>
+<td><a href="testing/03-INTEGRATION-AND-ARCHITECTURE.md">03-INTEGRATION-AND-ARCHITECTURE.md</a></td>
+</tr>
+</tbody>
+</table>
 
 Allow about 10 minutes per session, plus time to run the examples. The sessions refer to existing test classes instead of maintaining duplicate copies of their entire setup.
 
@@ -51,6 +76,10 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
 | `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
+![Tests per boundary, as counted by Surefire: 229 of 314 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-test-counts.svg)
+
 A new test class runs under `-Dgroups=fast` only if it has `@Tag("fast")`. Leave the tag off any test that needs Docker; `./mvnw verify` runs every test either way.
 
 For database-backed tests, start Docker. Testcontainers creates the databases; you do not need `docker compose`.
@@ -60,6 +89,8 @@ CI runs the same steps in this order: `test -Dgroups=architecture`, `test -Dgrou
 Surefire runs names matching `*Test` and `*Tests`, including `*IntegrationTest`. There is no Failsafe configuration. The Maven phase name alone does not describe a test's infrastructure needs. The `fast` tag does: a fast test needs no Docker, no Spring Boot application and no API key. (`StockPriceCacheTest` starts only a tiny Spring context to check the quote cache.)
 
 Test results are in `target/surefire-reports/`. The JaCoCo report is in `target/site/jacoco/` after `./mvnw verify`. Test totals change as tests are added, so read current counts from the reports. Test-method counts, parameterized invocations and nested classes are different measures.
+
+Start with [session 1: test rules and orchestration](testing/01-RULES-AND-ORCHESTRATION.md).
 
 ## References
 

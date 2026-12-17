@@ -21,14 +21,11 @@ Documents embed holdings and lots; financial transactions use their own represen
 
 ## Track the version across mapping
 
-In the normal transactional read-modify-write path:
+In the normal transactional read-modify-write path, the adapter remembers each version in a map bound to `TransactionSynchronizationManager`:
 
-1. `getPortfolioById` reads a `PortfolioDocument`.
-2. The adapter remembers its ID and version in a map bound to `TransactionSynchronizationManager`.
-3. The mapper returns a domain `Portfolio` without the persistence version.
-4. After the domain update, `savePortfolio` resolves the remembered version and calls `toDocument(portfolio, expectedVersion)`.
-5. Spring Data performs the versioned save. The adapter remembers the saved version.
-6. Transaction completion unbinds the context.
+![The adapter remembers version 4 on read and saves only if the version is still 4](../.gitbook/assets/mongodb-version-tracking.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/mongodb-version-tracking.svg)
 
 Keeping the version that was read is essential. Looking up the newest version immediately before saving an old calculation would not make that calculation correct.
 
@@ -85,4 +82,4 @@ For a learning exercise, first describe the race with two deposits. Then map eac
 
 Do not retry only a stale save, substitute a fresh version into a stale calculation, or assume the aspect validates external side effects. These are the central correctness questions to explain in a review.
 
-[Source: MongoPortfolioRepository](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb/repository/MongoPortfolioRepository.java) · [Source: retry aspect](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) · [ADR-016](architecture/adr/ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md)
+[Back to the retry lesson](tutorial/concurrency/MONGODB-RETRIES.md) · [Source: MongoPortfolioRepository](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb/repository/MongoPortfolioRepository.java) · [Source: retry aspect](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) · [ADR-016](architecture/adr/ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md)

@@ -2,6 +2,10 @@
 
 **Goal:** write assertions that explain the behavior being checked.
 
+![Three tests, three questions: domain, service and REST web slice](../../../.gitbook/assets/testing-three-questions.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-three-questions.svg)
+
 ## Domain: use real business objects
 
 `PortfolioTest` and `HoldingTest` construct ordinary Java objects. They do not start Spring, a database or an HTTP server. The production domain is framework independent; the tests still use JUnit and other test libraries.
@@ -36,6 +40,12 @@ A mocked successful `SellResult` proves response mapping, not the FIFO calculati
 
 A REST test supplies a mocked result with `profit = 560.00` and receives the same JSON value. Has it tested the profit formula?
 
-**Answer:** no. It has tested mapping. A domain test must invoke the calculation with known lots and prices.
+<details>
+
+<summary>Check your answer</summary>
+
+No. It has tested mapping. A domain test must invoke the calculation with known lots and prices.
+
+</details>
 
 [Back to the test map](../TESTING-STRATEGY.md) · [Next: adapters](02-ADAPTER-CONTRACTS.md)

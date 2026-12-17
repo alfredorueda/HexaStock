@@ -1,0 +1,21 @@
+@startuml concurrency-lost-update
+!include ../../../diagrams/style/hexastock-style.puml
+$title("CONCURRENCY / THE PROBLEM", "Two correct deposits, one lost update")
+
+participant "Request A\ndeposit 50.00" as A <<application>>
+database "Portfolio\ncash balance" as DB <<external>>
+participant "Request B\ndeposit 50.00" as B <<application>>
+
+A -> DB : read
+DB --> A : 100.00
+B -> DB : read
+DB --> B : 100.00
+rnote over A : 100.00 + 50.00\n<U+003D> <b>150.00</b>
+/ rnote over B : 100.00 + 50.00\n<U+003D> <b>150.00</b>
+A -> DB : write 150.00
+B -[$ERR_COLOR]> DB : <color:$ERR_COLOR><b>write 150.00</b></color>\n<color:$ERR_COLOR>overwrites A's update</color>
+rnote over DB #FCE4DE
+  <color:#9E2C1B><b>Expected 200.00</b></color>
+  <color:#9E2C1B><b>Stored   150.00</b></color>
+endrnote
+@enduml

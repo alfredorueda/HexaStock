@@ -8,6 +8,10 @@ A relational proposal has a `watchlist` table and child `alert_entry` rows. The 
 
 Persist ticker as text and threshold as a suitably sized decimal. `Ticker` is a value object; it does not require a JPA entity or many-to-many mapping. Consider a unique constraint on `(watchlist_id, ticker, threshold_price)` as a second line of defense. Aggregate checks alone do not coordinate simultaneous edits: choose optimistic versioning or a cooperating lock protocol and test a conflict.
 
+![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-schema.svg)
+
 These illustrative SQL queries assume the proposed schema; they are not existing repository queries:
 
 ```sql

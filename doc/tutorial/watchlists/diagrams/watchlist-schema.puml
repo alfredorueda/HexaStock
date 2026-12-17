@@ -1,0 +1,43 @@
+@startuml watchlist-schema
+!include ../../../diagrams/style/hexastock-style.puml
+$title("WATCHLISTS / PROPOSED", "Two tables, one aggregate")
+
+left to right direction
+hide circle
+hide methods
+skinparam ranksep 120
+skinparam nodesep 40
+skinparam class {
+  AttributeFontSize 14
+}
+
+entity "watchlist" as W <<adapter_out>> $PROPOSED {
+  <b>id</b> : UUID text  <size:12>(primary key)</size>
+  --
+  owner_name : text
+  list_name : text
+  active : boolean
+}
+
+entity "alert_entry" as A <<adapter_out>> $PROPOSED {
+  <b>id</b> : generated number  <size:12>(primary key)</size>
+  --
+  <b>watchlist_id</b> : UUID text  <size:12>(foreign key)</size>
+  ticker : text
+  threshold_price : decimal
+  ..
+  <size:12>consider: unique (watchlist_id, ticker, threshold_price)</size>
+}
+
+W ||--o{ A : has alerts
+
+note bottom of W
+  Same type on both sides:
+  <b>id</b> and <b>watchlist_id</b> are both UUID text.
+end note
+note bottom of A
+  <b>active</b> and <b>ticker</b> live in different tables:
+  one index on (active, ticker) cannot cover both.
+  Check real query plans.
+end note
+@enduml

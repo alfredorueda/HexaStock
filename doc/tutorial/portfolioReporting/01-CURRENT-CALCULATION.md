@@ -16,6 +16,10 @@ A portfolio buys 10 shares at $100, then 5 at $120. It sells 12 shares at $130 u
 
 Average historical purchase price is **not** the cost basis per remaining share. The three remaining shares belong to the second lot at $120. Multiplying the rounded historical average by the remaining quantity would therefore give the wrong unrealized gain.
 
+![The 3 shares left cost $120, not the $106.67 average: unrealized gain $15.00, not $54.99](../../../.gitbook/assets/reporting-remaining-cost.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/reporting-remaining-cost.svg)
+
 ## Follow the current implementation
 
 ![Current report: load, quote, calculate](../../../.gitbook/assets/approachA-sequence.png)
@@ -35,7 +39,11 @@ Average historical purchase price is **not** the cost basis per remaining share.
 
 The real provider adapters cache each ticker's quote for five minutes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy, and `getPrices` makes one such call per ticker, so a repeated report reuses recent quotes, just like a sale. The random mock has no cache.
 
-> **A classic Spring trap.** Before issue #50, the set of tickers went to a default method inside the adapter, which then called its own cached method. A call from an object to itself never passes through the proxy, so reports were never cached. `StockPriceCacheTest` now checks that a repeated report reaches the provider only once per ticker.
+{% hint style="warning" %}
+
+**A classic Spring trap.** Before issue #50, the set of tickers went to a default method inside the adapter, which then called its own cached method. A call from an object to itself never passes through the proxy, so reports were never cached. `StockPriceCacheTest` now checks that a repeated report reaches the provider only once per ticker.
+
+{% endhint %}
 
 ## What the calculator does
 

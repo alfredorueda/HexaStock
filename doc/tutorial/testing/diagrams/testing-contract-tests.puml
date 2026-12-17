@@ -1,0 +1,34 @@
+@startuml testing-contract-tests
+!include ../../../diagrams/style/hexastock-style.puml
+$title("TESTING / SESSION 2", "One contract test, two adapters")
+
+top to bottom direction
+skinparam nodesep 35
+skinparam ranksep 50
+skinparam defaultTextAlignment center
+
+rectangle "<b>AbstractPortfolioPortContractTest</b>\n<size:12>shared expectations, written once</size>" as Contract <<highlight>>
+
+rectangle "<b>JpaPessimistic</b>\n<b>LockingTest</b>\n<size:12>JPA only</size>" as JpaLock <<test>>
+rectangle "<b>JpaPortfolioRepository</b>\n<b>ContractTest</b>" as JpaTest <<test>>
+rectangle "<b>MongoPortfolioRepository</b>\n<b>ContractTest</b>" as MongoTest <<test>>
+rectangle "<b>MongoOptimistic</b>\n<b>LockingTest</b>\n<size:12>MongoDB only</size>" as MongoLock <<test>>
+
+rectangle "JpaPortfolioRepository" as Jpa <<adapter_out>>
+rectangle "MongoPortfolioRepository" as Mongo <<adapter_out>>
+
+database "MySQL\n<size:12>Testcontainers</size>" as MySQL <<external>>
+database "MongoDB\n<size:12>Testcontainers</size>" as MongoDB <<external>>
+
+JpaTest -up-|> Contract : extends
+MongoTest -up-|> Contract : extends
+JpaLock -[hidden]right- JpaTest
+JpaTest -[hidden]right- MongoTest
+MongoTest -[hidden]right- MongoLock
+JpaTest -down-> Jpa : tests
+JpaLock -down-> Jpa : tests
+MongoTest -down-> Mongo : tests
+MongoLock -down-> Mongo : tests
+Jpa -down-> MySQL
+Mongo -down-> MongoDB
+@enduml

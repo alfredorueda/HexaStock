@@ -1,0 +1,36 @@
+@startuml concurrency-jpa-lock-wait
+!include ../../../diagrams/style/hexastock-style.puml
+$title("CONCURRENCY / JPA AND MYSQL", "B waits until A's transaction ends")
+
+participant "Request A\ndeposit 50.00" as A <<application>>
+database "MySQL\nportfolio row" as DB <<external>>
+participant "Request B\ndeposit 50.00" as B <<application>>
+
+A -[$KEY_COLOR]> DB : findByIdForUpdate\n<size:12>SELECT … FOR UPDATE: locks the row</size>
+activate A $KEY_FILL
+DB --> A : 100.00
+B -> DB : findByIdForUpdate
+activate B $WARN_FILL
+rnote right of B
+  <color:#9E2C1B><b>waits</b></color>
+  for the lock
+endrnote
+rnote over A : 100.00 + 50.00\n<U+003D> <b>150.00</b>
+A -> DB : save portfolio\nand record the deposit
+A -[$KEY_COLOR]> DB : <b>commit</b>\n<size:12>the lock is released here</size>
+rnote left of DB
+  If A rolls back instead,
+  B reads <b>100.00</b>.
+endrnote
+deactivate A
+DB --> B : 150.00
+deactivate B
+rnote over B : 150.00 + 50.00\n<U+003D> <b>200.00</b>
+B -> DB : save, record, commit
+rnote over DB #DFF3E5
+  <color:#155E35><b>Stored 200.00</b></color>
+endrnote
+legend bottom
+  <back:$KEY_FILL>   </back> A holds the lock    <back:$WARN_FILL>   </back> B waits
+endlegend
+@enduml

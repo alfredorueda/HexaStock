@@ -8,12 +8,9 @@ A specification states an intended behavior. An implementation is one attempt to
 
 Consider two purchases, 10 shares at 100 and then 5 at 120. Selling 12 at 130 under FIFO consumes all 10 older shares and 2 newer shares. Independently calculate:
 
-| Outcome | Calculation | Value |
-|---|---|---:|
-| Proceeds | 12 × 130 | 1560 |
-| Cost basis | 10 × 100 + 2 × 120 | 1240 |
-| Realized profit | 1560 − 1240 | 320 |
-| Remaining position | 3 shares at 120 | Cost basis 360 |
+![Expected values: proceeds 1560, cost basis 1240, profit 320, and 3 shares left at 120 (cost basis 360)](../../../.gitbook/assets/sdd-expected-values.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/specificationDrivenAI/diagrams/Rendered/sdd-expected-values.svg)
 
 These expected values come from the rule, not from running the implementation. Use them to review generated tests. In current HexaStock, depleted lots are removed; transaction records preserve trading history separately. Fees and settlement are proposed extensions, not hidden assumptions in this example.
 
@@ -45,6 +42,14 @@ A prompt is a work instruction, not a security boundary or proof of correctness.
 
 Generating implementation and then tests can still be useful, but it is not the red–green–refactor sequence of TDD. A generated passing test may only confirm the implementation's assumptions. Ask a reviewer to recompute at least one expected result independently.
 
-**Checkpoint:** explain why `profit == proceeds − cost basis` alone is an insufficient FIFO test. A wrong lot order can satisfy that equation while selecting the wrong cost basis.
+**Checkpoint:** explain why `profit == proceeds − cost basis` alone is an insufficient FIFO test.
+
+<details>
+
+<summary>Check your answer</summary>
+
+A wrong lot order can satisfy that equation while selecting the wrong cost basis.
+
+</details>
 
 Next: [reconcile the specifications](02-RECONCILE-SPECIFICATIONS.md).
