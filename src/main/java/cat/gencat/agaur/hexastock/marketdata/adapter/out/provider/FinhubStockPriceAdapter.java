@@ -5,7 +5,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Profile;

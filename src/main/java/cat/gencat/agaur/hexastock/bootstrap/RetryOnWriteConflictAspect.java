@@ -8,20 +8,28 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.core.Ordered;
+import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.core.annotation.Order;
+import org.springframework.core.retry.RetryException;
+import org.springframework.core.retry.RetryPolicy;
+import org.springframework.core.retry.RetryTemplate;
 import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.OptimisticLockingFailureException;
-import org.springframework.retry.support.RetryTemplate;
 import org.springframework.stereotype.Component;
-import org.springframework.core.annotation.AnnotationUtils;
 
 import java.lang.reflect.Method;
+import java.time.Duration;
 
 /**
  * Infrastructure-level implementation for {@link RetryOnWriteConflict}.
  *
  * <p>Retries are applied around the full use-case method, so each attempt reruns
  * the complete read-modify-write flow in a fresh transaction.</p>
+ *
+ * <p>It uses the retry support built into Spring Framework
+ * ({@code org.springframework.core.retry}). A write conflict is retried when it is
+ * thrown directly or as the cause of another exception. When all attempts fail,
+ * the last exception is rethrown unchanged.</p>
  */
 @Aspect
 @Component
@@ -32,27 +40,27 @@ public class RetryOnWriteConflictAspect {
     public Object retry(ProceedingJoinPoint joinPoint) {
         int maxAttempts = Math.max(1, resolveRetryAnnotation(joinPoint).maxAttempts());
 
-        RetryTemplate retryTemplate = RetryTemplate.builder()
-                .maxAttempts(maxAttempts)
-                .retryOn(OptimisticLockingFailureException.class)
-                .retryOn(ConcurrencyFailureException.class)
-                .retryOn(MongoException.class)
-                .traversingCauses()
-                .fixedBackoff(50)
+        RetryPolicy policy = RetryPolicy.builder()
+                .maxRetries(maxAttempts - 1)
+                .delay(Duration.ofMillis(50))
+                .includes(OptimisticLockingFailureException.class,
+                        ConcurrencyFailureException.class,
+                        MongoException.class)
                 .build();
 
-        return retryTemplate.execute(context -> {
-            try {
-                return joinPoint.proceed();
-            } catch (RuntimeException ex) {
-                throw ex;
-            } catch (Error error) {
-                throw error;
-            } catch (Throwable throwable) {
-                throw new IllegalStateException(
-                        "RetryOnWriteConflict methods must not throw checked exceptions", throwable);
+        try {
+            return new RetryTemplate(policy).execute(joinPoint::proceed);
+        } catch (RetryException ex) {
+            Throwable last = ex.getLastException();
+            if (last instanceof RuntimeException runtimeException) {
+                throw runtimeException;
             }
-        });
+            if (last instanceof Error error) {
+                throw error;
+            }
+            throw new IllegalStateException(
+                    "RetryOnWriteConflict methods must not throw checked exceptions", last);
+        }
     }
 
     private RetryOnWriteConflict resolveRetryAnnotation(ProceedingJoinPoint joinPoint) {

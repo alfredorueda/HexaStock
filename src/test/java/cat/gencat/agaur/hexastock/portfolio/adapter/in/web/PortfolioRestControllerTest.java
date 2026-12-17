@@ -26,7 +26,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -275,6 +275,18 @@ class PortfolioRestControllerTest {
                             .content("{\"ticker\":\"AAPL\",\"quantity\":10}"))
                     .andExpect(status().isConflict())
                     .andExpect(jsonPath("$.title").value("Insufficient Funds"));
+        }
+
+        @Test
+        @DisplayName("returns 400 Invalid Quantity when the quantity is missing")
+        void returns400WhenQuantityIsMissing() throws Exception {
+            mockMvc.perform(post("/api/portfolios/{id}/purchases", PORTFOLIO_ID)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"ticker\":\"AAPL\"}"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.title").value("Invalid Quantity"));
+
+            verifyNoInteractions(portfolioStockOperationsUseCase);
         }
     }
 

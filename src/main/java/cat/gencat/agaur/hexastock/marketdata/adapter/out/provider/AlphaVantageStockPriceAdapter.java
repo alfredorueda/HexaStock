@@ -10,7 +10,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.springframework.web.client.RestClient;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -89,7 +89,7 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
         }
         double currentPrice;
         try {
-            currentPrice = Double.parseDouble(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asText());
+            currentPrice = Double.parseDouble(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asString());
         } catch (Exception e) {
             throw new ExternalApiException("Could not parse price from Alpha Vantage response", e);
         }

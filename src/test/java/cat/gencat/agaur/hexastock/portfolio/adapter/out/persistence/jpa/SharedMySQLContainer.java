@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa;
 
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 
 /**
  * Shared singleton MySQL container for all JPA adapter tests.
@@ -12,8 +12,8 @@ import org.testcontainers.containers.MySQLContainer;
  */
 public final class SharedMySQLContainer {
 
-    public static final MySQLContainer<?> INSTANCE =
-            new MySQLContainer<>("mysql:8.0.32").withDatabaseName("testdb");
+    public static final MySQLContainer INSTANCE =
+            new MySQLContainer("mysql:8.0.32").withDatabaseName("testdb");
 
     static {
         INSTANCE.start();
