@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * Rules 1&ndash;7: inside every feature, dependencies point inwards.
+ * Rules 1&ndash;7 (and 6b): inside every feature, dependencies point inwards.
  *
  * <pre>
  *   adapter.in ──► application.port.in ◄── application.service ──► application.port.out ◄── adapter.out
@@ -66,6 +66,12 @@ class HexagonalArchitectureTest {
     @DisplayName("Rule 6: outbound adapters only implement ports")
     void rule06OutboundAdaptersDoNotCallInwards() {
         ArchitectureRules.RULE_06_OUTBOUND_ADAPTERS_DO_NOT_CALL_INWARDS.check(production);
+    }
+
+    @Test
+    @DisplayName("Rule 6b: outbound adapters (for example JPA and MongoDB) do not depend on each other")
+    void rule06bOutboundAdaptersAreIndependent() {
+        ArchitectureRules.RULE_06B_OUTBOUND_ADAPTERS_ARE_INDEPENDENT.check(production);
     }
 
     @Test
