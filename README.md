@@ -24,7 +24,7 @@ java -version
 ./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS` with about 220 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
+Expected result: `BUILD SUCCESS` with about 230 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 
@@ -71,7 +71,7 @@ With Docker running:
 ./mvnw clean verify
 ```
 
-This runs all 300 tests, including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
+This runs all the tests (about 310), including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
 
 ## Find your way through the code
 
