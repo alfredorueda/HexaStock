@@ -1,0 +1,36 @@
+@startuml arch-rules-between-features
+!include ../../diagrams/style/hexastock-style.puml
+$title("ARCHUNIT / BETWEEN FEATURES", "Rules 8 to 11: features meet only at a public contract")
+
+left to right direction
+skinparam linetype polyline
+skinparam defaultTextAlignment center
+skinparam nodesep 50
+skinparam ranksep 150
+skinparam ArrowFontSize 16
+skinparam ArrowFontStyle bold
+
+package "portfolio" as P <<feature>> {
+  rectangle "<b>domain</b>\nPortfolio, Holding, Lot" as PDom <<domain>>
+  rectangle "<b>application</b>\nPortfolioStockOperationsService" as PApp <<application>>
+  rectangle "<b>adapter</b>\nweb, persistence" as PAd <<adapter_in>>
+}
+package "marketdata" as M <<feature>> {
+  rectangle "<b>internals</b>\nport.out: StockPriceProviderPort\nservice, provider adapters" as MInt <<external>>
+  rectangle "<b>public contract</b>\nport.in: GetStockPriceUseCase\ndomain: StockPrice" as MPub <<port>>
+}
+rectangle "<b>shared</b>\nMoney · Price\nShareQuantity · Ticker\n<size:12>every feature may use it</size>" as Shared <<domain>>
+
+PDom -[$ERR]-> MPub : <color:$ERR_COLOR>10 ✗</color>
+PApp -[$ERR]-> MInt : <color:$ERR_COLOR>9 ✗</color>
+PApp -[$OK]-> MPub : <color:$OK_COLOR>9 ✓</color>
+PAd -[$ERR]-> MPub : <color:$ERR_COLOR>10 ✗</color>
+MInt -[$OK,dashed]-> Shared
+MPub -[$OK,dashed]-> Shared
+' Rules 8 and 11 are about whole features, so their arrows start and end at the frames.
+Shared -[$ERR]-> M : <color:$ERR_COLOR>11 ✗</color>
+M -[$ERR]-> P : <color:$ERR_COLOR>8 ✗</color>
+legend bottom
+  <b>11</b> also forbids shared → bootstrap.  <b>11b</b>: no cycles between portfolio, marketdata, shared and bootstrap.
+endlegend
+@enduml

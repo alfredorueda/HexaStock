@@ -10,6 +10,10 @@ A lot records shares acquired in one purchase. During `Holding.sell`, each consu
 
 For example, buying 10 shares at 100.00 and 5 at 120.00, then selling 12, leaves one lot: 3 shares from the second purchase. The first lot no longer participates in future sales.
 
+![Selling 12 empties lot 1, which is removed, and leaves 3 shares in lot 2; the SaleTransaction stores no lot IDs](../.gitbook/assets/arch-lot-removal.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-lot-removal.svg)
+
 This keeps the sale model focused on shares still available to sell. It reduces retained state, but does not impose a maximum aggregate size: a portfolio can continue accumulating active lots.
 
 ## A holding can still be empty
@@ -39,7 +43,13 @@ Neither choice alone establishes scalability or audit compliance. Measure actual
 
 After selling the final 3 shares from the example, how many lots and holdings remain for that ticker?
 
-**Answer:** zero lots, but the existing holding remains. A new purchase can add a lot to it.
+<details>
+
+<summary>Check your answer</summary>
+
+Zero lots, but the existing holding remains. A new purchase can add a lot to it.
+
+</details>
 
 Continue with [portfolio and transaction boundaries](DDD%20Portfolio%20and%20Transactions.md).
 

@@ -36,7 +36,11 @@ Give both implementations the same fixtures, clock, fees and expected outcomes. 
 
 A deliberately seeded missing reservation check should make a focused test fail. That establishes that the test detects that defect. It does not establish a universal failure rate for anemic models or make rich models immune to bugs.
 
+{% hint style="warning" %}
+
 Check the assertions themselves. A test that only checks response status or list size may pass while profit, lot selection or transaction filtering is wrong. `@SpecificationRef` helps navigation but does not execute the feature file or validate the assertion's meaning.
+
+{% endhint %}
 
 ## Suggested classroom session
 
@@ -55,4 +59,4 @@ Where is the rule defined? Can any constructor or mutation path bypass it? Does 
 
 A useful conclusion names a concrete benefit and cost of the chosen design. Counting methods or comparing deliberately unequal test suites cannot replace that analysis.
 
-[Chapter index](RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md).
+Next: [dependency inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md). [Chapter index](RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md).

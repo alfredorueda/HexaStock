@@ -1,0 +1,29 @@
+@startuml arch-aggregate-boundary
+!include ../../diagrams/style/hexastock-style.puml
+$title("AGGREGATES", "Current state inside the aggregate, history beside it")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 60
+skinparam ArrowFontSize 16
+skinparam ranksep 45
+
+rectangle "<b>PortfolioStockOperationsService</b>\none database transaction:\n\n<b>1</b> portfolio.sell(...)\n<b>2</b> save it through PortfolioPort\n<b>3</b> save a SaleTransaction\n    through TransactionPort" as Svc <<application>>
+
+package "<b>Portfolio aggregate</b>\nchanges and is checked together" as Agg <<domain>> {
+  rectangle "<b>Portfolio</b> · aggregate root\ncash" as P <<domain>>
+  rectangle "<b>Holding</b>\none per ticker" as H <<domain>>
+  rectangle "<b>Lot</b>\nremaining shares" as L <<domain>>
+  P -down-> "*" H
+  H -down-> "*" L
+}
+
+package "<b>Transaction records</b>\nimmutable history, outside the aggregate" as Hist <<domain>> {
+  rectangle "DepositTransaction\nWithdrawalTransaction\nPurchaseTransaction\n<b>SaleTransaction</b>" as T <<domain>>
+  rectangle "each record points to its\nportfolio by <b>PortfolioId</b> only" as Ref <<external>>
+  T -[hidden]down- Ref
+}
+
+Svc -[$KEY]left-> P : <b>1  2</b>
+Svc -[$KEY]right-> T : <b>3</b>
+@enduml

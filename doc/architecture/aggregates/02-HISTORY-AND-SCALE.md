@@ -10,7 +10,15 @@ This does not automatically bound the aggregate. Many purchases can create many 
 
 The current `TransactionPort` exposes `getTransactionsByPortfolioId` and `save`. `TransactionService` retrieves the full list. Its optional `type` argument is currently ignored. Pagination, ticker/date filtering and cursor ordering are **proposed extensions**, not existing behavior.
 
+![A sale loads the Portfolio aggregate through PortfolioPort; the history screen reads transaction records by PortfolioId through TransactionPort, without building the aggregate](../../../.gitbook/assets/arch-history-two-reads.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-history-two-reads.svg)
+
 ## Measure before choosing a loading strategy
+
+<details>
+
+<summary>What to measure, and why</summary>
 
 Database cost depends on the query, mapping, indexes, data distribution and persistence context. Avoid assuming that every lazy collection operation initializes the entire collection, or that cascading always updates every child row. Inspect the generated SQL for the actual operation.
 
@@ -26,13 +34,21 @@ A useful performance experiment records:
 
 The JPA entities currently use batch size 30 for collections. Batching can reduce round trips under suitable loading conditions; it is not a universal query-count bound. Domain objects are mapped separately from managed JPA entities.
 
+</details>
+
 ## Design a paginated history extension
 
 Start by specifying the public contract: allowed filters, maximum page size, ordering and behavior for an unknown portfolio. Then add a port method, adapter query and tests together. The port is `TransactionPort` in `portfolio.application.port.out`; the JPA and MongoDB adapters are in `portfolio.adapter.out.persistence`.
 
+<details>
+
+<summary>Cursor or offset pagination?</summary>
+
 For cursor pagination, use a deterministic pair such as `(createdAt, id)` rather than a timestamp alone. Two records can have the same timestamp. The next-page condition must agree with both the ordering and the cursor.
 
 Offset pagination is straightforward and supports jumping to a page. Large offsets can require more work, and concurrent inserts can shift results. Cursor pagination can avoid revisiting preceding rows when a suitable index is available, but it does not guarantee constant response time or a stable historical snapshot under arbitrary edits.
+
+</details>
 
 Both approaches can query transaction records directly. A query does not have to reconstruct the aggregate merely because those records are associated with its ID.
 
@@ -48,6 +64,12 @@ Cash is maintained in the portfolio. Market value depends on external quotes and
 
 Does placing transactions in a separate table make the history endpoint efficient for a million records?
 
-**Answer:** no. It permits a targeted query design, but the current full-list port still returns all matching records. Pagination, indexing and measurements are separate work.
+<details>
+
+<summary>Check your answer</summary>
+
+No. It permits a targeted query design, but the current full-list port still returns all matching records. Pagination, indexing and measurements are separate work.
+
+</details>
 
 [Previous: the boundary](01-CONSISTENCY-BOUNDARY.md) · [Next: alternatives](03-ALTERNATIVES.md)

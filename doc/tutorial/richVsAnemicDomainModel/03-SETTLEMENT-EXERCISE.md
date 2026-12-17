@@ -23,6 +23,10 @@ A default fee of 0.1% can be used for this exercise, rounded once to cents with 
 
 ## Work the combined example
 
+![On 18 March 2026 only lot B is eligible: lot A is reserved and lot C is unsettled; selling five at $140 with a $0.70 fee balances, selling six is rejected](../../../.gitbook/assets/rva-settlement-eligibility.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/rva-settlement-eligibility.svg)
+
 | Lot | Purchase | Quantity | State on valuation date |
 |---|---|---|---|
 | A | $100 | 10 | Settled, reserved |

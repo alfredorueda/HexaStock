@@ -22,6 +22,10 @@ Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src
 
 `Portfolio.getHoldings()` and `Holding.getLots()` return list copies. Callers cannot add or remove elements through those lists, but the contained `Holding` and `Lot` instances remain mutable. `getHolding()` also returns the actual holding. Therefore “all mutations can only pass through the root” is stronger than the API currently guarantees.
 
+![Selling through Portfolio moves cash; selling a fetched Holding does not](../../.gitbook/assets/review-leaky-boundary.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-leaky-boundary.svg)
+
 A possible hardening exercise is to expose immutable observations and restrict child mutation. First identify mapper and test callers, define a reconstitution path, and check that persistence round trips still work. Documentation alone cannot enforce access restrictions.
 
 ## Value objects reduce, but do not eliminate, invalid states
@@ -42,6 +46,10 @@ Constructors validate required values, but do not prove that a recorded transact
 
 The project models integer shares and single-currency amounts with simplified quoting and FIFO accounting. Fees, taxes, settlement restrictions, dividends, corporate actions, order execution, and authentication are not baseline capabilities. The settlement exercise is hypothetical; do not infer universal brokerage or legal rules from it.
 
+{% hint style="success" %}
+
 **Checkpoint:** produce one supported invariant claim, one API escape path, and one proposed improvement. Keep the latter separate from a description of existing behavior.
+
+{% endhint %}
 
 Next: [compare model alternatives](02-MODEL-ALTERNATIVES.md).

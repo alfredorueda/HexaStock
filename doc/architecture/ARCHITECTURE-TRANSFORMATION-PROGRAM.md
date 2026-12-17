@@ -25,6 +25,10 @@ Finish each session by explaining the result to another reader. If the learner c
 
 ## Extension choices
 
+![Where extensions A to E land: a quote provider and the watchlist near market data, storage adapters, lot selection and a new inbound adapter inside portfolio](../../.gitbook/assets/arch-extension-map.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-extension-map.svg)
+
 ### A. Add a quote provider
 
 Implement `StockPriceProviderPort` for a new provider or a deterministic local fixture, in `marketdata/adapter/out/provider`. Specify ticker mapping, error handling, freshness and test behavior before changing configuration. See [the sell exercises](../tutorial/sellStocks/SELL-STOCK-EXERCISES.md).
@@ -79,4 +83,4 @@ Students can use development tools according to their course rules. Responsibili
 
 ## Reference material
 
-[Technical architecture](TECHNICAL-ARCHITECTURE-SPECIFICATION.md), [architecture comparison](DDD-HEXAGONAL-ONION-CLEAN-COMPARATIVE-STUDY.md), [API reference](../stock-portfolio-api-specification.md), [contribution checks](../../CONTRIBUTING.md), and [decision records](adr/README.md).
+[Technical architecture](TECHNICAL-ARCHITECTURE-SPECIFICATION.md), [architecture comparison](DDD-HEXAGONAL-ONION-CLEAN-COMPARATIVE-STUDY.md), [API reference](../stock-portfolio-api-specification.md), [contribution checks](https://github.com/alfredorueda/HexaStock/blob/main/CONTRIBUTING.md), and [decision records](adr/README.md).

@@ -1,0 +1,54 @@
+@startuml rva-where-rules-live
+!include ../../../diagrams/style/hexastock-style.puml
+$title("RICH VS ANEMIC", "Ask who owns the rule, not which label the design has")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 26
+skinparam ranksep 30
+skinparam rectangle<<head>> {
+  BackgroundColor transparent
+  BorderColor transparent
+  FontSize 14
+}
+hide <<head>> stereotype
+
+package " " as P1 {
+  rectangle "<size:18><b>Rich model</b></size>\nThe object that holds\nthe data owns the rule" as H1 <<head>>
+  rectangle "Sale" as R1 <<application>>
+  rectangle "Eligibility\nquery" as R2 <<application>>
+  rectangle "<b>Lot</b>\nknows if it\nis eligible" as RL <<domain>>
+  R1 -[$OK]-> RL
+  R2 -[$OK]-> RL
+}
+
+package "  " as P2 {
+  rectangle "<size:18><b>Data + one policy</b></size>\nA shared policy owns the\nrule; every caller uses it" as H2 <<head>>
+  rectangle "Sale" as S1 <<application>>
+  rectangle "Eligibility\nquery" as S2 <<application>>
+  rectangle "<b>Eligibility policy</b>\none rule, one place" as SP <<highlight>>
+  rectangle "<b>Lot data</b>\ngetters only" as SL <<external>>
+  S1 -[$OK]-> SP
+  S2 -[$OK]-> SP
+  SP --> SL
+}
+
+package "   " as P3 {
+  rectangle "<size:18><b>Copied rule</b></size>\nEach caller writes its own\ncheck: the copies drift" as H3 <<head>>
+  rectangle "Sale\n<b>settled, unreserved</b>\n<b>and nonempty</b>" as C1 <<warning>>
+  rectangle "Eligibility\nquery\n<b>settled only</b>" as C2 <<warning>>
+  rectangle "<b>Lot data</b>\ngetters only" as CL <<external>>
+  C1 -[$ERR]-> CL
+  C2 -[$ERR]-> CL
+}
+
+H1 -[hidden]right- H2
+H2 -[hidden]right- H3
+H1 -[hidden]down- R1
+H2 -[hidden]down- S1
+H3 -[hidden]down- C1
+R1 -[hidden]right- R2
+S1 -[hidden]right- S2
+C1 -[hidden]right- C2
+caption Hypothetical settlement designs for teaching. Today's sale is rich: FIFO lives in Holding.sell().
+@enduml

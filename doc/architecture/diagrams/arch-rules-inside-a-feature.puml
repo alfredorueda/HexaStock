@@ -1,0 +1,37 @@
+@startuml arch-rules-inside-a-feature
+!include ../../diagrams/style/hexastock-style.puml
+$title("ARCHUNIT / INSIDE EVERY FEATURE", "Rules 1 to 7: green arrows pass, red arrows fail the build")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 60
+skinparam ranksep 55
+skinparam ArrowFontSize 16
+skinparam ArrowFontStyle bold
+
+rectangle "<b>adapter.in</b>\nREST controller" as In <<adapter_in>>
+package "core of the feature" {
+  rectangle "<b>port.in</b>\nuse-case interfaces" as PortIn <<port>>
+  rectangle "<b>application.service</b>\nuse-case code\n<size:12>only framework import:</size>\n<size:12>jakarta.transaction</size>" as Svc <<application>>
+  rectangle "<b>port.out</b>\nPortfolioPort ..." as PortOut <<port>>
+  rectangle "<b>domain</b>\nplain Java" as Dom <<domain>>
+}
+rectangle "<b>adapter.out.persistence.jpa</b>" as Jpa <<adapter_out>>
+rectangle "<b>adapter.out.persistence.mongodb</b>\nalso implements port.out" as Mongo <<adapter_out>>
+rectangle "<b>Spring, JPA, MongoDB</b>\nlibraries" as Fw <<external>>
+rectangle "<b>bootstrap</b>\nwires the beans" as Boot <<bootstrap>>
+
+In -[$OK]down--> PortIn : <color:$OK_COLOR>5 ✓</color>
+Svc .up.|> PortIn
+Svc -[$OK]right-> PortOut
+Svc -[$OK]down-> Dom
+Jpa .left.|> PortOut : <color:$OK_COLOR>6 ✓</color>
+
+In -[$ERR]-> Svc : <color:$ERR_COLOR>5 ✗</color>
+Svc -[$ERR]-> Jpa : <color:$ERR_COLOR>4 ✗</color>
+Jpa -[$ERR]down-> Mongo : <color:$ERR_COLOR>6b ✗</color>
+Dom -[$ERR]right-> Fw : <color:$ERR_COLOR>1 ✗</color>
+Svc -[$ERR]-> Fw : <color:$ERR_COLOR>3 ✗</color>
+Dom -[$ERR]left-> Boot : <color:$ERR_COLOR>7 ✗</color>
+Dom -[$ERR]up-> Svc : <color:$ERR_COLOR>2 ✗</color>
+@enduml

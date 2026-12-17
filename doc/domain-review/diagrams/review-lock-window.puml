@@ -1,0 +1,41 @@
+@startuml review-lock-window
+!include ../../diagrams/style/hexastock-style.puml
+$title("REVIEW 3 / RUNTIME", "Today the quote is fetched while the row is locked (JPA)")
+skinparam ParticipantPadding 16
+
+participant "Application\nservice" as S <<application>>
+participant "JPA adapters\nPortfolioPort\nTransactionPort" as P <<adapter_out>>
+database "MySQL\nportfolio row" as DB <<external>>
+participant "marketdata\nGetStockPriceUseCase" as Q <<feature>>
+participant "Portfolio" as D <<domain>>
+
+== @Transactional: one database transaction ==
+S -> P : getPortfolioById(id)
+P -> DB : findByIdForUpdate
+activate DB $KEY_FILL
+note right of DB
+  <b>row lock taken</b>
+end note
+P --> S : Portfolio
+S -[$KEY_COLOR]> Q : getPrice(ticker)
+note right of Q
+  provider call, unless cached:
+  <b>it runs inside the lock</b>
+end note
+Q --> S : StockPrice
+S -> D : sell(ticker, quantity, price)
+S -> P : savePortfolio
+S -> P : save SALE record
+S -> DB : commit
+deactivate DB
+note right of DB
+  <b>lock released</b>
+end note
+
+== Proposal A (not built): fetch the quote first ==
+note over S, Q
+  The lock gets shorter, but quote age, retry rules and failure order
+  change: an unavailable provider could fail before an unknown
+  portfolio is detected. Decide those contracts first.
+end note
+@enduml

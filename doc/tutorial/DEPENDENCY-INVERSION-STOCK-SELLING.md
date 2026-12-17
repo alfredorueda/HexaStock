@@ -29,6 +29,10 @@ PortfolioStockOperationsService → GetStockPriceUseCase   ← GetStockPriceServ
 GetStockPriceService            → StockPriceProviderPort ← FinhubStockPriceAdapter
 ```
 
+![Left: source-code imports point at interfaces, and the Finnhub adapter implements market data's port. Right: at run time the calls flow from the sale service out to the Finnhub API](../../.gitbook/assets/di-two-directions.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/dependencyInversion/diagrams/Rendered/di-two-directions.svg)
+
 Every arrow points at an interface owned by an application layer. No service imports an adapter. Market data owns `StockPriceProviderPort` and the provider adapters implement it. This is the dependency inversion that lets the core describe its needs while external code supplies the implementation.
 
 The portfolio service does not even know `StockPriceProviderPort`. It only sees market data's public contract. Rule 9 in the [architecture map](../architecture/ARCHITECTURE-MAP.md) checks this.
@@ -63,7 +67,13 @@ The domain production code has no Spring or persistence imports. The application
 
 Would moving `StockPriceProviderPort` into the Finnhub adapter package (`marketdata.adapter.out.provider`) preserve the same dependency direction?
 
-**Answer:** no. `GetStockPriceService` would then import an interface from an adapter package. Everything is one Maven module, so this still compiles. But ArchUnit rules 3 and 4 fail the build when the tests run: the application layer may not depend on adapters. In this design, the application owns the capability contract and the adapter implements it.
+<details>
+
+<summary>Check your answer</summary>
+
+No. `GetStockPriceService` would then import an interface from an adapter package. Everything is one Maven module, so this still compiles. But ArchUnit rules 3 and 4 fail the build when the tests run: the application layer may not depend on adapters. In this design, the application owns the capability contract and the adapter implements it.
+
+</details>
 
 [Next: wiring, testing and extension limits](dependencyInversion/WIRING-AND-TESTING.md)
 

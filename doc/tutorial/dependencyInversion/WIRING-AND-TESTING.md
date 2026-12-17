@@ -19,6 +19,10 @@ This signature is an excerpt, not a complete class. The full implementation is i
 
 `PortfolioPort` and `TransactionPort` are portfolio's outbound ports. `GetStockPriceUseCase` is market data's public contract.
 
+![The same three interfaces get real adapters chosen by Spring profiles when the application runs, and Mockito doubles in PortfolioStockOperationsServiceTest](../../../.gitbook/assets/di-plugs-runtime-vs-test.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/dependencyInversion/diagrams/Rendered/di-plugs-runtime-vs-test.svg)
+
 `SpringAppConfig`, in the `bootstrap` package, creates the services with `@Bean` methods. It builds `GetStockPriceService` from the selected `StockPriceProviderPort` adapter and passes that use case to the sale service. Profiles select the concrete adapters. Choose one persistence profile and one price profile:
 
 | Profile | Quote implementation |
@@ -29,7 +33,7 @@ This signature is an excerpt, not a complete class. The full implementation is i
 
 The repository's spelling is `finhub` for the profile and Java class, while the provider's name is Finnhub. The random adapter is useful for a demonstration, but fixed expected calculations need a controlled quote.
 
-For a local application without credentials, follow the [README setup](../../../README.md) and run, from the repository root:
+For a local application without credentials, follow the [README setup](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application) and run, from the repository root:
 
 ```bash
 docker compose up -d mysql
@@ -64,6 +68,12 @@ Decorators for fallback, additional caching or audit metadata are possible exten
 
 A service unit test passes with a fixed-price provider. What remains unverified?
 
-**Answer:** external response parsing, runtime wiring, database transaction behavior and the HTTP response. Use separate adapter and integration tests for those boundaries.
+<details>
+
+<summary>Check your answer</summary>
+
+External response parsing, runtime wiring, database transaction behavior and the HTTP response. Use separate adapter and integration tests for those boundaries.
+
+</details>
 
 [Back to dependency inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md) · [Continue to consistency](../CONCURRENCY-PESSIMISTIC-LOCKING.md)

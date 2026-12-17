@@ -1,0 +1,25 @@
+@startuml arch-program-roadmap
+!include ../../diagrams/style/hexastock-style.puml
+$title("TEACHING PROGRAM / SESSIONS", "From one rule on paper to a reviewed design")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam rectangle {
+  FontSize 13
+}
+
+rectangle "<size:16><b>1 · Describe a rule</b></size>\nA FIFO sale on paper\n\n<i>Hand in: quantities, cost basis,</i>\n<i>proceeds and profit</i>" as S1 <<domain>>
+rectangle "<size:16><b>2 · Test the rule</b></size>\nThe domain lessons\n\n<i>Hand in: a focused test and</i>\n<i>what its assertions check</i>" as S2 <<domain>>
+rectangle "<size:16><b>3 · Trace a use case</b></size>\nThe HTTP and service stages\n\n<i>Hand in: a map of calls versus</i>\n<i>source dependencies</i>" as S3 <<application>>
+rectangle "<size:16><b>4 · Compare persistence</b></size>\nTwo port implementations\n\n<i>Hand in: one shared behavior,</i>\n<i>one concurrency difference</i>" as S4 <<adapter_out>>
+rectangle "<size:16><b>5 · Extend behavior</b></size>\nOne extension, A to E\n\n<i>Hand in: scenarios, code,</i>\n<i>tests and a short ADR</i>" as S5 <<highlight>>
+rectangle "<size:16><b>6 · Review a trade-off</b></size>\nReporting behavior\n\n<i>Hand in: an assumption, evidence</i>\n<i>and a justified choice</i>" as S6 <<test>>
+
+S1 -[$KEY]right-> S2
+S2 -[$KEY]right-> S3
+S3 -[$KEY]down-> S4
+S4 -[$KEY]left-> S5
+S5 -[$KEY]left-> S6
+@enduml
