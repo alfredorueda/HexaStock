@@ -33,6 +33,8 @@ Indexes belong to tables: `active` and `ticker` are in different tables here, so
 
 ## Verify the adapter contract
 
+Put the adapters in `watchlist/adapter/out/persistence/jpa`. Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolioPortContractTest`) and one subclass per database (like `JpaPortfolioRepositoryContractTest`). These tests use Testcontainers, so run them with `./mvnw clean verify` while Docker is running.
+
 | Check | Evidence |
 |---|---|
 | Round trip | Identity, names, state, and all alert values survive save/reload |
@@ -51,7 +53,7 @@ A MongoDB implementation is optional. It must pass equivalent contracts; an exis
 
 ## Measure before scaling
 
-Let T be distinct tickers and R the matching alerts. An unpaged cycle uses approximately 1 + T database queries, T single-ticker provider method calls by default, and R notification calls. Cache hits can reduce remote calls. Index scans and joins have their own costs; counting round trips is not a full complexity analysis.
+Let T be distinct tickers and R the matching alerts. An unpaged cycle uses approximately 1 + T database queries, T single-ticker provider calls (made one after another by `GetStockPriceService`), and R notification calls. Cache hits can reduce remote calls. Index scans and joins have their own costs; counting round trips is not a full complexity analysis.
 
 The all-ticker set and quote map use memory proportional to T; each returned match list can contain many alerts. No page boundary exists unless you implement one. Measure worst-case matches as well as typical traffic. Use pagination/chunking, bounded dispatch, or query redesign when the measured requirement justifies them.
 

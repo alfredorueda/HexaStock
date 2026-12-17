@@ -4,9 +4,11 @@ This program uses HexaStock to teach how business rules, application use cases a
 
 ## Prerequisites and first success
 
-Know Java methods, interfaces, collections and basic assertions. Start with [the beginner route](../learning/START-HERE.md), which explains the vocabulary and runs domain tests without a database. Introduce Maven modules, HTTP and transactions only when the corresponding session needs them.
+Know Java methods, interfaces, collections and basic assertions. Start with [the beginner route](../learning/START-HERE.md), which explains the vocabulary and runs domain tests without a database. Introduce feature packages, HTTP and transactions only when the corresponding session needs them.
 
 Use `main` as the reference implementation. Carry out student changes in a personal fork or teaching copy, following the course's submission rules. Existing JPA and MongoDB adapters are examples to study, not unfinished features to introduce again.
+
+The code is one Maven module (Java 25, Spring Boot 4), organised by feature first (`portfolio`, `marketdata`) with a hexagon inside each feature. See the [architecture map](ARCHITECTURE-MAP.md); students coming from LAI can start with [From LAI to DSI](LAI-TO-DSI.md).
 
 ## Session sequence
 
@@ -25,9 +27,9 @@ Finish each session by explaining the result to another reader. If the learner c
 
 ### A. Add a quote provider
 
-Implement `StockPriceProviderPort` for a new provider or a deterministic local fixture. Specify ticker mapping, error handling, freshness and test behavior before changing configuration. See [the sell exercises](../tutorial/sellStocks/SELL-STOCK-EXERCISES.md).
+Implement `StockPriceProviderPort` for a new provider or a deterministic local fixture, in `marketdata/adapter/out/provider`. Specify ticker mapping, error handling, freshness and test behavior before changing configuration. See [the sell exercises](../tutorial/sellStocks/SELL-STOCK-EXERCISES.md).
 
-**Acceptance evidence:** existing business rules still pass; adapter-specific response and failure mappings are verified; the domain does not import the provider client.
+**Acceptance evidence:** existing business rules still pass; adapter-specific response and failure mappings are verified; the domain does not import the provider client; `./mvnw test -Dgroups=architecture` passes.
 
 ### B. Compare storage adapters
 
@@ -43,7 +45,7 @@ Use [the lot-strategy exercise](../tutorial/DDD-Hexagonal-exercise.md) to specif
 
 ### D. Add another inbound interface
 
-As an advanced optional task, design a gRPC or command-line adapter calling an existing input port. No such adapter is implemented in the baseline.
+As an advanced optional task, design a gRPC or command-line adapter calling an existing input port, in a new package such as `portfolio/adapter/in/grpc`. No such adapter is implemented in the baseline. A new layer package must be added to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`.
 
 **Acceptance evidence:** transport mapping, error semantics and unchanged domain tests. A new transport must not copy FIFO into its handler.
 
@@ -51,7 +53,7 @@ As an advanced optional task, design a gRPC or command-line adapter calling an e
 
 [Watchlists](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) are a proposed extension. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
 
-**Acceptance evidence:** distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing.
+**Acceptance evidence:** distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing. A watchlist would be a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically.
 
 ## A repeatable engineering workflow
 

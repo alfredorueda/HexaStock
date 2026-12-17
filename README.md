@@ -15,16 +15,16 @@ You need basic Java and unit-testing knowledge to begin. You do not need prior e
 
 ## First run: business rules only
 
-Install **JDK 21** and Git. Use the included Maven wrapper; a separate Maven installation and a paid IDE are unnecessary.
+Install **JDK 25** and Git. Use the included Maven wrapper; a separate Maven installation and a paid IDE are unnecessary.
 
 ```bash
 git clone https://github.com/alfredorueda/HexaStock.git
 cd HexaStock
 java -version
-./mvnw -pl domain test
+./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS`. This first step runs the domain tests without Docker, Spring application startup or market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
+Expected result: `BUILD SUCCESS` with about 230 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 
@@ -34,11 +34,10 @@ This step adds a database and a web server. Install and start Docker with Compos
 
 ```bash
 docker compose up -d mysql
-./mvnw install -DskipTests
-./mvnw spring-boot:run -pl bootstrap -Dspring-boot.run.profiles=jpa,mockfinhub
+./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,mockfinhub
 ```
 
-Wait until MySQL is ready before starting the application. The first Maven command installs sibling modules needed by `bootstrap`; rerun it after changing their code. The second command starts the application on **http://localhost:8081**.
+Wait until MySQL is ready before starting the application. The second command starts the application on **http://localhost:8081**.
 
 Open [Swagger UI](http://localhost:8081/swagger-ui.html), or use [the HTTP request collection](doc/calls.http). Create a portfolio, deposit cash, buy shares and then sell some of them. Copy the returned portfolio ID into subsequent requests.
 
@@ -60,7 +59,7 @@ An *adapter* connects application logic to a technology. Choose one persistence 
 | Price provider | `finhub` | Finnhub API; requires `FINNHUB_API_KEY` |
 | Price provider | `alphaVantage` | Alpha Vantage API; requires `ALPHA_VANTAGE_API_KEY` |
 
-For MongoDB, start `docker compose up -d mongo` and use `mongodb,mockfinhub`. The bundled service configures the `rs0` replica set needed for transactions. The default URI is `mongodb://localhost:27017/hexaStock?replicaSet=rs0`; override it with `SPRING_DATA_MONGODB_URI` if needed.
+For MongoDB, start `docker compose up -d mongo` and use `mongodb,mockfinhub`. The bundled service configures the `rs0` replica set needed for transactions. The default URI is `mongodb://localhost:27017/hexaStock?replicaSet=rs0`; override it with the `SPRING_DATA_MONGODB_URI` environment variable if needed (it feeds the `spring.mongodb.uri` property).
 
 To try an external provider, copy `.env.example` to `.env`, replace the relevant placeholder and run `source .env` before the Maven command. The example uses `export`, so the variables reach the Java process. In an IDE, set these environment variables in the run configuration instead. `.env` is ignored by Git; keep credentials out of tracked files.
 
@@ -72,23 +71,24 @@ With Docker running:
 ./mvnw clean verify
 ```
 
-Testcontainers creates test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
+This runs all the tests (about 310), including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
 
 ## Find your way through the code
 
 A *portfolio* owns cash and holdings. A holding groups purchase lots for one ticker. A sale consumes the oldest remaining lots first: First In, First Out (FIFO).
 
-| Module | Responsibility |
-|---|---|
-| [`domain`](domain) | Business rules. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. No production framework dependencies. |
-| [`application`](application) | Use cases, orchestration and port interfaces. Uses Jakarta transaction annotations. |
-| [`adapters-inbound-rest`](adapters-inbound-rest) | HTTP controllers, request/response objects and error translation. |
-| [`adapters-outbound-persistence-jpa`](adapters-outbound-persistence-jpa) | Maps the domain to relational entities and MySQL. |
-| [`adapters-outbound-persistence-mongodb`](adapters-outbound-persistence-mongodb) | Maps the same domain to MongoDB documents. |
-| [`adapters-outbound-market`](adapters-outbound-market) | Obtains prices from a provider or the demonstration adapter. |
-| [`bootstrap`](bootstrap) | Starts Spring Boot, selects adapters and wires dependencies. |
+The code is **one Maven module**, organized **by feature first** and **hexagonal inside each feature**. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
 
-The Maven module graph and architecture tests check specific dependency boundaries. They help preserve the design; they do not prove every business rule or encapsulation property.
+| Package | Responsibility |
+|---|---|
+| [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
+| [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration adapter. Other features use it only through `GetStockPriceUseCase`. |
+| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`. |
+| [`bootstrap`](src/main/java/cat/gencat/agaur/hexastock/bootstrap) | Wires services and adapters together (the composition root). |
+
+Inside each feature: `domain` (business rules, plain Java), `application` (use cases and the ports they need) and `adapter` (web, persistence, providers). Tests sit in the same packages under `src/test/java`.
+
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. See [the architecture map](doc/architecture/ARCHITECTURE-MAP.md). Coming from LAI? Read [From LAI to DSI](doc/architecture/LAI-TO-DSI.md).
 
 ## Continue reading
 

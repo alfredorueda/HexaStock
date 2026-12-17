@@ -30,7 +30,7 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 The request supplies ticker and integer quantity, not a client-selected price. The controller validates the ticker and positive quantity before entering the use case. Valid ticker syntax is exactly 1–5 uppercase ASCII letters; syntactic validity does not establish that a provider recognizes the symbol.
 
-The service loads the portfolio, requests the quote, invokes `Portfolio.buy`, saves state and records a PURCHASE. External provider exceptions handled by the advice return **503**, title `External API Error`. Quotes may be cached; the random demonstration provider is unsuitable for asserting fixed expected costs.
+The service loads the portfolio, requests the quote from market data through `GetStockPriceUseCase`, invokes `Portfolio.buy`, saves state and records a PURCHASE. A provider failure (`ExternalApiException`) is handled by `MarketDataExceptionHandler` and returns **503**, title `External API Error`. Quotes may be cached; the random demonstration provider is unsuitable for asserting fixed expected costs.
 
 ## Trace to the code
 

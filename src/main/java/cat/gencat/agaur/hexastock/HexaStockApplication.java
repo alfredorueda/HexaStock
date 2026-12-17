@@ -1,0 +1,23 @@
+package cat.gencat.agaur.hexastock;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * Main Spring Boot application class for the HexaStock financial portfolio management system.
+ *
+ * <p>It stays in the root package so that component scanning, JPA entity scanning and
+ * Spring Data repository scanning cover every feature ({@code portfolio},
+ * {@code marketdata}) and the {@code shared} and {@code bootstrap} packages. The
+ * explicit wiring of the application services lives in
+ * {@link cat.gencat.agaur.hexastock.bootstrap.SpringAppConfig}.</p>
+ *
+ * @see org.springframework.boot.autoconfigure.SpringBootApplication
+ */
+@SpringBootApplication(scanBasePackages = "cat.gencat.agaur.hexastock")
+public class HexaStockApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(HexaStockApplication.class, args);
+    }
+}

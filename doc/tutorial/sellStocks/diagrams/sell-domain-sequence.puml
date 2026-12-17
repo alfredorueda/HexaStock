@@ -70,7 +70,7 @@ Holding -> Holding: costBasis = Money(1000.00) + Money(240.00)\n= Money(1240.00)
 
 == Finalize ==
 
-Holding -> Holding: lots.removeIf(Lot::isEmpty)\n→ Lot #1 removed (0 remaining)
+Holding -> Holding: iterator.remove() for each empty lot\n→ Lot #1 removed (0 remaining)
 
 Holding -> Holding: proceeds = Price(150.00) × ShareQuantity(12)\n= Money(1800.00)
 

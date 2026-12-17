@@ -21,9 +21,9 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
     "type": "PURCHASE",
     "ticker": "AAPL",
     "quantity": 10,
-    "unitPrice": 150.0,
-    "totalAmount": 1500.0,
-    "profit": 0.0,
+    "unitPrice": 150.00,
+    "totalAmount": 1500.00,
+    "profit": 0.00,
     "createdAt": "2025-01-15T10:30:00"
   }
 ]

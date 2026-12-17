@@ -1,6 +1,6 @@
 # HexaStock classroom demonstration
 
-**Goal:** explain one complete sale and the boundaries that make it testable. Suggested duration: 30 minutes. Prepare Java 21; use the [start guide](../learning/START-HERE.md). Docker is needed for database integration tests, not the domain-only session.
+**Goal:** explain one complete sale and the boundaries that make it testable. Suggested duration: 30 minutes. Prepare Java 25; use the [start guide](../learning/START-HERE.md). Docker is needed for database integration tests, not the domain-only session.
 
 | Time | Demonstration | Ask learners to explain |
 |---|---|---|

@@ -43,6 +43,8 @@ Plan for duplicate events, gaps, reordering, consumer restarts, schema evolution
 
 The existing transaction history records totals, not every possible future audit or correction event. Determine whether it contains enough information for the projection you propose before claiming it can rebuild any view.
 
+> **Where would the code go?** A projection port belongs in `portfolio/application/port/out`, and its storage in `portfolio/adapter/out/persistence/jpa` or `.../mongodb`. A new kind of adapter, for example a message relay in `portfolio/adapter/out/messaging`, is a new layer: add it to rule 12 in `ArchitectureRules` and to `ArchitectureCoverageTest` on purpose. See the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
+
 ## Checkpoint
 
 Trace a crash immediately after the command commits but before a message is sent. Explain how an outbox changes the recovery path, then explain why duplicate delivery remains a separate problem.

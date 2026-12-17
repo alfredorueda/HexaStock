@@ -15,9 +15,9 @@ Allow 30–45 minutes per lesson. No runtime changes are made by this review.
 
 ## Baseline and evidence
 
-There are seven child Maven modules plus the parent build, including both JPA and MongoDB persistence adapters. The domain production code uses no framework APIs; application code uses Jakarta transactions and no Spring imports. Bootstrap supplies runtime wiring. Test dependencies are a separate concern from production dependencies.
+HexaStock is one Maven module, organised by feature first (`portfolio`, `marketdata`), plus the `shared` kernel and the `bootstrap` wiring package. Both JPA and MongoDB persistence adapters live in `portfolio/adapter/out/persistence`. The domain packages use no framework APIs; application code uses Jakarta transactions and no Spring imports. The `bootstrap` package supplies runtime wiring. Test dependencies are a separate concern from production dependencies.
 
-Start from the [architecture map](../architecture/ARCHITECTURE-MAP.md), [runtime guarantees](../architecture/RUNTIME-AND-VERIFICATION.md), and [ADRs](../architecture/adr/README.md). Seven ArchUnit rules check selected package dependencies. They do not prove every property of DDD, data consistency, security, or operational readiness.
+Start from the [architecture map](../architecture/ARCHITECTURE-MAP.md), [runtime guarantees](../architecture/RUNTIME-AND-VERIFICATION.md), and [ADRs](../architecture/adr/README.md). ArchUnit rules check selected package dependencies and where classes live. Because everything shares one classpath, a forbidden import still compiles; these rules fail the build when the tests run. They do not prove every property of DDD, data consistency, security, or operational readiness.
 
 DDD aggregate boundaries and hexagonal dependency boundaries are different concepts. An aggregate groups state protected by coordinated operations; the application core can contain multiple aggregates and services. A model can have appropriate dependencies while still exposing a mutable child or implementing an incorrect rule.
 

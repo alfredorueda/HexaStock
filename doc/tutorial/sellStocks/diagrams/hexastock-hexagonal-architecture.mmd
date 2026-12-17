@@ -12,8 +12,8 @@ flowchart LR
     %% ── LEFT: Driving Adapter ──
     ctrl("<b>PortfolioRestController</b><br/><i>Driving Adapter · REST</i>"):::driving
 
-    %% ── CENTER: Application Core (the hexagon) ──
-    subgraph core["⬡  Application Core"]
+    %% ── CENTER: Application Core (the portfolio hexagon) ──
+    subgraph core["⬡  Application Core (portfolio)"]
         direction TB
 
         inPort(["<b>PortfolioStockOperationsUseCase</b><br/><i>Inbound Port</i>"])
@@ -29,13 +29,20 @@ flowchart LR
         end
 
         outPort1(["<b>PortfolioPort</b><br/><i>Outbound Port</i>"])
-        outPort2(["<b>StockPriceProviderPort</b><br/><i>Outbound Port</i>"])
         outPort3(["<b>TransactionPort</b><br/><i>Outbound Port</i>"])
     end
 
-    %% ── RIGHT: Driven Adapters ──
-    persist("<b>PortfolioJpaAdapter</b><br/><b>TransactionJpaAdapter</b><br/><i>Persistence Adapters · JPA</i>"):::driven
-    market("<b>FinnhubStockPriceAdapter</b><br/><b>AlphaVantageStockPriceAdapter</b><br/><i>Market Adapters</i>"):::driven
+    %% ── RIGHT: Market data feature (its own small hexagon) ──
+    subgraph marketdata["⬡  Market Data Feature (marketdata)"]
+        direction TB
+        priceUseCase(["<b>GetStockPriceUseCase</b><br/><i>Inbound Port</i>"])
+        priceSvc("<b>GetStockPriceService</b><br/><i>Application Service</i>"):::svcNode
+        outPort2(["<b>StockPriceProviderPort</b><br/><i>Outbound Port</i>"])
+        market("<b>FinhubStockPriceAdapter</b><br/><b>AlphaVantageStockPriceAdapter</b><br/><i>Provider Adapters</i>"):::driven
+    end
+
+    %% ── RIGHT: Driven Adapter (persistence) ──
+    persist("<b>JpaPortfolioRepository</b><br/><b>JpaTransactionRepository</b><br/><i>Persistence Adapters · JPA</i>"):::driven
 
     %% ── FAR RIGHT: External Systems ──
     db[("MySQL")]:::infraNode
@@ -43,20 +50,26 @@ flowchart LR
 
     %% ── Wiring: all dependencies point inward ──
     ctrl -- "calls" --> inPort
-    inPort -. "implemented by" .-> svc
+    svc -. "implements" .-> inPort
     svc -- "delegates to" --> portfolio
     portfolio --> holding
     holding --> lot
     holding --> sellResult
     svc -- "uses" --> outPort1
-    svc -- "uses" --> outPort2
     svc -- "uses" --> outPort3
-    outPort1 -. "implemented by" .-> persist
-    outPort3 -. "implemented by" .-> persist
-    outPort2 -. "implemented by" .-> market
+    svc -- "gets quotes" --> priceUseCase
+    priceSvc -. "implements" .-> priceUseCase
+    priceSvc -- "uses" --> outPort2
+    persist -. "implements" .-> outPort1
+    persist -. "implements" .-> outPort3
+    market -. "implements" .-> outPort2
     persist --> db
     market --> apis
+
+    %% Layout hint only (invisible): keep the persistence adapter right of the core
+    core ~~~ persist
 
     %% ── Subgraph styling ──
     style core fill:#E8F4FD,stroke:#4682B4,stroke-width:2px,color:#333
     style domain fill:#D4EDDA,stroke:#388E3C,stroke-width:2px,color:#333
+    style marketdata fill:#EFEAF7,stroke:#7E57C2,stroke-width:2px,color:#333

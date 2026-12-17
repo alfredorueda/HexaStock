@@ -17,7 +17,7 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 {
   "id": "550e8400-e29b-41d4-a716-446655440000",
   "ownerName": "Alice",
-  "balance": 10000.0,
+  "balance": 10000.00,
   "createdAt": "2025-01-15T10:30:00"
 }
 ```

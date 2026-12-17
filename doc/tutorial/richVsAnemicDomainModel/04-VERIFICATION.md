@@ -4,13 +4,13 @@
 
 ## Begin with the implemented baseline
 
-From the repository root with JDK 21:
+From the repository root with JDK 25:
 
 ```bash
-./mvnw -pl domain test
+./mvnw test -Dtest='PortfolioTest,HoldingTest,LotTest'
 ```
 
-This needs no database. Inspect `PortfolioTest`, `HoldingTest`, `LotTest` and `SellResult` behavior rather than expecting settlement classes or a fixed historical test count. Database-backed checks require the setup described in [testing strategy](../TESTING-STRATEGY.md).
+This needs no database or Docker. To run every fast test (domain, services, mappers, market-data adapters and architecture rules), use `./mvnw test -Dgroups=fast`. Inspect `PortfolioTest`, `HoldingTest`, `LotTest` and `SellResult` behavior rather than expecting settlement classes or a fixed historical test count. Database-backed checks require the setup described in [testing strategy](../TESTING-STRATEGY.md).
 
 ## Plan tests for the proposed extension
 

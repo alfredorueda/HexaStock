@@ -18,7 +18,7 @@ SELECT ticker,
        SUM(CASE WHEN type = 'PURCHASE'
                 THEN quantity * unit_price ELSE 0 END) AS bought_cost,
        SUM(CASE WHEN type = 'SALE' THEN profit ELSE 0 END) AS realized_gain
-FROM transactions
+FROM portfolio_transaction
 WHERE portfolio_id = :portfolioId
   AND type IN ('PURCHASE', 'SALE')
 GROUP BY ticker;
@@ -50,7 +50,17 @@ public record RawTickerAggregate(
         BigDecimal realizedGain) {}
 ```
 
-These declarations are design sketches; package placement and imports are omitted. They are not existing classes. The port belongs to the application boundary, and its adapter supplies the database-specific query. A domain finalizer should consume an appropriate core-owned representation rather than importing a REST DTO.
+These declarations are design sketches; imports are omitted. They are not existing classes. The port belongs to the application boundary, and its adapter supplies the database-specific query. A domain finalizer should consume an appropriate core-owned representation rather than importing a REST DTO.
+
+If you build option C, everything stays inside the `portfolio` feature, in layers that already exist:
+
+| Class | Package |
+|---|---|
+| `TransactionQueryPort` | `portfolio/application/port/out` |
+| `RawTickerAggregate`, if a domain finalizer uses it | `portfolio/domain` (rules 1 and 2: the domain may not import the application layer) |
+| The query implementation | `portfolio/adapter/out/persistence/jpa` or `.../mongodb` |
+
+No architecture rule needs a new entry. Run `./mvnw test -Dgroups=architecture` to check the placement.
 
 Keeping final arithmetic in Java makes the rounding policy visible and independently testable. It does not guarantee correctness by itself. SQL sums and products can overflow or be coerced depending on column precision and expression types. Java and database implementations must agree on scale, negative values, rounding ties and missing data. `HALF_UP` and `HALF_EVEN` differ; choose the specified policy explicitly.
 

@@ -25,7 +25,7 @@ A financial transaction records an operation that happened. The domain uses four
 A database transaction groups writes so that they commit or roll back together. The sale service coordinates these writes:
 
 1. Load the portfolio through `PortfolioPort`.
-2. Fetch a quote through `StockPriceProviderPort`.
+2. Fetch a quote from the market-data feature through `GetStockPriceUseCase`.
 3. Invoke `portfolio.sell(...)`.
 4. Save the portfolio.
 5. Create and save the sale record through `TransactionPort`.

@@ -4,13 +4,13 @@ title <size:12><color:#087F8C>05 / APPLICATION</color></size>\nCoordinate one co
 
 participant "Service" as S
 participant "PortfolioPort" as P
-participant "Price provider\nport" as Q
+participant "GetStockPriceUseCase\n(market data)" as Q
 participant "Portfolio\naggregate" as A #E6F3F1
 participant "TransactionPort" as T
 activate S
 S -> P : 1  getPortfolioById(id)
 P --> S : portfolio
-S -> Q : 2  fetchStockPrice(ticker)
+S -> Q : 2  getPrice(ticker)
 Q --> S : StockPrice · Price 150.00
 S -> A : 3  sell(AAPL, 12, price)
 activate A

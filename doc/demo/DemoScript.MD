@@ -95,7 +95,7 @@ Selling **15 Apple shares** using a **First-In, First-Out (FIFO)** strategy.
 
 ## Execution Flow
 
-### 1. Web Adapter (`RestController`)
+### 1. Web Adapter (`PortfolioRestController`)
 
 The web adapter performs basic input validation, for example:
 
@@ -103,7 +103,7 @@ The web adapter performs basic input validation, for example:
 
 This allows the system to **fail fast** and avoids wasting domain resources on invalid requests.
 
-### 2. Input Port (`PortfolioStockOperationUseCase`)
+### 2. Input Port (`PortfolioStockOperationsUseCase`)
 
 The controller invokes the domain through this interface.
 
@@ -114,7 +114,7 @@ The application service orchestrates the use case.
 Its responsibilities include:
 
 - retrieving the `Portfolio` from the database through a **Persistence Output Port**
-- retrieving the current stock price from an external API through a **StockPriceProvider Output Port**
+- retrieving the current stock price from the `marketdata` feature through its **`GetStockPriceUseCase`** input port (market data then calls the external API through its own `StockPriceProviderPort` output port)
 - delegating the actual business logic to the domain model
 
 ### 4. Domain Entities (`Portfolio`, `Holding`, `Lot`)
