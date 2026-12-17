@@ -201,6 +201,20 @@ class PortfolioRestControllerTest {
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.title").value("Portfolio Not Found"));
         }
+
+        @Test
+        @DisplayName("ignores extra content after the JSON body, as with Jackson 2")
+        void ignoresContentAfterTheBody() throws Exception {
+            // Jackson 3 rejects this by default; application.properties keeps the old behaviour.
+            mockMvc.perform(post("/api/portfolios/{id}/deposits", PORTFOLIO_ID)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"amount\":500.00} {\"amount\":1}"))
+                    .andExpect(status().isOk());
+
+            verify(cashManagementUseCase).deposit(
+                    PortfolioId.of(PORTFOLIO_ID),
+                    Money.of(new BigDecimal("500.00")));
+        }
     }
 
     // ── Withdrawal ───────────────────────────────────────────────────
