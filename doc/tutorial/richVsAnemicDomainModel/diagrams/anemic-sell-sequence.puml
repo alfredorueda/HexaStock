@@ -1,11 +1,11 @@
 @startuml anemic-sell-sequence
-!include ../../sellStocks/diagrams/sell-style.puml
-title A service-centered alternative
+!include ../../../diagrams/style/hexastock-style.puml
+$title("RICH VS ANEMIC / RULE DRIFT", "A service-centered alternative")
 caption Illustrative design — not implemented on main
-participant "Operation service" as S
-participant "Shared eligibility policy" as E
-participant "Lot data" as L
-participant "Result calculator" as C
+participant "Operation service" as S <<application>>
+participant "Shared eligibility policy" as E <<domain>>
+participant "Lot data" as L <<domain>>
+participant "Result calculator" as C <<domain>>
 S -> L: Read lot state
 L --> S: Lots and remaining quantities
 S -> E: Select eligible lots for one time

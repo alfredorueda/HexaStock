@@ -1,0 +1,94 @@
+@startuml hexastock-legend
+!include hexastock-style.puml
+$title("VISUAL LANGUAGE", "One colour, one meaning")
+skinparam nodesep 55
+skinparam ranksep 28
+
+top to bottom direction
+label "<color:$INK_SOFT><b>INSIDE THE HEXAGON</b></color>" as h1
+label "<color:$INK_SOFT><b>AT THE EDGE</b></color>" as h2
+label "<color:$INK_SOFT><b>AROUND IT</b></color>" as h3
+label "<color:$INK_SOFT><b>MARKS</b></color>" as h4
+
+rectangle "<b>domain</b>\nPortfolio · Holding · Lot\nMoney · Price · Ticker" as D <<domain>>
+rectangle "<b>application</b>\nservices that run\nthe use cases" as A <<application>>
+rectangle "<b>port</b>\nPortfolioPort\nGetStockPriceUseCase" as P <<port>>
+
+rectangle "<b>inbound adapter</b>\nPortfolioRestController\nexception handlers" as I <<adapter_in>>
+rectangle "<b>outbound adapter</b>\nJpaPortfolioRepository\nquote provider adapters" as O <<adapter_out>>
+rectangle "<b>bootstrap</b>\ncomposition root:\nwires the adapters" as B <<bootstrap>>
+
+rectangle "<b>external system</b>\nMySQL · MongoDB\nquote APIs · client" as E <<external>>
+hexagon "<b>feature</b>\nmarketdata" as F <<feature>>
+rectangle "<b>proposed</b>\nnot built yet:\ndashed border" as X <<domain>> $PROPOSED
+
+rectangle "<b>test</b>\nHoldingTest" as T <<test>>
+rectangle "<b>warning</b>\nerror · forbidden" as W <<warning>>
+rectangle "<b>highlight</b>\nthe key idea" as K <<highlight>>
+
+h1 -[hidden]right- h2
+h2 -[hidden]right- h3
+h3 -[hidden]right- h4
+D -[hidden]right- I
+I -[hidden]right- E
+E -[hidden]right- T
+A -[hidden]right- O
+O -[hidden]right- F
+F -[hidden]right- W
+P -[hidden]right- B
+B -[hidden]right- X
+X -[hidden]right- K
+h1 -[hidden]down- D
+h2 -[hidden]down- I
+h3 -[hidden]down- E
+h4 -[hidden]down- T
+D -[hidden]down- A
+A -[hidden]down- P
+I -[hidden]down- O
+O -[hidden]down- B
+E -[hidden]down- F
+F -[hidden]down- X
+T -[hidden]down- W
+W -[hidden]down- K
+
+label "<color:$INK_SOFT><b>ARROWS</b></color>" as h5
+rectangle "A" as a1
+rectangle "B" as a2
+label "calls B at run time" as a3
+rectangle "A" as b1
+rectangle "B" as b2
+label "depends on B in source code" as b3
+rectangle "A" as c1
+rectangle "B" as c2
+label "implements interface B" as c3
+rectangle "A" as d1
+rectangle "B" as d2
+label "allowed · succeeds" as d3
+rectangle "A" as e1
+rectangle "B" as e2
+label "error · forbidden" as e3
+rectangle "A" as f1
+rectangle "B" as f2
+label "the arrow the figure is about" as f3
+P -[hidden]down- h5
+h5 -[hidden]down- a1
+a1 -right-> a2
+b1 .right.> b2
+c1 .right.|> c2
+d1 -[$OK]right-> d2
+e1 -[$ERR]right-> e2
+f1 -[$KEY]right-> f2
+a2 -[hidden]right- a3
+b2 -[hidden]right- b3
+c2 -[hidden]right- c3
+d2 -[hidden]right- d3
+e2 -[hidden]right- e3
+f2 -[hidden]right- f3
+a3 -[hidden]right- d1
+b3 -[hidden]right- e1
+c3 -[hidden]right- f1
+a1 -[hidden]down- b1
+b1 -[hidden]down- c1
+d1 -[hidden]down- e1
+e1 -[hidden]down- f1
+@enduml

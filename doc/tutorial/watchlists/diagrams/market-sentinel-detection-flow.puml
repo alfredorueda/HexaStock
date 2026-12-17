@@ -1,11 +1,11 @@
 @startuml market-sentinel-detection-flow
-!include ../../sellStocks/diagrams/sell-style.puml
-title Proposed Market Sentinel · one polling cycle
-participant "Scheduler\ninbound adapter" as S
-participant "Detection service\nvia inbound port" as D
-participant "Query adapter\nvia query port" as Q
-participant "GetStockPriceUseCase\n(market data)" as P
-participant "Console adapter\nvia notification port" as N
+!include ../../../diagrams/style/hexastock-style.puml
+$title("WATCHLISTS / PROPOSED", "Proposed Market Sentinel · one polling cycle")
+participant "Scheduler\ninbound adapter" as S <<adapter_in>>
+participant "Detection service\nvia inbound port" as D <<application>>
+participant "Query adapter\nvia query port" as Q <<adapter_out>>
+participant "GetStockPriceUseCase\n(market data)" as P <<feature>>
+participant "Console adapter\nvia notification port" as N <<adapter_out>>
 S -> D : detectBuySignals()
 D -> Q : distinct active tickers
 Q --> D : ticker set

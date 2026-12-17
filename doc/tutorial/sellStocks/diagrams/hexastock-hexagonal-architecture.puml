@@ -1,56 +1,42 @@
 @startuml hexastock-hexagonal-architecture
-!theme plain
+!include ../../../diagrams/style/hexastock-style.puml
 left to right direction
+skinparam componentStyle rectangle
+' Large reference diagram: lower resolution and straight lines keep it readable.
+skinparam dpi 110
+skinparam LineType polyline
 
-skinparam {
-  backgroundColor #FEFEFE
-  defaultFontSize 12
-  packageStyle rectangle
-  componentStyle rectangle
-  ArrowColor #555555
-}
-
-skinparam package {
-  BackgroundColor<<core>> #E8F4FD
-  BackgroundColor<<domain>> #D4EDDA
-  BackgroundColor<<driving>> #FFF3CD
-  BackgroundColor<<persist>> #F8D7DA
-  BackgroundColor<<market>> #F8D7DA
-  BackgroundColor<<feature>> #EFEAF7
-  BorderColor #888888
-}
-
-title HexaStock  -  Hexagonal Architecture (Sell Stock Use Case)
+$title("PORTS AND ADAPTERS / SELL STOCK", "HexaStock hexagonal architecture")
 
 ' ====================================================
 ' LEFT: DRIVING (PRIMARY) ADAPTER
 ' ====================================================
-package "Driving Adapter\n(portfolio.adapter.in.web)" <<driving>> {
-  [PortfolioRestController] as ctrl
+package "Driving Adapter\n(portfolio.adapter.in.web)" <<adapter_in>> {
+  [PortfolioRestController] as ctrl <<adapter_in>>
 }
 
 ' ====================================================
 ' CENTER: PORTFOLIO APPLICATION CORE
 ' ====================================================
-package "Application Core\n(portfolio feature)" <<core>> {
+package "Application Core\n(portfolio feature)" <<application>> {
 
-  () "PortfolioStockOperationsUseCase\n<<inbound port>>" as inPort
+  rectangle "PortfolioStockOperationsUseCase\n<<inbound port>>" as inPort <<port>>
 
-  [PortfolioStockOperationsService\n<<application service>>] as svc
+  [PortfolioStockOperationsService\n<<application service>>] as svc <<application>>
 
   package "Domain Model\n(portfolio.domain + shared.domain)" <<domain>> {
-    [Portfolio <<aggregate root>>] as portfolio
-    [Holding <<entity>>] as holding
-    [Lot <<entity>>] as lot
-    [SellResult <<value object>>] as sellResult
+    [Portfolio <<aggregate root>>] as portfolio <<domain>>
+    [Holding <<entity>>] as holding <<domain>>
+    [Lot <<entity>>] as lot <<domain>>
+    [SellResult <<value object>>] as sellResult <<domain>>
 
     portfolio --> holding : sell()
     holding --> lot : FIFO reduce()
     holding --> sellResult : returns
   }
 
-  () "PortfolioPort\n<<outbound port>>" as portPort
-  () "TransactionPort\n<<outbound port>>" as txPort
+  rectangle "PortfolioPort\n<<outbound port>>" as portPort <<port>>
+  rectangle "TransactionPort\n<<outbound port>>" as txPort <<port>>
 
   portPort -[hidden]down- txPort
 }
@@ -58,26 +44,26 @@ package "Application Core\n(portfolio feature)" <<core>> {
 ' ====================================================
 ' RIGHT: DRIVEN (SECONDARY) ADAPTERS
 ' ====================================================
-package "Persistence Adapters\n(portfolio.adapter.out.persistence.jpa)" <<persist>> {
-  [JpaPortfolioRepository] as jpaAdapter
-  [JpaTransactionRepository] as txJpaAdapter
+package "Persistence Adapters\n(portfolio.adapter.out.persistence.jpa)" <<adapter_out>> {
+  [JpaPortfolioRepository] as jpaAdapter <<adapter_out>>
+  [JpaTransactionRepository] as txJpaAdapter <<adapter_out>>
 }
 
 ' ====================================================
 ' RIGHT: MARKET DATA FEATURE (its own small hexagon)
 ' ====================================================
 package "Market Data Feature\n(marketdata)" <<feature>> {
-  () "GetStockPriceUseCase\n<<inbound port>>" as priceUseCase
-  [GetStockPriceService\n<<application service>>] as priceSvc
-  () "StockPriceProviderPort\n<<outbound port>>" as pricePort
+  rectangle "GetStockPriceUseCase\n<<inbound port>>" as priceUseCase <<port>>
+  [GetStockPriceService\n<<application service>>] as priceSvc <<application>>
+  rectangle "StockPriceProviderPort\n<<outbound port>>" as pricePort <<port>>
 
-  package "Provider Adapters\n(marketdata.adapter.out.provider)" <<market>> {
-    [FinhubStockPriceAdapter] as finnhub
-    [AlphaVantageStockPriceAdapter] as alpha
+  package "Provider Adapters\n(marketdata.adapter.out.provider)" <<adapter_out>> {
+    [FinhubStockPriceAdapter] as finnhub <<adapter_out>>
+    [AlphaVantageStockPriceAdapter] as alpha <<adapter_out>>
   }
 }
 
-database "MySQL" as db
+database "MySQL" as db <<external>>
 cloud "Stock Price\nAPIs" as apis
 
 ' ====================================================
@@ -117,11 +103,12 @@ alpha --> apis
 ' ====================================================
 legend bottom left
   |= Color |= Layer |= Package |
-  | <#FFF3CD> | Driving Adapters | portfolio.adapter.in.web |
-  | <#E8F4FD> | Application Core | portfolio.application |
-  | <#D4EDDA> | Domain Model | portfolio.domain, shared.domain |
-  | <#F8D7DA> | Driven Adapters | portfolio.adapter.out.persistence, marketdata.adapter.out.provider |
-  | <#EFEAF7> | Another feature | marketdata (used only through GetStockPriceUseCase) |
+  | <$IN_FILL> | Driving Adapters | portfolio.adapter.in.web |
+  | <$APP_FILL> | Application Core | portfolio.application |
+  | <$PORT_FILL> | Ports (interfaces) | portfolio.application.port.in / .out, marketdata.application.port.in / .out |
+  | <$DOMAIN_FILL> | Domain Model | portfolio.domain, shared.domain |
+  | <$OUT_FILL> | Driven Adapters | portfolio.adapter.out.persistence, marketdata.adapter.out.provider |
+  | <$FEATURE_FILL> | Another feature | marketdata (used only through GetStockPriceUseCase) |
   Packages are relative to cat.gencat.agaur.hexastock (one Maven module).
   All dependencies point **inward** toward the domain.
   The domain packages have no framework dependencies (checked by ArchUnit).

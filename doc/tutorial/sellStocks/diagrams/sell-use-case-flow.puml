@@ -1,19 +1,12 @@
 @startuml sell-use-case-flow
-!theme plain
-skinparam backgroundColor #FEFEFE
-skinparam activity {
-  BackgroundColor White
-  BorderColor Black
-  ArrowColor Black
-}
-skinparam note {
-  BackgroundColor #FFFFF0
-  BorderColor #CCCCAA
-}
+!include ../../../diagrams/style/hexastock-style.puml
+' Large reference diagram: a lower resolution keeps the PNG within PlantUML's size limit.
+skinparam dpi 96
+skinparam ActivityBackgroundColor $PAPER
 
-title Simplified Use Case Flow: Sell Stocks (Application Core Only)
+$title("USE CASE FLOW", "Simplified Use Case Flow: Sell Stocks (Application Core Only)")
 
-|#LightBlue| Application Service (Orchestrator) |
+|$APP_FILL| Application Service (Orchestrator) |
 start
 :Receive **Ticker**, **ShareQuantity**, **Price**
 (all Value Objects);
@@ -32,40 +25,40 @@ note right
   storage technology.
 end note
 
-|#LightGreen| Portfolio (Aggregate Root) |
+|$DOMAIN_FILL| Portfolio (Aggregate Root) |
 :portfolio.sell(Ticker, ShareQuantity, Price);
 
 :Validate: quantity **isPositive()**;
 if (quantity positive?) then (yes)
 else (no)
-  #Pink:throw **InvalidQuantityException**;
+  $WARN_FILL:throw **InvalidQuantityException**;
   stop
 endif
 
 :Find **Holding** for the given Ticker;
 if (holding exists?) then (yes)
 else (no)
-  #Pink:throw **HoldingNotFoundException**;
+  $WARN_FILL:throw **HoldingNotFoundException**;
   stop
 endif
 
-|#LightYellow| Holding (Entity) |
+|$DOMAIN_FILL| Holding (Entity) |
 :holding.sell(ShareQuantity, Price);
 
 :Check: **getTotalShares() ≥ quantity**;
 if (enough shares?) then (yes)
 else (no)
-  #Pink:throw **ConflictQuantityException**;
+  $WARN_FILL:throw **ConflictQuantityException**;
   stop
 endif
 
 :Iterate lots in **FIFO** order (oldest first);
 
 repeat
-  |#Wheat| Lot (Entity) |
+  |$DOMAIN_FILL| Lot (Entity) |
   :lot.reduce(sharesToSell);
   :lot.calculateCostBasis(sharesToSell) → Money;
-  |#LightYellow| Holding (Entity) |
+  |$DOMAIN_FILL| Holding (Entity) |
   :Accumulate costBasis;
   :Subtract sold shares from remainingToSell;
 repeat while (remainingToSell > 0?) is (yes)
@@ -80,11 +73,11 @@ note right
   inside the Value Object.
 end note
 
-|#LightGreen| Portfolio (Aggregate Root) |
+|$DOMAIN_FILL| Portfolio (Aggregate Root) |
 :Update **balance** += proceeds;
 :Return **SellResult**;
 
-|#LightBlue| Application Service (Orchestrator) |
+|$APP_FILL| Application Service (Orchestrator) |
 :Save Portfolio through outbound port;
 :Return **SellResult**;
 stop

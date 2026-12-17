@@ -1,11 +1,11 @@
 @startuml approachC-sequence
-!include ../../sellStocks/diagrams/sell-style.puml
-title Pre-aggregate, then finalize
+!include ../../../diagrams/style/hexastock-style.puml
+$title("HOLDINGS PERFORMANCE / PROPOSED C", "Pre-aggregate, then finalize")
 caption Proposed approach C — not implemented
-participant "Reporting use case" as S
-participant "Read ports" as R
-participant "GetStockPriceUseCase\n(market data)" as P
-participant "Domain finalizer" as C
+participant "Reporting use case" as S <<application>>
+participant "Read ports" as R <<port>>
+participant "GetStockPriceUseCase\n(market data)" as P <<feature>>
+participant "Domain finalizer" as C <<domain>>
 S -> R: Read raw history sums\nand required holding state
 R --> S: Quantities, costs, gains, remaining state
 note over R

@@ -1,19 +1,25 @@
 @startuml cqrs-read-vs-write-overview
-!include ../../sellStocks/diagrams/sell-style.puml
-title Proposed watchlists · separate models, shared store
+!include ../../../diagrams/style/hexastock-style.puml
+$title("WATCHLISTS / PROPOSED", "Proposed watchlists · separate models, shared store")
 left to right direction
-rectangle "User command" as U #EAF1FC
-rectangle "Command service" as C #EAF1FC
-rectangle "Watchlist aggregate\nEdit rules" as W #EAF1FC
-database "Shared database" as DB #FFF3E0
-rectangle "Detection service" as D #E8F5EF
-rectangle "Scheduler" as S #E8F5EF
-rectangle "Query adapter\nActive threshold projection" as Q #E8F5EF
-rectangle "Market data feature\nGetStockPriceUseCase" as P #FFF3E0
-rectangle "Console adapter\nNotification port" as N #FFF3E0
+rectangle "User command" as U <<external>>
+package "Command side" {
+  rectangle "Command service" as C <<application>> $PROPOSED
+  rectangle "Watchlist aggregate\nEdit rules" as W <<domain>> $PROPOSED
+  rectangle "Repository adapter\nWatchlistRepositoryPort" as R <<adapter_out>> $PROPOSED
+}
+database "Shared database" as DB <<external>>
+package "Detection side" {
+  rectangle "Detection service" as D <<application>> $PROPOSED
+  rectangle "Scheduler" as S <<adapter_in>> $PROPOSED
+  rectangle "Query adapter\nActive threshold projection" as Q <<adapter_out>> $PROPOSED
+}
+rectangle "Market data feature\nGetStockPriceUseCase" as P <<feature>>
+rectangle "Console adapter\nNotification port" as N <<adapter_out>> $PROPOSED
 U --> C
 C --> W
-C --> DB
+C --> R
+R --> DB
 S --> D
 D --> Q
 Q --> DB

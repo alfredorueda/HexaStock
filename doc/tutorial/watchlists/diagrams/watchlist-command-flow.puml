@@ -1,11 +1,11 @@
 @startuml watchlist-command-flow
-!include ../../sellStocks/diagrams/sell-style.puml
-title Proposed watchlist extension · edit one aggregate
-actor Client
-participant "REST adapter" as REST
-participant "Command service\nvia inbound port" as Service
-participant "Repository adapter\nvia outbound port" as Repo
-participant "Watchlist" as W
+!include ../../../diagrams/style/hexastock-style.puml
+$title("WATCHLISTS / PROPOSED", "Proposed watchlist extension · edit one aggregate")
+actor Client <<external>>
+participant "REST adapter" as REST <<adapter_in>>
+participant "Command service\nvia inbound port" as Service <<application>>
+participant "Repository adapter\nvia outbound port" as Repo <<adapter_out>>
+participant "Watchlist" as W <<domain>>
 Client -> REST : add alert: AAPL, 150
 REST -> Service : validated command
 Service -> Repo : load watchlist

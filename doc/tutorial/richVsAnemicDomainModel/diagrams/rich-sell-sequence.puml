@@ -1,11 +1,11 @@
 @startuml rich-sell-sequence
-!include ../../sellStocks/diagrams/sell-style.puml
-title A sale delegates business decisions
+!include ../../../diagrams/style/hexastock-style.puml
+$title("RICH VS ANEMIC / CURRENT MODEL", "A sale delegates business decisions")
 caption Main baseline — storage and quote calls omitted
-participant "Application service" as S
-participant "Portfolio" as P
-participant "Holding" as H
-participant "Lot" as L
+participant "Application service" as S <<application>>
+participant "Portfolio" as P <<domain>>
+participant "Holding" as H <<domain>>
+participant "Lot" as L <<domain>>
 S -> P: sell(ticker, quantity, price)
 P -> P: Check quantity and locate holding
 P -> H: sell(quantity, price)

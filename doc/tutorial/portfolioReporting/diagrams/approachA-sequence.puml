@@ -1,11 +1,11 @@
 @startuml approachA-sequence
-!include ../../sellStocks/diagrams/sell-style.puml
-title Calculate a holdings report
+!include ../../../diagrams/style/hexastock-style.puml
+$title("HOLDINGS PERFORMANCE / CURRENT", "Calculate a holdings report")
 caption Current implementation on main
-participant "Reporting service" as S
-participant "Storage ports" as D
-participant "GetStockPriceUseCase\n(market data)" as Q
-participant "Domain calculator" as C
+participant "Reporting service" as S <<application>>
+participant "Storage ports" as D <<port>>
+participant "GetStockPriceUseCase\n(market data)" as Q <<feature>>
+participant "Domain calculator" as C <<domain>>
 S -> D: Load portfolio
 D --> S: Portfolio (including remaining lots)
 S -> D: Load transaction history
