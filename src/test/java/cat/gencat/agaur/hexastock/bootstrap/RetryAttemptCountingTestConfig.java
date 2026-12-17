@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.bootstrap;
 
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -53,7 +53,7 @@ class RetryAttemptCountingTestConfig {
             this.counter = counter;
         }
 
-        @Around("@annotation(cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict)")
+        @Around("@annotation(cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict)")
         Object countAttempts(ProceedingJoinPoint joinPoint) throws Throwable {
             counter.increment();
             return joinPoint.proceed();

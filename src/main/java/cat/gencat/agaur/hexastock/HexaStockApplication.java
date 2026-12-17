@@ -6,9 +6,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * Main Spring Boot application class for the HexaStock financial portfolio management system.
  *
- * <p>This is the composition root of the hexagonal architecture. It bootstraps all modules
- * by scanning the base package, which encompasses domain, application, and adapter layers
- * across all Maven submodules.</p>
+ * <p>It stays in the root package so that component scanning, JPA entity scanning and
+ * Spring Data repository scanning cover every feature ({@code portfolio},
+ * {@code marketdata}) and the {@code shared} and {@code bootstrap} packages. The
+ * explicit wiring of the application services lives in
+ * {@link cat.gencat.agaur.hexastock.bootstrap.SpringAppConfig}.</p>
  *
  * @see org.springframework.boot.autoconfigure.SpringBootApplication
  */

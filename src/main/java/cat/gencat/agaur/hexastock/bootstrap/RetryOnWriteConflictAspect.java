@@ -1,6 +1,6 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.bootstrap;
 
-import cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict;
+import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import com.mongodb.MongoException;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -28,7 +28,7 @@ import java.lang.reflect.Method;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RetryOnWriteConflictAspect {
 
-    @Around("@annotation(cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict)")
+    @Around("@annotation(cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict)")
     public Object retry(ProceedingJoinPoint joinPoint) {
         int maxAttempts = Math.max(1, resolveRetryAnnotation(joinPoint).maxAttempts());
 

@@ -1,6 +1,6 @@
-package cat.gencat.agaur.hexastock.config;
+package cat.gencat.agaur.hexastock.bootstrap;
 
-import cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict;
+import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
-import cat.gencat.agaur.hexastock.application.annotation.RetryOnWriteConflict;
+import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
