@@ -94,7 +94,7 @@ Done when the test suite runs green and every acceptance criterion is covered.
 
 A green build is not proof — check these, in this order:
 
-1. **The tests run green** — 36 tests from 24 criteria (two are checked against a list of inputs each, one has an extra converse case).
+1. **The tests run green** — 36 tests from 24 criteria: one per criterion, except that AC-20 runs once for each of its 9 inputs, AC-21 once for each of its 4, and AC-22 adds a test for the partial sale.
 2. **Every criterion has a test.** Walk AC-01 to AC-24. A missing criterion won't show up as a failure.
 3. **The numbers are right.** Selling 12 of the baseline holding must give proceeds 1800.00, cost basis 1240.00, profit 560.00, leaving one lot of 3 shares at 120.00 — not a blended-average cost basis of 1280.00.
 4. **A rejected sale changes nothing.** Selling 16 of 15 shares must leave the lots and the cash balance untouched — validation before mutation, not during it.

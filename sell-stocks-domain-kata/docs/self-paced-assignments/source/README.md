@@ -1,13 +1,13 @@
 # Sources of the self-paced exercise PDFs
 
-The four `exercise-N-self-paced-assignment.pdf` files in the folder above are built from the Markdown files here. Edit the Markdown, then rebuild the PDFs.
+The four `exercise-N-self-paced-assignment.pdf` files in the folder above are built from the Markdown files here, and `../spec/sell-stocks-spec.pdf` from `../spec/sell-stocks-spec.md`. Edit the Markdown, then rebuild the PDFs.
 
 | File | What it is |
 |---|---|
 | `exercise-1.md` … `exercise-4.md` | The text of each exercise. The front matter holds the title, subtitle and footer. |
 | `assignment.html`, `assignment.css` | Page template and style shared by the four PDFs (A4). |
 | `images/` | Figures used by the exercises. |
-| `render.sh` | Builds the PDFs. |
+| `render.sh` | Builds the PDFs. The specification PDF uses the handout style in `scripts/handouts`. |
 | `set-pdf-metadata.py` | Keeps only the title in the PDF metadata. |
 
 ## Rebuild
@@ -15,8 +15,9 @@ The four `exercise-N-self-paced-assignment.pdf` files in the folder above are bu
 You need pandoc 3, Google Chrome (or Chromium) and Python 3 with PyMuPDF (`pip install pymupdf`).
 
 ```bash
-./render.sh               # all four exercises
+./render.sh               # all four exercises and the specification
 ./render.sh exercise-4    # one exercise
+./render.sh spec          # only the specification
 ```
 
 Set `CHROME` if Chrome is not in the default macOS location, for example `CHROME=/usr/bin/chromium ./render.sh`.
