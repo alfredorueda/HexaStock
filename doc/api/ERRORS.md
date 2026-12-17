@@ -4,24 +4,25 @@
 
 ## Handled application exceptions
 
-`ExceptionHandlingAdvice` maps the following exception types to `application/problem+json` responses using Spring `ProblemDetail`:
+Three exception handlers, one each in `portfolio`, `marketdata` and `shared`, map these exception types to `application/problem+json` responses using Spring `ProblemDetail`:
 
-| Exception | Status | Title |
-|---|---|---|
-| `PortfolioNotFoundException` | 404 | Portfolio Not Found |
-| `HoldingNotFoundException` | 404 | Holding Not Found |
-| `InvalidAmountException` | 400 | Invalid Amount |
-| `InvalidQuantityException` | 400 | Invalid Quantity |
-| `InvalidTickerException` | 400 | Invalid Ticker |
-| `ConflictQuantityException` | 409 | Conflict Quantity |
-| `InsufficientFundsException` | 409 | Insufficient Funds |
-| `ExternalApiException` | 503 | External API Error |
+| Exception | Status | Title | Handler |
+|---|---|---|---|
+| `PortfolioNotFoundException` | 404 | Portfolio Not Found | `PortfolioExceptionHandler` |
+| `HoldingNotFoundException` | 404 | Holding Not Found | `PortfolioExceptionHandler` |
+| `InvalidAmountException` | 400 | Invalid Amount | `SharedExceptionHandler` |
+| `InvalidQuantityException` | 400 | Invalid Quantity | `SharedExceptionHandler` |
+| `InvalidTickerException` | 400 | Invalid Ticker | `SharedExceptionHandler` |
+| `ConflictQuantityException` | 409 | Conflict Quantity | `PortfolioExceptionHandler` |
+| `InsufficientFundsException` | 409 | Insufficient Funds | `PortfolioExceptionHandler` |
+| `ExternalApiException` | 503 | External API Error | `MarketDataExceptionHandler` |
+
+The handlers live in `portfolio.adapter.in.web`, `shared.adapter.in.web` and `marketdata.adapter.in.web`. Spring applies each handler to every controller, so a purchase that cannot get a quote still returns 503 from `MarketDataExceptionHandler`.
 
 For example, a zero-quantity sale produces:
 
 ```json
 {
-  "type": "about:blank",
   "title": "Invalid Quantity",
   "status": 400,
   "detail": "Quantity must be positive: 0",
@@ -29,9 +30,11 @@ For example, a zero-quantity sale produces:
 }
 ```
 
+There is no `type` member: Spring Framework 7 leaves out the default value, and RFC 9457 says a missing `type` means `about:blank` (see [ADR-018](../architecture/adr/ADR-018-java-25-and-spring-boot-4.md)).
+
 The example path is illustrative. `detail` comes from the exception; provider-specific messages vary. Parse the status and documented structure rather than treating every message as a permanent machine identifier.
 
-The advice does not handle every possible exception. Malformed JSON, missing fields, null values and unexpected infrastructure failures may follow framework handling or an unhandled-error path. Do not extend the table into a claim that all conceivable failures have this exact format.
+The handlers do not handle every possible exception. Malformed JSON, missing fields, null values and unexpected infrastructure failures may follow framework handling or an unhandled-error path. Do not extend the table into a claim that all conceivable failures have this exact format.
 
 ## Why validation order matters
 

@@ -4,7 +4,7 @@ title <size:12><color:#087F8C>08 / ERROR PATH · 400</color></size>\nReject zero
 
 actor Client #F3F7FA
 participant "REST controller" as C
-participant "Exception advice" as E #FFF5DF
+participant "SharedExceptionHandler" as E #FFF5DF
 Client -> C : POST sale · quantity 0
 activate C
 C -> C : ShareQuantity.positive(0)

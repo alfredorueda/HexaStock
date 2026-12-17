@@ -16,10 +16,12 @@ The exercise specifications are independent of the main application. In particul
 
 ## Before you start
 
-1. Open this entire folder in VS Code. Do not open only an individual file.
-2. Confirm that Java 21, Maven, Git, and your GitHub Copilot licence are available.
-3. Open Copilot Chat.
-4. Run **Chat: Open Customizations** and confirm that you can see:
+1. Work in a copy of this folder outside the HexaStock clone, and make it a Git repository:
+   `git init`, `git add .`, `git commit -m "Starter workspace"`.
+2. Open this entire folder in VS Code. Do not open only an individual file.
+3. Confirm that Java 25, Maven, Git, and your GitHub Copilot licence are available.
+4. Open Copilot Chat.
+5. Run **Chat: Open Customizations** and confirm that you can see:
    - `Specification Planner`;
    - `Domain Implementer`;
    - `Conformance Reviewer`;

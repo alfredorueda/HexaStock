@@ -1,0 +1,60 @@
+# From LAI to DSI: same features, a new shape inside
+
+**Prerequisite:** you built a feature-first, layered Spring Boot app in LAI. **Outcome:** you can map each LAI layer to HexaStock and explain the one big change.
+
+## The two projects are different apps
+
+| | LAI project | DSI project (HexaStock) |
+|---|---|---|
+| Business | Ticket sales (events, venues, holds, orders) | A personal stock portfolio |
+| First package level | Features | Features |
+| Inside each feature | **Layers** | **Hexagon** (ports and adapters) |
+| Platform | Java 25, Spring Boot 4.1, Maven | Java 25, Spring Boot 4.2, Maven |
+
+Only the **architecture style** carries over.
+
+## The picture
+
+![LAI feature: web, application, domain, persistence; DSI feature: adapter.in.web, port.in and service, domain, port.out implemented by adapter.out.persistence](../../.gitbook/assets/lai-to-dsi.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/lai-to-dsi.svg)
+
+## Where each LAI layer went
+
+| LAI layer | In HexaStock | Example in `portfolio` |
+|---|---|---|
+| `web` | `adapter/in/web` | `PortfolioRestController`, `SaleRequestDTO` |
+| `application` | `application/port/in` (interfaces) + `application/service` (classes) | `PortfolioStockOperationsUseCase` + `PortfolioStockOperationsService` |
+| `domain` | `domain` | `Portfolio`, `Holding`, `Lot` |
+| `persistence` | `application/port/out` (interface owned by the core) + `adapter/out/persistence` (implementation) | `PortfolioPort` + `JpaPortfolioRepository` |
+| `configuration` | `bootstrap` | `SpringAppConfig` |
+| `shared` | `shared` | `Money`, `Ticker` |
+
+## The one big change: the persistence arrow turns around
+
+In LAI, the service imports the repository, so business code depends on database code.
+
+In HexaStock, the service imports `PortfolioPort`, an interface that lives **in the core**. The JPA and MongoDB classes implement it, so now the database code depends on the business code. This is **dependency inversion**.
+
+Why it matters:
+
+* You can test `PortfolioStockOperationsService` with a fake `PortfolioPort`. No database, no Spring.
+* You can switch from MySQL to MongoDB with a profile; the service does not change.
+* The domain has no JPA annotations; a mapper converts to and from JPA entities.
+
+## Two smaller changes
+
+1. **Use cases are interfaces.** The controller depends on `PortfolioStockOperationsUseCase`, not on the service class (ArchUnit [rule 5](ARCHITECTURE-MAP.md)).
+2. **Features talk through a contract.** `portfolio` gets prices from `marketdata` only through `GetStockPriceUseCase` ([rule 9](ARCHITECTURE-MAP.md)). In LAI you may have called another feature's service directly.
+
+## Try it
+
+1. Open `PortfolioStockOperationsService`. Which of its constructor parameters are interfaces owned by the core?
+2. Find the class that implements `PortfolioPort` for MySQL. In which folder is it?
+3. Run `./mvnw test -Dgroups=fast`. No database starts. Which tests let the service run without one?
+
+**Answer (2):** `JpaPortfolioRepository`, in `portfolio/adapter/out/persistence/jpa/repository`.
+
+More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md).
+
+Next: [let the build guard the boundaries](../learning/LESSON-GUARD-THE-BOUNDARIES.md).

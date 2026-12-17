@@ -1,6 +1,6 @@
 # Contributing to HexaStock
 
-HexaStock is a Java 21 learning project. Contributions should improve both the working example and a student's ability to understand it. Bug reports, clearer explanations, tests and small exercises are as useful as new features.
+HexaStock is a Java 25 and Spring Boot 4 learning project. Contributions should improve both the working example and a student's ability to understand it. Bug reports, clearer explanations, tests and small exercises are as useful as new features.
 
 If you are new to the project, begin with [Start Here](doc/learning/START-HERE.md) and follow one sale through the [staged tutorial](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). You do not need to read the entire book before fixing a typo or improving an example.
 
@@ -16,36 +16,47 @@ Explain the resulting behavior and why it matters. A useful bug report includes 
 
 ## Set up and verify
 
-Use **JDK 21** and the included Maven wrapper. Follow the [README](README.md) for application startup; Docker is needed for container-backed tests, but not for the first domain tests.
+Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so run every command from the repository root. Follow the [README](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application) for application startup.
 
 ```bash
-# Fast feedback on business rules; no Docker needed
-./mvnw -pl domain test
+# 1. Architecture rules (ArchUnit) only: a few seconds, no Docker
+./mvnw test -Dgroups=architecture
 
-# Complete reactor verification; Docker must be running
+# 2. Fast tests: domain, services, mappers, provider adapters, architecture. No Docker
+./mvnw test -Dgroups=fast
+
+# 3. Everything, including Testcontainers tests. Docker must be running
 ./mvnw clean verify
 ```
 
+CI runs the same three steps in the same order. To run one test class, use `./mvnw test -Dtest=PortfolioTest`.
+
 Testcontainers starts its own databases. Starting Compose separately is unnecessary for the test suite.
 
-Maven test phases depend on naming and plugin configuration. Surefire includes `*Test` and `*Tests`, so it also runs classes named `*IntegrationTest`. Failsafe is configured for `*IT`. Do not infer that a test is a unit test merely because it runs during `test`.
+Surefire runs every class named `*Test` or `*Tests`, including `*IntegrationTest`. There is no Failsafe step. The `fast` tag, not the class name, marks a test that needs no Docker, no Spring Boot application context and no API keys. A small plain Spring context, as in `StockPriceCacheTest`, is fine. Add `@Tag("fast")` to a new test class only when that is true.
 
 For a prose-only change, check links, examples and rendering. For changes to behavior, run the relevant tests locally and the full verification before merging. State any check that could not be run; do not describe an unexecuted check as successful.
 
 ## Preserve the design's responsibilities
 
+Code is grouped by feature first (`portfolio`, `marketdata`), with a hexagon inside each feature. `shared` holds common values and `bootstrap` wires everything. See the [architecture map](doc/architecture/ARCHITECTURE-MAP.md).
+
 | Concern | Where it belongs | Example |
 |---|---|---|
-| Business invariant | Domain model | A sale cannot consume more shares than are held. |
-| Use-case coordination | Application service | Load the portfolio, obtain a quote, invoke the sale and persist results. |
-| External protocol | Adapter | Translate JSON, JPA entities or provider responses. |
-| Object assembly | Bootstrap | Select an implementation for an application port. |
+| Business invariant | Domain model: `<feature>/domain` (common values in `shared/domain`) | A sale cannot consume more shares than are held. |
+| Use-case coordination | Application service: `<feature>/application/service` | Load the portfolio, obtain a quote, invoke the sale and persist results. |
+| External protocol | Adapter: `<feature>/adapter/in/...` or `<feature>/adapter/out/...` | Translate JSON, JPA entities or provider responses. |
+| Object assembly | `bootstrap` package (`SpringAppConfig`) | Build the use-case services and pass them their ports. Spring profiles choose the adapter. |
 
-The domain has no production dependency on Spring or persistence frameworks. Its tests inherit shared test libraries from the parent POM. Application services may coordinate transactions through Jakarta annotations; avoid introducing Spring or adapter dependencies into that module.
+Domain packages use plain Java only, with no Spring or persistence frameworks. Application services may use Jakarta `@Transactional` and nothing else from a framework. Everything is one Maven module, so a wrong import still compiles. The ArchUnit rules make the build fail when the tests run.
+
+A feature uses another feature only through its public contract: `application/port/in` and `domain`. For example, `portfolio` gets prices through `GetStockPriceUseCase`.
 
 Use existing value objects such as `Money`, `Price` and `ShareQuantity` when their semantics fit. Keep business updates behind `Portfolio`, the aggregate root. Some current methods expose mutable children, so encapsulation is a design responsibility as well as a property to review; it is not guaranteed by returning an unmodifiable collection alone.
 
-The seven ArchUnit rules check selected dependency directions. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
+The ArchUnit rules, listed in the [architecture map](doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions and where classes live. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
+
+Adding a new feature or layer? Add its packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features automatically.
 
 ## Keep requirements and implementation connected
 
@@ -69,7 +80,7 @@ Keep advanced trade-offs available, but move them into separate linked sections 
 
 For GitBook compatibility:
 
-- Use relative Markdown links for book pages and images, and register new chapters in [SUMMARY.md](SUMMARY.md).
+- Use relative Markdown links for book pages and images, and register new chapters in [SUMMARY.md](https://github.com/alfredorueda/HexaStock/blob/main/SUMMARY.md).
 - Link source code to the corresponding path on GitHub `main`; GitBook does not publish Java source files as book pages.
 - Use ordinary Markdown images so the renderer preserves their aspect ratio. Keep captions and source attribution.
 - Update diagram sources together with their rendered assets. Follow the [diagram maintenance guide](doc/diagrams/README.md).

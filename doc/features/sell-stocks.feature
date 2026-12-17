@@ -5,9 +5,13 @@
 # This file describes the functional behaviour of the Sell Stocks use case
 # in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-07. The Gherkin
+# It is the canonical Gherkin for the FIFO sale scenarios of US-07. The Gherkin
 # scenarios here define the expected system behaviour independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
+#
+# Only the FIFO scenarios are written here. The acceptance criteria
+# US-07.AC-1 to US-07.AC-7 are defined in doc/api/US-07-SELL-STOCKS.md,
+# and tests that reference them point there, not to this file.
 #
 # WHY a .feature file?
 #   - Gherkin is readable by developers and non-developers alike.

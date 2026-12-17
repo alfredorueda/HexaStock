@@ -20,10 +20,10 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
     "ticker": "AAPL",
     "quantity": 10,
     "remaining": 10,
-    "averagePurchasePrice": 150.0,
-    "currentPrice": 160.0,
-    "unrealizedGain": 100.0,
-    "realizedGain": 0.0
+    "averagePurchasePrice": 150.00,
+    "currentPrice": 160.00,
+    "unrealizedGain": 100.00,
+    "realizedGain": 0.00
   }
 ]
 ```
@@ -37,7 +37,7 @@ This example assumes 10 shares bought at 150.00 and a quote of 160.00.
 | `quantity` | Total shares purchased in the recorded PURCHASE history. |
 | `remaining` | Shares currently held in the domain holding. |
 | `averagePurchasePrice` | Total historical purchase cost divided by historical purchased quantity, rounded to two decimals. |
-| `currentPrice` | Provider quote, which may be cached. |
+| `currentPrice` | Provider quote. Real providers can serve it from the five-minute quote cache. |
 | `unrealizedGain` | Current value minus purchase cost of remaining lots. |
 | `realizedGain` | Sum of profit recorded on SALE transactions for the ticker. |
 

@@ -10,10 +10,10 @@ Integration tests must verify that the full application stack works correctly, i
 
 ## Decision
 
-Use Testcontainers to run integration tests against a real MySQL 8.0.32 instance (matching the repository’s local MySQL configuration). Connect via the Testcontainers JDBC URL convention:
+Use Testcontainers to run integration tests against a real MySQL 8.4 instance (`mysql:8.4.13`) (matching the repository’s local MySQL configuration). Connect via the Testcontainers JDBC URL convention:
 
 ```
-jdbc:tc:mysql:8.0.32:///testdb
+jdbc:tc:mysql:8.4.13:///testdb
 ```
 
 This URL delegates container lifecycle to Testcontainers. Lifecycle and reuse depend on the JDBC connections and test configuration.
@@ -23,7 +23,7 @@ Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in 
 ## Alternatives considered
 
 - **H2 in MySQL compatibility mode:** Cheaper to run (no Docker required) but imperfect MySQL compatibility. Differences in stored procedure support, character sets, locking, and edge-case SQL behaviour reduce test fidelity. Standard alternative.
-- **Embedded MySQL (e.g. MariaDB4j):** Provides closer compatibility than H2 but is not identical to MySQL 8.0.32. Testcontainers offers the exact target version. Standard alternative.
+- **Embedded MySQL (e.g. MariaDB4j):** Provides closer compatibility than H2 but is not identical to MySQL 8.4. Testcontainers offers the exact target version. Standard alternative.
 - **Shared MySQL test server:** Would provide the correct database but introduces external dependency, mutable state, and test isolation issues. Avoided.
 
 ## Consequences
@@ -35,15 +35,15 @@ Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in 
 - Container lifecycle is automatic and transparent to test code.
 
 **Negative:**
-- Requires Docker to be available on the developer machine and CI server.
+- Requires Docker to be available on the developer machine and CI server. The fast tests (`./mvnw test -Dgroups=fast`) run without Docker; the full build (`./mvnw verify`) needs it.
 - Container startup and image downloads increase test time; measure them in the actual environment.
 - CI pipeline must have Docker access (verified in `.github/workflows/build.yml` with Docker diagnostics step).
 
 ## Repository evidence
 
-- `bootstrap/pom.xml`: `org.testcontainers:testcontainers` (BOM version `1.21.4`), `org.testcontainers:mysql`, `org.testcontainers:junit-jupiter`
-- `pom.xml` (root): `org.testcontainers:testcontainers-bom` version `1.21.4` in `<dependencyManagement>`
-- `application-test.properties`: `spring.datasource.url=jdbc:tc:mysql:8.0.32:///testdb` with detailed comment explaining the `create` vs `create-drop` choice
+- Root `pom.xml`: `org.testcontainers:testcontainers-junit-jupiter`, `testcontainers-mysql` and `testcontainers-mongodb` (test scope). Since issue #50 the version (Testcontainers 2.0.5) is managed by Spring Boot; there is no separate Testcontainers BOM.
+- `SharedMySQLContainer` (`mysql:8.4.13`) and `SharedMongoDBContainer` (MongoDB with a replica set): one container each, reused by the persistence adapter tests in `portfolio.adapter.out.persistence.jpa` and `.mongodb`
+- `application-test.properties`: `spring.datasource.url=jdbc:tc:mysql:8.4.13:///testdb` with detailed comment explaining the `create` vs `create-drop` choice
 - `AbstractPortfolioRestIntegrationTest.java`: `@Testcontainers`, `@ActiveProfiles({"test", "jpa", "mockfinhub"})`, `@SpringBootTest(webEnvironment = RANDOM_PORT)`
 - `.github/workflows/build.yml`: Docker diagnostics step (`docker version`, `docker info`) verifying container runtime availability
 - `README.md`: Docker listed for database-backed execution, not for domain-only tests

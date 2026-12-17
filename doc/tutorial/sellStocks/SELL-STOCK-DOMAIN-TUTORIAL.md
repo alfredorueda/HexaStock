@@ -15,10 +15,12 @@ Before continuing, explain why cash increases by 1800.00 while profit is only 56
 Read [Stage 2: model and test the aggregate](SELL-STOCK-02-DOMAIN-TEST.md), then run:
 
 ```bash
-./mvnw -pl domain test
+./mvnw test -Dtest=PortfolioTest,HoldingTest
 ```
 
-`Portfolio` is the aggregate root. `Holding` and `Lot` are child entities. The aggregate-level test checks the sale result and the cash update together; a holding-level test can check FIFO without observing portfolio cash.
+To run every fast test (domain, application services and architecture rules; no Docker), use `./mvnw test -Dgroups=fast`.
+
+`Portfolio` is the aggregate root. `Holding` and `Lot` are child entities. They live in the portfolio domain package (`portfolio.domain`); their tests use the same package, under `src/test/java/.../portfolio/domain/`. The aggregate-level test checks the sale result and the cash update together; a holding-level test can check FIFO without observing portfolio cash.
 
 A successful unit test demonstrates the assertions made for its inputs. It does not establish database atomicity, concurrent-request safety or that every public mutation path preserves every invariant.
 
@@ -56,7 +58,7 @@ This is an **exercise**, not a rule of the current application:
 - A sale of more than 10 shares may consume at most 50% of the holding.
 - Existing availability checks still apply.
 
-Choose a place for the rule, justify the choice and add an `ExcessiveSaleException`. Test a holding of 30 shares: selling 10 succeeds, selling 15 succeeds, and selling 16 fails without changing cash or lots. Also test an insufficient-shares request and zero quantity.
+Choose a place for the rule, justify the choice and add an `ExcessiveSaleException`. Put it in the portfolio domain package (`portfolio.domain`), next to `ConflictQuantityException`, and make it extend `DomainException` (from `shared.domain`) like the other domain exceptions. Test a holding of 30 shares: selling 10 succeeds, selling 15 succeeds, and selling 16 fails without changing cash or lots. Also test an insufficient-shares request and zero quantity.
 
 For each test, start from a fresh portfolio. Do not let an earlier sale change the preconditions of the next example.
 

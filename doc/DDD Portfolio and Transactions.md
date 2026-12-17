@@ -16,7 +16,7 @@ Each part takes about 8–10 minutes. Complete the checkpoint before continuing.
 
 `Portfolio` owns cash and a map of `Holding` objects keyed by `Ticker`. Each holding contains purchase lots. Financial transactions are separate immutable domain records associated by `PortfolioId`; they are not a collection inside `Portfolio`.
 
-The application service coordinates the portfolio update and transaction recording within a database transaction. The outbound interface is `TransactionPort`, declared in `application`, not a domain-layer `TransactionRepository`.
+The application service coordinates the portfolio update and transaction recording within a database transaction. The outbound interface is `TransactionPort`, declared in `portfolio/application/port/out`, not a domain-layer `TransactionRepository`.
 
 This design separates responsibilities. It does **not** make active holdings bounded, implement pagination, provide a tamper-proof ledger or prove production scalability. The following chapters distinguish those potential improvements from the code on `main`.
 

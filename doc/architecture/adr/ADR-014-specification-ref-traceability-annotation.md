@@ -10,7 +10,9 @@ The project follows a specification-first workflow where Gherkin scenarios defin
 
 ## Decision
 
-Define a custom `@SpecificationRef` annotation in the domain module's test-jar that allows tests to declare which Gherkin scenario they verify:
+> **Update (issue #50):** The annotation used to live in the `domain` module's test-jar, so that other modules could see it. With one Maven module the test-jar is gone. The annotation now sits in the root test package, and every test can use it directly.
+
+Define a custom `@SpecificationRef` annotation in the root test package (`cat.gencat.agaur.hexastock` under `src/test/java`) that allows tests to declare which Gherkin scenario they verify:
 
 ```java
 @Retention(RUNTIME)
@@ -25,7 +27,7 @@ public @interface SpecificationRef {
 
 The annotation:
 - Is `@Repeatable`, allowing a test to reference multiple scenarios.
-- Lives in the `domain` module's test-jar so all modules can use it.
+- Lives in the root test package, so every test class can use it.
 - Carries metadata (`level`, `feature`) enabling queries like "all DOMAIN-level tests for sell-stocks.feature".
 
 Gherkin scenario identifiers follow the convention `US-XX.AC-N` or `US-XX.FIFO-N`, matching the user story numbering.
@@ -50,13 +52,12 @@ Gherkin scenario identifiers follow the convention `US-XX.AC-N` or `US-XX.FIFO-N
 
 ## Repository evidence
 
-- `domain/src/test/java/.../SpecificationRef.java`: annotation definition with `value`, `level`, `feature` elements
-- `domain/src/test/java/.../SpecificationRefs.java`: container annotation for `@Repeatable`
-- `domain/src/test/java/.../TestLevel.java`: enum `DOMAIN`, `INTEGRATION`
-- `domain/pom.xml`: `maven-jar-plugin` with `test-jar` goal, making these annotations available to other modules
+- [`src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java): annotation definition with `value`, `level`, `feature` elements
+- [`SpecificationRefs.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/SpecificationRefs.java): container annotation for `@Repeatable`
+- [`TestLevel.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/TestLevel.java): enum `DOMAIN`, `INTEGRATION`
 - `PortfolioTradingRestIntegrationTest.java`: `@SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.INTEGRATION, feature = "sell-stocks.feature")`
 - `PortfolioLifecycleRestIntegrationTest.java`: Multiple `@SpecificationRef` annotations on test methods
-- `PortfolioTest.java`: `@SpecificationRef(level = TestLevel.DOMAIN)` on domain tests
+- `PortfolioTest.java`: `@SpecificationRef(value = "US-01.AC-1", level = TestLevel.DOMAIN, feature = "create-portfolio.feature")` and similar annotations on domain tests
 - `CONTRIBUTING.md`: guidance on linking behavior tests to scenarios. Annotation presence is metadata, not proof of assertion quality or complete scenario coverage.
 
 ## Relation to other specifications

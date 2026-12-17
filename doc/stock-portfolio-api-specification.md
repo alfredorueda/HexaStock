@@ -8,7 +8,7 @@ The local base URL is `http://localhost:8081`. [OpenAPI](https://github.com/alfr
 
 ## 1. Global Error Contract
 
-Read [API errors and validation order](api/ERRORS.md) for the handled exception/status mappings. The custom Problem Detail advice covers specific application exceptions, not every framework or malformed-input failure.
+Read [API errors and validation order](api/ERRORS.md) for the handled exception/status mappings. Three Problem Detail handlers (`PortfolioExceptionHandler`, `MarketDataExceptionHandler` and `SharedExceptionHandler`) cover specific application exceptions, not every framework or malformed-input failure.
 
 ## 2. User Stories
 
