@@ -1,0 +1,40 @@
+@startuml hexastock-at-a-glance
+!include ../../diagrams/style/hexastock-style.puml
+$title("HEXASTOCK AT A GLANCE", "Two features, a hexagon inside each, technology at the edges")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 100
+skinparam ranksep 46
+
+actor "<b>You</b>\n<size:12>browser, curl, calls.http</size>" as Client <<external>>
+
+package "portfolio" <<feature>> {
+  rectangle "<b>REST adapter</b>\n<size:12>PortfolioRestController</size>" as PRest <<adapter_in>>
+  hexagon "<b>core</b>\nPortfolio · Holding · Lot\n<size:12>use cases and ports</size>" as PCore <<domain>>
+  rectangle "<b>persistence adapter</b>\n<size:12>JPA or MongoDB</size>" as PPer <<adapter_out>>
+}
+
+package "marketdata" <<feature>> {
+  rectangle "<b>REST adapter</b>\n<size:12>StockRestController</size>" as MRest <<adapter_in>>
+  hexagon "<b>core</b>\nStockPrice\n<size:12>GetStockPriceUseCase</size>" as MCore <<domain>>
+  rectangle "<b>quote adapter</b>\n<size:12>Finnhub, Alpha Vantage or mock</size>" as MProv <<adapter_out>>
+}
+
+database "<b>MySQL</b> or\n<b>MongoDB</b>" as DB <<external>>
+cloud "<b>Quote APIs</b>" as Quotes <<external>>
+
+Client --> PRest : HTTP + JSON
+Client --> MRest
+PRest --> PCore
+PCore --> PPer
+PPer --> DB
+MRest --> MCore
+MCore --> MProv
+MProv --> Quotes
+PCore -[$KEY]right-> MCore : prices
+
+legend bottom
+  <b>shared</b> Money · Price · ShareQuantity · Ticker, used by both features      <b>bootstrap</b> picks the adapters by Spring profile
+endlegend
+@enduml

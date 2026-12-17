@@ -49,23 +49,19 @@
     * [ADR-016: Detect MongoDB conflicts and retry the use case](doc/architecture/adr/ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md)
     * [ADR-017: Feature first, hexagonal inside, one Maven module](doc/architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md)
     * [ADR-018: Use Java 25 and Spring Boot 4](doc/architecture/adr/ADR-018-java-25-and-spring-boot-4.md)
-
-* [Compare DDD, Hexagonal, Onion, and Clean](doc/architecture/DDD-HEXAGONAL-ONION-CLEAN-COMPARATIVE-STUDY.md)
-* [Teaching program](doc/architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM.md)
-  * [Program overview](doc/architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM-EXECUTIVE-SUMMARY.md)
-
+* [DDD, Hexagonal, Onion and Clean](doc/architecture/DDD-HEXAGONAL-ONION-CLEAN-COMPARATIVE-STUDY.md)
 * [Rich and anemic domain models](doc/tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md)
   * [1. Inspect the current model](doc/tutorial/richVsAnemicDomainModel/01-CURRENT-MODEL.md)
   * [2. Diagnose rule drift](doc/tutorial/richVsAnemicDomainModel/02-RULE-DRIFT.md)
   * [3. Specify a settlement extension](doc/tutorial/richVsAnemicDomainModel/03-SETTLEMENT-EXERCISE.md)
   * [4. Compare designs fairly](doc/tutorial/richVsAnemicDomainModel/04-VERIFICATION.md)
-* [Dependency Inversion in Stock Selling](doc/tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md)
+* [Dependency inversion](doc/tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md)
   * [Wiring and testing](doc/tutorial/dependencyInversion/WIRING-AND-TESTING.md)
 * [DDD Portfolio and Transactions](<doc/DDD Portfolio and Transactions.md>)
   * [1. Choose a consistency boundary](doc/architecture/aggregates/01-CONSISTENCY-BOUNDARY.md)
   * [2. Query history separately](doc/architecture/aggregates/02-HISTORY-AND-SCALE.md)
   * [3. Compare alternatives](doc/architecture/aggregates/03-ALTERNATIVES.md)
-* [Remove Lots with Zero Remaining Quantity](<doc/Remove Lots with Zero Remaining Quantity from Portfolio Aggregate.md>)
+* [Why depleted lots are removed](<doc/Remove Lots with Zero Remaining Quantity from Portfolio Aggregate.md>)
 
 ## Supporting Chapters
 
@@ -74,11 +70,6 @@
   * [2. Adapter contracts](doc/tutorial/testing/02-ADAPTER-CONTRACTS.md)
   * [3. Integration and architecture](doc/tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md)
 * [Requirement traceability](doc/tutorial/README.md)
-
-* [Specification-Driven Development with AI](doc/tutorial/specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md)
-  * [1. Specify a small change](doc/tutorial/specificationDrivenAI/01-SPECIFY-A-SMALL-CHANGE.md)
-  * [2. Reconcile specifications](doc/tutorial/specificationDrivenAI/02-RECONCILE-SPECIFICATIONS.md)
-  * [3. Evolve and evaluate](doc/tutorial/specificationDrivenAI/03-EVOLVE-AND-EVALUATE.md)
 * [Concurrency Control: Pessimistic Locking and Optimistic Concurrency](doc/tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md)
   * [1. Coordinate JPA writers](doc/tutorial/concurrency/JPA-LOCKING.md)
   * [2. Retry MongoDB conflicts](doc/tutorial/concurrency/MONGODB-RETRIES.md)
@@ -122,12 +113,14 @@
 
 ## Project
 
-* [Classroom demonstration](doc/demo/Agenda.md)
+* [Teaching program](doc/architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM.md)
+  * [Program overview](doc/architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM-EXECUTIVE-SUMMARY.md)
+* [Classroom demonstration: one sale in 30 minutes](doc/demo/Agenda.md)
 * [Maintain diagrams](doc/diagrams/README.md)
 * [Contributing](CONTRIBUTING.md)
 * [CI: how checks protect main](CI_DISCIPLINE_WALKTHROUGH.md)
   * [Configuration and report locations](CI_SETUP.md)
-  * [Classroom demonstration](CI_DEMO_SCRIPT.md)
+  * [CI classroom demonstration](CI_DEMO_SCRIPT.md)
 * [Documentation inventory (issue #50)](doc/DOCUMENTATION-INVENTORY.md)
 * [Acknowledgements](doc/ACKNOWLEDGEMENTS.md)
 
