@@ -1,14 +1,14 @@
 # Tutorial — Requirement Traceability Architecture
 
+**Goal:** follow one requirement to the assertions that check it. Start with the [sale requirements](sellStocks/SELL-STOCK-01-BEHAVIOUR.md), then locate the corresponding test.
+
 ## Overview
 
 This repository implements a **requirement traceability model** that creates an explicit, navigable chain from functional requirements to executable code:
 
-```
-Specification  →  Gherkin (.feature)  →  Tests (JUnit)  →  Code
-```
+![Specification, Gherkin scenario, JUnit test and code for US-07.FIFO-2](../../.gitbook/assets/testing-traceability-chain.png)
 
-**Goal:** follow one requirement to the assertions that check it. Start with the [sale requirements](sellStocks/SELL-STOCK-01-BEHAVIOUR.md), then locate the corresponding test.
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-traceability-chain.svg)
 
 The [functional specification](../stock-portfolio-api-specification.md), feature files and `@SpecificationRef` annotations provide a traceability convention. They make intended relationships inspectable. They do not enforce complete requirement coverage or automatically detect every inconsistency; review the actual assertions and test results.
 

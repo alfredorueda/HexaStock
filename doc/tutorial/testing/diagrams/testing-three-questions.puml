@@ -1,0 +1,42 @@
+@startuml testing-three-questions
+!include ../../../diagrams/style/hexastock-style.puml
+$title("TESTING / SESSION 1", "One sale, three tests, three questions")
+
+top to bottom direction
+skinparam nodesep 50
+skinparam ranksep 45
+skinparam defaultTextAlignment center
+
+package "Domain test" as P1 <<domain>> {
+  rectangle "<b>HoldingTest</b>\n<b>PortfolioTest</b>" as T1 <<test>>
+  rectangle "Portfolio · Holding · Lot\n<size:12><b>real</b></size>" as D1 <<domain>>
+  rectangle "nothing to mock\n<size:12>no Spring, no database</size>" as N1
+  rectangle "<b>Is the cost basis 1240.00?</b>\n<size:12>FIFO arithmetic and state</size>" as Q1 <<highlight>>
+}
+
+package "Service test" as P2 <<application>> {
+  rectangle "<b>PortfolioStockOperationsServiceTest</b>" as T2 <<test>>
+  rectangle "PortfolioStockOperationsService\n+ domain objects\n<size:12><b>real</b></size>" as S2 <<application>>
+  rectangle "PortfolioPort · TransactionPort\nGetStockPriceUseCase\n<size:12><b>mocks</b></size>" as M2 <<test>>
+  rectangle "<b>Load, quote, save, record?</b>\n<size:12>calls and their order</size>" as Q2 <<highlight>>
+}
+
+package "REST test (web slice)" as P3 <<adapter_in>> {
+  rectangle "<b>PortfolioRestControllerTest</b>" as T3 <<test>>
+  rectangle "PortfolioRestController\n+ exception handlers\n<size:12><b>real</b></size>" as C3 <<adapter_in>>
+  rectangle "use case\n<size:12><b>mock</b></size>" as M3 <<test>>
+  rectangle "<b>Right JSON? Right 404 or 400?</b>\n<size:12>translation only</size>" as Q3 <<highlight>>
+}
+
+T1 -down-> D1 : sell 12 shares
+D1 -[hidden]down-> N1
+N1 -[hidden]down-> Q1
+T2 -down-> S2 : sellStock
+S2 -down-> M2 : calls
+M2 -[hidden]down-> Q2
+T3 -down-> C3 : POST …/sales
+C3 -down-> M3 : calls
+M3 -[hidden]down-> Q3
+P1 -[hidden]right- P2
+P2 -[hidden]right- P3
+@enduml

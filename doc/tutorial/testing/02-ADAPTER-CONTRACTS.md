@@ -31,6 +31,10 @@ The tests for both persistence adapters (`portfolio/adapter/out/persistence/jpa`
 
 JPA subclasses supply MySQL-backed adapters; MongoDB subclasses supply MongoDB-backed adapters. The abstract tests keep common expectations in one place. Each adapter still needs technology-specific tests for its locking or version behavior: `JpaPessimisticLockingTest` and `MongoOptimisticLockingTest`.
 
+![One shared contract, two adapters, plus one locking test for each database](../../../.gitbook/assets/testing-contract-tests.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-contract-tests.svg)
+
 Passing the shared cases demonstrates agreement for those cases, not complete equivalence across isolation, ordering, failure modes or performance. MongoDB is already implemented; it is not merely a proposed future adapter.
 
 ## Be precise about test transactions
@@ -43,6 +47,12 @@ Sharing a Testcontainers instance reduces startup work. It does not automaticall
 
 If both adapters pass a create-and-load contract, have their concurrency policies been shown equivalent?
 
-**Answer:** no. Use controlled concurrent-update tests and inspect their outcomes separately. See [the concurrency lessons](../CONCURRENCY-PESSIMISTIC-LOCKING.md).
+<details>
+
+<summary>Check your answer</summary>
+
+No. Use controlled concurrent-update tests and inspect their outcomes separately. See [the concurrency lessons](../CONCURRENCY-PESSIMISTIC-LOCKING.md).
+
+</details>
 
 [Previous: rules](01-RULES-AND-ORCHESTRATION.md) · [Next: the assembled system](03-INTEGRATION-AND-ARCHITECTURE.md)

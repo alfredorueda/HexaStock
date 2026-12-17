@@ -1,20 +1,59 @@
 # Watchlists and Market Sentinel
 
+Build a small price-alert system in stages. An alert reports that a user-defined condition matched an observed price; it does not execute a trade or establish that buying is advisable.
+
+{% hint style="warning" %}
+
 **Status: proposed student extension.** `main` implements portfolios, trading, and reporting. It does not implement the watchlist classes, scheduler, endpoints, or persistence described here. Names introduced in these lessons are design proposals, not existing APIs.
 
-Build a small price-alert system in stages. An alert reports that a user-defined condition matched an observed price; it does not execute a trade or establish that buying is advisable.
+{% endhint %}
 
 Prerequisites: [sell-stock tutorial](../sellStocks/SELL-STOCK-TUTORIAL.md), [dependency inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md), and basic SQL joins.
 
-| Stage | Deliverable | Suggested session |
-|---|---|---:|
-| [1. Model watchlist commands](01-WATCHLIST-COMMANDS.md) | Aggregate rules and unit tests | 45–60 min |
-| [2. Detect threshold matches](02-DETECTION-AND-PORTS.md) | A service tested through ports | 45–60 min |
-| [3. Persist and verify](03-PERSISTENCE-AND-TESTS.md) | Adapter contracts and query tests | 45–60 min |
-| [4. Extend alert behavior](04-PROGRESSIVE-EXTENSIONS.md) | One optional extension with explicit semantics | 45–60 min |
-| [Design review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) | Evidence for reliability and scale decisions | Advanced |
+<table data-view="cards">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th data-hidden data-card-target data-type="content-ref"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Model watchlist commands</strong></td>
+<td>Level 1, required: aggregate rules and unit tests.</td>
+<td>45–60 min</td>
+<td><a href="01-WATCHLIST-COMMANDS.md">01-WATCHLIST-COMMANDS.md</a></td>
+</tr>
+<tr>
+<td><strong>2. Detect threshold matches</strong></td>
+<td>Level 1, required: a service tested through ports.</td>
+<td>45–60 min</td>
+<td><a href="02-DETECTION-AND-PORTS.md">02-DETECTION-AND-PORTS.md</a></td>
+</tr>
+<tr>
+<td><strong>3. Persist and verify</strong></td>
+<td>Level 1, required: adapter contracts and query tests.</td>
+<td>45–60 min</td>
+<td><a href="03-PERSISTENCE-AND-TESTS.md">03-PERSISTENCE-AND-TESTS.md</a></td>
+</tr>
+<tr>
+<td><strong>4. Extend alert behavior</strong></td>
+<td>Levels 2–5, optional: pick one extension with explicit semantics.</td>
+<td>45–60 min</td>
+<td><a href="04-PROGRESSIVE-EXTENSIONS.md">04-PROGRESSIVE-EXTENSIONS.md</a></td>
+</tr>
+<tr>
+<td><strong>Design review</strong></td>
+<td>Evidence for reliability and scale decisions.</td>
+<td>Advanced</td>
+<td><a href="MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md">MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md</a></td>
+</tr>
+</tbody>
+</table>
 
-Stages 1–3 form the required Level 1 assignment. Complete and demonstrate them before selecting an extension. These are planning estimates, not completion deadlines.
+Stages 1–3 form the required Level 1 assignment. Complete and demonstrate them before selecting an extension. Level 1 is accepted when its invariants, deterministic examples, adapter mapping and deliberately repeatable console notifications are tested (see the [review rubric](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md#review-rubric)). The times are planning estimates, not completion deadlines.
 
 ## Learning objective
 
@@ -25,6 +64,10 @@ The design begins with a single scheduler and console notifications. It intentio
 ## Where the code goes
 
 A watchlist is a new **feature**, next to `portfolio` and `marketdata`, with a hexagon inside (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
+
+![The proposed watchlist feature uses marketdata only through GetStockPriceUseCase](../../../.gitbook/assets/watchlist-feature-map.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-feature-map.svg)
 
 ```text
 watchlist/
@@ -47,6 +90,8 @@ Before you start:
 2. Wire the new services with `@Bean` methods in `SpringAppConfig` (`bootstrap`).
 3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 check the new feature automatically.
 4. Run `./mvnw test -Dgroups=architecture` often. A wrong import still compiles; these tests catch it.
+
+Start with [stage 1: model watchlist commands](01-WATCHLIST-COMMANDS.md).
 
 ## Attribution
 

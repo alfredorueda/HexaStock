@@ -4,6 +4,10 @@
 
 A watchlist is a named collection of alert conditions. Each threshold alert matches when an observed price is **less than or equal to** its threshold. For AAPL thresholds 150, 140, and 130, a price of 145 matches only 150; a price of 128 matches all three.
 
+![Price 145 matches only the 150 alert; price 128 matches all three](../../../.gitbook/assets/watchlist-threshold-matches.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-threshold-matches.svg)
+
 ## Define the model
 
 Put these types in the new `watchlist/domain` package ([where the code goes](WATCHLISTS-MARKET-SENTINEL.md#where-the-code-goes)).
@@ -41,4 +45,4 @@ An application service loads the aggregate, invokes its behavior, and saves thro
 
 **Checkpoint:** adding AAPL at 150 twice fails; adding it at 140 succeeds. Explain why using ticker alone as the uniqueness key would violate that contract.
 
-Next: [detect matches through ports](02-DETECTION-AND-PORTS.md).
+[Assignment guide](WATCHLISTS-MARKET-SENTINEL.md) · Next: [detect matches through ports](02-DETECTION-AND-PORTS.md).

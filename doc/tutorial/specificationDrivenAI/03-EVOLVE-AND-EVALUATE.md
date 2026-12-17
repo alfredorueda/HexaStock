@@ -37,6 +37,14 @@ OpenSpec and GitHub Spec Kit were proposed in the original chapter as candidates
 
 No particular product is required for this lesson. A versioned requirement, focused tests, a reviewable diff, and a clear record of decisions are enough to run the experiment. Models, context selection, tool access, specification quality, and reviewer expertise can all affect results.
 
-**Checkpoint:** name one finding that would count against the approach. Examples include more review time than the baseline, missed boundary cases, or accumulating stale contracts despite successful generation.
+**Checkpoint:** name one finding that would count against the approach.
+
+<details>
+
+<summary>Check your answer</summary>
+
+Examples include more review time than the baseline, missed boundary cases, or accumulating stale contracts despite successful generation.
+
+</details>
 
 Return to [the chapter guide](SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md) or continue with [the lot-policy exercise](../DDD-Hexagonal-exercise.md).

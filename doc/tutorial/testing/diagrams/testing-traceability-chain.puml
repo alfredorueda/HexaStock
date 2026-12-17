@@ -1,0 +1,20 @@
+@startuml testing-traceability-chain
+!include ../../../diagrams/style/hexastock-style.puml
+$title("TRACEABILITY / ONE REQUIREMENT", "Follow US-07.FIFO-2 from words to code")
+
+top to bottom direction
+skinparam nodesep 90
+skinparam ranksep 45
+skinparam defaultTextAlignment center
+
+rectangle "<b>Specification</b>\n\nUS-07 API page\n<size:12>contract and</size>\n<size:12>US-07.AC-1 … AC-7</size>" as Spec <<external>>
+rectangle "<b>Gherkin scenario</b>\n\nsell-stocks.feature\n<b>US-07.FIFO-2</b>\n<size:12>sell 12 shares at 150.00</size>\n<size:12><color:#9E2C1B>not executed</color></size>" as Feature <<external>>
+rectangle "<b>JUnit test</b>\n\nHoldingTest\n<size:12>@SpecificationRef(</size>\n<size:12>value <U+003D> <U+0022>US-07.FIFO-2<U+0022>, …)</size>\n<size:12><color:#9E2C1B>metadata, not a runner</color></size>" as Test <<test>>
+rectangle "<b>Production code</b>\n\nHolding.sell(…)\n<size:12>also reached through</size>\n<size:12>Portfolio.sell(…)</size>" as Code <<domain>>
+rectangle "<b>Assertions: the real evidence</b>\nproceeds 1800.00 · cost basis 1240.00 · profit 560.00\n3 shares left, in the lot bought at 120.00" as Asserts <<highlight>>
+
+Spec -right-> Feature : links to
+Feature <.right. Test : points to
+Test -right-> Code : calls
+Test -[$KEY]down-> Asserts : checks
+@enduml

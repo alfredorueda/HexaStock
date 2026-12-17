@@ -2,15 +2,44 @@
 
 Specifications can make an implementation task easier to explain, review, and verify. An AI assistant can use that context to propose code and tests. The resulting artifacts still require independent checks: precise inputs reduce some ambiguity, but do not guarantee correct output.
 
+![The review loop: specify, generate, run the checks, review independently, then commit or go round again](../../../.gitbook/assets/sdd-review-loop.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/specificationDrivenAI/diagrams/Rendered/sdd-review-loop.svg)
+
 This chapter is a practical learning route, using HexaStock's current `main` as its public example. Start after the [sell-stock tutorial](../sellStocks/SELL-STOCK-TUTORIAL.md); no particular AI product is required.
 
-| Stage | You will produce | Suggested time |
-|---|---|---:|
-| [1. Specify a small change](01-SPECIFY-A-SMALL-CHANGE.md) | A bounded task with independently calculated expectations | 25–35 min |
-| [2. Reconcile specifications](02-RECONCILE-SPECIFICATIONS.md) | A map from claims to source and test evidence | 25 min |
-| [3. Evolve and evaluate](03-EVOLVE-AND-EVALUATE.md) | An experiment that measures benefits and limitations | 25–35 min |
+<table data-view="cards">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th data-hidden data-card-target data-type="content-ref"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Specify a small change</strong></td>
+<td>A bounded task with independently calculated expectations.</td>
+<td>25–35 min</td>
+<td><a href="01-SPECIFY-A-SMALL-CHANGE.md">01-SPECIFY-A-SMALL-CHANGE.md</a></td>
+</tr>
+<tr>
+<td><strong>2. Reconcile specifications</strong></td>
+<td>A map from claims to source and test evidence.</td>
+<td>25 min</td>
+<td><a href="02-RECONCILE-SPECIFICATIONS.md">02-RECONCILE-SPECIFICATIONS.md</a></td>
+</tr>
+<tr>
+<td><strong>3. Evolve and evaluate</strong></td>
+<td>An experiment that measures benefits and limitations.</td>
+<td>25–35 min</td>
+<td><a href="03-EVOLVE-AND-EVALUATE.md">03-EVOLVE-AND-EVALUATE.md</a></td>
+</tr>
+</tbody>
+</table>
 
-Stop after any stage and keep its deliverable. Students can complete the same work manually before comparing an assisted attempt.
+Start with [stage 1: specify a small change](01-SPECIFY-A-SMALL-CHANGE.md). Stop after any stage and keep its deliverable. Students can complete the same work manually before comparing an assisted attempt.
 
 ## What this case establishes
 

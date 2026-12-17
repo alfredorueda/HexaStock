@@ -20,6 +20,10 @@ Use the [API reference](../../stock-portfolio-api-specification.md), [architectu
 
 For a sell operation, inspect these relationships in order:
 
+![Five review passes over one sale: behaviour first, then transport, coordination and persistence, all checked by verification](../../../.gitbook/assets/sdd-consistency-review.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/specificationDrivenAI/diagrams/Rendered/sdd-consistency-review.svg)
+
 1. **Behavior:** quantities must be positive, holdings sufficient, and lot consumption FIFO. Calculate proceeds, cost basis, profit, and remaining lots independently.
 2. **Transport:** the controller constructs value objects and maps the domain result into HTTP DTOs. DTO names and fields must match the current source and OpenAPI, not an invented `SellResponse` type.
 3. **Coordination:** the application service loads the portfolio, obtains the quote through `GetStockPriceUseCase`, invokes the aggregate, and saves portfolio and transaction within its transaction boundary.
@@ -34,6 +38,14 @@ A domain expert reviews business meaning and boundary examples. An engineer revi
 
 Read code even when tests pass. Check for mutable state escaping an aggregate, accidental framework dependencies, changed exception order, broad retries, and test fixtures that bypass the rule being demonstrated. Add performance or operational checks only when the change requires them; a test suite is not a production-readiness certificate.
 
-**Checkpoint:** a new scenario is linked from a passing test, but that test asserts only that an HTTP response is successful. What evidence is still missing? At minimum, the scenario's business outcomes and relevant persisted state must be asserted.
+**Checkpoint:** a new scenario is linked from a passing test, but that test asserts only that an HTTP response is successful. What evidence is still missing?
+
+<details>
+
+<summary>Check your answer</summary>
+
+At minimum, the scenario's business outcomes and relevant persisted state must be asserted.
+
+</details>
 
 Next: [maintain evidence across changes](03-EVOLVE-AND-EVALUATE.md).

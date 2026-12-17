@@ -14,6 +14,10 @@ Optimistic application concurrency does not mean that MongoDB has no internal lo
 
 Suppose two deposits read version 4 and balance 100.00. One succeeds with a balance of 150.00. The other must start a fresh attempt, read the updated state and calculate 200.00. Retrying only its old save would preserve the wrong calculation.
 
+![Two deposits under MongoDB: B's save is rejected at version 5, then B reruns the whole use case and stores 200.00](../../../.gitbook/assets/concurrency-mongo-retry.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-mongo-retry.svg)
+
 The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framework imports) marks `deposit`, `withdraw`, `buyStock` and `sellStock`. Its implementation is `RetryOnWriteConflictAspect` in the `bootstrap` package. The aspect uses the retry support built into Spring Framework 7: `RetryPolicy` and `RetryTemplate` from `org.springframework.core.retry`.
 
 | Policy | Current implementation |
@@ -46,6 +50,12 @@ Retries can be exhausted under continued contention. A second attempt is not gua
 
 Why does the integration test force two initial reads of the same state?
 
-**Answer:** without controlled overlap, concurrent tasks may execute sequentially and never exercise the conflict path. A useful test establishes the race, then checks the final balance and evidence of additional attempts.
+<details>
+
+<summary>Check your answer</summary>
+
+Without controlled overlap, concurrent tasks may execute sequentially and never exercise the conflict path. A useful test establishes the race, then checks the final balance and evidence of additional attempts.
+
+</details>
 
 [Previous: JPA locking](JPA-LOCKING.md) · [Next: MongoDB adapter reference](../../mongodb-adapter-optimistic-write-and-retry.md)

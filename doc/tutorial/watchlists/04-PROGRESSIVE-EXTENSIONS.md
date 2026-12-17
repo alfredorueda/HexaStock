@@ -36,10 +36,9 @@ Cooldown controls observable behavior. Reserving an eligible alert and recording
 
 Two failure windows deserve separate tests:
 
-| Sequence | Failure consequence |
-|---|---|
-| Send, then record success | A crash after send can cause duplicate delivery |
-| Record success, then send | A crash before send can lose the notification |
+![Send then record: a crash can duplicate delivery. Record then send: a crash can lose the notification](../../../.gitbook/assets/watchlist-delivery-failure-windows.png)
+
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-delivery-failure-windows.svg)
 
 A transactional outbox can persist delivery intent atomically with relevant state. A dispatcher retries pending work; consumers or providers still need idempotency for duplicate attempts. An outbox alone does not guarantee exactly-once external delivery. A plain in-process executor can lose queued work on process failure.
 
