@@ -43,7 +43,7 @@ ADRs do not duplicate content from Gherkin, OpenAPI, or PlantUML. Instead, each 
 | [ADR-015](ADR-015-explicit-bean-wiring-via-configuration.md) | Explicit bean wiring via @Configuration | Accepted | Application services wired via @Bean methods in SpringAppConfig, keeping services free of @Service annotations |
 | [ADR-016](ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md) | Detect MongoDB conflicts and retry the use case | Accepted | `@Version` optimistic locking on Mongo documents combined with `@RetryOnWriteConflict` application annotation and bootstrap aspect; complements the JPA locking in ADR-012 |
 | [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) | Feature first, hexagonal inside, one Maven module | Accepted | `portfolio`, `marketdata`, `shared` and `bootstrap` packages in one module; portfolio uses market data only through `GetStockPriceUseCase`; ArchUnit rules guard it |
-| [ADR-018](ADR-018-java-25-and-spring-boot-4.md) | Java 25 and Spring Boot 4.1 | Accepted | Java 25, Spring Boot 4.1.3, Maven 3.9.16; what changed in retries, JSON, MongoDB and tests |
+| [ADR-018](ADR-018-java-25-and-spring-boot-4.md) | Java 25 and Spring Boot 4 | Accepted | Java 25, Spring Boot 4.2.1, Maven 3.9.16; what changed in retries, JSON, MongoDB and tests |
 
 ## ADR lifecycle
 

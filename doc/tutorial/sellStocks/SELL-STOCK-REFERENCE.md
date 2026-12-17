@@ -52,7 +52,7 @@ All links below target `main`. The code is one Maven module, organised by featur
 | Tool | Role |
 | --- | --- |
 | Java 25, Maven wrapper | Compile the single-module application and run checks |
-| Spring Boot 4.1 | Compose adapters and services; host HTTP and transaction infrastructure |
+| Spring Boot 4.2 | Compose adapters and services; host HTTP and transaction infrastructure |
 | JUnit 6, REST Assured | Check domain behaviour and HTTP contracts |
 | Testcontainers | Supply real databases for integration and adapter tests |
 | ArchUnit | Check the architecture rules listed in the [architecture map](../../architecture/ARCHITECTURE-MAP.md) |
