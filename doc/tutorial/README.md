@@ -124,7 +124,7 @@ This repository includes additional tutorials that complement the traceability a
 
 ## Check one link in the chain
 
-Choose `US-07.FIFO-1`. Find its feature scenario, then search the test sources for the same identifier. Check whether the assertions cover proceeds, cost basis, profit and the remaining lots. A reference without those assertions is incomplete evidence.
+Choose `US-07.FIFO-1`. Find its feature scenario, then search the test sources (`src/test/java`) for the same identifier. Check whether the assertions cover proceeds, cost basis, profit and the remaining lots. A reference without those assertions is incomplete evidence.
 
 `@SpecificationRef` is metadata. The tests execute Java code; the Gherkin is not executed by Cucumber. Keep this distinction when reporting requirement coverage.
 
