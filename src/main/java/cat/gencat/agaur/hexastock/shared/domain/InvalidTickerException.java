@@ -1,6 +1,4 @@
-package cat.gencat.agaur.hexastock.model.market;
-
-import cat.gencat.agaur.hexastock.model.DomainException;
+package cat.gencat.agaur.hexastock.shared.domain;
 
 /**
  * Thrown when a ticker symbol is invalid or not recognized by the system.

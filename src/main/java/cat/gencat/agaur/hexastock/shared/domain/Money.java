@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.model.money;
+package cat.gencat.agaur.hexastock.shared.domain;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

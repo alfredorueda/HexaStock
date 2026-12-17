@@ -1,5 +1,4 @@
-package cat.gencat.agaur.hexastock.model.market;
-
+package cat.gencat.agaur.hexastock.shared.domain;
 
 /**
  * Ticker represents a stock ticker symbol used to uniquely identify a publicly traded company.

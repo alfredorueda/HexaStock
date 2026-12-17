@@ -1,6 +1,7 @@
 package cat.gencat.agaur.hexastock.model.market;
 
-import cat.gencat.agaur.hexastock.model.money.Price;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
 
 import java.time.Instant;
 

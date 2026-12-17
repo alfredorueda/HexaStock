@@ -1,9 +1,9 @@
 package cat.gencat.agaur.hexastock.model.portfolio;
 
-import cat.gencat.agaur.hexastock.model.money.Money;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
-import cat.gencat.agaur.hexastock.model.money.InvalidQuantityException;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 
 import java.time.LocalDateTime;
 import java.util.Objects;

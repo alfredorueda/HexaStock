@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.model.portfolio;
 
-import cat.gencat.agaur.hexastock.model.money.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
 
 /**
  * SellResult represents the financial outcome of selling shares of a stock.

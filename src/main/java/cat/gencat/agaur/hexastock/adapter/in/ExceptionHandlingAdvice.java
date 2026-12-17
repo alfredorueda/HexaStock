@@ -1,13 +1,13 @@
 package cat.gencat.agaur.hexastock.adapter.in;
 
 import cat.gencat.agaur.hexastock.model.portfolio.ConflictQuantityException;
-import cat.gencat.agaur.hexastock.model.money.InvalidAmountException;
-import cat.gencat.agaur.hexastock.model.money.InvalidQuantityException;
+import cat.gencat.agaur.hexastock.shared.domain.InvalidAmountException;
+import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 import cat.gencat.agaur.hexastock.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingNotFoundException;
 import cat.gencat.agaur.hexastock.model.ExternalApiException;
 import cat.gencat.agaur.hexastock.model.portfolio.InsufficientFundsException;
-import cat.gencat.agaur.hexastock.model.market.InvalidTickerException;
+import cat.gencat.agaur.hexastock.shared.domain.InvalidTickerException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;

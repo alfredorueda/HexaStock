@@ -1,8 +1,8 @@
 package cat.gencat.agaur.hexastock.application.port.in;
 
-import cat.gencat.agaur.hexastock.model.money.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
-import cat.gencat.agaur.hexastock.model.money.InvalidAmountException;
+import cat.gencat.agaur.hexastock.shared.domain.InvalidAmountException;
 import cat.gencat.agaur.hexastock.application.exception.PortfolioNotFoundException;
 
 /**

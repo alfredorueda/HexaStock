@@ -2,7 +2,7 @@ package cat.gencat.agaur.hexastock.config;
 
 import cat.gencat.agaur.hexastock.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.application.port.in.PortfolioLifecycleUseCase;
-import cat.gencat.agaur.hexastock.model.money.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
 import org.junit.jupiter.api.BeforeEach;

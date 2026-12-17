@@ -1,10 +1,10 @@
 package cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.mapper;
 
 import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.document.TransactionDocument;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
-import cat.gencat.agaur.hexastock.model.money.Money;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
 import cat.gencat.agaur.hexastock.model.transaction.DepositTransaction;
 import cat.gencat.agaur.hexastock.model.transaction.PurchaseTransaction;

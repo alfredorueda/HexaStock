@@ -1,5 +1,4 @@
-package cat.gencat.agaur.hexastock.model.money;
-
+package cat.gencat.agaur.hexastock.shared.domain;
 
 /**
  * ShareQuantity is a Value Object representing a number of shares.

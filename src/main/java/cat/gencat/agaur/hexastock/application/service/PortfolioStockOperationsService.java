@@ -11,10 +11,10 @@ import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
 import cat.gencat.agaur.hexastock.model.portfolio.SellResult;
 import cat.gencat.agaur.hexastock.model.transaction.Transaction;
 import cat.gencat.agaur.hexastock.model.market.StockPrice;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
-import cat.gencat.agaur.hexastock.model.money.InvalidQuantityException;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.application.exception.PortfolioNotFoundException;
 import jakarta.transaction.Transactional;
 
@@ -132,7 +132,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws PortfolioNotFoundException if the portfolio is not found
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws cat.gencat.agaur.hexastock.model.DomainException if the ticker is not found in holdings
+     * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     @Override

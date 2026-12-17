@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.model.portfolio;
 
-import cat.gencat.agaur.hexastock.model.DomainException;
+import cat.gencat.agaur.hexastock.shared.domain.DomainException;
 
 /**
  * ConflictQuantityException indicates that a stock operation was attempted with a quantity

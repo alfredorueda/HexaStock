@@ -1,7 +1,7 @@
 package cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.mapper;
 
 import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.document.HoldingDocument;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.model.portfolio.Holding;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingId;
 
