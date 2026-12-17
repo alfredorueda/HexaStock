@@ -6,7 +6,12 @@ import cat.gencat.agaur.hexastock.model.market.Ticker;
 import cat.gencat.agaur.hexastock.model.money.Money;
 import cat.gencat.agaur.hexastock.model.money.Price;
 import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
-import cat.gencat.agaur.hexastock.model.portfolio.*;
+import cat.gencat.agaur.hexastock.model.portfolio.Holding;
+import cat.gencat.agaur.hexastock.model.portfolio.HoldingId;
+import cat.gencat.agaur.hexastock.model.portfolio.Lot;
+import cat.gencat.agaur.hexastock.model.portfolio.LotId;
+import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
+import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
