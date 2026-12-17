@@ -53,27 +53,17 @@ jobs:
               echo
             fi
           done
-          echo "=== Failsafe plain-text reports ==="
-          for f in target/failsafe-reports/*.txt; do
-            if grep -q "FAILURE\|ERROR\|Exception" "$f" 2>/dev/null; then
-              echo "--- $f ---"
-              cat "$f"
-              echo
-            fi
-          done
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-results
-          path: |
-            target/surefire-reports/
-            target/failsafe-reports/
+          path: target/surefire-reports/
 
       - name: Upload JaCoCo coverage reports
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: jacoco-reports
-          path: target/site/jacoco-merged/
+          path: target/site/jacoco/
