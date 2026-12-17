@@ -1,7 +1,7 @@
 package cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.mapper;
 
 import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.document.PortfolioDocument;
-import cat.gencat.agaur.hexastock.model.money.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
 

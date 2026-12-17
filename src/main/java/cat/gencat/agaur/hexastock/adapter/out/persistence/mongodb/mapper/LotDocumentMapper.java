@@ -1,8 +1,8 @@
 package cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.mapper;
 
 import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.document.LotDocument;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.model.portfolio.Lot;
 import cat.gencat.agaur.hexastock.model.portfolio.LotId;
 

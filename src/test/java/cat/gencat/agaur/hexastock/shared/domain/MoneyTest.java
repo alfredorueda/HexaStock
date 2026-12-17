@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.model.money;
+package cat.gencat.agaur.hexastock.shared.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

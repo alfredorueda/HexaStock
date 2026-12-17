@@ -8,10 +8,10 @@ import cat.gencat.agaur.hexastock.model.transaction.SaleTransaction;
 import cat.gencat.agaur.hexastock.model.transaction.Transaction;
 import cat.gencat.agaur.hexastock.model.transaction.TransactionId;
 import cat.gencat.agaur.hexastock.model.transaction.WithdrawalTransaction;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
-import cat.gencat.agaur.hexastock.model.money.Money;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 
 public final class TransactionMapper {
 

@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.model;
+package cat.gencat.agaur.hexastock.shared.domain;
 
 /**
  * DomainException is the base exception class for all domain-specific exceptions.

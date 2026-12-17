@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.model.portfolio;
 
-import cat.gencat.agaur.hexastock.model.DomainException;
+import cat.gencat.agaur.hexastock.shared.domain.DomainException;
 
 /**
  * EntityExistsException indicates that an attempt was made to create or add an entity

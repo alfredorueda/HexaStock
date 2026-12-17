@@ -3,8 +3,8 @@ package cat.gencat.agaur.hexastock.adapter.out.persistence.jpa.mapper;
 import cat.gencat.agaur.hexastock.adapter.out.persistence.jpa.entity.LotJpaEntity;
 import cat.gencat.agaur.hexastock.model.portfolio.Lot;
 import cat.gencat.agaur.hexastock.model.portfolio.LotId;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 
 public final class LotMapper {
 

@@ -1,7 +1,7 @@
 package cat.gencat.agaur.hexastock.application.port.in;
 
 import cat.gencat.agaur.hexastock.model.market.StockPrice;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 
 /**
  * GetStockPriceUseCase defines the primary port for retrieving stock price information.

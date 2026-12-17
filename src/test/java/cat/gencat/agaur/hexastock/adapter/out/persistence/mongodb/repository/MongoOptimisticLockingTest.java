@@ -4,7 +4,7 @@ import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.SharedMongoDBC
 import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.config.MongoPersistenceConfig;
 import cat.gencat.agaur.hexastock.adapter.out.persistence.mongodb.springdatarepository.MongoPortfolioSpringDataRepository;
 import com.mongodb.MongoException;
-import cat.gencat.agaur.hexastock.model.money.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
 import org.junit.jupiter.api.BeforeEach;

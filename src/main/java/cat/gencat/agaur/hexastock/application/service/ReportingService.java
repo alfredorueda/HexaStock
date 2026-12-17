@@ -9,8 +9,8 @@ import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.model.portfolio.Holding;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingPerformanceCalculator;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
-import cat.gencat.agaur.hexastock.model.money.Price;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
 import jakarta.transaction.Transactional;
 
 import java.util.HashMap;
