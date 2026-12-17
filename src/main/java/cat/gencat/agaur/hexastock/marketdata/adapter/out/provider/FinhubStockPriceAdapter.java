@@ -84,8 +84,10 @@ public class FinhubStockPriceAdapter implements StockPriceProviderPort {
             if (quoteJson == null || quoteJson.get("c") == null || !quoteJson.get("c").isNumber()) {
                 throw new ExternalApiException("Invalid response from Finnhub API: missing or malformed price data");
             }
+        } catch (ExternalApiException e) {
+            throw e; // keep the precise message above
         } catch (Exception e) {
-            throw new ExternalApiException("Error communicating with Finnhub API. Please check the value for finhubApiKey in application.properties ", e);
+            throw new ExternalApiException("Error communicating with Finnhub API. Please check the value for finhubApiKey in application.properties", e);
         }
 
         double currentPrice = quoteJson.get("c").asDouble();

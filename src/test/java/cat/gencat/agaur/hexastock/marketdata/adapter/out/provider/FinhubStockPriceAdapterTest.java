@@ -57,7 +57,8 @@ class FinhubStockPriceAdapterTest {
                         """)));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("missing or malformed price data");
     }
 
     @Test
@@ -67,7 +68,8 @@ class FinhubStockPriceAdapterTest {
                 .willReturn(serverError()));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("Error communicating with Finnhub API");
     }
 
     @Test
@@ -77,6 +79,7 @@ class FinhubStockPriceAdapterTest {
                 .willReturn(okJson("null")));
 
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
-                .isInstanceOf(ExternalApiException.class);
+                .isInstanceOf(ExternalApiException.class)
+                .hasMessageContaining("missing or malformed price data");
     }
 }

@@ -84,6 +84,8 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
             if (responseJson == null || responseJson.get(GLOBAL_QUOTE_FIELD) == null || responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price") == null) {
                 throw new ExternalApiException("Invalid response from Alpha Vantage API: missing or malformed price data");
             }
+        } catch (ExternalApiException e) {
+            throw e; // keep the precise message above
         } catch (Exception e) {
             throw new ExternalApiException("Error communicating with Alpha Vantage API. Please check the value for alphaVantage.api.key in application.properties", e);
         }
