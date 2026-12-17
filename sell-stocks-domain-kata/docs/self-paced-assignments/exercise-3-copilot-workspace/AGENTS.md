@@ -28,8 +28,8 @@ Do not collapse planning, implementation, and review into one unreviewed agent r
 
 ## Technical constraints
 
-- Java 21 and a standalone Maven project with no parent.
-- JUnit 5 is the only dependency and is test-scoped.
+- Java 25 and a standalone Maven project with no parent.
+- JUnit 6 (`org.junit.jupiter:junit-jupiter`) is the only dependency and is test-scoped.
 - Package root: `com.neueda.portfolio.domain`.
 - Use `BigDecimal` for every monetary amount; never use `double` or `float`.
 - No Spring, REST, persistence, logging framework, DTOs, authentication, or unrelated layers.

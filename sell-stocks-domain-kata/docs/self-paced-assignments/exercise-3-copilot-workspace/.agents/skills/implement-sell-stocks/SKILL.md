@@ -1,6 +1,6 @@
 ---
 name: implement-sell-stocks
-description: Plan, implement, and independently verify the Java 21 Sell Stocks FIFO domain from the authoritative behaviour specification and class diagram. Use when building or reviewing this kata, mapping AC-01 through AC-24 to JUnit 5 tests, checking specification conformance, or repairing a generated solution without inventing infrastructure or domain behaviour.
+description: Plan, implement, and independently verify the Java 25 Sell Stocks FIFO domain from the authoritative behaviour specification and class diagram. Use when building or reviewing this kata, mapping AC-01 through AC-24 to JUnit 5 tests, checking specification conformance, or repairing a generated solution without inventing infrastructure or domain behaviour.
 ---
 
 # Implement Sell Stocks
@@ -37,7 +37,7 @@ continuing.
    clarification in specification section 6. Do not add unrelated members.
 3. Keep the domain pure Java. Do not add Spring, REST, persistence, DTOs, logging, or unrelated
    abstractions.
-4. Use Java 21, Maven, JUnit 5 in test scope, and `BigDecimal` for every monetary value.
+4. Use Java 25, Maven, JUnit 6 (JUnit Jupiter) in test scope, and `BigDecimal` for every monetary value.
 5. Run focused tests while working, then run the full suite.
 6. Update `plan.md` as tasks complete; do not rewrite the plan to hide deviations.
 
