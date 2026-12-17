@@ -1,6 +1,6 @@
 # Documentation inventory (issue #50)
 
-This page records what happened to every Markdown file in the repository during the feature-first refactor (issue #50). Use it to review the change, or to find a page that still needs attention. Every page listed here was read against the new code. Presentation decks are outside the book and are not listed. Links to files that are not book pages open on GitHub.
+This page records what happened to every Markdown file in the repository during the feature-first refactor (issue #50). Use it to review the change, or to find a page that still needs attention. Every page listed here was read against the new code. Links to files that are not book pages open on GitHub.
 
 ## What each disposition means
 
@@ -10,13 +10,15 @@ This page records what happened to every Markdown file in the repository during 
 | New | Added during issue #50. |
 | Checked, no change needed | Read against the new code; nothing in it was out of date. |
 | Superseded, kept as history | An architecture decision that no longer holds. Its status line points to the decision that replaced it; the original text stays. |
+| Removed from the book | Deleted to keep the book on the basics of the course. Listed at the end of this page. |
 
 | Disposition | Files |
 |---|---:|
-| Updated | 94 |
+| Updated | 90 |
 | New | 12 |
-| Checked, no change needed | 30 |
+| Checked, no change needed | 25 |
 | Superseded, kept as history | 3 |
+| Removed from the book | 9 |
 | **Total** | **139** |
 
 ## The core learning path, before and after
@@ -228,16 +230,6 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`doc/tutorial/portfolioReporting/04-SNAPSHOTS.md`](tutorial/portfolioReporting/04-SNAPSHOTS.md) | Students (optional) | Updated |
 | [`doc/tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md`](tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) | Students (optional) | Updated |
 
-### doc/tutorial/richVsAnemicDomainModel
-
-| File | Audience | Disposition |
-|---|---|---|
-| [`doc/tutorial/richVsAnemicDomainModel/01-CURRENT-MODEL.md`](tutorial/richVsAnemicDomainModel/01-CURRENT-MODEL.md) | Students | Updated |
-| [`doc/tutorial/richVsAnemicDomainModel/02-RULE-DRIFT.md`](tutorial/richVsAnemicDomainModel/02-RULE-DRIFT.md) | Students | Checked, no change needed |
-| [`doc/tutorial/richVsAnemicDomainModel/03-SETTLEMENT-EXERCISE.md`](tutorial/richVsAnemicDomainModel/03-SETTLEMENT-EXERCISE.md) | Students (optional) | Updated |
-| [`doc/tutorial/richVsAnemicDomainModel/04-VERIFICATION.md`](tutorial/richVsAnemicDomainModel/04-VERIFICATION.md) | Students (optional) | Updated |
-| [`doc/tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md`](tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md) | Students (optional) | Checked, no change needed |
-
 ### doc/tutorial/sellStocks
 
 | File | Audience | Disposition |
@@ -260,15 +252,6 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`doc/tutorial/sellStocks/SELL-STOCK-REFERENCE.md`](tutorial/sellStocks/SELL-STOCK-REFERENCE.md) | Reference | Updated |
 | [`doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md`](tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) | Students | Updated |
 | [`doc/tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md`](tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) | Students | Updated |
-
-### doc/tutorial/specificationDrivenAI
-
-| File | Audience | Disposition |
-|---|---|---|
-| [`doc/tutorial/specificationDrivenAI/01-SPECIFY-A-SMALL-CHANGE.md`](tutorial/specificationDrivenAI/01-SPECIFY-A-SMALL-CHANGE.md) | Students (optional) | Checked, no change needed |
-| [`doc/tutorial/specificationDrivenAI/02-RECONCILE-SPECIFICATIONS.md`](tutorial/specificationDrivenAI/02-RECONCILE-SPECIFICATIONS.md) | Students (optional) | Updated |
-| [`doc/tutorial/specificationDrivenAI/03-EVOLVE-AND-EVALUATE.md`](tutorial/specificationDrivenAI/03-EVOLVE-AND-EVALUATE.md) | Students (optional) | Checked, no change needed |
-| [`doc/tutorial/specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md`](tutorial/specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md) | Students (optional) | Checked, no change needed |
 
 ### doc/tutorial/testing
 
@@ -294,3 +277,19 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | File | Audience | Disposition |
 |---|---|---|
 | [`scripts/handouts/README.md`](https://github.com/alfredorueda/HexaStock/blob/main/scripts/handouts/README.md) | Tooling | New |
+
+### Removed from the book
+
+These chapters were too advanced for the course and were deleted. The rich and anemic comparison included the settlement exercise; its five settlement feature files under `doc/features` were deleted with it.
+
+| File | Audience before | Disposition |
+|---|---|---|
+| `doc/tutorial/richVsAnemicDomainModel/01-CURRENT-MODEL.md` | Students | Removed from the book |
+| `doc/tutorial/richVsAnemicDomainModel/02-RULE-DRIFT.md` | Students | Removed from the book |
+| `doc/tutorial/richVsAnemicDomainModel/03-SETTLEMENT-EXERCISE.md` | Students (optional) | Removed from the book |
+| `doc/tutorial/richVsAnemicDomainModel/04-VERIFICATION.md` | Students (optional) | Removed from the book |
+| `doc/tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md` | Students (optional) | Removed from the book |
+| `doc/tutorial/specificationDrivenAI/01-SPECIFY-A-SMALL-CHANGE.md` | Students (optional) | Removed from the book |
+| `doc/tutorial/specificationDrivenAI/02-RECONCILE-SPECIFICATIONS.md` | Students (optional) | Removed from the book |
+| `doc/tutorial/specificationDrivenAI/03-EVOLVE-AND-EVALUATE.md` | Students (optional) | Removed from the book |
+| `doc/tutorial/specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md` | Students (optional) | Removed from the book |
