@@ -1,7 +1,6 @@
 package cat.gencat.agaur.hexastock.bootstrap;
 
 import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
-import com.mongodb.MongoException;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -44,8 +43,7 @@ public class RetryOnWriteConflictAspect {
                 .maxRetries(maxAttempts - 1L)
                 .delay(Duration.ofMillis(50))
                 .includes(OptimisticLockingFailureException.class,
-                        ConcurrencyFailureException.class,
-                        MongoException.class)
+                        ConcurrencyFailureException.class)
                 .build();
 
         try {

@@ -50,7 +50,7 @@ jobs:
         run: ./mvnw -B -ntp test -Dgroups=fast
 
       # 3. Everything: Spring slices, REST integration tests and Testcontainers
-      #    (MySQL and MongoDB), plus the JaCoCo report.
+      #    (MySQL), plus the JaCoCo report.
       - name: Full build and tests
         run: ./mvnw -B -ntp clean verify
 
