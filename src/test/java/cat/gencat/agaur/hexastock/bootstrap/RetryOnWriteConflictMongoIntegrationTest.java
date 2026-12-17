@@ -16,7 +16,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.MongoDBContainer;
+import org.testcontainers.mongodb.MongoDBContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -41,11 +41,11 @@ import static org.mockito.Mockito.doAnswer;
 class RetryOnWriteConflictMongoIntegrationTest {
 
     @Container
-    static final MongoDBContainer MONGODB = new MongoDBContainer("mongo:7.0.12");
+    static final MongoDBContainer MONGODB = new MongoDBContainer("mongo:7.0.12").withReplicaSet();
 
     @DynamicPropertySource
     static void mongoProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.data.mongodb.uri", () -> MONGODB.getReplicaSetUrl("testdb"));
+        registry.add("spring.mongodb.uri", () -> MONGODB.getReplicaSetUrl("testdb"));
     }
 
     @Autowired
