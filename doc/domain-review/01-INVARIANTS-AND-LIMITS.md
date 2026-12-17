@@ -28,7 +28,7 @@ A possible hardening exercise is to expose immutable observations and restrict c
 
 `Money`, `Price`, `ShareQuantity`, and `Ticker` distinguish meanings that primitives would conflate. Inspect validation and normalization order: `Price` checks positivity before rounding to two decimals, so a tiny positive input can normalize to zero. Decide whether that is allowed before proposing a behavior change.
 
-Records provide final component fields, not automatic deep immutability or complete validation. A record containing a mutable collection needs defensive handling. A public canonical constructor is still available even if a convenience factory computes derived fields. See the [Java 21 Record contract](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html).
+Records provide final component fields, not automatic deep immutability or complete validation. A record containing a mutable collection needs defensive handling. A public canonical constructor is still available even if a convenience factory computes derived fields. See the [Java 25 Record contract](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html).
 
 ## History and reporting
 
