@@ -29,13 +29,13 @@ There is no Failsafe step. When the job fails, a diagnostic step prints the Sure
 
 The upload steps run even after a failure. A green upload step does not prove the report you need is inside, so open the artifact and check.
 
-`sonar-project.properties` points at the same coverage file, `target/site/jacoco/jacoco.xml`.
-
 ## Distinguish Sonar analysis from this workflow
 
-SonarCloud checks and badges may be visible on pull requests through the connected service. The checked-in `build.yml` does not contain a Sonar scanner invocation or a quality-gate step. Do not infer from a badge that this workflow uploaded JaCoCo coverage or that the Sonar check is a required merge condition.
+SonarCloud analyses `main` and pull requests with its **automatic analysis**, a service connected to the repository. The checked-in `build.yml` contains no Sonar scanner and no quality-gate step, so the Sonar check is not a required merge condition.
 
-`sonar-project.properties` references `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` and `SONAR_HOST_URL`. Those placeholders describe configuration inputs; declaring them does not run an analysis. For a future scanner integration, configure the project, supply credentials through secrets, select the correct compiled-class and coverage paths, and verify the analysis logs. Keep tokens out of source control.
+Automatic analysis reads [`.sonarcloud.properties`](.sonarcloud.properties), follows the Maven layout (`src/main/java`, `src/test/java`) and **does not import coverage**. Coverage is in the JaCoCo report that this workflow uploads. Do not infer from the badge that SonarCloud has seen that report.
+
+To get coverage into SonarCloud, switch to CI-based analysis: turn off automatic analysis in the SonarCloud project, add a scanner step to the workflow with a `SONAR_TOKEN` secret, point it at `target/site/jacoco/jacoco.xml`, and check the analysis logs. Keep tokens out of source control.
 
 ## Inspect branch protection
 
