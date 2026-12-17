@@ -8,11 +8,36 @@ This reference describes **`main`**. Design proposals elsewhere in the book are 
 
 ## Read in three passes
 
-| Pass | Question | Read | Check your understanding |
-|---|---|---|---|
-| 1 | Where does a business rule belong? | [Architecture map](ARCHITECTURE-MAP.md) | Locate FIFO without opening a controller or repository. |
-| 2 | What makes an operation atomic? | [Runtime and verification](RUNTIME-AND-VERIFICATION.md) | Separate a transaction, a lock and a retry. |
-| 3 | Why were these choices made? | [Decision records](adr/README.md) | Explain one benefit and one cost of a chosen design. |
+<table data-view="cards">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th data-hidden data-card-target data-type="content-ref"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Architecture map</strong></td>
+<td>Where does a business rule belong?</td>
+<td>Check: locate FIFO without opening a controller or repository.</td>
+<td><a href="ARCHITECTURE-MAP.md">ARCHITECTURE-MAP.md</a></td>
+</tr>
+<tr>
+<td><strong>2. Runtime and verification</strong></td>
+<td>What makes an operation atomic?</td>
+<td>Check: separate a transaction, a lock and a retry.</td>
+<td><a href="RUNTIME-AND-VERIFICATION.md">RUNTIME-AND-VERIFICATION.md</a></td>
+</tr>
+<tr>
+<td><strong>3. Decision records</strong></td>
+<td>Why were these choices made?</td>
+<td>Check: explain one benefit and one cost of a chosen design.</td>
+<td><a href="adr/README.md">adr/README.md</a></td>
+</tr>
+</tbody>
+</table>
 
 Stop after each pass. No database setup is necessary to understand the first map or run domain tests.
 
@@ -42,4 +67,4 @@ Useful future decisions include authorization, API versioning, migration-managed
 
 A new feature, such as a watchlist, gets its own package (`watchlist/` with `domain`, `application` and `adapter` layers). Add it on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check new features automatically. See [the architecture map](ARCHITECTURE-MAP.md).
 
-For setup use [the project README](../../README.md); for contribution checks use [CONTRIBUTING](../../CONTRIBUTING.md). Those guides are the maintained source for commands, rather than duplicated setup instructions here.
+For setup use [the project README](https://github.com/alfredorueda/HexaStock/blob/main/README.md); for contribution checks use [CONTRIBUTING](https://github.com/alfredorueda/HexaStock/blob/main/CONTRIBUTING.md). Those guides are the maintained source for commands, rather than duplicated setup instructions here.

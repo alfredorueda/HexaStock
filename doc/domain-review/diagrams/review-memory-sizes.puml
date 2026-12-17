@@ -1,0 +1,32 @@
+@startuml review-memory-sizes
+!include ../../diagrams/style/hexastock-style.puml
+$title("REVIEW 4 / AGGREGATE SIZE", "Three graph sizes, measured from one root")
+left to right direction
+skinparam nodesep 26
+skinparam ranksep 40
+
+rectangle "<b>REACHABLE GRAPH</b>: every object the root can reach" as Reach {
+  rectangle "<b>RETAINED</b>: freed if the root goes away" as Ret <<domain>> {
+    rectangle "<b>SHALLOW</b>: one object" as Sh <<highlight>> {
+      rectangle "<b>Portfolio</b>\nfields + header" as P
+    }
+    rectangle "holdings map" as M
+    rectangle "<b>Holding</b>\nAAPL" as H
+    rectangle "lots list" as LL
+    rectangle "<b>Lot</b>" as L1
+    rectangle "<b>Lot</b>" as L2
+  }
+  rectangle "shared object\nalso used elsewhere" as X
+}
+rectangle "another root" as R2 <<external>>
+
+P --> M
+M --> H
+H --> LL
+LL --> L2
+LL --> L1
+H --> X
+R2 -up-> X
+
+caption Illustrative graph. Allocation rate and process memory are separate measures; use a heap analyser and a profiler.
+@enduml

@@ -1,0 +1,37 @@
+@startuml di-plugs-runtime-vs-test
+!include ../../../diagrams/style/hexastock-style.puml
+$title("WIRING AND TESTING", "One service, three sockets, two sets of plugs")
+
+left to right direction
+skinparam defaultTextAlignment center
+skinparam nodesep 30
+skinparam ranksep 70
+skinparam rectangle {
+  FontSize 13
+}
+
+package "<b>Running the application</b>\nSpringAppConfig (bootstrap) builds\nthe service; profiles choose each plug" as Run <<bootstrap>> {
+  rectangle "<b>jpa</b> or <b>mongodb</b> profile\nJpaPortfolioRepository\nMongoPortfolioRepository" as A1 <<adapter_out>>
+  rectangle "<b>GetStockPriceService</b> with the\n<b>finhub</b>, <b>alphaVantage</b> or\n<b>mockfinhub</b> provider adapter" as B1 <<application>>
+  rectangle "<b>jpa</b> or <b>mongodb</b> profile\nJpaTransactionRepository\nMongoTransactionRepository" as C1 <<adapter_out>>
+}
+
+package "<b>PortfolioStockOperationsService</b>\nits constructor asks for\nthree interfaces" as S <<application>> {
+  rectangle "PortfolioPort" as A <<port>>
+  rectangle "GetStockPriceUseCase" as B <<port>>
+  rectangle "TransactionPort" as C <<port>>
+}
+
+package "<b>PortfolioStockOperationsServiceTest</b>\ncalls the constructor itself:\nno Spring, database or quote API" as Test <<test>> {
+  rectangle "<b>Mockito double</b>\nreturns a known portfolio" as A2 <<test>>
+  rectangle "<b>Mockito double</b>\nreturns a fixed price" as B2 <<test>>
+  rectangle "<b>Mockito double</b>\ncaptures the sale" as C2 <<test>>
+}
+
+A1 ..|> A
+B1 ..|> B
+C1 ..|> C
+A <|.. A2
+B <|.. B2
+C <|.. C2
+@enduml

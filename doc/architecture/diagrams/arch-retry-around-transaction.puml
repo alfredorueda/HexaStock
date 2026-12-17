@@ -1,0 +1,30 @@
+@startuml arch-retry-around-transaction
+!include ../../diagrams/style/hexastock-style.puml
+$title("RUNTIME / CONCURRENCY", "Retry wraps the transaction: every attempt starts again")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 45
+skinparam ranksep 50
+
+package "<b>RetryOnWriteConflictAspect</b> (bootstrap) · up to 3 attempts by default, then the error is rethrown" as Retry <<bootstrap>> {
+  package "<b>@Transactional</b> use case · a fresh transaction per attempt" as Tx <<application>> {
+    rectangle "<b>1. Load</b>\nthe portfolio" as Load <<port>>
+    rectangle "<b>2. Quote</b>\nGetStockPriceUseCase" as Quote <<port>>
+    rectangle "<b>3. Decide</b>\nPortfolio.sell(...)" as Decide <<domain>>
+    rectangle "<b>4. Save</b>\nportfolio and\ntransaction record" as Save <<port>>
+  }
+}
+rectangle "<b>No conflict: commit</b>\nboth writes together" as Commit <<highlight>>
+
+rectangle "<b>JPA</b>\nLoad locks the portfolio row:\na second writer waits." as Jpa <<adapter_out>>
+rectangle "<b>MongoDB</b>\nSave checks the version:\na stale write is rejected." as Mongo <<adapter_out>>
+
+Load -[$KEY]right-> Quote
+Quote -[$KEY]right-> Decide
+Decide -[$KEY]right-> Save
+Save -[$OK]right-> Commit
+Load .down. Jpa
+Save .down. Mongo
+Save -[$ERR,norank]-> Load : <color:$ERR_COLOR><b>write conflict: roll back, try again</b></color>
+@enduml

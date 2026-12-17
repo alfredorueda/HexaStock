@@ -1,0 +1,41 @@
+@startuml arch-lot-removal
+!include ../../diagrams/style/hexastock-style.puml
+$title("DEPLETED LOTS", "A lot that reaches zero shares leaves the holding")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 44
+skinparam ranksep 34
+skinparam rectangle {
+  FontSize 14
+}
+skinparam rectangle<<head>> {
+  BackgroundColor transparent
+  BorderColor transparent
+  FontSize 13
+}
+hide <<head>> stereotype
+
+package "<b>1 · After two purchases</b>\nHolding for one ticker" as S1 <<domain>> {
+  rectangle "<b>Lot 1</b>\n10 of 10 shares\n@ 100.00" as L11 <<domain>>
+  rectangle "<b>Lot 2</b>\n5 of 5 shares\n@ 120.00" as L12 <<domain>>
+  L11 -[hidden]down- L12
+}
+
+package "<b>2 · After selling 12 (FIFO)</b>\nsame holding" as S2 <<domain>> {
+  rectangle "<b>Lot 1</b>\n0 shares left\n<color:$ERR_COLOR><b>removed</b></color>" as L21 <<warning>> $PROPOSED
+  rectangle "<b>Lot 2</b>\n<b>3</b> of 5 shares\n@ 120.00" as L22 <<domain>>
+  L21 -[hidden]down- L22
+}
+
+package "<b>3 · After selling the last 3</b>\nsame holding" as S3 <<domain>> {
+  rectangle "<size:30><b>?</b></size>\nHow many lots?\nIs the holding still there?\n<i>See the checkpoint</i>" as Q <<highlight>>
+}
+
+rectangle "<b>SaleTransaction</b> · stored outside the portfolio\nticker · quantity 12 · unit price · proceeds · profit · created at\n<color:$ERR_COLOR><b>no lot IDs and no per-lot quantities</b></color>" as T <<external>>
+
+L11 -[$KEY]right-> L21 : <color:$KEY_COLOR><b>10 sold</b></color>
+L12 -[$KEY]right-> L22 : <color:$KEY_COLOR><b>2 sold</b></color>
+L22 -[$KEY]right-> Q : <color:$KEY_COLOR><b>3 sold</b></color>
+L22 -[hidden]down- T
+@enduml

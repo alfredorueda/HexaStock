@@ -6,6 +6,10 @@
 
 Portfolio → Holding → Lot keeps cash and position changes visible together. A sale consumes lots, calculates proceeds/cost/profit, updates cash, and returns a result. The application persists current state and a financial transaction in one configured database transaction.
 
+![Portfolio state and the sale record are saved apart, in one transaction](../../.gitbook/assets/review-one-transaction.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-one-transaction.svg)
+
 Separate history storage does not imply eventual consistency: two separate aggregate records can participate in one local transaction. Conversely, a domain event does not automatically create a durable, atomic history entry.
 
 | Alternative | Requirement it can address | Costs and verification |
@@ -43,6 +47,10 @@ Partially loading a `Portfolio` and then using the existing full-graph save is p
 
 Renaming `PURCHASE`/`SALE` to `BUY`/`SELL` is a vocabulary and compatibility decision, not an architectural repair. Similarly, moving an external-provider exception to the application layer or strengthening report types may improve clarity, but requires checking imports, adapters, clients, and tests. A query result using decimals is a trade-off, not proof that the model is anemic.
 
+{% hint style="success" %}
+
 **Checkpoint:** write a one-page decision with the requirement, current evidence, selected option, rejected alternatives, compatibility impact, and a test that could disprove the expected benefit.
+
+{% endhint %}
 
 Next: [plan runtime improvements](domain-model-constructive-strategy-review.md).

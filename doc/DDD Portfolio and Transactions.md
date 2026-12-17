@@ -4,15 +4,44 @@ Why does a portfolio contain holdings and lots, but keep transaction history sep
 
 **Prerequisites:** the [domain vocabulary](tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) and the [domain-only sale tutorial](tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md).
 
-| Part | Question | Outcome |
-|---|---|---|
-| [1. Choose a consistency boundary](architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) | Which state must change together? | Explain the current aggregate and service responsibilities. |
-| [2. Query history separately](architecture/aggregates/02-HISTORY-AND-SCALE.md) | Why separate current state from history? | Identify current limitations and design a pagination extension. |
-| [3. Compare alternatives](architecture/aggregates/03-ALTERNATIVES.md) | When would another design be justified? | Compare four options without treating one as universally correct. |
+<table data-view="cards">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th data-hidden data-card-target data-type="content-ref"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Choose a consistency boundary</strong></td>
+<td>Which state must change together?</td>
+<td>Explain the current aggregate and service responsibilities.</td>
+<td><a href="architecture/aggregates/01-CONSISTENCY-BOUNDARY.md">01-CONSISTENCY-BOUNDARY.md</a></td>
+</tr>
+<tr>
+<td><strong>2. Query history separately</strong></td>
+<td>Why separate current state from history?</td>
+<td>Identify current limitations and design a pagination extension.</td>
+<td><a href="architecture/aggregates/02-HISTORY-AND-SCALE.md">02-HISTORY-AND-SCALE.md</a></td>
+</tr>
+<tr>
+<td><strong>3. Compare alternatives</strong></td>
+<td>When would another design be justified?</td>
+<td>Compare four options without treating one as universally correct.</td>
+<td><a href="architecture/aggregates/03-ALTERNATIVES.md">03-ALTERNATIVES.md</a></td>
+</tr>
+</tbody>
+</table>
 
 Each part takes about 8–10 minutes. Complete the checkpoint before continuing.
 
 ## Current implementation at a glance
+
+![Portfolio, Holding and Lot inside the aggregate; transaction records outside it, keeping only a PortfolioId; the service saves both in one database transaction](../.gitbook/assets/arch-aggregate-boundary.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-aggregate-boundary.svg)
 
 `Portfolio` owns cash and a map of `Holding` objects keyed by `Ticker`. Each holding contains purchase lots. Financial transactions are separate immutable domain records associated by `PortfolioId`; they are not a collection inside `Portfolio`.
 

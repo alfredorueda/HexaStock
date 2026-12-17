@@ -1,12 +1,22 @@
 # Architecture Decision Records (ADRs) - Index
 
-This directory contains the Architecture Decision Records for the HexaStock project. ADRs capture significant architectural and technological decisions with their context, rationale, alternatives, and consequences.
+Each ADR records one significant HexaStock decision: its context, rationale, alternatives and consequences.
 
-Start with ADR-017 (features and layers), ADR-003 (hexagonal boundaries) and ADR-004 (domain model). Read concurrency decisions only after following one sale. These records describe implemented choices; alternative comparisons are design analysis, not evidence that every alternative was prototyped or benchmarked.
+{% hint style="info" %}
+
+**Start with** ADR-017 (features and layers), ADR-003 (hexagonal boundaries) and ADR-004 (domain model). Read concurrency decisions only after following one sale.
+
+{% endhint %}
+
+![The eighteen ADRs grouped into architecture, domain and API, platform, data and runtime, and testing; ADR-017 and ADR-018 replace older records](../../../.gitbook/assets/arch-adr-map.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-adr-map.svg)
+
+These records describe implemented choices; alternative comparisons are design analysis, not evidence that every alternative was prototyped or benchmarked.
 
 ## What is an ADR?
 
-An Architecture Decision Record is a short document that captures a single architectural decision. Each ADR describes the context that led to the decision, the decision itself, what alternatives were considered, and what consequences follow. ADRs are numbered sequentially and are never deleted - superseded decisions are marked with a new status.
+A short document about one architectural decision: the context, the decision, the alternatives considered and the consequences. ADRs are numbered in order and never deleted; a superseded decision gets a new status.
 
 ## How ADRs relate to other specifications
 

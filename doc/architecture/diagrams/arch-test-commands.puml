@@ -1,0 +1,35 @@
+@startuml arch-test-commands
+!include ../../diagrams/style/hexastock-style.puml
+$title("RUNTIME / VERIFICATION", "Three commands, three nested test sets")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 30
+skinparam ranksep 30
+skinparam package {
+  FontSize 15
+}
+
+package "<b>./mvnw clean verify</b> · every test · needs Docker" as All <<external>> {
+  package "<b>./mvnw test -Dgroups=fast</b> · tests tagged fast · no Docker" as Fast <<test>> {
+    package "<b>./mvnw test -Dgroups=architecture</b>\nArchUnit rules only" as Arch <<highlight>> {
+      rectangle "HexagonalArchitectureTest\nFeatureBoundariesTest\nArchitectureCoverageTest" as ArchT <<test>>
+    }
+    rectangle "<b>Domain</b>\nPortfolioTest\nHoldingTest · LotTest" as DomT <<domain>>
+    rectangle "<b>Services with doubles</b>\nPortfolioStockOperationsServiceTest" as SvcT <<application>>
+    rectangle "<b>Mappers and quote adapters</b>\nMapperTest\nFinhubStockPriceAdapterTest" as MapT <<adapter_out>>
+  }
+  package "<b>not tagged fast</b>\nonly in a full build" as Slow <<external>> {
+  rectangle "<b>Spring slices</b>\nPortfolioRestControllerTest" as SliceT <<adapter_in>>
+  rectangle "<b>Testcontainers</b>\nJpaPortfolioRepositoryContractTest\nMongoPortfolioRepositoryContractTest\nJpaPessimisticLockingTest" as TcT <<adapter_out>>
+  rectangle "<b>REST integration</b>\nPortfolioTradingRestIntegrationTest" as RestT <<adapter_in>>
+  }
+}
+ArchT -[hidden]right- DomT
+ArchT -[hidden]down- SvcT
+DomT -[hidden]down- MapT
+SvcT -[hidden]right- MapT
+DomT -[hidden]right- SliceT
+SliceT -[hidden]down- TcT
+TcT -[hidden]down- RestT
+@enduml

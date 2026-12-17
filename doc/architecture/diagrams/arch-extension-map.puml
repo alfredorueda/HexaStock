@@ -1,0 +1,48 @@
+@startuml arch-extension-map
+!include ../../diagrams/style/hexastock-style.puml
+$title("TEACHING PROGRAM / EXTENSIONS", "Where each extension choice lands")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 40
+skinparam ranksep 45
+
+!$A = "<back:#FFF6B5><b> A </b></back>"
+!$B = "<back:#FFF6B5><b> B </b></back>"
+!$C = "<back:#FFF6B5><b> C </b></back>"
+!$D = "<back:#FFF6B5><b> D </b></back>"
+!$E = "<back:#FFF6B5><b> E </b></back>"
+
+package "portfolio" as P <<feature>> {
+  rectangle "<b>adapter.in.web</b>\nPortfolioRestController" as PWeb <<adapter_in>>
+  rectangle "$D <b>adapter.in.grpc</b>\ngRPC or command line\n<i>proposed</i>" as PGrpc <<adapter_in>> $PROPOSED
+  rectangle "<b>port.in</b>\nuse cases" as PIn <<port>>
+  rectangle "<b>service</b>\nuse-case code" as PSvc <<application>>
+  rectangle "$C <b>domain</b>\nlot selection policy\n(FIFO stays the default)" as PDom <<domain>>
+  rectangle "<b>port.out</b>\nPortfolioPort\nTransactionPort" as POut <<port>>
+  rectangle "$B <b>adapter.out.persistence</b>\njpa (MySQL) vs mongodb\n<i>compare, already built</i>" as PPer <<adapter_out>>
+}
+package "marketdata" as M <<feature>> {
+  rectangle "<b>port.in</b>\nGetStockPriceUseCase" as MIn <<port>>
+  rectangle "<b>port.out</b>\nStockPriceProviderPort" as MOut <<port>>
+  rectangle "<b>adapter.out.provider</b>\nFinnhub, Alpha Vantage, mock" as MProv <<adapter_out>>
+  rectangle "$A <b>your provider</b>\nor a local fixture" as MNew <<adapter_out>> $PROPOSED
+}
+hexagon "$E <b>watchlist</b>\nnew feature\n<i>proposed</i>" as W <<feature>> $PROPOSED
+
+PWeb --> PIn
+PGrpc -[$KEY]--> PIn : calls an existing\ninput port
+PSvc .up.|> PIn
+PSvc --> PDom
+PSvc --> POut
+PPer .up.|> POut
+PSvc -right-> MIn
+MProv .up.|> MOut
+MNew .up.|> MOut
+W -[$KEY]--> MIn : prices only through\nthe public contract
+
+legend bottom
+  $A quote provider   $B storage adapters   $C lot selection   $D another inbound interface   $E watchlists or reporting projections
+  Dashed border: not in the baseline. A new feature or layer package (D, E) must be added on purpose to rule 12.
+endlegend
+@enduml

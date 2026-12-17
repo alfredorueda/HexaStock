@@ -34,6 +34,10 @@ Use representative and deliberately adverse data, including uneven lot distribut
 * **Allocation volume/rate:** all new objects created over an operation or interval, including temporary objects.
 * **Process memory:** includes more than Java heap, such as thread stacks and native buffers.
 
+![Shallow, retained and reachable sizes of one Portfolio graph](../../.gitbook/assets/review-memory-sizes.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-memory-sizes.svg)
+
 Domain objects, managed JPA entities, detached mapping objects, and Hibernate bookkeeping can coexist. Multiplying a guessed object size by a lot count does not measure the request's peak live memory. Object headers, reference compression, alignment, collection capacity, and sharing depend on the runtime; they are not fixed by the Java language specification.
 
 Record the JDK, heap settings, collector, database, dataset, request mix, and warm-up procedure. Use allocation profiling and heap analysis for their distinct questions. Do not label hand estimates as measurements or attach an unsupported ±20% accuracy range.
@@ -57,6 +61,10 @@ A simple capacity sketch is `concurrent occupied connections / mean time held`, 
 
 A partial aggregate requires a safe partial-write contract. A split must still coordinate cash and holdings. Lazy loading can be a useful persistence technique, but must not leave required invariants unevaluated or expose lazy proxies across an unintended boundary.
 
+{% hint style="success" %}
+
 **Checkpoint:** justify one proposed change with a measured bottleneck, a preserved invariant, and a post-change comparison under the same workload. A fixed number of lots is not enough.
 
-[Review guide](DDD-REVIEW-PERSONAL-INVESTMENT-PORTFOLIO.md)
+{% endhint %}
+
+Next: [the API specification](../stock-portfolio-api-specification.md) · [Review guide](DDD-REVIEW-PERSONAL-INVESTMENT-PORTFOLIO.md)

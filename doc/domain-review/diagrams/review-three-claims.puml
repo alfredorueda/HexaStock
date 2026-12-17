@@ -1,0 +1,18 @@
+@startuml review-three-claims
+!include ../../diagrams/style/hexastock-style.puml
+$title("DOMAIN REVIEW", "Keep three kinds of claim apart")
+top to bottom direction
+skinparam nodesep 90
+skinparam ranksep 60
+skinparam LineType polyline
+
+rectangle "<b><color:$TEST_TEXT>1 · OBSERVED</color></b>\nwhat <b>main</b> does today:\ncite the source and one example\n\n<i>e.g.</i> Holding.sell consumes\nlots oldest first" as O <<test>>
+rectangle "<b><color:$WARN_TEXT>2 · POSSIBLE WEAKNESS</color></b>\na path the rule\ndoes not guard\n\n<i>e.g.</i> getHolding() returns\nthe real, mutable Holding" as W <<warning>>
+rectangle "<b>3 · PROPOSED CHANGE</b>\nlabelled as a proposal,\nwith a test that could disprove it\n\n<i>e.g.</i> read-only child views;\npersistence round trips still pass" as P <<highlight>> $PROPOSED
+
+O -[$KEY]right-> W : look for\nescape paths
+W -[$KEY]down-> P : suggest a\nsmall change
+P .[$OK]up.> O : test or measure\nbefore you claim it
+
+caption Use this split in all four lessons.
+@enduml
