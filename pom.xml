@@ -12,7 +12,7 @@
     <artifactId>hexastock</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>HexaStock</name>
-    <description>HexaStock - feature-first application with hexagonal architecture inside each feature</description>
+    <description>HexaStock - feature-first application with layers inside each feature (teaching branch)</description>
     <url/>
     <licenses>
         <license>
@@ -42,7 +42,7 @@
     </properties>
 
     <dependencies>
-        <!-- Inbound web adapters (REST controllers, validation, OpenAPI UI) -->
+        <!-- Web layer (REST controllers, validation, OpenAPI UI) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
@@ -57,7 +57,7 @@
             <version>${springdoc-openapi.version}</version>
         </dependency>
 
-        <!-- Outbound persistence adapter: JPA and MySQL -->
+        <!-- Persistence layer: JPA entities and Spring Data repositories on MySQL -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -68,7 +68,7 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Outbound market-data adapters: quote caching -->
+        <!-- Market data: quote caching -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-cache</artifactId>
@@ -78,13 +78,7 @@
             <artifactId>caffeine</artifactId>
         </dependency>
 
-        <!-- Application layer: standard transaction annotation (no Spring import) -->
-        <dependency>
-            <groupId>jakarta.transaction</groupId>
-            <artifactId>jakarta.transaction-api</artifactId>
-        </dependency>
-
-        <!-- Bootstrap: retry of write conflicts around use cases
+        <!-- Configuration: retry of write conflicts around services
              (AspectJ aspect + the retry support built into Spring Framework 7) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
