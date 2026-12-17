@@ -43,9 +43,27 @@ class ArchitectureRulesCatchViolationsTest {
     }
 
     @Test
+    @DisplayName("Rule 1 rejects a domain class that uses Spring Data (a library package called 'domain')")
+    void rule01RejectsSpringDataInTheDomain() {
+        assertViolation(ArchitectureRules.RULE_01_DOMAIN_IS_PLAIN_JAVA, "PortfolioThatUsesSpringData");
+    }
+
+    @Test
+    @DisplayName("Rule 3 rejects an outbound port that returns Spring Data types")
+    void rule03RejectsSpringDataInAPort() {
+        assertViolation(ArchitectureRules.RULE_03_APPLICATION_USES_NO_FRAMEWORK, "PagedHistoryPort");
+    }
+
+    @Test
     @DisplayName("Rule 5 rejects a controller that reads the database")
     void rule05RejectsControllerUsingPersistence() {
         assertViolation(ArchitectureRules.RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES, "ControllerThatReadsTheDatabase");
+    }
+
+    @Test
+    @DisplayName("Rule 6b rejects a JPA adapter that uses the MongoDB adapter")
+    void rule06bRejectsOutboundAdapterUsingAnother() {
+        assertViolation(ArchitectureRules.RULE_06B_OUTBOUND_ADAPTERS_ARE_INDEPENDENT, "JpaAdapterThatReadsMongo");
     }
 
     @Test
@@ -82,9 +100,33 @@ class ArchitectureRulesCatchViolationsTest {
     }
 
     @Test
+    @DisplayName("Rule 10 rejects an adapter that uses another feature")
+    void rule10RejectsAdapterUsingAnotherFeature() {
+        assertViolation(ArchitectureRules.RULE_10_ONLY_APPLICATION_CODE_USES_OTHER_FEATURES, "ControllerThatUsesQuoteUseCase");
+    }
+
+    @Test
+    @DisplayName("Rules 9 and 10 do not mistake Spring Data for another feature")
+    void rules09And10IgnoreLibraryPackages() {
+        for (ArchRule rule : new ArchRule[] {
+                ArchitectureRules.RULE_09_FEATURES_MEET_THROUGH_PUBLIC_CONTRACTS,
+                ArchitectureRules.RULE_10_ONLY_APPLICATION_CODE_USES_OTHER_FEATURES}) {
+            String report = report(rule);
+            assertFalse(report.contains("SortedPortfolioQuery"),
+                    "An adapter may use Spring Data, but the report was:\n" + report);
+        }
+    }
+
+    @Test
     @DisplayName("Rule 11 rejects a shared class that knows a feature")
     void rule11RejectsSharedKernelDependingOnFeature() {
         assertViolation(ArchitectureRules.RULE_11_SHARED_KERNEL_DOES_NOT_KNOW_FEATURES, "MoneyThatKnowsPortfolios");
+    }
+
+    @Test
+    @DisplayName("Rule 11 rejects a shared class that knows bootstrap")
+    void rule11RejectsSharedKernelDependingOnBootstrap() {
+        assertViolation(ArchitectureRules.RULE_11_SHARED_KERNEL_DOES_NOT_KNOW_FEATURES, "SharedServiceThatKnowsBootstrap");
     }
 
     private static void assertViolation(ArchRule rule, String offendingClass) {
