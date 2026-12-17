@@ -26,11 +26,11 @@ The query methods read data without loading full aggregates. **The complete dete
 4. Create a signal containing the watchlist identity, owner/list labels, ticker, threshold, observed price, and observation time.
 5. Send each signal to the console adapter.
 
-`getPrices(Set<Ticker>)` hands the set to the provider port's default `fetchStockPrice(Set<Ticker>)` method, which makes one single-ticker call after another. It is **not one remote batch request**. An exception aborts collection; the default method does not return a partial map of successful quotes. For Level 1, test and document this fail-fast behavior. Partial success requires a deliberate new contract and tests, not silent assumptions.
+`getPrices(Set<Ticker>)` asks the provider port for one ticker after another. It is **not one remote batch request**. An exception aborts collection; the default method does not return a partial map of successful quotes. For Level 1, test and document this fail-fast behavior. Partial success requires a deliberate new contract and tests, not silent assumptions.
 
 Place projection and signal transport records with application contracts. If `BuySignal.from(TriggeredAlertView, StockPrice)` is used, keeping both application-owned avoids making the domain depend on an application projection. Rule 10 also forbids watchlist adapters from using `marketdata` types, so copy the observed `Price` and time into the signal instead of handing a `StockPrice` to the console adapter. Validate matching tickers and required values in a constructor or validated factory with controlled construction paths; a public record constructor remains callable even when a static factory exists.
 
-`StockPrice` exposes `ticker()`, `price()`, and `time()` (`Instant`). It has no previous-close field. A cached single-ticker quote can be up to five minutes old. `getPrices` skips that cache today (see [the reporting page](../portfolioReporting/01-CURRENT-CALCULATION.md)), and the provider's own quote can already be older. Decide what age is acceptable before treating the result as current; a one-minute polling interval does not imply one-minute quote freshness.
+`StockPrice` exposes `ticker()`, `price()`, and `time()` (`Instant`). It has no previous-close field. A quote can come from the five-minute cache, and the provider's own quote can already be older. Decide what age is acceptable before treating the result as current; a one-minute polling interval does not imply one-minute quote freshness.
 
 ![Proposed detection cycle](../../../.gitbook/assets/market-sentinel-detection-flow.png)
 

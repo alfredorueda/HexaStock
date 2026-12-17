@@ -31,9 +31,11 @@ Average historical purchase price is **not** the cost basis per remaining share.
 5. Pass portfolio, transactions and that price map to `HoldingPerformanceCalculator`.
 6. Return domain results; the REST adapter creates response DTOs.
 
-`GetStockPriceUseCase` is market data's public contract, so the portfolio feature never sees a provider adapter. Inside market data, `getPrices` uses the provider port's default set-based method, which calls the single-ticker method once per ticker, in sequence. Sequential execution alone does not enforce a requests-per-minute quota.
+`GetStockPriceUseCase` is market data's public contract, so the portfolio feature never sees a provider adapter. Inside market data, `getPrices` calls the provider port once per ticker, in sequence. Sequential execution alone does not enforce a requests-per-minute quota.
 
-The real provider adapters cache single-ticker quotes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy. Here the set-based method calls the single-ticker method from inside the same adapter object, so the report skips the cache and asks the provider for every ticker. A sale calls `getPrice` from outside the adapter, so it can use the cache. The random mock has no cache.
+The real provider adapters cache each ticker's quote for five minutes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy, and `getPrices` makes one such call per ticker, so a repeated report reuses recent quotes, just like a sale. The random mock has no cache.
+
+> **A classic Spring trap.** Before issue #50, the set of tickers went to a default method inside the adapter, which then called its own cached method. A call from an object to itself never passes through the proxy, so reports were never cached. `StockPriceCacheTest` now checks that a repeated report reaches the provider only once per ticker.
 
 ## What the calculator does
 

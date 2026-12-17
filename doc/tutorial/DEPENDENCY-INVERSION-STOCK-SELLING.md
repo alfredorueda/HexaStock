@@ -18,7 +18,7 @@ A sale needs a stock price. The core should express that need without describing
 
 `GetStockPriceUseCase` is market data's public contract: the portfolio feature may use it. `StockPriceProviderPort` is market data's own outbound port: it says what market data needs from a quote provider.
 
-`Ticker` is in `shared.domain` and `StockPrice` is in `marketdata.domain`. Both interfaces also have a set-based method. Today it ends up calling the single-ticker operation once per ticker; it is not a provider-side batch request.
+`Ticker` is in `shared.domain` and `StockPrice` is in `marketdata.domain`. `GetStockPriceUseCase` also has `getPrices(Set<Ticker>)`. `GetStockPriceService` answers it by calling `fetchStockPrice` once per ticker: there is no provider-side batch request, and every lookup can use the quote cache.
 
 ## Follow the two directions
 

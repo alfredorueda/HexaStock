@@ -8,7 +8,7 @@
 
 The Finnhub success test matches `/quote`, the symbol and the test token, then returns a known price. Separate tests cover missing data, server errors and a null-like response. An unmatched stub normally produces an HTTP error response; it does not necessarily cause a timeout.
 
-These tests instantiate the adapter directly and inject its URL and key fields. Consequently, they do not exercise profile selection, Spring property binding or `@Cacheable` interception. A timeout setting needs a delayed-response test to be verified; the existence of WireMock alone does not test it.
+These tests instantiate the adapter directly and inject its URL and key fields. Consequently, they do not exercise profile selection, Spring property binding or `@Cacheable` interception. `StockPriceCacheTest` covers the last two: it runs the Finnhub adapter behind Spring's cache, with its properties, and counts the requests that reach WireMock. A timeout setting needs a delayed-response test to be verified; the existence of WireMock alone does not test it.
 
 Stubs document the provider contract assumed by the tests. They do not detect a provider change automatically.
 
