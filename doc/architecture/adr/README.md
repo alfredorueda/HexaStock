@@ -2,7 +2,7 @@
 
 This directory contains the Architecture Decision Records for the HexaStock project. ADRs capture significant architectural and technological decisions with their context, rationale, alternatives, and consequences.
 
-Start with ADR-003 (boundaries), ADR-004 (domain model), then ADR-006 (modules). Read concurrency decisions only after following one sale. These records describe implemented choices; alternative comparisons are design analysis, not evidence that every alternative was prototyped or benchmarked.
+Start with ADR-017 (features and layers), ADR-003 (hexagonal boundaries) and ADR-004 (domain model). Read concurrency decisions only after following one sale. These records describe implemented choices; alternative comparisons are design analysis, not evidence that every alternative was prototyped or benchmarked.
 
 ## What is an ADR?
 
@@ -26,22 +26,24 @@ ADRs do not duplicate content from Gherkin, OpenAPI, or PlantUML. Instead, each 
 
 | # | Title | Status | Summary |
 |---|-------|--------|---------|
-| [ADR-001](ADR-001-use-java-21-as-baseline-runtime.md) | Use Java 21 as the baseline runtime | Accepted | Java 21 LTS for modern language features (records, pattern matching) and Spring Boot 3.x compatibility |
-| [ADR-002](ADR-002-use-spring-boot-3-as-application-framework.md) | Use Spring Boot 3 as the application framework | Accepted | Spring Boot 3.5.0 for DI, web, JPA, caching, testing, and profiles; Spring-specific code confined to adapters and bootstrap |
-| [ADR-003](ADR-003-adopt-hexagonal-architecture.md) | Adopt Hexagonal Architecture | Accepted | Ports and Adapters pattern enforced by Maven modules, package conventions, and ArchUnit fitness tests |
+| [ADR-001](ADR-001-use-java-21-as-baseline-runtime.md) | Use Java 21 as the baseline runtime | Superseded by ADR-018 | Java 21 LTS for modern language features (records, pattern matching) and Spring Boot 3.x compatibility |
+| [ADR-002](ADR-002-use-spring-boot-3-as-application-framework.md) | Use Spring Boot 3 as the application framework | Superseded by ADR-018 | Spring Boot 3.5.0 for DI, web, JPA, caching, testing, and profiles; Spring-specific code confined to adapters and bootstrap |
+| [ADR-003](ADR-003-adopt-hexagonal-architecture.md) | Adopt Hexagonal Architecture | Accepted (enforcement superseded by ADR-017) | Ports and Adapters pattern; now applied inside each feature and enforced by ArchUnit |
 | [ADR-004](ADR-004-rich-domain-model-with-ddd.md) | Rich domain model with DDD | Accepted | DDD tactical patterns with aggregate root (Portfolio), entities (Holding, Lot), value objects (Money, Ticker, etc.), and domain services |
 | [ADR-005](ADR-005-rest-api-with-rfc7807-errors.md) | REST API with RFC 7807 errors | Accepted | REST primary adapter with separate DTO layer and RFC 7807 ProblemDetail for structured error responses |
-| [ADR-006](ADR-006-multi-module-maven-build.md) | Multi-module Maven build | Accepted | Seven child Maven modules encoding architectural boundaries with compile-time dependency enforcement |
+| [ADR-006](ADR-006-multi-module-maven-build.md) | Multi-module Maven build | Superseded by ADR-017 | Seven child Maven modules encoding architectural boundaries with compile-time dependency enforcement |
 | [ADR-007](ADR-007-domain-module-zero-framework-dependencies.md) | Domain module zero framework dependencies | Accepted | Domain production code has no framework dependency; test dependencies are scoped separately |
 | [ADR-008](ADR-008-mysql-jpa-with-domain-persistence-mapping.md) | MySQL/JPA with domain-persistence mapping | Accepted | MySQL 8.0.32 via Spring Data JPA with separate JPA entity model and explicit static mappers |
 | [ADR-009](ADR-009-testcontainers-for-integration-tests.md) | Testcontainers for integration tests | Accepted | Real MySQL 8.0.32 in Testcontainers instead of H2, for high-fidelity integration testing |
-| [ADR-010](ADR-010-archunit-architecture-fitness-tests.md) | ArchUnit architecture fitness tests | Accepted | Seven ArchUnit rules enforcing hexagonal dependency direction as part of the build |
+| [ADR-010](ADR-010-archunit-architecture-fitness-tests.md) | ArchUnit architecture fitness tests | Accepted (rule list superseded by ADR-017) | Use ArchUnit rules as part of the build; the current twelve rules are listed in ADR-017 and the architecture map |
 | [ADR-011](ADR-011-fifo-lot-accounting-for-stock-sales.md) | FIFO lot accounting for stock sales | Accepted | First-In-First-Out lot consumption for sell operations, implemented as a domain rule in Holding.sell() |
 | [ADR-012](ADR-012-pessimistic-locking-for-aggregate-consistency.md) | Pessimistic locking for aggregate consistency | Accepted | PESSIMISTIC_WRITE lock on portfolio reads-for-update to prevent lost updates in concurrent scenarios |
 | [ADR-013](ADR-013-cache-stock-prices-with-caffeine.md) | Cache stock prices with Caffeine | Accepted | Local Caffeine cache with 5-minute TTL and 1,000 entry limit for external stock price API responses |
 | [ADR-014](ADR-014-specification-ref-traceability-annotation.md) | @SpecificationRef traceability annotation | Accepted | Custom repeatable annotation linking JUnit tests to Gherkin scenario identifiers at DOMAIN and INTEGRATION levels |
 | [ADR-015](ADR-015-explicit-bean-wiring-via-configuration.md) | Explicit bean wiring via @Configuration | Accepted | Application services wired via @Bean methods in SpringAppConfig, keeping services free of @Service annotations |
 | [ADR-016](ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md) | Optimistic locking with retry for the MongoDB adapter | Accepted | `@Version` optimistic locking on Mongo documents combined with `@RetryOnWriteConflict` application annotation and bootstrap aspect; symmetric counterpart to ADR-012 |
+| [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) | Feature first, hexagonal inside, one Maven module | Accepted | `portfolio`, `marketdata`, `shared` and `bootstrap` packages in one module; portfolio uses market data only through `GetStockPriceUseCase`; twelve ArchUnit rules |
+| [ADR-018](ADR-018-java-25-and-spring-boot-4.md) | Java 25 and Spring Boot 4.1 | Accepted | Java 25, Spring Boot 4.1.3, Maven 3.9.16; what changed in retries, JSON, MongoDB and tests |
 
 ## ADR lifecycle
 
@@ -50,7 +52,7 @@ ADRs do not duplicate content from Gherkin, OpenAPI, or PlantUML. Instead, each 
 - **Deprecated:** Decision is no longer relevant due to scope change.
 - **Proposed:** Decision is under discussion and not yet accepted.
 
-All current ADRs have status **Accepted**.
+ADR-001, ADR-002 and ADR-006 are **Superseded**; ADR-003 and ADR-010 are partly superseded by ADR-017. Superseded records stay as history: their file paths and module names describe the old layout.
 
 ## Potential future ADRs
 

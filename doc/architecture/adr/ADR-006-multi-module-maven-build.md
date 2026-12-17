@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). HexaStock is now one Maven module organized by feature. This record is kept as history.
 
 ## Context
 

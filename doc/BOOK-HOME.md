@@ -9,7 +9,7 @@ HexaStock is a Java application for learning how to organize and test software. 
 * **Looking for a particular decision?** Use the supporting chapters below or the [architecture decision records](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/README.md).
 * **Setting up the application?** Use the repository [README](https://github.com/alfredorueda/HexaStock/blob/main/README.md).
 
-The book and [source repository](https://github.com/alfredorueda/HexaStock) can be read together. You do not need to understand every module to begin: the first exercises work with ordinary Java objects and JUnit tests.
+The book and [source repository](https://github.com/alfredorueda/HexaStock) can be read together. You do not need to understand every package to begin: the first exercises work with ordinary Java objects and JUnit tests.
 
 ***
 
@@ -19,6 +19,7 @@ The book and [source repository](https://github.com/alfredorueda/HexaStock) can 
 |---|---|---|
 | First Java/domain exercise | First Steps → sell stages 1–3 | Calculate and test FIFO without infrastructure |
 | First complete application | Sell stages 4–9 → API reference | Trace HTTP, ports, persistence, and failures |
+| Coming from LAI | [From LAI to DSI](architecture/LAI-TO-DSI.md) → [architecture map](architecture/ARCHITECTURE-MAP.md) → [guard the boundaries](learning/LESSON-GUARD-THE-BOUNDARIES.md) | Map layers you know to ports and adapters |
 | Architecture course | Architecture map → DDD boundaries → dependency inversion → testing | Explain and verify responsibilities |
 | Advanced design | Concurrency → reporting → domain review | Compare alternatives with evidence |
 | Independent practice | Lot-policy exercise or proposed watchlists | Extend one requirement at a time |

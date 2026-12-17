@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Superseded in part by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md): Hexagonal Architecture still applies, now inside each feature, and Maven modules no longer enforce it. ArchUnit does. Module names and `..model..` patterns below describe the old layout.
 
 ## Context
 

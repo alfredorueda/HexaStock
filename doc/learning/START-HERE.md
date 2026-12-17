@@ -44,23 +44,36 @@ Each stage has a checkpoint. One stage is enough for a first study session. The 
 
 ## Run the smallest useful check
 
-Install **JDK 21** and clone the repository. Use the included Maven wrapper so that you do not need a separate Maven installation:
+Install **JDK 25** and clone the repository. Use the included Maven wrapper so that you do not need a separate Maven installation:
 
 ```bash
 git clone https://github.com/alfredorueda/HexaStock.git
 cd HexaStock
-./mvnw -pl domain test
+./mvnw test -Dgroups=fast
 ```
 
-This runs the domain tests without starting Spring, a database or a market-price service. Maven needs network access to download dependencies on the first run. On Windows, use `mvnw.cmd` in place of `./mvnw`.
+This runs the fast tests (business rules, use cases and architecture rules) without starting Spring, a database or a market-price service. Maven needs network access to download dependencies on the first run. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
 **Expected result:** Maven reports `BUILD SUCCESS`. If it fails, first inspect `java -version` and the first error in the output. A passing test means its assertions passed; it does not establish that every possible input has been checked.
 
 When you are ready for HTTP and databases, follow the repository [setup instructions](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application).
 
+## Find your way in the code
+
+The code is organized **by feature first**. Open `src/main/java/cat/gencat/agaur/hexastock`:
+
+```text
+portfolio/    portfolios, cash, buy and sell, history, reports
+marketdata/   stock quotes
+shared/       Money, Price, ShareQuantity, Ticker
+bootstrap/    wiring
+```
+
+Inside each feature you find the same three parts: `domain` (the rules), `application` (the use cases) and `adapter` (web, database, providers). The sale you study in the tutorial lives in `portfolio`. The [architecture map](../architecture/ARCHITECTURE-MAP.md) shows the whole picture. If you did LAI last year, [From LAI to DSI](../architecture/LAI-TO-DSI.md) maps what you already know.
+
 ## Understand the scope of each reading
 
-* **Current implementation:** behaviour present in the main Java modules, supported by linked source and tests.
+* **Current implementation:** behaviour present in the main Java source tree (`src/main/java`), supported by linked source and tests.
 * **Exercise or proposal:** an additional requirement to design or implement. Its classes and endpoints may not exist in the baseline.
 * **Advanced review:** a reasoned assessment of alternatives and limits. Recommendations are not automatically implemented decisions.
 * **Presentation or independent kata:** material with its own audience, specification and learning objectives.
