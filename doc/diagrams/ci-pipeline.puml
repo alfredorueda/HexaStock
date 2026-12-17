@@ -1,0 +1,34 @@
+@startuml ci-pipeline
+!include style/hexastock-style.puml
+$title("CI / build.yml", "Three test steps, cheapest first")
+top to bottom direction
+skinparam nodesep 30
+skinparam ranksep 40
+
+rectangle "<b>Trigger</b>\npush to main\npull request to main" as T <<external>>
+
+package "job build-and-test · 20-minute timeout" as Job {
+  rectangle "<b>Set up</b>\ncheckout · JDK 25\nDocker diagnostics" as S0
+  rectangle "<b>1 · Architecture rules</b>\n-Dgroups=architecture\n<size:12>no Docker</size>" as S1 <<test>>
+  rectangle "<b>2 · Fast tests</b>\n-Dgroups=fast\n<size:12>no Docker</size>" as S2 <<test>>
+  rectangle "<b>3 · Full build</b>\nclean verify\n<size:12>Docker: MySQL + MongoDB</size>" as S3 <<test>>
+  rectangle "<b>On failure</b>\nprint failing\nSurefire .txt reports" as F <<warning>>
+  rectangle "<b>Always: upload</b>\n<b>test-results</b>\n<b>jacoco-reports</b>" as U <<highlight>>
+}
+
+package "Hosted services, not in build.yml" as Hosted {
+  rectangle "<b>Ruleset on main</b>\nneeds a pull request\nand this check green" as R <<bootstrap>>
+  rectangle "<b>SonarCloud</b>\nautomatic analysis\n<color:$WARN_TEXT>no coverage import</color>" as Z <<external>>
+}
+
+T --> S0
+S0 -right-> S1
+S1 -[$OK]right-> S2
+S2 -[$OK]right-> S3
+S1 -[$ERR]down-> F
+S2 -[$ERR]down-> F
+S3 -[$ERR]down-> F
+F -right-> U
+S3 -[$OK]down-> U
+S3 -[$KEY]up-> R : status check
+@enduml
