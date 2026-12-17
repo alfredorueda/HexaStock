@@ -3,10 +3,12 @@ package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("fast")
 @DisplayName("MockFinhubStockPriceAdapter – unit tests")
 class MockFinhubStockPriceAdapterTest {
 

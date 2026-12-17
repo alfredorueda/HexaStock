@@ -25,6 +25,7 @@ import static org.mockito.Mockito.*;
  * are mocked so no I/O takes place. Tests verify the orchestration sequence:
  * fetch portfolio, mutate domain object, save, record transaction.</p>
  */
+@Tag("fast")
 @DisplayName("CashManagementService")
 class CashManagementServiceTest {
 

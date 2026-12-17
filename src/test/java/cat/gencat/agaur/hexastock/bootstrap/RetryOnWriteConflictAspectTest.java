@@ -3,6 +3,7 @@ package cat.gencat.agaur.hexastock.bootstrap;
 import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
 import org.springframework.dao.OptimisticLockingFailureException;
@@ -12,6 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+@Tag("fast")
 @DisplayName("RetryOnWriteConflictAspect")
 class RetryOnWriteConflictAspectTest {
 

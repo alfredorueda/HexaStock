@@ -21,6 +21,7 @@ import static org.mockito.Mockito.*;
  * Tests verify orchestration logic: correct delegation to the port and proper
  * exception handling.</p>
  */
+@Tag("fast")
 @DisplayName("PortfolioLifecycleService")
 class PortfolioLifecycleServiceTest {
 

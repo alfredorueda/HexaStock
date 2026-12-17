@@ -38,8 +38,21 @@ jobs:
           docker version
           docker info
 
-      - name: Run clean build and tests
-        run: ./mvnw -B -U -ntp clean verify
+      # 1. Architecture rules (ArchUnit): no Docker, no Spring, a few seconds.
+      #    All features share one classpath, so a forbidden import still compiles;
+      #    these tests are what stops it.
+      - name: Architecture rules
+        run: ./mvnw -B -U -ntp test -Dgroups=architecture
+
+      # 2. Fast tests: domain, application services, mappers, provider adapters
+      #    and architecture. No Docker, no Spring context, no API keys.
+      - name: Fast tests
+        run: ./mvnw -B -ntp test -Dgroups=fast
+
+      # 3. Everything: Spring slices, REST integration tests and Testcontainers
+      #    (MySQL and MongoDB), plus the JaCoCo report.
+      - name: Full build and tests
+        run: ./mvnw -B -ntp clean verify
 
       # --- Diagnostics: on failure, print the first stacktrace ---
       - name: Print first test failure (if any)

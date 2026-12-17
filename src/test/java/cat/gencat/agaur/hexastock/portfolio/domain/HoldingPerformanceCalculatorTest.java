@@ -58,6 +58,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * with {@code @SpecificationRef} would blur the boundary between
  * specification-level acceptance criteria and technical validation.</p>
  */
+@Tag("fast")
 @DisplayName("HoldingPerformanceCalculator")
 class HoldingPerformanceCalculatorTest {
 

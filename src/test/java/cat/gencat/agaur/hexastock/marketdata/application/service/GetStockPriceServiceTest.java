@@ -22,6 +22,7 @@ import static org.mockito.Mockito.*;
  * This service is a thin delegation layer; tests verify correct pass-through
  * and exception propagation.</p>
  */
+@Tag("fast")
 @DisplayName("GetStockPriceService")
 class GetStockPriceServiceTest {
 

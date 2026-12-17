@@ -19,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * classes, and every class must live in a known package.</p>
  */
 @Tag("fast")
+@Tag("architecture")
 @DisplayName("Architecture coverage")
 class ArchitectureCoverageTest {
 

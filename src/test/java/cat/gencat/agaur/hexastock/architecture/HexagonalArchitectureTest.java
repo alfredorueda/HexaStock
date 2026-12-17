@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
  * {@link ArchitectureRulesCatchViolationsTest} live in the test tree and are not imported.</p>
  */
 @Tag("fast")
+@Tag("architecture")
 @DisplayName("Hexagonal rules inside each feature")
 class HexagonalArchitectureTest {
 

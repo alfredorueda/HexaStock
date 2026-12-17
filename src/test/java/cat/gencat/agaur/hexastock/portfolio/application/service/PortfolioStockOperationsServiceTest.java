@@ -31,6 +31,7 @@ import static org.mockito.Mockito.*;
  * correct orchestration: fetch portfolio, fetch price, execute domain operation,
  * persist, record transaction.</p>
  */
+@Tag("fast")
 @DisplayName("PortfolioStockOperationsService")
 class PortfolioStockOperationsServiceTest {
 

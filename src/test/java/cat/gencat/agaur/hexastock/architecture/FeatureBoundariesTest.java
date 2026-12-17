@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
  * Market data never depends on portfolio, and {@code shared} depends on no feature.</p>
  */
 @Tag("fast")
+@Tag("architecture")
 @DisplayName("Borders between features")
 class FeatureBoundariesTest {
 
