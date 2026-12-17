@@ -31,7 +31,9 @@
         <url/>
     </scm>
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
+        <!-- Empty default so @{argLine} resolves even when JaCoCo is skipped -->
+        <argLine/>
         <springdoc-openapi.version>3.1.1</springdoc-openapi.version>
         <rest-assured.version>6.3.0</rest-assured.version>
         <archunit.version>1.5.1</archunit.version>
@@ -158,9 +160,25 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
             <plugin>
+                <!-- Exposes ${org.mockito:mockito-core:jar} for the surefire argLine -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <!-- Load Mockito's agent at JVM start (JDK 21+ warns about, and future
+                         JDKs will block, agents attached at runtime). @{argLine} keeps
+                         the JaCoCo agent. -->
+                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
                     <includes>
                         <include>**/*Test.java</include>
                         <include>**/*Tests.java</include>
