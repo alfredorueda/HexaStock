@@ -44,7 +44,7 @@ This isn't a ban on hexagonal/ports-and-adapters — if you already have solid, 
 
 ## The domain underneath
 
-This exercise does not rewrite the domain's behaviour — it wraps it and, this time, annotates it. Bring forward your own working Exercise 2 result (`Portfolio`, `Holding`, `Lot`, the value objects, the exceptions, all 36 tests still passing).
+This exercise does not rewrite the domain's behaviour — it wraps it and, this time, annotates it. Bring forward your own working domain from Exercise 2, part one (`Portfolio`, `Holding`, `Lot`, the value objects, the exceptions, all 36 tests still passing). Leave out part two's `deposit` and funds check: this API has no deposit endpoint, so a purchase must not need cash.
 
 If you don't have one handy, regenerate it fresh first, using Exercise 2's own prompt against `sell-stocks-spec.md` and `domain-class-diagram.puml`. Then, for this exercise, add JPA annotations **directly on those classes**: `@Entity` / `@Table` on `Portfolio`, `Holding` and `Lot`; `@Embeddable` on the value objects (`Money`, `Price`, `ShareQuantity`, `Ticker`); `@Id` on the `*Id` value objects; `@OneToMany` / `@ManyToOne` for the containment relationships; and a package-private no-argument constructor wherever Hibernate needs one to instantiate the class by reflection.
 

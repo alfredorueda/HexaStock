@@ -11,7 +11,7 @@ The exact same domain as Exercise 2, from the exact same two specifications — 
 
 ## Before you start
 
-1. Unzip the accompanying `exercise-3-copilot-workspace` folder and open **the whole folder** in VS Code — not a single file.
+1. Copy the `exercise-3-copilot-workspace` folder out of your HexaStock clone (or unzip the copy your instructor gives you). In the copy, run `git init`, `git add .` and `git commit -m "Starter workspace"`. Then open **the whole folder** in VS Code — not a single file.
 2. Confirm Java 25, Maven, Git, and your GitHub Copilot licence are available.
 3. Open Copilot Chat and run **Chat: Open Customizations**. Confirm you can see:
     - `Specification Planner`, `Domain Implementer`, `Conformance Reviewer`;
@@ -38,7 +38,7 @@ Picture Exercise 2 again. The specification never says what should happen at som
 Exercise 3 puts two structural obstacles in that path, and here they are enforced by Copilot itself, not just by discipline:
 
 1. **The Specification Planner agent has no edit tool.** It is configured to read and propose only — it cannot touch a file even if it tried. If it silently invents behaviour, that invention shows up as a line in `plan.md` you are explicitly asked to approve, not as a fait accompli buried in a diff you skim past.
-2. **The Conformance Reviewer agent has no edit tool either**, and is selected as an independent pass over the finished implementation. It checks the code against the specification and the diagram directly, not against "does this look like what I would have written" — because Copilot never let it write anything in the first place.
+2. **The Conformance Reviewer agent has no edit tool either**, and is selected as an independent pass over the finished implementation. It checks the code against the specification and the diagram directly, not against "does this look like what I would have written" — because it did not write the code. It can still run commands (it needs them for the tests), so keep terminal-command approval on and reject any command that would change files.
 
 Neither obstacle *guarantees* the assumption gets caught. What they guarantee is that it has to surface somewhere reviewable, instead of staying invisible inside one uninterrupted train of thought.
 
@@ -63,7 +63,7 @@ Hold both of those in mind as you work through the rest of this document — the
 ## The four ideas — and why each one matters
 
 1. **A skill is a versioned, repeatable method** — not a one-off prompt you retype each time. It lives in `.agents/skills/implement-sell-stocks/SKILL.md`, reviewable like any other file in the repository, and Copilot loads it automatically when it's relevant.
-2. **Role separation is a permission boundary, not a suggestion.** The Specification Planner has no edit tool at all, so it cannot quietly start implementing before you've approved anything; the Conformance Reviewer has no edit tool either, so it cannot "fix while reviewing" and blur checking into doing.
+2. **Role separation is a permission boundary, not a suggestion.** The Specification Planner has no edit tool at all, so it cannot quietly start implementing before you've approved anything; the Conformance Reviewer has no edit tool either. It can still run commands, so you approve each one and reject any that would "fix while reviewing" and blur checking into doing.
 3. **A human checkpoint gates planning → implementation.** Nothing gets built until you've read the plan, changed at least one thing yourself, and written down that you approve it — turning approval into a real decision instead of a reflexive "looks good."
 4. **Independent review happens before any fix.** The reviewer reports findings first; you decide what goes back to the implementer — keeping "did we build the right thing" separate from "do I like what got built."
 
@@ -112,7 +112,7 @@ Run:
 /verify-conformance
 ```
 
-The Conformance Reviewer has no edit tool, so it can only report findings, not fix them. Read the findings and classify each one: a verified defect, a suspected risk needing more evidence, an optional improvement outside the specification, or a false positive. Only findings **you** accept go back to the implementer.
+The Conformance Reviewer has no edit tool, so it reports findings instead of fixing them. Approve only the commands it needs to build and test. Read the findings and classify each one: a verified defect, a suspected risk needing more evidence, an optional improvement outside the specification, or a false positive. Only findings **you** accept go back to the implementer.
 
 ## Step 4 — Final check
 
