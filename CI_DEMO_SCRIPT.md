@@ -6,7 +6,7 @@ Allow about 10–15 minutes, including CI queue and execution time. Use a person
 
 ## 1. Prepare the learning repository
 
-Fork HexaStock and clone your fork. Use JDK 21 and start Docker if you intend to run the complete suite locally. Enable GitHub Actions in the fork if necessary.
+Fork HexaStock and clone your fork. Use JDK 25 and start Docker if you intend to run the complete suite locally. Enable GitHub Actions in the fork if necessary.
 
 Forks copy source, not upstream branch-protection settings. To demonstrate **blocked merging**, configure a ruleset for the fork's `main` that requires a pull request and the `build-and-test` check. Without it, a red check is visible but may not prevent a merge.
 
@@ -16,10 +16,10 @@ Start from a clean checkout of your fork's `main`:
 git status --short
 git pull --ff-only
 git switch -c demo/ci-regression
-./mvnw -pl domain test
+./mvnw test -Dgroups=fast
 ```
 
-Expected baseline: the domain suite passes. Record the current count rather than assuming a fixed historical total.
+Expected baseline: the fast tests pass, without Docker. Record the current count rather than assuming a fixed historical total.
 
 ## 2. Introduce one controlled regression
 
@@ -32,10 +32,10 @@ balance = balance.subtract(totalCost);
 Run:
 
 ```bash
-./mvnw -pl domain test
+./mvnw test -Dgroups=fast
 ```
 
-Tests checking the purchase balance should fail. Explain the failure before looking at CI: a purchase creates shares without paying for them.
+Tests checking the purchase balance should fail, for example in `PortfolioTest`. Explain the failure before looking at CI: a purchase creates shares without paying for them.
 
 Stage only the intended file and push the exercise branch:
 
@@ -49,16 +49,16 @@ Open a pull request **in your fork**, targeting its `main`. Confirm the base rep
 
 ## 3. Observe the failed check
 
-Open the `build-and-test` details. Compare the CI failure with the local result. If the fork's ruleset requires the check, merging is blocked.
+Open the `build-and-test` details. The **Fast tests** step should be red. Compare the CI failure with the local result. If the fork's ruleset requires the check, merging is blocked.
 
-A failure early in the reactor can finish faster than a successful full build because later modules do not run. Queue time and dependency downloads still vary.
+The job stops at the failing step, so the Docker-backed **Full build and tests** step never starts. That is why a failure can finish faster than a successful build. Queue time and dependency downloads still vary.
 
 ## 4. Restore the behavior
 
-Uncomment the cash-deduction line, then run the domain tests again. Inspect the diff to ensure only the intended restoration is present.
+Uncomment the cash-deduction line, then run the fast tests again. Inspect the diff to ensure only the intended restoration is present.
 
 ```bash
-./mvnw -pl domain test
+./mvnw test -Dgroups=fast
 git add src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java
 git commit -m "Demo: restore purchase cash deduction"
 git push

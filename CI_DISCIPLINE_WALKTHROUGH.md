@@ -12,7 +12,7 @@ A test encodes an expectation. The CI workflow runs those expectations for a pro
 flowchart TD
     A[Focused change] --> B[Run relevant local tests]
     B --> C[Push and open a pull request]
-    C --> D[CI runs clean verify]
+    C --> D[CI runs architecture, fast and full tests]
     D --> E{Required checks pass?}
     E -->|No| F[Inspect failure and correct change]
     F --> B
@@ -25,13 +25,17 @@ flowchart TD
 
 A green check is necessary when required by the ruleset, but other conditions can still prevent merging: conflicts, branch freshness or required approvals, for example.
 
-## Why the domain tests run first
+## Why the fast tests run first
 
-The Maven reactor orders modules by their dependencies. HexaStock has seven child modules: `domain`, `application`, four adapter modules and `bootstrap`, plus the parent POM.
+HexaStock is one Maven module. The workflow runs three steps, cheapest first:
 
-Domain tests need no database. The default build stops at a failing module, so an arithmetic regression can be detected before later modules start database containers. A defect in a later integration boundary requires the preceding modules to build first.
+1. **Architecture rules:** the ArchUnit tests, in seconds.
+2. **Fast tests:** domain, services, mappers and provider adapters. No database, no Docker.
+3. **Full build and tests:** everything, including the Testcontainers database tests.
 
-Timings depend on dependencies, image downloads, runners and workload. Earlier successful full runs took about two minutes; treat that as an observation, not a guaranteed duration.
+The job stops at the first failing step. So an arithmetic regression in the domain fails in step 2, before any database container starts. A defect at a database boundary only shows up in step 3.
+
+Timings depend on dependencies, image downloads, runners and workload. Earlier successful full runs, with the old multi-module build, took about two minutes; treat that as an observation, not a guaranteed duration.
 
 The workflow triggers on pushes to `main` and pull requests targeting `main`. It does not run for every arbitrary branch push before a pull request exists.
 
@@ -41,7 +45,7 @@ The main-branch rules require changes to arrive through pull requests and requir
 
 A pull request can be textually mergeable while blocked by required checks. Conversely, a passing build does not resolve a textual conflict. Inspect both kinds of status.
 
-See [CI configuration](CI_SETUP.md) for the current workflow, report-path limitations and the command for inspecting active rules.
+See [CI configuration](CI_SETUP.md) for the current workflow, report locations and the command for inspecting active rules.
 
 ## Historical evidence
 
