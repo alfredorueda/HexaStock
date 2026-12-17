@@ -1,0 +1,33 @@
+@startuml demo-timeline
+!include ../../diagrams/style/hexastock-style.puml
+$title("CLASSROOM DEMO", "One sale in 30 minutes")
+scale 1 as 26 pixels
+<style>
+timingDiagram {
+  FontSize 14
+  FontColor #1B2B3C
+  LineColor #566B84
+  LineThickness 1.6
+}
+</style>
+' Compact mode puts the name beside the row, so no gridline crosses it.
+' The manual axis labels only the minutes where a block starts or ends, from 0 to 30.
+mode compact
+manual time-axis
+concise "Minutes" as D
+
+@0 as :0
+D is "Hexagon" #E9F0F7
+@5 as :5
+D is "FIFO example" #DFF3E5
+@12 as :12
+D is "Domain tests" #D8F1F2
+@17 as :17
+D is "App + persistence" #E1ECFB
+@23 as :23
+D is "Integration" #EEE6FC
+@28 as :28
+D is "CI" #FFF6B5
+@30 as :30
+D is {hidden}
+@enduml

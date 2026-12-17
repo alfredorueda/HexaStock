@@ -2,6 +2,10 @@
 
 **Goal:** explain one complete sale and the boundaries that make it testable. Suggested duration: 30 minutes. Prepare Java 25; use the [start guide](../learning/START-HERE.md). Docker is needed for database integration tests, not the domain-only session.
 
+![Six stops in 30 minutes, from the hexagon to CI](../../.gitbook/assets/demo-timeline.png)
+
+[Open the full-size timeline (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/demo/diagrams/Rendered/demo-timeline.svg)
+
 | Time | Demonstration | Ask learners to explain |
 |---|---|---|
 | 0–5 min | Original [hexagonal overview](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | Which arrows represent dependencies? |
@@ -11,11 +15,15 @@
 | 23–28 min | [Integration evidence](../tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md) | What can only a real adapter test establish? |
 | 28–30 min | [CI and coverage](../../CI_DISCIPLINE_WALKTHROUGH.md) | What does a passing check still not prove? |
 
-Use a deterministic quote fixture when demonstrating exact amounts. The `mockfinhub` runtime adapter returns random prices; the trading integration tests use a fixed-price test adapter. Do not expect an arbitrary live quote to reproduce the tutorial's arithmetic.
+{% hint style="warning" %}
+
+**Random prices.** Use a deterministic quote fixture when demonstrating exact amounts. The `mockfinhub` runtime adapter returns random prices; the trading integration tests use a fixed-price test adapter. Do not expect an arbitrary live quote to reproduce the tutorial's arithmetic.
+
+{% endhint %}
 
 For an optional adapter comparison, explain the `finhub`, `alphaVantage`, and `mockfinhub` profiles. Real providers need their own configuration and can fail or return cached observations. Keep credentials outside the demonstration material.
 
-Use the current [API reference](../stock-portfolio-api-specification.md) and [`doc/calls.http`](../calls.http) for request examples. Run destructive database initialization only in a disposable teaching environment; the default JPA `create-drop` setting recreates the schema.
+Use the current [API reference](../stock-portfolio-api-specification.md) and [`doc/calls.http`](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) for request examples. Run destructive database initialization only in a disposable teaching environment; the default JPA `create-drop` setting recreates the schema.
 
 Show the coverage report from the run being demonstrated. Do not quote a fixed percentage or claim that coverage guarantees correct behavior. CI runs on its configured triggers; see [CI setup](../../CI_SETUP.md).
 

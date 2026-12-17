@@ -2,6 +2,10 @@
 
 **Goal:** understand which checks the repository runs and where their evidence is produced.
 
+![One job, three test steps; the ruleset and SonarCloud sit outside it](.gitbook/assets/ci-pipeline.png)
+
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/Rendered/ci-pipeline.svg)
+
 ## The checked-in workflow
 
 [build.yml](https://github.com/alfredorueda/HexaStock/blob/main/.github/workflows/build.yml) defines one job, `build-and-test`. It runs for pushes to `main` and pull requests targeting `main`.
