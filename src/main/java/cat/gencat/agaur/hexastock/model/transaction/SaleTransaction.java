@@ -2,7 +2,9 @@ package cat.gencat.agaur.hexastock.model.transaction;
 
 import cat.gencat.agaur.hexastock.model.market.Ticker;
 import cat.gencat.agaur.hexastock.model.portfolio.PortfolioId;
-import cat.gencat.agaur.hexastock.model.money.*;
+import cat.gencat.agaur.hexastock.model.money.Money;
+import cat.gencat.agaur.hexastock.model.money.Price;
+import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
 
 import java.time.LocalDateTime;
 import java.util.Objects;

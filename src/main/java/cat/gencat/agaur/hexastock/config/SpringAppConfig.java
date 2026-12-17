@@ -1,10 +1,20 @@
 package cat.gencat.agaur.hexastock.config;
 
-import cat.gencat.agaur.hexastock.application.port.in.*;
+import cat.gencat.agaur.hexastock.application.port.in.CashManagementUseCase;
+import cat.gencat.agaur.hexastock.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.application.port.in.PortfolioLifecycleUseCase;
+import cat.gencat.agaur.hexastock.application.port.in.PortfolioStockOperationsUseCase;
+import cat.gencat.agaur.hexastock.application.port.in.ReportingUseCase;
+import cat.gencat.agaur.hexastock.application.port.in.TransactionUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.application.port.out.StockPriceProviderPort;
 import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
-import cat.gencat.agaur.hexastock.application.service.*;
+import cat.gencat.agaur.hexastock.application.service.CashManagementService;
+import cat.gencat.agaur.hexastock.application.service.GetStockPriceService;
+import cat.gencat.agaur.hexastock.application.service.PortfolioLifecycleService;
+import cat.gencat.agaur.hexastock.application.service.PortfolioStockOperationsService;
+import cat.gencat.agaur.hexastock.application.service.ReportingService;
+import cat.gencat.agaur.hexastock.application.service.TransactionService;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingPerformanceCalculator;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
