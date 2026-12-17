@@ -1,0 +1,41 @@
+@startuml book-route
+!include ../../diagrams/style/hexastock-style.puml
+$title("HOW TO USE THIS BOOK", "Walk the core path in order, practise on the way")
+
+top to bottom direction
+skinparam defaultTextAlignment left
+skinparam nodesep 50
+skinparam ranksep 22
+
+' Each lab box carries its own small LAB kicker. A package around the labs would
+' push its title between steps 3 and 4 and stretch that arrow.
+!$LAB = "<size:11><color:#8A4300><b>LAB</b></color></size>"
+
+package "CORE PATH · one page per sitting" as Core <<application>> {
+  rectangle "<b>1  Start here</b>   <size:12>Alice's sale and the fast tests</size>" as C1 <<highlight>>
+  rectangle "<b>2  From LAI to DSI</b>   <size:12>layers become a hexagon</size>" as C2 <<application>>
+  rectangle "<b>3  Guard the boundaries</b>   <size:12>break a rule, watch the build fail</size>" as C3 <<application>>
+  rectangle "<b>4  Sell stages 1–3</b>   <size:12>the domain: plain Java and JUnit</size>" as C4 <<application>>
+  rectangle "<b>5  Sell stages 4–9</b>   <size:12>HTTP, ports, database, errors, tests</size>" as C5 <<application>>
+  rectangle "<b>6  Architecture map</b>   <size:12>features, ports and the 12 rules</size>" as C6 <<application>>
+  rectangle "<b>7  Aggregates and concurrency</b>   <size:12>one consistency boundary, locks, retries</size>" as C7 <<application>>
+}
+
+rectangle "$LAB\n<b>Sell-stock exercises</b>\n<b>Self-paced kata</b>" as L1 <<adapter_in>>
+rectangle "$LAB\n<b>Lot selection policies</b>\n<b>API extension exercises</b>" as L2 <<adapter_in>>
+rectangle "$LAB\n<b>Watchlists</b>\n<size:12>Level 1 required, Levels 2–5 optional</size>" as L3 <<adapter_in>>
+
+C1 -[$KEY]-> C2
+C2 -[$KEY]-> C3
+C3 -[$KEY]-> C4
+C4 -[$KEY]-> C5
+C5 -[$KEY]-> C6
+C6 -[$KEY]-> C7
+
+C4 -right[$OK,dashed]-> L1 : try
+C5 -right[$OK,dashed]-> L2 : try
+C6 -right[$OK,dashed]-> L3 : try
+
+rectangle "<b>GO DEEPER, after the core path</b>\n<size:12>testing · reporting · domain review</size>" as Deep <<feature>>
+C2 -right[hidden]-> Deep
+@enduml

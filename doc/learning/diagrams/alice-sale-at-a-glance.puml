@@ -1,0 +1,29 @@
+@startuml alice-sale-at-a-glance
+!include ../../diagrams/style/hexastock-style.puml
+$title("START HERE", "Alice sells 12 AAPL shares at 150.00")
+
+left to right direction
+skinparam defaultTextAlignment left
+skinparam nodesep 24
+skinparam ranksep 56
+skinparam LineType polyline
+
+' One table cell per share: yellow = sold, green = kept (as in the Stage 1 and Stage 3 charts).
+!$S = "<#FFF6B5,#A68400>    "
+!$K = "<#DFF3E5,#2E9A5C>    "
+
+rectangle "<b>Lot 1</b>  bought first\n10 shares at 100.00\n\n|$S|$S|$S|$S|$S|$S|$S|$S|$S|$S|\n\n<size:12><back:#FFF6B5> sold </back>  all 10</size>" as L1 <<domain>> #FFFFFF
+rectangle "<b>Lot 2</b>  bought later\n5 shares at 120.00\n\n|$S|$S|$K|$K|$K|\n\n<size:12><back:#FFF6B5> sold </back>  2    <back:#DFF3E5> kept </back>  3</size>" as L2 <<domain>> #FFFFFF
+
+rectangle "<b>Sell 12 at 150.00</b>\n\nFIFO takes the\noldest lot first:\n10 from Lot 1\n+ 2 from Lot 2" as Sale
+
+rectangle "<b>Proceeds  1800.00</b>\n12 × 150.00\n<size:12><b>cash grows by this amount</b></size>" as Proceeds <<highlight>>
+rectangle "<b>Cost basis  1240.00</b>\n10 × 100.00 + 2 × 120.00\n<size:12>what the sold shares cost</size>" as Cost
+rectangle "<b>Profit  560.00</b>\n1800.00 − 1240.00\n<size:12>proceeds minus cost basis</size>" as Profit
+
+L1 -[$KEY]-> Sale
+L2 -[$KEY]-> Sale
+Sale --> Proceeds
+Sale --> Cost
+Sale --> Profit
+@enduml

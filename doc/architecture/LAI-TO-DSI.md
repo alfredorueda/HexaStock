@@ -15,7 +15,7 @@ Only the **architecture style** carries over.
 
 ## The picture
 
-![LAI feature: web, application, domain, persistence; DSI feature: adapter.in.web, port.in and service, domain, port.out implemented by adapter.out.persistence](../../.gitbook/assets/lai-to-dsi.png)
+![LAI: the service imports the repository. DSI: the adapter implements a port the core owns](../../.gitbook/assets/lai-to-dsi.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/lai-to-dsi.svg)
 
@@ -34,7 +34,11 @@ Only the **architecture style** carries over.
 
 In LAI, the service imports the repository, so business code depends on database code.
 
+{% hint style="info" %}
+
 In HexaStock, the service imports `PortfolioPort`, an interface that lives **in the core**. The JPA and MongoDB classes implement it, so now the database code depends on the business code. This is **dependency inversion**.
+
+{% endhint %}
 
 Why it matters:
 
@@ -53,7 +57,15 @@ Why it matters:
 2. Find the class that implements `PortfolioPort` for MySQL. In which folder is it?
 3. Run `./mvnw test -Dgroups=fast`. No database starts. Which tests let the service run without one?
 
-**Answer (2):** `JpaPortfolioRepository`, in `portfolio/adapter/out/persistence/jpa/repository`.
+<details>
+
+<summary>Check your answers</summary>
+
+1. All three: `PortfolioPort`, `TransactionPort` and `GetStockPriceUseCase` from `marketdata`.
+2. `JpaPortfolioRepository`, in `portfolio/adapter/out/persistence/jpa/repository`.
+3. `PortfolioStockOperationsServiceTest`, with Mockito mocks of those three ports.
+
+</details>
 
 More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md).
 

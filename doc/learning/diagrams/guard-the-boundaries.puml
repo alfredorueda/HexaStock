@@ -1,0 +1,36 @@
+@startuml guard-the-boundaries
+!include ../../diagrams/style/hexastock-style.puml
+$title("LESSON / GUARD THE BOUNDARIES", "Java compiles the shortcut; the architecture test stops it")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 22
+skinparam ranksep 50
+skinparam LineType polyline
+
+package "portfolio" <<feature>> {
+  rectangle "<b>PortfolioRestController</b>\n<size:12>adapter.in.web</size>" as Ctrl <<adapter_in>>
+  rectangle "<b>PortfolioStockOperationsUseCase</b>\n<size:12>application.port.in</size>" as UseCase <<port>>
+  rectangle "<b>JpaPortfolioSpringDataRepository</b>\n<size:12>adapter.out.persistence.jpa</size>" as Repo <<adapter_out>>
+}
+
+rectangle "<b>Rule 5</b> in ArchitectureRules\n<size:12>inbound adapters call use cases (port.in),</size>\n<size:12>never services or persistence</size>" as Rule <<test>>
+Repo -[hidden]right- Rule
+
+Ctrl -[$OK]right-> UseCase : <color:#155E35><b>allowed</b>
+Ctrl -[$ERR,dashed]down-> Repo : <color:#9E2C1B><b>the shortcut field</b>
+
+package "Break it, watch it fail, fix it" as Steps {
+  rectangle "<b>1</b>  run the rules\n<color:#155E35><b>BUILD SUCCESS</b>" as S1 <<test>>
+  rectangle "<b>2</b>  add the\nshortcut field" as S2
+  rectangle "<b>3</b>  ./mvnw compile\n<color:#155E35><b>BUILD SUCCESS</b>" as S3 <<test>>
+  rectangle "<b>4</b>  run the rules\n<color:#9E2C1B><b>BUILD FAILURE: Rule 5</b>" as S4 <<warning>>
+  rectangle "<b>5</b>  remove the field\n<color:#155E35><b>BUILD SUCCESS</b>" as S5 <<test>>
+  S1 -right-> S2
+  S2 -right-> S3
+  S3 -right-> S4
+  S4 -right-> S5
+}
+
+Repo -[hidden]down-> S2
+@enduml
