@@ -27,7 +27,7 @@ The application starts on http://localhost:8081. Everything under `doc/` is the 
 
 ---
 
-[![Build Status](https://github.com/alfredorueda/HexaStock/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/alfredorueda/HexaStock/actions/workflows/build.yml?query=branch%3Amain)
+[![Build Status](https://github.com/alfredorueda/HexaStock/actions/workflows/build.yml/badge.svg?branch=teaching/lai-to-dsi-layered)](https://github.com/alfredorueda/HexaStock/actions/workflows/build.yml?query=branch%3Ateaching%2Flai-to-dsi-layered)
 
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=alert_status&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main) [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=security_rating&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main) [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=reliability_rating&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main) [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=alfredorueda_HexaStock&metric=sqale_rating&branch=main)](https://sonarcloud.io/summary/new_code?id=alfredorueda_HexaStock&branch=main)
 
@@ -47,13 +47,13 @@ You need basic Java and unit-testing knowledge to begin. You do not need prior e
 Install **JDK 25** and Git. Use the included Maven wrapper; a separate Maven installation and a paid IDE are unnecessary.
 
 ```bash
-git clone https://github.com/alfredorueda/HexaStock.git
+git clone -b teaching/lai-to-dsi-layered https://github.com/alfredorueda/HexaStock.git
 cd HexaStock
 java -version
 ./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS` with about 230 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
+Expected result: `BUILD SUCCESS` with about 240 tests in under a minute. These are the **fast tests**: business rules on the entities, services with mocked repositories, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 
@@ -63,32 +63,30 @@ This step adds a database and a web server. Install and start Docker with Compos
 
 ```bash
 docker compose up -d mysql
-./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,mockfinhub
+./mvnw spring-boot:run -Dspring-boot.run.profiles=mockfinhub
 ```
 
 Wait until MySQL is ready before starting the application. The second command starts the application on **http://localhost:8081**.
 
 Open [Swagger UI](http://localhost:8081/swagger-ui.html), or use [the HTTP request collection](doc/calls.http). Create a portfolio, deposit cash, buy shares and then sell some of them. Copy the returned portfolio ID into subsequent requests.
 
-The `mockfinhub` provider generates random prices. It is useful for exploration, but repeated requests are not an accounting test with a fixed expected price. Automated trading tests use a separate fixed-price adapter.
+The `mockfinhub` provider generates random prices. It is useful for exploration, but repeated requests are not an accounting test with a fixed expected price. Automated trading tests use a separate fixed-price test provider.
 
 **Local database lifecycle:** the checked-in JPA configuration uses `spring.jpa.hibernate.ddl-auto=create-drop`. It recreates the application's tables at startup and drops them on a normal shutdown. Use this configuration with disposable learning data.
 
 Stop the application with Ctrl+C and stop the database with `docker compose stop mysql`.
 
-## Choose adapters when you are ready
+## Choose a price provider when you are ready
 
-An *adapter* connects application logic to a technology. Choose one persistence profile and one price-provider profile:
+A *price provider* fetches stock prices from a market-data service. Choose one with a Spring profile:
 
-| Category | Profile | Purpose |
-|---|---|---|
-| Persistence | `jpa` | MySQL; pessimistic write locking |
-| Persistence | `mongodb` | MongoDB; optimistic version checks and transaction retries |
-| Price provider | `mockfinhub` | Random demonstration prices; no key |
-| Price provider | `finhub` | Finnhub API; requires `FINNHUB_API_KEY` |
-| Price provider | `alphaVantage` | Alpha Vantage API; requires `ALPHA_VANTAGE_API_KEY` |
+| Profile | Purpose |
+|---|---|
+| `mockfinhub` | Random demonstration prices; no key |
+| `finhub` | Finnhub API; requires `FINNHUB_API_KEY` |
+| `alphaVantage` | Alpha Vantage API; requires `ALPHA_VANTAGE_API_KEY` |
 
-For MongoDB, start `docker compose up -d mongo` and use `mongodb,mockfinhub`. The bundled service configures the `rs0` replica set needed for transactions. The default URI is `mongodb://localhost:27017/hexaStock?replicaSet=rs0`; override it with the `SPRING_DATA_MONGODB_URI` environment variable if needed (it feeds the `spring.mongodb.uri` property).
+There is no persistence profile on this branch: it always uses MySQL, and the services lock a portfolio's row before they change it. (On `main` you can also choose MongoDB.)
 
 To try an external provider, copy `.env.example` to `.env`, replace the relevant placeholder and run `source .env` before the Maven command. The example uses `export`, so the variables reach the Java process. In an IDE, set these environment variables in the run configuration instead. `.env` is ignored by Git; keep credentials out of tracked files.
 
@@ -100,24 +98,24 @@ With Docker running:
 ./mvnw clean verify
 ```
 
-This runs all the tests (about 310), including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
+This runs all the tests (about 320), including Spring tests and a real MySQL database in a container, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test database; you do not need to start the Compose service for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
 
 ## Find your way through the code
 
 A *portfolio* owns cash and holdings. A holding groups purchase lots for one ticker. A sale consumes the oldest remaining lots first: First In, First Out (FIFO).
 
-The code is **one Maven module**, organized **by feature first** and **hexagonal inside each feature**. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
+The code is **one Maven module**, organized **by feature first** and **in layers inside each feature**, as in LAI. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
 
 | Package | Responsibility |
 |---|---|
 | [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
-| [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration adapter. Other features use it only through `GetStockPriceUseCase`. |
-| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`. |
-| [`bootstrap`](src/main/java/cat/gencat/agaur/hexastock/bootstrap) | Wires services and adapters together (the composition root). |
+| [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration provider. Other features use it only through `StockPriceService`. |
+| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use (`Money`, `Price`, `ShareQuantity`, `Ticker`), the JPA converters that store them, and the shared error handling. |
+| [`config`](src/main/java/cat/gencat/agaur/hexastock/config) | Spring setup: switches on the quote cache and retries a write that hit a database conflict. |
 
-Inside each feature: `domain` (business rules, plain Java), `application` (use cases and the ports they need) and `adapter` (web, persistence, providers). Tests sit in the same packages under `src/test/java`.
+Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `provider` in place of `persistence`, because its data comes from an HTTP API. Tests sit in the same packages under `src/test/java`.
 
-ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. See [the architecture map](doc/architecture/ARCHITECTURE-MAP.md). Coming from LAI? Read [From LAI to DSI](doc/architecture/LAI-TO-DSI.md).
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from LAI? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From LAI to DSI](doc/architecture/LAI-TO-DSI.md).
 
 ## Continue reading
 
@@ -129,8 +127,11 @@ ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=arch
 | Which HTTP operations exist? | [API specification](doc/stock-portfolio-api-specification.md) and [OpenAPI](doc/openapi.yaml) |
 | How can I contribute? | [Contribution guide](CONTRIBUTING.md) |
 | Where is the rest of the book? | [Table of contents](SUMMARY.md) |
+| How does this branch differ from `main`? | [The layered teaching branch](TEACHING-BRANCH.md) |
 
-The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists, settlement, fees and alternative lot-selection rules appear in advanced design material or exercises; they are not all implemented features of `main`.
+The book under `doc/` describes the hexagonal version on `main`. The business rules and the HTTP API are the same here, but class and package names differ; use [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to translate.
+
+The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists, settlement, fees and alternative lot-selection rules appear in advanced design material or exercises; they are not all implemented features of `main` or of this branch.
 
 ## Acknowledgments
 
