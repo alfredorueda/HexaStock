@@ -29,8 +29,8 @@ the review process and deliberately does not restate the domain answers.
 
 ## Technical constraints
 
-- Confirm Java 21 and a standalone Maven build.
-- Confirm JUnit 5 is the only dependency and is test-scoped.
+- Confirm Java 25 and a standalone Maven build.
+- Confirm JUnit 6 (`org.junit.jupiter:junit-jupiter`) is the only dependency and is test-scoped.
 - Confirm the required package root.
 - Confirm all monetary values use `BigDecimal`, never `double` or `float`.
 - Confirm tests compare monetary value rather than relying on scale-sensitive equality.
