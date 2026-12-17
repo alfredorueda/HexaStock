@@ -24,7 +24,7 @@ java -version
 ./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS` with about 200 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
+Expected result: `BUILD SUCCESS` with about 220 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 

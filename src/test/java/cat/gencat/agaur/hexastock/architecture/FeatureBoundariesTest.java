@@ -16,7 +16,8 @@ import org.junit.jupiter.api.Test;
  * </pre>
  *
  * <p>Portfolio asks market data for prices through {@code GetStockPriceUseCase}.
- * Market data never depends on portfolio, and {@code shared} depends on no feature.</p>
+ * Market data never depends on portfolio, and {@code shared} depends on no feature.
+ * Rules 9 and 10 apply to every feature, including new ones.</p>
  */
 @Tag("fast")
 @Tag("architecture")
@@ -37,19 +38,19 @@ class FeatureBoundariesTest {
     }
 
     @Test
-    @DisplayName("Rule 9: portfolio uses market data only through its public contract")
-    void rule09PortfolioUsesMarketDataContract() {
-        ArchitectureRules.RULE_09_PORTFOLIO_USES_MARKETDATA_CONTRACT.check(production);
+    @DisplayName("Rule 9: a feature uses another feature only through its public contract")
+    void rule09FeaturesMeetThroughPublicContracts() {
+        ArchitectureRules.RULE_09_FEATURES_MEET_THROUGH_PUBLIC_CONTRACTS.check(production);
     }
 
     @Test
-    @DisplayName("Rule 10: only portfolio application code may ask market data for prices")
-    void rule10OnlyPortfolioApplicationAsksMarketData() {
-        ArchitectureRules.RULE_10_ONLY_PORTFOLIO_APPLICATION_ASKS_MARKETDATA.check(production);
+    @DisplayName("Rule 10: inside a feature, only the application layer uses other features")
+    void rule10OnlyApplicationCodeUsesOtherFeatures() {
+        ArchitectureRules.RULE_10_ONLY_APPLICATION_CODE_USES_OTHER_FEATURES.check(production);
     }
 
     @Test
-    @DisplayName("Rule 11: the shared kernel does not depend on any feature")
+    @DisplayName("Rule 11: the shared kernel does not depend on any feature or on bootstrap")
     void rule11SharedKernelDoesNotKnowFeatures() {
         ArchitectureRules.RULE_11_SHARED_KERNEL_DOES_NOT_KNOW_FEATURES.check(production);
     }

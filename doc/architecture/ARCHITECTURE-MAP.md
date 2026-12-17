@@ -74,13 +74,15 @@ All code shares one classpath, so a wrong import **still compiles**. ArchUnit te
 **Between features** (`FeatureBoundariesTest`):
 
 8. `marketdata` does not depend on `portfolio`.
-9. `portfolio` uses `marketdata` only through `application.port.in` and `domain`.
-10. Only portfolio application code asks market data for prices.
-11. `shared` depends on no feature. Rule 11b: no cycles between `portfolio`, `marketdata`, `shared` and `bootstrap`.
+9. A feature uses another feature only through its public contract: `application.port.in` and `domain`. That is why `portfolio` asks for prices through `GetStockPriceUseCase`.
+10. Inside a feature, only the application layer uses other features. The domain and the adapters never do.
+11. `shared` depends on no feature and not on `bootstrap`. Rule 11b: no cycles between `portfolio`, `marketdata`, `shared` and `bootstrap`.
+
+Rules 9 and 10 recognise a feature by its layers, so a new feature (for example `watchlist`) is checked automatically.
 
 **Coverage** (`ArchitectureCoverageTest`):
 
-12. Every production class lives in a known package, and every expected layer still has classes. A renamed folder cannot switch a rule off without anyone noticing.
+12. Every production class lives in a known layer, and every expected layer still has classes. Sub-packages inside a layer are fine. A new feature or layer must be added to the rule on purpose, so a renamed folder cannot switch a rule off without anyone noticing.
 
 `ArchitectureRulesCatchViolationsTest` runs the real rules against small, deliberately broken classes in `src/test/java/.../architecture/forbidden`. It proves that the rules fail when they should.
 
