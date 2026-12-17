@@ -10,6 +10,8 @@ The project models a financial domain with multiple external dependencies (REST 
 
 ## Decision
 
+> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`, `shared`, `bootstrap`), with a hexagon inside each feature (`domain`, `application`, `adapter`). All code shares one classpath, so a forbidden import now compiles. Twelve ArchUnit rules catch it when the tests run and fail the build. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
+
 Adopt Hexagonal Architecture (Ports and Adapters) as the primary architectural style. Enforce the dependency rule at three levels:
 
 1. **Maven modules** - separate modules for domain, application, inbound adapters, outbound adapters, and bootstrap.
@@ -38,6 +40,13 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 - Contributors must understand the architectural constraints before contributing.
 
 ## Repository evidence
+
+> **Update (issue #50):** The first four bullets describe the old modules. Today:
+>
+> - the root [`pom.xml`](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml) is the only module;
+> - the rules are defined once in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) and run by `HexagonalArchitectureTest` (rules 1–7), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12);
+> - the ports keep their names and now live in `portfolio.application.port.in/out` and `marketdata.application.port.in/out`;
+> - the composition root is [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) in the `bootstrap` package.
 
 - Root `pom.xml`: 7 modules (`domain`, `application`, `adapters-inbound-rest`, `adapters-outbound-persistence-jpa`, `adapters-outbound-persistence-mongodb`, `adapters-outbound-market`, `bootstrap`)
 - `domain/pom.xml`: no dependencies on Spring, JPA, or any adapter module
