@@ -8,8 +8,8 @@ skinparam class {
   ArrowColor Black
 }
 
-' Packages
-package "cat.gencat.agaur.hexastock.model" as model {
+' Packages (feature first: portfolio, shared kernel, market data)
+package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain {
 
   ' Core Entities
   class Portfolio {
@@ -43,7 +43,7 @@ package "cat.gencat.agaur.hexastock.model" as model {
     +getRemainingSharesPurchasePrice(): Money
     +getTheoreticSalePrice(currentPrice: Price): Money
     +getUnrealizedGain(currentPrice: Price): Money
-    +addLot(lot: Lot): void
+    +addLotFromPersistence(lot: Lot): void
     +getId(): HoldingId
     +getTicker(): Ticker
     +getLots(): List<Lot>
@@ -76,10 +76,10 @@ package "cat.gencat.agaur.hexastock.model" as model {
     +quantity(): ShareQuantity
     +unitPrice(): Price
     +profit(): Money
-    +{static} createDeposit(portfolioId: PortfolioId, amount: Money): Transaction
-    +{static} createWithdrawal(portfolioId: PortfolioId, amount: Money): Transaction
-    +{static} createPurchase(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price): Transaction
-    +{static} createSale(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price, totalAmount: Money, profit: Money): Transaction
+    +{static} createDeposit(portfolioId: PortfolioId, amount: Money): DepositTransaction
+    +{static} createWithdrawal(portfolioId: PortfolioId, amount: Money): WithdrawalTransaction
+    +{static} createPurchase(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price): PurchaseTransaction
+    +{static} createSale(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price, totalAmount: Money, profit: Money): SaleTransaction
   }
 
   class DepositTransaction <<record>> {
@@ -118,6 +118,77 @@ package "cat.gencat.agaur.hexastock.model" as model {
   }
 
   ' Value Objects
+  class SellResult <<record>> {
+    -proceeds: Money
+    -costBasis: Money
+    -profit: Money
+    +{static} of(proceeds: Money, costBasis: Money): SellResult
+    +isProfitable(): boolean
+    +isLoss(): boolean
+  }
+
+  class PortfolioId <<record>> {
+    -value: String
+    +{static} of(value: String): PortfolioId
+    +{static} generate(): PortfolioId
+  }
+
+  class HoldingId <<record>> {
+    -value: String
+    +{static} of(value: String): HoldingId
+    +{static} generate(): HoldingId
+  }
+
+  class LotId <<record>> {
+    -value: String
+    +{static} of(value: String): LotId
+    +{static} generate(): LotId
+  }
+
+  class TransactionId <<record>> {
+    -value: String
+    +{static} of(value: String): TransactionId
+    +{static} generate(): TransactionId
+  }
+
+  enum TransactionType {
+    DEPOSIT
+    WITHDRAWAL
+    PURCHASE
+    SALE
+  }
+
+  ' Domain Services
+  class HoldingPerformanceCalculator {
+    +getHoldingsPerformance(portfolio: Portfolio, transactions: List<? extends Transaction>, currentPrices: Map<Ticker, Price>): List<HoldingPerformance>
+  }
+
+  class HoldingPerformance <<record>> {
+    -ticker: String
+    -quantity: BigDecimal
+    -remaining: BigDecimal
+    -averagePurchasePrice: BigDecimal
+    -currentPrice: BigDecimal
+    -unrealizedGain: BigDecimal
+    -realizedGain: BigDecimal
+  }
+
+  ' Portfolio exceptions
+  class InsufficientFundsException {
+  }
+
+  class ConflictQuantityException {
+  }
+
+  class HoldingNotFoundException {
+  }
+
+  class EntityExistsException {
+  }
+}
+
+' Shared kernel: value objects and exceptions used by every feature
+package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain {
   class Money <<record>> {
     -amount: BigDecimal
     +{static} ZERO: Money
@@ -165,62 +236,7 @@ package "cat.gencat.agaur.hexastock.model" as model {
     +{static} of(value: String): Ticker
   }
 
-  class SellResult <<record>> {
-    -proceeds: Money
-    -costBasis: Money
-    -profit: Money
-    +{static} of(proceeds: Money, costBasis: Money): SellResult
-    +isProfitable(): boolean
-    +isLoss(): boolean
-  }
-
-  class StockPrice <<record>> {
-    -ticker: Ticker
-    -price: Price
-    -time: Instant
-    +{static} of(ticker: Ticker, price: Price, time: Instant): StockPrice
-  }
-
-  class PortfolioId <<record>> {
-    -value: String
-    +{static} of(value: String): PortfolioId
-    +{static} generate(): PortfolioId
-  }
-
-  class HoldingId <<record>> {
-    -value: String
-    +{static} of(value: String): HoldingId
-    +{static} generate(): HoldingId
-  }
-
-  class LotId <<record>> {
-    -value: String
-    +{static} of(value: String): LotId
-    +{static} generate(): LotId
-  }
-
-  class TransactionId <<record>> {
-    -value: String
-    +{static} of(value: String): TransactionId
-    +{static} generate(): TransactionId
-  }
-
-  enum TransactionType {
-    DEPOSIT
-    WITHDRAWAL
-    PURCHASE
-    SALE
-  }
-
-  ' Domain Services
-  class HoldingPerformanceCalculator {
-    +getHoldingsPerfomance(portfolio: Portfolio, lTransactions: List<Transaction>, mTickerPrices: Map<Ticker, StockPrice>): List<HoldingDTO>
-  }
-}
-
-' Exceptions package
-package "cat.gencat.agaur.hexastock.model.exception" as exceptions {
-  abstract class DomainException {
+  class DomainException {
   }
 
   class InvalidAmountException extends DomainException {
@@ -229,21 +245,22 @@ package "cat.gencat.agaur.hexastock.model.exception" as exceptions {
   class InvalidQuantityException extends DomainException {
   }
 
-  class InsufficientFundsException extends DomainException {
+  class InvalidTickerException extends DomainException {
   }
+}
 
-  class ConflictQuantityException extends DomainException {
-  }
-
-  class HoldingNotFoundException extends DomainException {
-  }
-
-  class EntityExistsException extends DomainException {
+' Market data feature: quotes (portfolio.domain works only with Price values)
+package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain {
+  class StockPrice <<record>> {
+    -ticker: Ticker
+    -price: Price
+    -time: Instant
+    +{static} of(ticker: Ticker, price: Price, time: Instant): StockPrice
   }
 }
 
 ' Application-layer exception (not part of the domain model)
-package "cat.gencat.agaur.hexastock.application.exception" as appexceptions {
+package "cat.gencat.agaur.hexastock.portfolio.application.exception" as appexceptions {
   class PortfolioNotFoundException {
   }
 }
@@ -294,6 +311,13 @@ Price ..> Money : multiply() returns
 
 HoldingPerformanceCalculator ..> Portfolio : uses
 HoldingPerformanceCalculator ..> Transaction : uses
-HoldingPerformanceCalculator ..> StockPrice : uses
+HoldingPerformanceCalculator ..> Price : current prices
+HoldingPerformanceCalculator ..> HoldingPerformance : returns
+
+' Portfolio exceptions extend the shared DomainException
+DomainException <|-- InsufficientFundsException
+DomainException <|-- ConflictQuantityException
+DomainException <|-- HoldingNotFoundException
+DomainException <|-- EntityExistsException
 
 @enduml

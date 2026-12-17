@@ -4,7 +4,7 @@ title Pre-aggregate, then finalize
 caption Proposed approach C — not implemented
 participant "Reporting use case" as S
 participant "Read ports" as R
-participant "Quote port" as P
+participant "GetStockPriceUseCase\n(market data)" as P
 participant "Domain finalizer" as C
 S -> R: Read raw history sums\nand required holding state
 R --> S: Quantities, costs, gains, remaining state
