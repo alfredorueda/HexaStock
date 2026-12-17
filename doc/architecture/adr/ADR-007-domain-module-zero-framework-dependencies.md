@@ -26,7 +26,7 @@ The policy covers production code only. Domain tests may use JUnit and the other
 
 Domain tests can construct ordinary objects and run without Spring or Docker. Explicit validation and persistence mappers require maintenance. This policy does not establish complete validation: each constructor and operation must still be reviewed.
 
-Maven no longer separates the domain from the frameworks; ArchUnit does. Rule 1 is an allow list: a domain class may use only `java..` and `..domain..` classes, so it catches any other library, not only Spring. Rule 2 keeps the application, the adapters and bootstrap out of the domain. ArchUnit checks compiled dependencies only. It cannot see reflection or class names written in strings.
+Maven no longer separates the domain from the frameworks; ArchUnit does. Rule 1 is an allow list: a domain class may use only `java..` classes and HexaStock's own `domain` packages, so it catches any other library, not only Spring. The pattern starts at the HexaStock root on purpose: Spring Data's `org.springframework.data.domain` is not a HexaStock domain package. Rule 2 keeps the application, the adapters and bootstrap out of the domain. ArchUnit checks compiled dependencies only. It cannot see reflection, class names written in strings, or compile-time constants.
 
 ## Repository evidence
 

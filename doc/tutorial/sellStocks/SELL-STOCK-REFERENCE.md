@@ -55,7 +55,7 @@ All links below target `main`. The code is one Maven module, organised by featur
 | Spring Boot 4.1 | Compose adapters and services; host HTTP and transaction infrastructure |
 | JUnit 6, REST Assured | Check domain behaviour and HTTP contracts |
 | Testcontainers | Supply real databases for integration and adapter tests |
-| ArchUnit | Check the twelve architecture rules listed in the [architecture map](../../architecture/ARCHITECTURE-MAP.md) |
+| ArchUnit | Check the architecture rules listed in the [architecture map](../../architecture/ARCHITECTURE-MAP.md) |
 | Hibernate / MySQL, Spring Data MongoDB | Alternative persistence implementations |
 | SpringDoc | Generate OpenAPI documentation from controller metadata |
 | Gherkin and `@SpecificationRef` | Link readable scenarios to JUnit tests |

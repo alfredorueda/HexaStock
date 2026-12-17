@@ -46,10 +46,10 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 
 | Command | What runs | Docker? |
 |---|---|---|
-| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (222 tests, about 15 s). | No |
-| `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (36 tests, a few seconds). | No |
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (229 tests, about 15 s). | No |
+| `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (43 tests, a few seconds). | No |
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
-| `./mvnw verify` | All 306 tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
+| `./mvnw verify` | All 314 tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
 A new test class runs under `-Dgroups=fast` only if it has `@Tag("fast")`. Leave the tag off any test that needs Docker; `./mvnw verify` runs every test either way.
 
