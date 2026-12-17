@@ -2,7 +2,7 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.provider.StockPriceProvider;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
@@ -303,7 +303,7 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
      * By injecting a deterministic adapter, integration tests can verify exact financial
      * outcomes (proceeds, costBasis, profit) matching the Gherkin specification.</p>
      */
-    static class FixedPriceStockPriceAdapter implements StockPriceProviderPort {
+    static class FixedPriceStockPriceAdapter implements StockPriceProvider {
 
         private final ConcurrentLinkedQueue<Price> priceQueue = new ConcurrentLinkedQueue<>();
         private final Price fallbackPrice;
