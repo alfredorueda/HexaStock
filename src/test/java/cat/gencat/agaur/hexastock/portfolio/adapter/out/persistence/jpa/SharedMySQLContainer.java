@@ -13,7 +13,7 @@ import org.testcontainers.mysql.MySQLContainer;
 public final class SharedMySQLContainer {
 
     public static final MySQLContainer INSTANCE =
-            new MySQLContainer("mysql:8.0.32").withDatabaseName("testdb");
+            new MySQLContainer("mysql:8.4.13").withDatabaseName("testdb");
 
     static {
         INSTANCE.start();
