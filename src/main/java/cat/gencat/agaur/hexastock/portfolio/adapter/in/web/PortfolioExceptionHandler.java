@@ -1,22 +1,28 @@
-package cat.gencat.agaur.hexastock.adapter.in;
+package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
 
-import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
-import cat.gencat.agaur.hexastock.shared.domain.InvalidAmountException;
-import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException;
-import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
 import cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException;
-import cat.gencat.agaur.hexastock.shared.domain.InvalidTickerException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.http.ProblemDetail;
 
+/**
+ * Translates portfolio exceptions into RFC 7807 Problem Detail responses.
+ *
+ * <p>This class is part of the portfolio inbound web adapter. Each feature
+ * translates its own exceptions; see also
+ * {@link cat.gencat.agaur.hexastock.marketdata.adapter.in.web.MarketDataExceptionHandler}
+ * and {@link cat.gencat.agaur.hexastock.shared.adapter.in.web.SharedExceptionHandler}.
+ * Spring applies every {@code @ControllerAdvice} to all controllers, so a
+ * portfolio error is translated the same way whichever controller raised it.</p>
+ */
 @ControllerAdvice
-public class ExceptionHandlingAdvice {
+public class PortfolioExceptionHandler {
 
     @ExceptionHandler(PortfolioNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
@@ -34,26 +40,6 @@ public class ExceptionHandlingAdvice {
     public ProblemDetail holdingNotFoundExceptionHandler(HoldingNotFoundException ex) {
         ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
         pd.setTitle("Holding Not Found");
-        pd.setDetail(ex.getMessage());
-        return pd;
-    }
-
-    @ExceptionHandler(InvalidAmountException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ResponseBody
-    public ProblemDetail invalidAmountExceptionHandler(InvalidAmountException ex) {
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        pd.setTitle("Invalid Amount");
-        pd.setDetail(ex.getMessage());
-        return pd;
-    }
-
-    @ExceptionHandler(InvalidQuantityException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ResponseBody
-    public ProblemDetail invalidQuantityExceptionHandler(InvalidQuantityException ex) {
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        pd.setTitle("Invalid Quantity");
         pd.setDetail(ex.getMessage());
         return pd;
     }
@@ -77,25 +63,4 @@ public class ExceptionHandlingAdvice {
         pd.setDetail(ex.getMessage());
         return pd;
     }
-
-    @ExceptionHandler(ExternalApiException.class)
-    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
-    @ResponseBody
-    public ProblemDetail externalApiExceptionHandler(ExternalApiException ex) {
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
-        pd.setTitle("External API Error");
-        pd.setDetail(ex.getMessage());
-        return pd;
-    }
-
-    @ExceptionHandler(InvalidTickerException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ResponseBody
-    public ProblemDetail invalidTickerExceptionHandler(InvalidTickerException ex) {
-        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        pd.setTitle("Invalid Ticker");
-        pd.setDetail(ex.getMessage());
-        return pd;
-    }
-
 }
