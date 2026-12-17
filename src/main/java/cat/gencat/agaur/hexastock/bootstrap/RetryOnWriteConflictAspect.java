@@ -41,7 +41,7 @@ public class RetryOnWriteConflictAspect {
         int maxAttempts = Math.max(1, resolveRetryAnnotation(joinPoint).maxAttempts());
 
         RetryPolicy policy = RetryPolicy.builder()
-                .maxRetries(maxAttempts - 1)
+                .maxRetries(maxAttempts - 1L)
                 .delay(Duration.ofMillis(50))
                 .includes(OptimisticLockingFailureException.class,
                         ConcurrencyFailureException.class,

@@ -86,6 +86,7 @@ class GetStockPriceServiceTest {
         when(stockPriceProviderPort.fetchStockPrice(msft))
                 .thenThrow(new RuntimeException("Provider unavailable"));
 
-        assertThrows(RuntimeException.class, () -> service.getPrices(Set.of(AAPL, msft)));
+        Set<Ticker> tickers = Set.of(AAPL, msft);
+        assertThrows(RuntimeException.class, () -> service.getPrices(tickers));
     }
 }

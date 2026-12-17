@@ -53,7 +53,7 @@ public class FinhubStockPriceAdapter implements StockPriceProviderPort {
     private void throttle() {
         try {
             Thread.sleep(THROTTLE_MS);
-        } catch (InterruptedException ie) {
+        } catch (InterruptedException _) {
             Thread.currentThread().interrupt();
         }
     }

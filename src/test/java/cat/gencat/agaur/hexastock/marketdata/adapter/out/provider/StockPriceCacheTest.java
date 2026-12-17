@@ -90,7 +90,7 @@ class StockPriceCacheTest {
         StockPrice single = service.getPrice(AAPL);
         Map<Ticker, StockPrice> set = service.getPrices(Set.of(AAPL));
 
-        assertThat(set.get(AAPL)).isEqualTo(single);
+        assertThat(set).containsEntry(AAPL, single);
         verify(1, getRequestedFor(urlPathEqualTo("/quote")).withQueryParam("symbol", equalTo("AAPL")));
     }
 
