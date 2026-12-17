@@ -18,19 +18,24 @@ HexaStock implements portfolio creation and lookup, deposits, withdrawals, purch
 
 Domain-Driven Design (DDD) helps name and model the business concepts. Hexagonal architecture separates the application from external technologies through interfaces called *ports*. They address different questions and can be studied separately.
 
-## The seven Maven modules
+## Features first, a hexagon inside
 
-| Module | Responsibility | Start by locating |
+The code is one Maven module. Under `cat.gencat.agaur.hexastock`, the first-level packages are business features (`portfolio`, `marketdata`), plus `shared` and `bootstrap`. Each feature has a small hexagon inside.
+
+| Package | Responsibility | Start by locating |
 |---|---|---|
-| `domain` | Business objects and rules | `Portfolio`, `Holding`, `Lot` |
-| `application` | Use cases and ports | `PortfolioStockOperationsService`, `PortfolioPort` |
-| `adapters-inbound-rest` | HTTP translation | `PortfolioRestController` |
-| `adapters-outbound-persistence-jpa` | MySQL persistence | `JpaPortfolioRepository` |
-| `adapters-outbound-persistence-mongodb` | MongoDB persistence | The implementation of `PortfolioPort` |
-| `adapters-outbound-market` | Quote-provider integration | `FinhubStockPriceAdapter` |
-| `bootstrap` | Startup, wiring and cross-cutting configuration | `HexaStockApplication` |
+| `portfolio.domain` | Business objects and rules | `Portfolio`, `Holding`, `Lot` |
+| `portfolio.application` | Use cases and ports | `PortfolioStockOperationsService`, `PortfolioPort` |
+| `portfolio.adapter.in.web` | HTTP translation | `PortfolioRestController` |
+| `portfolio.adapter.out.persistence.jpa` | MySQL persistence | `JpaPortfolioRepository` |
+| `portfolio.adapter.out.persistence.mongodb` | MongoDB persistence | `MongoPortfolioRepository` |
+| `marketdata` | Stock quotes: a use case and the provider adapters | `GetStockPriceUseCase`, `FinhubStockPriceAdapter` |
+| `shared.domain` | Small values every feature uses | `Money`, `Price`, `ShareQuantity`, `Ticker` |
+| `bootstrap` | Wiring and cross-cutting configuration | `SpringAppConfig` |
 
-The domain's production code depends on the JDK, not on Spring or database APIs. Test libraries are inherited separately from the parent POM. Application services use Jakarta transaction annotations and application-owned ports. Bootstrap connects those interfaces to concrete adapters.
+`HexaStockApplication`, the startup class, sits in the root package. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout. Coming from LAI? Read [From LAI to DSI](../../architecture/LAI-TO-DSI.md).
+
+The domain packages use plain Java only (the JDK and other domain classes), not Spring or database APIs. Application services use Jakarta transaction annotations and application-owned ports. Bootstrap connects those interfaces to concrete adapters.
 
 Choose `jpa` or `mongodb` at startup. Both adapters implement the same persistence ports, but their concurrency mechanisms differ: JPA uses pessimistic write locking; MongoDB combines version checks, transactions and retries. Interchangeable interfaces do not make database behavior identical.
 
@@ -39,7 +44,7 @@ Choose `jpa` or `mongodb` at startup. Both adapters implement the same persisten
 For `POST /api/portfolios/{id}/sales`:
 
 1. The REST controller converts the request into domain value objects.
-2. The application service loads a portfolio and obtains a quote through outbound ports.
+2. The application service loads a portfolio through the `PortfolioPort` outbound port and asks the `marketdata` feature for a quote through `GetStockPriceUseCase`.
 3. `Portfolio.sell` checks the command and delegates lot consumption to `Holding.sell`.
 4. The service saves the updated portfolio and records a sale transaction.
 5. The REST adapter returns proceeds, cost basis and profit.
@@ -52,28 +57,27 @@ See [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) for the original hexagonal diagra
 
 `Portfolio` is the aggregate root: the intended entry point for business updates. `Holding` and `Lot` are child entities inside its consistency boundary, not independent aggregates. Transaction records are stored separately and associated by portfolio ID.
 
-The domain packages group concepts by meaning:
+The domain classes live in three packages:
 
 | Package | Concepts |
 |---|---|
-| `model.portfolio` | Portfolio, holdings, lots and sale results |
-| `model.transaction` | Financial transaction records and identifiers |
-| `model.market` | Tickers and prices returned by the market provider |
-| `model.money` | Money, unit price and share quantity value objects |
+| `portfolio.domain` | Portfolio, holdings, lots and sale results; financial transaction records and identifiers |
+| `marketdata.domain` | Stock prices returned by the market provider |
+| `shared.domain` | Money, unit price, share quantity and ticker value objects |
 
 The current API exposes some mutable children. An unmodifiable list prevents structural changes to the list; it does not make the objects inside it immutable. Treat root-only mutation as a design rule to preserve, not a fully enforced property of every public method.
 
 ## What the structure does and does not guarantee
 
-Maven dependencies restrict which classes a module can compile against. Seven ArchUnit rules check selected package dependency directions. Neither mechanism proves business correctness or forbids every possible dependency between outbound adapters.
+All code shares one Maven module, so a wrong import still compiles. Twelve ArchUnit rules check package dependencies and that every class sits in a known package. They run with the tests and fail the build if one is broken; `./mvnw test -Dgroups=architecture` runs only them. They do not prove business correctness. They do not forbid every possible dependency either (for example, between the JPA and MongoDB adapters), and they cannot see reflection or class names in strings.
 
-The modules are parts of one application, not seven microservices or seven bounded contexts. A smaller project could express the same responsibilities using packages. This repository uses modules to make the boundaries visible for teaching.
+`portfolio` and `marketdata` are parts of one application, not microservices. `portfolio` asks `marketdata` for prices only through `GetStockPriceUseCase`. Until issue #50 the same code was split into seven Maven modules, one per technical layer; [ADR-017](../../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains the change.
 
 ## Check your understanding
 
 A new quote provider becomes available. Which code should change?
 
-**Answer:** add or replace a market adapter and its bootstrap configuration. The FIFO rule in `Holding` should remain unchanged because selecting purchase lots does not depend on the provider's HTTP protocol.
+**Answer:** add a class in `marketdata.adapter.out.provider` that implements `StockPriceProviderPort`, switched on by its own Spring profile. The FIFO rule in `Holding` should remain unchanged because selecting purchase lots does not depend on the provider's HTTP protocol.
 
 Continue with the [domain vocabulary](UBIQUITOUS-LANGUAGE.md) or [the staged sale tutorial](SELL-STOCK-TUTORIAL.md).
 

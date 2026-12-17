@@ -25,6 +25,8 @@
 | `PortfolioId`, `HoldingId`, `LotId` | Identity values with distinct Java types |
 | `SellResult` | Immutable result containing proceeds, cost basis and profit |
 
+The four value types `Ticker`, `ShareQuantity`, `Price` and `Money` live in the shared kernel package (`shared.domain`), so any feature can use them; market data, for example, uses `Ticker` and `Price`. The other types live in the portfolio domain package (`portfolio.domain`). Both packages are plain Java.
+
 `ShareQuantity.of(0)` is valid state. `ShareQuantity.positive(0)` rejects an invalid command. `Portfolio.sell(...)` also rejects zero, protecting callers that do not enter through HTTP.
 
 The sell path uses `SellResult.of(proceeds, costBasis)` to derive profit. The record's public three-argument constructor does not itself check that relationship; do not infer stronger guarantees from the word “record”. Likewise, `Price` checks positivity before rounding: it is not a general monetary-validation solution for every precision policy.
@@ -33,17 +35,15 @@ The sell path uses `SellResult.of(proceeds, costBasis)` to derive profit. The re
 
 The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with `US-07.FIFO-2`. Read that method first.
 
-For a standalone version without hidden test fixtures, this complete class can be placed in `domain/src/test/java/SellStockTutorialTest.java` in a practice checkout:
+For a standalone version without hidden test fixtures, this complete class can be placed in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/SellStockTutorialTest.java` in a practice checkout, next to `PortfolioTest`:
 
 ```java
-import cat.gencat.agaur.hexastock.model.market.Ticker;
-import cat.gencat.agaur.hexastock.model.money.Money;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.money.ShareQuantity;
-import cat.gencat.agaur.hexastock.model.portfolio.Holding;
-import cat.gencat.agaur.hexastock.model.portfolio.Lot;
-import cat.gencat.agaur.hexastock.model.portfolio.Portfolio;
-import cat.gencat.agaur.hexastock.model.portfolio.SellResult;
+package cat.gencat.agaur.hexastock.portfolio.domain;
+
+import cat.gencat.agaur.hexastock.shared.domain.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -75,17 +75,17 @@ class SellStockTutorialTest {
 }
 ```
 
-The initial deposit is test setup, not part of the sell operation. After buying both lots the balance is 8400.00; after the sale it is 10200.00.
+The class is in the same package as `Portfolio`, `Holding`, `Lot` and `SellResult`, so only the shared value types need imports. The initial deposit is test setup, not part of the sell operation. After buying both lots the balance is 8400.00; after the sale it is 10200.00.
 
 ## Run the existing tests
 
-From the repository root with **JDK 21** selected:
+From the repository root with **JDK 25** selected:
 
 ```bash
-./mvnw -pl domain -Dtest=PortfolioTest,HoldingTest test
+./mvnw test -Dtest=PortfolioTest,HoldingTest
 ```
 
-If you created the standalone class, run it with `./mvnw -pl domain -Dtest=SellStockTutorialTest test`.
+If you created the standalone class, run it with `./mvnw test -Dtest=SellStockTutorialTest`. The project is one Maven module, so no `-pl` option is needed.
 
 The aggregate test checks cash and inventory together. `HoldingTest` isolates lot consumption. Neither test starts a database or proves transaction rollback under concurrent HTTP requests; those are separate concerns.
 

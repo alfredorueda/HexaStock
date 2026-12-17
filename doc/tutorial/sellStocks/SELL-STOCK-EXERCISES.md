@@ -55,6 +55,8 @@ Exercises 5 and 7 are extensions, not descriptions of current behaviour. Work in
 - A table mapping each domain exception to its appropriate HTTP status code
 - For each mapping, explain WHY that status code is correct (not just "because that's what the code does")
 
+**Tip:** after you write your table, compare it with the code. Three handlers do the mapping, one per package: `PortfolioExceptionHandler` (`portfolio.adapter.in.web`), `MarketDataExceptionHandler` (`marketdata.adapter.in.web`) and `SharedExceptionHandler` (`shared.adapter.in.web`).
+
 ---
 
 ## Exercise 4: Explain the Role of @Transactional
@@ -174,7 +176,7 @@ Justify your choice using DDD concepts:
 #### 2. Implementation (code)
 
 * Enforce the rule in the appropriate domain class
-* Introduce a new domain exception: `ExcessiveSaleException`
+* Introduce a new domain exception: `ExcessiveSaleException` in the `portfolio.domain` package, next to `ConflictQuantityException`
 * Ensure the invariant is validated **before any mutation**
 
 ---
@@ -187,6 +189,8 @@ Write at least some tests proving:
 * Selling **more than 10** shares succeeds only if it is **≤ 50%** of the holding
 * Selling **more than 10** shares and **exceeding 50%** fails with `ExcessiveSaleException`
 * Tests run **without infrastructure** (pure domain unit tests using `ShareQuantity`, `Price`, etc.)
+
+Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` and tag the class with `@Tag("fast")`, like `PortfolioTest`. Then run `./mvnw test -Dgroups=fast` (no Docker needed).
 
 ---
 
@@ -254,21 +258,23 @@ The selected provider must meet these criteria:
 
 #### 1) Implement the new adapter class (and its package)
 
-Create a package in `adapters-outbound-market/src/main/java`, under `adapter.out`, for example:
+The adapter belongs to the `marketdata` feature, next to the existing adapters in `src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/out/provider/`. You can put it in that package or in a sub-package of it, for example:
 
-* `cat.gencat.agaur.hexastock.adapter.out.twelvedata`
-* or `...adapter.out.marketstack`
-* or `...adapter.out.fmp`
+* `cat.gencat.agaur.hexastock.marketdata.adapter.out.provider.twelvedata`
+* or `...marketdata.adapter.out.provider.marketstack`
+* or `...marketdata.adapter.out.provider.fmp`
+
+Stay inside `marketdata.adapter.out.provider`. A package such as `marketdata.adapter.out.twelvedata` is not in the list of known layers, so ArchUnit rule 12 fails (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
 
 Then implement the port:
 
 ```java
-package cat.gencat.agaur.hexastock.adapter.out.twelvedata;
+package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider.twelvedata;
 
-import cat.gencat.agaur.hexastock.application.port.out.StockPriceProviderPort;
-import cat.gencat.agaur.hexastock.model.market.Ticker;
-import cat.gencat.agaur.hexastock.model.money.Price;
-import cat.gencat.agaur.hexastock.model.market.StockPrice;
+import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import java.time.Instant;
 
 public class TwelveDataStockPriceProviderAdapter implements StockPriceProviderPort {
@@ -290,9 +296,9 @@ public class TwelveDataStockPriceProviderAdapter implements StockPriceProviderPo
 
 * ✅ You may add new classes in the adapter layer
 * ❌ You must NOT change the port interface
-* ❌ You must NOT change the use case (`PortfolioStockOperationsService`)
+* ❌ You must NOT change the application services (`GetStockPriceService`, `PortfolioStockOperationsService`)
 * ❌ You must NOT change the domain (`Portfolio`, `Holding`, `Lot`)
-* ❌ You must NOT change the REST controller
+* ❌ You must NOT change the REST controllers
 
 This is the point of the exercise: **only infrastructure changes**.
 
@@ -308,9 +314,12 @@ Make it possible to switch providers without touching the core code. Use one of 
 * `application-alphaVantage.properties` (match the existing `alphaVantage` profile)
 * `application-twelvedata.properties`
 
+Put them in `src/main/resources`. Today the Finnhub and Alpha Vantage settings live in `application.properties`, and each adapter class is switched on by its `@Profile`.
+
 Then activate via:
 
-* `--spring.profiles.active=jpa,twelvedata` when launching the packaged application (keep a persistence profile active)
+* `./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,twelvedata` from the repository root, after `docker compose up -d` (keep a persistence profile active)
+* or `--spring.profiles.active=jpa,twelvedata` when launching the packaged application
 
 **Option B: Property-based selection**
 
@@ -343,6 +352,8 @@ Your adapter must handle, at minimum:
 
 **Deliverable:** a short note describing how your adapter translates those cases into exceptions used by the application (or a consistent exception strategy already present in the codebase).
 
+Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503.
+
 ---
 
 #### 5) Tests (prove the adapter works without breaking the hexagon)
@@ -351,7 +362,8 @@ Write one of these:
 
 **Option A (strongly recommended): Adapter unit test with mocked HTTP**
 
-* Use WireMock / MockWebServer
+* Use WireMock / MockWebServer. `FinhubStockPriceAdapterTest` (WireMock, tagged `fast`) is a good model.
+* Run it alone with `./mvnw test -Dtest=<YourAdapterTest>`.
 * Verify:
 
     * correct URL is called,
@@ -360,8 +372,8 @@ Write one of these:
 
 **Option B: Add a dedicated full-stack test with a stubbed provider**
 
-* Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` in `bootstrap`.
-* Activate your adapter and point it at a local HTTP stub with deterministic quotes.
+* Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so Docker must be running; `./mvnw verify` runs it.
+* Activate your adapter instead of `mockfinhub` (the base class turns `mockfinhub` on), and point it at a local HTTP stub with deterministic quotes.
 * Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
 * Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
 
@@ -374,6 +386,8 @@ Write a short explanation (8–12 lines) answering:
 1. What changed in the codebase?
 2. What did not change? (name concrete packages/classes)
 3. Why does the port make this possible?
+
+Also run `./mvnw test -Dgroups=architecture` and show that all architecture rules still pass.
 
 **Expected conclusion:**
 
@@ -391,7 +405,7 @@ Add a small "provider comparison" markdown note:
 
 ---
 
-**Success criteria:** You can sell stocks using your new provider by changing only configuration (profile/property). The use case and domain behave exactly the same because they depend only on `StockPriceProviderPort`, not on the external API.
+**Success criteria:** You can sell stocks using your new provider by changing only configuration (profile/property). The use cases and the domain behave exactly the same. `GetStockPriceService` fetches prices only through `StockPriceProviderPort`, and `PortfolioStockOperationsService` only through `GetStockPriceUseCase`. Neither knows the external API.
 
 ---
 

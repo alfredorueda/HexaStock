@@ -1,12 +1,12 @@
 # Sell Stock Deep Dive
 
-Follow one stock sale from its specification to a tested HTTP response. This learning path uses HexaStock's Java 21 code to explain Domain-Driven Design, Hexagonal Architecture and requirements traceability one step at a time.
+Follow one stock sale from its specification to a tested HTTP response. This learning path uses HexaStock's Java 25 code to explain Domain-Driven Design, Hexagonal Architecture and requirements traceability one step at a time.
 
 ## How to use this tutorial
 
 Work through **one stage per sitting**. Each page has one goal, a small task and an answer check. Stop at the checkpoint; optional references and exercises can wait until you finish the core path. The times below include reading and a short code inspection, not environment installation.
 
-You should be comfortable with Java classes, interfaces, collections and basic JUnit. Spring knowledge helps from Stage 4 onwards. For Stages 1–3, you need only JDK 21 and the repository's Maven wrapper; no database, Docker or market API key is needed.
+You should be comfortable with Java classes, interfaces, collections and basic JUnit. Spring knowledge helps from Stage 4 onwards. For Stages 1–3, you need only JDK 25 and the repository's Maven wrapper; no database, Docker or market API key is needed.
 
 This is a guided study of the existing implementation on **`main`**, not an instruction to rebuild the application from scratch. Java listings are excerpts unless explicitly described as complete classes. Follow the linked source for imports and surrounding setup. All stages reuse the same two purchase lots and the same sale price.
 
@@ -17,7 +17,7 @@ This is a guided study of the existing implementation on **`main`**, not an inst
 | [1. Specify the sale](SELL-STOCK-01-BEHAVIOUR.md) | Calculate the result before reading implementation code. | 10–15 min |
 | [2. Model and test the aggregate](SELL-STOCK-02-DOMAIN-TEST.md) | Express the sale as an observable domain behaviour. | 15–20 min |
 | [3. Follow the FIFO algorithm](SELL-STOCK-03-FIFO.md) | Trace every lot mutation and explain the invariants. | 15–20 min |
-| [4. Cross the HTTP boundary](SELL-STOCK-04-HTTP-AND-PORTS.md) | Map a request onto the ports and Maven modules. | 10–15 min |
+| [4. Cross the HTTP boundary](SELL-STOCK-04-HTTP-AND-PORTS.md) | Map a request onto the ports and feature packages. | 10–15 min |
 | [5. Coordinate the use case](SELL-STOCK-05-ORCHESTRATION.md) | Separate application orchestration from domain decisions. | 10–15 min |
 | [6. Save and reload the aggregate](SELL-STOCK-06-PERSISTENCE.md) | Explain mapping, identity, FIFO order and query costs. | 15–20 min |
 | [7. Protect consistency](SELL-STOCK-07-CONSISTENCY.md) | Distinguish business invariants, transactions and concurrency. | 15–20 min |
@@ -32,9 +32,11 @@ Alice holds two AAPL lots: **10 shares bought at 100.00**, followed by **5 share
 
 A second scenario sells 8 shares from a fresh copy of the same starting state. The two scenarios are independent; they are never consecutive sales on one portfolio.
 
-The model assumes USD, whole shares and no fees or taxes. This path describes the FIFO sell flow implemented in the main Java modules. Settlement-aware selling and alternative lot-selection policies in other teaching materials are extensions, not rules of this baseline flow.
+The model assumes USD, whole shares and no fees or taxes. This path describes the FIFO sell flow implemented in `src/main/java`. Settlement-aware selling and alternative lot-selection policies in other teaching materials are extensions, not rules of this baseline flow.
 
 The [original hexagonal architecture diagram](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view) introduces the architecture in Stage 4.
+
+The code is one Maven module, organised by feature first. The features `portfolio` and `marketdata` each have a hexagon inside; `shared` holds common values and `bootstrap` wires everything together. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows where every class of a sale lives.
 
 ## Optional practice and reference
 

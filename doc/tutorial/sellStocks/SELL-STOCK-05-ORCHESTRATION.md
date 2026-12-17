@@ -12,17 +12,19 @@ The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alf
 SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
 ```
 
-The contract names the operation using domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three outbound ports:
+The contract names the operation using domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three collaborators:
 
-| Port | What the use case needs |
-| --- | --- |
-| `PortfolioPort` | Retrieve and persist portfolio state |
-| `StockPriceProviderPort` | Fetch a quote containing a `Price` |
-| `TransactionPort` | Persist a separate transaction record |
+| Collaborator | Kind | What the use case needs |
+| --- | --- | --- |
+| `PortfolioPort` | Portfolio outbound port | Retrieve and persist portfolio state |
+| `GetStockPriceUseCase` | Market data inbound port | Fetch a `StockPrice` quote containing a `Price` |
+| `TransactionPort` | Portfolio outbound port | Persist a separate transaction record |
+
+Why not call `StockPriceProviderPort`? That outbound port belongs to the `marketdata` feature. A feature may use another feature only through its public contract (`application.port.in` and `domain`); ArchUnit rule 9 checks this. So the portfolio service calls `GetStockPriceUseCase`, and inside `marketdata` the `GetStockPriceService` calls `StockPriceProviderPort`. See the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
 ## Follow the actual service method
 
-The class has `jakarta.transaction.Transactional`; the method also has the application's `@RetryOnWriteConflict` marker. Their infrastructure behaviour is the subject of [Stage 7](SELL-STOCK-07-CONSISTENCY.md).
+The class has `jakarta.transaction.Transactional`; the method also has the `@RetryOnWriteConflict` marker from `shared.application`. Their infrastructure behaviour is the subject of [Stage 7](SELL-STOCK-07-CONSISTENCY.md).
 
 ```java
 @Override
@@ -31,7 +33,7 @@ public SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantit
     Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)
             .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
 
-    StockPrice stockPrice = stockPriceProviderPort.fetchStockPrice(ticker);
+    StockPrice stockPrice = getStockPriceUseCase.getPrice(ticker);
     Price price = stockPrice.price();
 
     SellResult sellResult = portfolio.sell(ticker, quantity, price);
@@ -67,7 +69,7 @@ The intended operation is the single call `portfolio.sell(ticker, quantity, pric
 
 The current flow records the sale directly. A future domain-event design could decouple other reactions, but an in-memory domain event alone would not guarantee atomic delivery to external services. That would require an explicit delivery and consistency design.
 
-**Wiring:** [SpringAppConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) creates the service bean and injects the selected port implementations.
+**Wiring:** [SpringAppConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) creates the service bean. It passes in the selected persistence adapters and the market-data use case (`getStockPriceUseCase()`).
 
 ## Checkpoint
 
