@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
+package cat.gencat.agaur.hexastock.portfolio.web;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
@@ -30,7 +30,7 @@ import static org.hamcrest.Matchers.*;
  */
 @Testcontainers
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles({"test", "jpa", "mockfinhub"})
+@ActiveProfiles({"test", "mockfinhub"})
 abstract class AbstractPortfolioRestIntegrationTest {
 
     @LocalServerPort

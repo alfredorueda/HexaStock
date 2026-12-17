@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
+package cat.gencat.agaur.hexastock.marketdata.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
@@ -23,7 +23,7 @@ import static org.hamcrest.Matchers.*;
  * reuses the same cached application context.</p>
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles({"test", "jpa", "mockfinhub"})
+@ActiveProfiles({"test", "mockfinhub"})
 @DisplayName("Stock Price Integration Tests (US-10)")
 class StockPriceRestIntegrationTest {
 

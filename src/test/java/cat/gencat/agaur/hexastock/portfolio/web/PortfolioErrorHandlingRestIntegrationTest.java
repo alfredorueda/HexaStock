@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
+package cat.gencat.agaur.hexastock.portfolio.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;

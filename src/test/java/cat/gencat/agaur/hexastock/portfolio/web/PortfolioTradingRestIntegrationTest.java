@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
+package cat.gencat.agaur.hexastock.portfolio.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
@@ -298,10 +298,10 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
      * Each call to {@link #fetchStockPrice} polls the next price from the queue.
      * If the queue is empty, returns a default fallback price.
      *
-     * <p>This demonstrates a key Hexagonal Architecture principle: adapters are swappable.
-     * The domain and application core are completely unaware of which price provider is used.
-     * By injecting a deterministic adapter, integration tests can verify exact financial
-     * outcomes (proceeds, costBasis, profit) matching the Gherkin specification.</p>
+     * <p>{@code StockPriceService} only knows the {@link StockPriceProvider} interface, so
+     * a test can swap the real provider for this one. With deterministic prices,
+     * integration tests can verify exact financial outcomes (proceeds, costBasis,
+     * profit) matching the Gherkin specification.</p>
      */
     static class FixedPriceStockPriceAdapter implements StockPriceProvider {
 
