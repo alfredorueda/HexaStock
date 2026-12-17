@@ -1,0 +1,74 @@
+package cat.gencat.agaur.hexastock.architecture;
+
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.EvaluationResult;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Proves that the architecture rules really fail the build.
+ *
+ * <p>The package {@code architecture.forbidden} contains small classes that break
+ * the rules on purpose. Each test runs one real rule against them and expects a
+ * violation that names the offending class. If someone weakens a rule by
+ * mistake, the matching test here turns red.</p>
+ *
+ * <p>Why this matters: all features share one classpath, so the forbidden
+ * imports below compile without errors. Only these checks stop them.</p>
+ */
+@Tag("fast")
+@DisplayName("Architecture rules catch forbidden dependencies")
+class ArchitectureRulesCatchViolationsTest {
+
+    private static JavaClasses forbidden;
+
+    @BeforeAll
+    static void importForbiddenExamples() {
+        forbidden = new ClassFileImporter()
+                .importPackages(ArchitectureRules.ROOT + ".architecture.forbidden");
+    }
+
+    @Test
+    @DisplayName("Rule 1 rejects a domain class that uses Spring")
+    void rule01RejectsSpringInTheDomain() {
+        assertViolation(ArchitectureRules.RULE_01_DOMAIN_IS_PLAIN_JAVA, "PortfolioThatUsesSpring");
+    }
+
+    @Test
+    @DisplayName("Rule 5 rejects a controller that reads the database")
+    void rule05RejectsControllerUsingPersistence() {
+        assertViolation(ArchitectureRules.RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES, "ControllerThatReadsTheDatabase");
+    }
+
+    @Test
+    @DisplayName("Rule 8 rejects market data code that knows portfolios")
+    void rule08RejectsMarketDataDependingOnPortfolio() {
+        assertViolation(ArchitectureRules.RULE_08_MARKETDATA_DOES_NOT_KNOW_PORTFOLIO, "QuoteServiceThatKnowsPortfolios");
+    }
+
+    @Test
+    @DisplayName("Rule 9 rejects portfolio code that calls a market-data adapter")
+    void rule09RejectsPortfolioBypassingTheContract() {
+        assertViolation(ArchitectureRules.RULE_09_PORTFOLIO_USES_MARKETDATA_CONTRACT, "SellServiceThatCallsTheProvider");
+    }
+
+    @Test
+    @DisplayName("Rule 11 rejects a shared class that knows a feature")
+    void rule11RejectsSharedKernelDependingOnFeature() {
+        assertViolation(ArchitectureRules.RULE_11_SHARED_KERNEL_DOES_NOT_KNOW_FEATURES, "MoneyThatKnowsPortfolios");
+    }
+
+    private static void assertViolation(ArchRule rule, String offendingClass) {
+        EvaluationResult result = rule.evaluate(forbidden);
+        assertTrue(result.hasViolation(), "Expected a violation of: " + rule.getDescription());
+        String report = String.join("\n", result.getFailureReport().getDetails());
+        assertTrue(report.contains(offendingClass),
+                "Expected the report to name " + offendingClass + " but it was:\n" + report);
+    }
+}

@@ -1,114 +1,75 @@
 package cat.gencat.agaur.hexastock.architecture;
 
 import com.tngtech.archunit.core.domain.JavaClasses;
-import com.tngtech.archunit.core.importer.ClassFileImporter;
-import com.tngtech.archunit.core.importer.ImportOption;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
-
 /**
- * Architecture fitness tests that enforce hexagonal dependency rules
- * across the multi-module build.
+ * Rules 1&ndash;7: inside every feature, dependencies point inwards.
  *
- * <p>These tests scan compiled classes from all modules and verify that
- * dependency directions follow the hexagonal architecture constraints:</p>
- * <ul>
- *   <li>Domain has no dependencies on application, adapters, or Spring</li>
- *   <li>Application depends only on domain (not on adapters or Spring)</li>
- *   <li>Adapters depend on application (ports) but not on each other</li>
- * </ul>
+ * <pre>
+ *   adapter.in ──► application.port.in ◄── application.service ──► application.port.out ◄── adapter.out
+ *                                                  │
+ *                                                  ▼
+ *                                               domain
+ * </pre>
+ *
+ * <p>The rules are defined in {@link ArchitectureRules}. Only production classes
+ * are checked; the deliberately broken examples used by
+ * {@link ArchitectureRulesCatchViolationsTest} live in the test tree and are not imported.</p>
  */
-@DisplayName("Hexagonal Architecture Rules")
+@Tag("fast")
+@DisplayName("Hexagonal rules inside each feature")
 class HexagonalArchitectureTest {
 
-    private static JavaClasses allClasses;
+    private static JavaClasses production;
 
     @BeforeAll
-    static void importClasses() {
-        allClasses = new ClassFileImporter()
-                .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-                .importPackages("cat.gencat.agaur.hexastock");
+    static void importProductionClasses() {
+        production = ArchitectureRules.productionClasses();
     }
 
-    @Nested
-    @DisplayName("Domain layer")
-    class DomainLayer {
-
-        @Test
-        @DisplayName("should not depend on application layer")
-        void domainDoesNotDependOnApplication() {
-            noClasses()
-                    .that().resideInAPackage("..domain..")
-                    .should().dependOnClassesThat().resideInAPackage("..application..")
-                    .check(allClasses);
-        }
-
-        @Test
-        @DisplayName("should not depend on adapter layer")
-        void domainDoesNotDependOnAdapters() {
-            noClasses()
-                    .that().resideInAPackage("..domain..")
-                    .should().dependOnClassesThat().resideInAPackage("..adapter..")
-                    .check(allClasses);
-        }
-
-        @Test
-        @DisplayName("should not depend on Spring framework")
-        void domainDoesNotDependOnSpring() {
-            noClasses()
-                    .that().resideInAPackage("..domain..")
-                    .should().dependOnClassesThat().resideInAPackage("org.springframework..")
-                    .check(allClasses);
-        }
+    @Test
+    @DisplayName("Rule 1: the domain is plain Java")
+    void rule01DomainIsPlainJava() {
+        ArchitectureRules.RULE_01_DOMAIN_IS_PLAIN_JAVA.check(production);
     }
 
-    @Nested
-    @DisplayName("Application layer")
-    class ApplicationLayer {
-
-        @Test
-        @DisplayName("should not depend on adapter layer")
-        void applicationDoesNotDependOnAdapters() {
-            noClasses()
-                    .that().resideInAPackage("..application..")
-                    .should().dependOnClassesThat().resideInAPackage("..adapter..")
-                    .check(allClasses);
-        }
-
-        @Test
-        @DisplayName("should not depend on Spring framework")
-        void applicationDoesNotDependOnSpring() {
-            noClasses()
-                    .that().resideInAPackage("..application..")
-                    .should().dependOnClassesThat().resideInAPackage("org.springframework..")
-                    .check(allClasses);
-        }
+    @Test
+    @DisplayName("Rule 2: the domain does not know the application, the adapters or bootstrap")
+    void rule02DomainDoesNotKnowOuterLayers() {
+        ArchitectureRules.RULE_02_DOMAIN_DOES_NOT_KNOW_OUTER_LAYERS.check(production);
     }
 
-    @Nested
-    @DisplayName("Adapter isolation")
-    class AdapterIsolation {
+    @Test
+    @DisplayName("Rule 3: the application layer uses no framework except @Transactional")
+    void rule03ApplicationUsesNoFramework() {
+        ArchitectureRules.RULE_03_APPLICATION_USES_NO_FRAMEWORK.check(production);
+    }
 
-        @Test
-        @DisplayName("inbound REST adapter should not depend on outbound persistence adapter")
-        void restDoesNotDependOnPersistence() {
-            noClasses()
-                    .that().resideInAPackage("..adapter.in..")
-                    .should().dependOnClassesThat().resideInAPackage("..adapter.out..")
-                    .check(allClasses);
-        }
+    @Test
+    @DisplayName("Rule 4: the application layer does not know adapters or bootstrap")
+    void rule04ApplicationDoesNotKnowAdapters() {
+        ArchitectureRules.RULE_04_APPLICATION_DOES_NOT_KNOW_ADAPTERS.check(production);
+    }
 
-        @Test
-        @DisplayName("outbound adapters should not depend on inbound REST adapter")
-        void outboundDoesNotDependOnInbound() {
-            noClasses()
-                    .that().resideInAPackage("..adapter.out..")
-                    .should().dependOnClassesThat().resideInAPackage("..adapter.in..")
-                    .check(allClasses);
-        }
+    @Test
+    @DisplayName("Rule 5: inbound adapters call use cases, never services or persistence")
+    void rule05InboundAdaptersCallUseCases() {
+        ArchitectureRules.RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES.check(production);
+    }
+
+    @Test
+    @DisplayName("Rule 6: outbound adapters only implement ports")
+    void rule06OutboundAdaptersDoNotCallInwards() {
+        ArchitectureRules.RULE_06_OUTBOUND_ADAPTERS_DO_NOT_CALL_INWARDS.check(production);
+    }
+
+    @Test
+    @DisplayName("Rule 7: nothing depends on bootstrap")
+    void rule07NothingDependsOnBootstrap() {
+        ArchitectureRules.RULE_07_ONLY_BOOTSTRAP_WIRES.check(production);
     }
 }
