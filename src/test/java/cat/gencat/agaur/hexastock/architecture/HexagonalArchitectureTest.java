@@ -42,7 +42,7 @@ class HexagonalArchitectureTest {
         @DisplayName("should not depend on application layer")
         void domainDoesNotDependOnApplication() {
             noClasses()
-                    .that().resideInAPackage("..model..")
+                    .that().resideInAPackage("..domain..")
                     .should().dependOnClassesThat().resideInAPackage("..application..")
                     .check(allClasses);
         }
@@ -51,7 +51,7 @@ class HexagonalArchitectureTest {
         @DisplayName("should not depend on adapter layer")
         void domainDoesNotDependOnAdapters() {
             noClasses()
-                    .that().resideInAPackage("..model..")
+                    .that().resideInAPackage("..domain..")
                     .should().dependOnClassesThat().resideInAPackage("..adapter..")
                     .check(allClasses);
         }
@@ -60,7 +60,7 @@ class HexagonalArchitectureTest {
         @DisplayName("should not depend on Spring framework")
         void domainDoesNotDependOnSpring() {
             noClasses()
-                    .that().resideInAPackage("..model..")
+                    .that().resideInAPackage("..domain..")
                     .should().dependOnClassesThat().resideInAPackage("org.springframework..")
                     .check(allClasses);
         }
