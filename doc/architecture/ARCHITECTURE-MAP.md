@@ -82,7 +82,7 @@ Rules 9 and 10 recognise a feature by its layers, so a new feature (for example 
 
 **Coverage** (`ArchitectureCoverageTest`):
 
-12. Every production class lives in a known layer (sub-packages are fine), and every expected layer still has classes, so a renamed folder cannot quietly switch a rule off. A new feature or layer must be added to the rule on purpose.
+12. Every production class lives in a known layer (sub-packages are fine), and every expected layer still has classes, so a renamed folder cannot quietly switch a rule off. A new feature or layer must be added to the rule on purpose. The one exception is `HexaStockApplication`, the Spring Boot entry point, which sits in the root package.
 
 `ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 against deliberately broken test classes in `architecture/forbidden` to prove they fail when they should.
 

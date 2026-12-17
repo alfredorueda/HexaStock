@@ -70,7 +70,7 @@ From the repository root:
 # Architecture rules only (a few seconds)
 ./mvnw test -Dgroups=architecture
 
-# Fast tests: domain, application services, architecture and more; no Docker, no Spring context
+# Fast tests: domain, application services, architecture and more; no Docker, no Spring Boot application
 ./mvnw test -Dgroups=fast
 
 # REST adapter slice test with mocked use cases; no database

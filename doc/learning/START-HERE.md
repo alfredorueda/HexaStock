@@ -52,7 +52,7 @@ cd HexaStock
 ./mvnw test -Dgroups=fast
 ```
 
-This runs the fast tests (business rules, use cases and architecture rules) without Spring, a database or a market-price service. The first run needs network access to download dependencies. On Windows, use `mvnw.cmd` instead of `./mvnw`.
+This runs the fast tests (business rules, use cases and architecture rules) without starting the Spring Boot application, a database or a real market-price service. The first run needs network access to download dependencies. On Windows, use `mvnw.cmd` instead of `./mvnw`.
 
 **Expected result:** Maven reports `BUILD SUCCESS`. If it fails, check `java -version` and the first error.
 

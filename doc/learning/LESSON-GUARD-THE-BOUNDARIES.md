@@ -26,10 +26,13 @@ All code is in one Maven module, so Java **will compile** the shortcut. The guar
 
 ```java
 // Shortened: the real rule also explains itself with .because(...)
+// ROOT is "cat.gencat.agaur.hexastock", so library packages never count.
 static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
-        noClasses().that().resideInAPackage("..adapter.in..")
+        noClasses().that().resideInAPackage(ROOT + "..adapter.in..")
                 .should().dependOnClassesThat().resideInAnyPackage(
-                        "..adapter.out..", "..application.port.out..", "..application.service..")
+                        ROOT + "..adapter.out..",
+                        ROOT + "..application.port.out..",
+                        ROOT + "..application.service..")
                 .as("Rule 5: inbound adapters call use cases (port.in), never services or persistence");
 ```
 
@@ -41,7 +44,7 @@ static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
    ./mvnw test -Dgroups=architecture
    ```
 
-   **Expected:** `Tests run: 43, Failures: 0` and `BUILD SUCCESS`.
+   **Expected:** `Failures: 0` and `BUILD SUCCESS`.
 
 2. Open `src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioRestController.java`. Add this field below the class line:
 
