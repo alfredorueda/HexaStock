@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.marketdata.provider;
+package cat.gencat.agaur.hexastock.marketdata.infrastructure;
 
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;

@@ -3,7 +3,7 @@ package cat.gencat.agaur.hexastock.marketdata.application;
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
-import cat.gencat.agaur.hexastock.marketdata.provider.StockPriceProvider;
+import cat.gencat.agaur.hexastock.marketdata.infrastructure.StockPriceProvider;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.junit.jupiter.api.BeforeEach;

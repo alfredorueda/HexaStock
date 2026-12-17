@@ -45,7 +45,7 @@ class ArchitectureCoverageTest {
             "marketdata.web",
             "marketdata.application",
             "marketdata.domain",
-            "marketdata.provider",
+            "marketdata.infrastructure",
             "shared.domain",
             "shared.application",
             "shared.persistence",

@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.marketdata.provider;
+package cat.gencat.agaur.hexastock.marketdata.infrastructure;
 
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
@@ -17,6 +17,12 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
  * method on purpose: the service quotes several tickers by calling it once per ticker,
  * so a provider that caches quotes sees every lookup and can answer repeated tickers
  * from its cache.</p>
+ *
+ * <p>Coming from LAI? This is the same idea as {@code PaymentProvider} and
+ * {@code RestPaymentProvider}: a small interface and a class that makes the HTTP call.
+ * They live in {@code infrastructure}, the package LAI's {@code account} feature uses
+ * for its {@code BCryptPasswordHasher}: technical code that talks to something outside
+ * our own database.</p>
  */
 public interface StockPriceProvider {
 

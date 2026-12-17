@@ -30,13 +30,17 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * {@code marketdata}) and in <strong>layers inside each feature</strong>:</p>
  *
  * <pre>
- *   web  ──►  application  ──►  persistence (provider in marketdata)
+ *   web  ──►  application  ──►  persistence / infrastructure
  *    │             │                 │
  *    └─────────────┴──────►  domain ◄┘
  * </pre>
  *
- * <p>Dependencies only go down. The domain classes are also the JPA entities, so the
- * domain may use JPA annotations, but nothing else from a framework. {@code shared}
+ * <p>Dependencies only go down. {@code infrastructure} plays the role of
+ * {@code persistence} for data that does not come from our database: in
+ * {@code marketdata} it holds the price providers that call Finnhub or Alpha Vantage,
+ * as LAI's {@code account.infrastructure} holds the password hasher. The domain
+ * classes are also the JPA entities, so the domain may use JPA annotations, but
+ * nothing else from a framework. {@code shared}
  * holds what every feature uses and {@code configuration} holds the technical setup
  * (cache, retry), as in LAI.</p>
  *
@@ -84,13 +88,13 @@ final class ArchitectureRules {
     static final ArchRule RULE_02_WEB_GOES_THROUGH_SERVICES =
             noClasses().that().resideInAPackage(ROOT + "..web..")
                     .should().dependOnClassesThat().resideInAnyPackage(
-                            ROOT + "..persistence..", ROOT + "..provider..")
+                            ROOT + "..persistence..", ROOT + "..infrastructure..")
                     .as("Rule 2: the web layer calls services, never repositories or price providers")
                     .because("a controller that reads the database skips the service, and with it "
                             + "the transaction, the row lock and the transaction history");
 
     static final ArchRule RULE_03_PERSISTENCE_DOES_NOT_CALL_SERVICES =
-            noClasses().that().resideInAnyPackage(ROOT + "..persistence..", ROOT + "..provider..")
+            noClasses().that().resideInAnyPackage(ROOT + "..persistence..", ROOT + "..infrastructure..")
                     .should().dependOnClassesThat().resideInAPackage(ROOT + "..application..")
                     .as("Rule 3: repositories and price providers do not call services")
                     .because("dependencies go down: services use repositories, not the other way round");
@@ -99,7 +103,7 @@ final class ArchitectureRules {
             noClasses().that().resideInAPackage(ROOT + "..domain..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             ROOT + "..web..", ROOT + "..application..", ROOT + "..persistence..",
-                            ROOT + "..provider..", ROOT + "..configuration..")
+                            ROOT + "..infrastructure..", ROOT + "..configuration..")
                     .as("Rule 4: the domain does not depend on any other layer")
                     .because("the entities hold the business rules; they must work the same "
                             + "whoever calls them and wherever they are stored");
@@ -169,7 +173,7 @@ final class ArchitectureRules {
     static final ArchRule RULE_12_ONLY_SERVICES_USE_OTHER_FEATURES =
             classes().that(belongToAFeature())
                     .and(resideInAnyPackage(ROOT + "..web..", ROOT + "..domain..",
-                            ROOT + "..persistence..", ROOT + "..provider.."))
+                            ROOT + "..persistence..", ROOT + "..infrastructure.."))
                     .should(notDependOnOtherFeatures())
                     .as("Rule 12: inside a feature, only the application layer uses other features")
                     .because("services are the place that coordinates features; entities work with "
@@ -211,7 +215,7 @@ final class ArchitectureRules {
                         base + ".marketdata.web..",
                         base + ".marketdata.application..",
                         base + ".marketdata.domain..",
-                        base + ".marketdata.provider..")
+                        base + ".marketdata.infrastructure..")
                 .orShould().haveFullyQualifiedName(base + ".HexaStockApplication")
                 .as("Rule 15: every production class lives in a known feature layer, shared or configuration")
                 .because("a class in an unexpected package would silently escape rules 1-14; "
@@ -224,13 +228,13 @@ final class ArchitectureRules {
     //
     // A feature is a HexaStock package that contains the layers: the part of the
     // package name before ".web", ".application", ".domain", ".persistence" or
-    // ".provider". For example cat.gencat.agaur.hexastock.portfolio. "shared" has
+    // ".infrastructure". For example cat.gencat.agaur.hexastock.portfolio. "shared" has
     // layers too, but it is shared code, not a feature. Library packages never
     // count, even when they have a "domain" part (org.springframework.data.domain).
     // A new feature (say, watchlist) is picked up automatically by rules 11, 12 and 14.
 
     private static final Pattern LAYERED_PACKAGE = Pattern.compile(
-            "^(" + Pattern.quote(ROOT) + "\\..+?)\\.(web|application|domain|persistence|provider)(\\..*)?$");
+            "^(" + Pattern.quote(ROOT) + "\\..+?)\\.(web|application|domain|persistence|infrastructure)(\\..*)?$");
 
     /** The feature package of a class, or empty when the class is not inside a feature. */
     static Optional<String> featureOf(JavaClass javaClass) {

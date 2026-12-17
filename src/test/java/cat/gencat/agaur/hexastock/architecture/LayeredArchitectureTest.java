@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
  * Rules 1&ndash;5: inside every feature, dependencies go down.
  *
  * <pre>
- *   web  ──►  application  ──►  persistence (provider in marketdata)
+ *   web  ──►  application  ──►  persistence / infrastructure
  *    │             │                 │
  *    └─────────────┴──────►  domain ◄┘
  * </pre>

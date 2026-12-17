@@ -5,10 +5,10 @@ Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock wri
 The hexagonal version, and the book that explains it, live on **[`main`](https://github.com/alfredorueda/HexaStock)**. Open both and compare the same use case: [TEACHING-BRANCH.md](TEACHING-BRANCH.md) maps every class on `main` to its counterpart here.
 
 ```text
-portfolio    web, application, domain, persistence   portfolios, cash, buying, selling (FIFO), history, reports
-marketdata   web, application, domain, provider      stock prices from Finnhub, Alpha Vantage or a mock, with a cache
-shared       domain, application, persistence, web   Money, Price, ShareQuantity, Ticker and their JPA converters
-configuration                                        Spring setup: the quote cache and the retry aspect
+portfolio      web, application, domain, persistence      portfolios, cash, buying, selling (FIFO), history, reports
+marketdata     web, application, domain, infrastructure   stock prices from Finnhub, Alpha Vantage or a mock, with a cache
+shared         domain, application, persistence, web      Money, Price, ShareQuantity, Ticker and their JPA converters
+configuration                                             Spring setup: the quote cache and the retry aspect
 ```
 
 Run it with the same commands as on `main`, minus the database profile. This branch only has MySQL, so there is no `mongodb` (or `jpa`) profile: you only choose the price provider.
@@ -113,7 +113,7 @@ The code is **one Maven module**, organized **by feature first** and **in layers
 | [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use (`Money`, `Price`, `ShareQuantity`, `Ticker`), the JPA converters that store them, and the shared error handling. |
 | [`configuration`](src/main/java/cat/gencat/agaur/hexastock/configuration) | Spring setup, as in LAI's `configuration` package: switches on the quote cache and retries a write that hit a database conflict. |
 
-Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `provider` in place of `persistence`, because its data comes from an HTTP API. Tests sit in the same packages under `src/test/java`.
+Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `infrastructure` in place of `persistence`, because its prices come from an HTTP API, not from our database. LAI uses the same name for that kind of code (`account/infrastructure`), and `StockPriceProvider` follows the shape of LAI's `PaymentProvider` and `RestPaymentProvider`. Tests sit in the same packages under `src/test/java`.
 
 ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from LAI? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From LAI to DSI](doc/architecture/LAI-TO-DSI.md).
 
