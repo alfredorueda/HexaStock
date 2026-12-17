@@ -46,7 +46,7 @@ Adding a root `@Version` to JPA requires preserving the originally observed vers
 
 ## Proposal D: change quote retrieval
 
-A per-call sleep is not a global rate limiter. Parallel requests and several application instances can exceed provider quotas despite sleeping. The set-based port method defaults to sequential calls, not a network batch API. Caffeine caching reduces repeated single-ticker requests (the set-based lookup skips it today) but has per-process state and an explicit freshness trade-off.
+A per-call sleep is not a global rate limiter. Parallel requests and several application instances can exceed provider quotas despite sleeping. Market data quotes a set of tickers with one call per ticker, in sequence, not a network batch API. Caffeine caching reduces repeated requests but has per-process state and an explicit freshness trade-off.
 
 Before adding concurrency, measure provider latency and quota requirements, define partial failure behavior, and choose bounded dispatch. A shared cache, circuit breaker, or asynchronous pipeline should answer a specific requirement rather than appear as a mandatory architecture upgrade.
 

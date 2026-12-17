@@ -53,7 +53,7 @@ A MongoDB implementation is optional. It must pass equivalent contracts; an exis
 
 ## Measure before scaling
 
-Let T be distinct tickers and R the matching alerts. An unpaged cycle uses approximately 1 + T database queries, T single-ticker provider method calls by default, and R notification calls. Through `getPrices`, each of those calls reaches the provider: the set-based lookup skips the quote cache today. Index scans and joins have their own costs; counting round trips is not a full complexity analysis.
+Let T be distinct tickers and R the matching alerts. An unpaged cycle uses approximately 1 + T database queries, T single-ticker provider method calls by default, and R notification calls. Cache hits can reduce remote calls. Index scans and joins have their own costs; counting round trips is not a full complexity analysis.
 
 The all-ticker set and quote map use memory proportional to T; each returned match list can contain many alerts. No page boundary exists unless you implement one. Measure worst-case matches as well as typical traffic. Use pagination/chunking, bounded dispatch, or query redesign when the measured requirement justifies them.
 

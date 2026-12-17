@@ -12,8 +12,8 @@ S -> D: Load transaction history
 D --> S: All T transactions
 S -> Q: getPrices(holding tickers)
 note over Q
-Sequential default lookup;
-the report skips the quote cache.
+One lookup per ticker, in sequence;
+recent quotes come from the cache.
 A provider failure propagates.
 end note
 Q --> S: Quote map
