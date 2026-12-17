@@ -96,7 +96,7 @@ US-07 acceptance criteria
 
 `@SpecificationRef` ([Stage 1](SELL-STOCK-01-BEHAVIOUR.md)) is only a label: it runs nothing, so check that the assertions really match the scenario.
 
-The three architecture test classes in the first table run the twelve rules listed in section 4 of the [architecture map](../../architecture/ARCHITECTURE-MAP.md). The [boundaries lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md) shows one of them failing.
+The three architecture test classes in the first table run the rules listed in section 4 of the [architecture map](../../architecture/ARCHITECTURE-MAP.md). The [boundaries lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md) shows one of them failing.
 
 You can now follow a sale from HTTP request to committed response. For deeper study, use the [references](SELL-STOCK-REFERENCE.md) or choose an [exercise](SELL-STOCK-EXERCISES.md).
 

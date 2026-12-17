@@ -54,7 +54,7 @@ A feature uses another feature only through its public contract: `application/po
 
 Use existing value objects such as `Money`, `Price` and `ShareQuantity` when their semantics fit. Keep business updates behind `Portfolio`, the aggregate root. Some current methods expose mutable children, so encapsulation is a design responsibility as well as a property to review; it is not guaranteed by returning an unmodifiable collection alone.
 
-The twelve ArchUnit rules, listed in the [architecture map](doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions and where classes live. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
+The ArchUnit rules, listed in the [architecture map](doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions and where classes live. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
 
 Adding a new feature or layer? Add its packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features automatically.
 

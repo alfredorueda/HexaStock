@@ -68,7 +68,7 @@ A wrong import **still compiles**; these ArchUnit tests fail the build instead (
 3. The application layer uses only Java, domain and application code. Its one framework import is `jakarta.transaction`, for `@Transactional`.
 4. The application layer does not know adapters or bootstrap.
 5. Inbound adapters call use cases (`port.in`), never services, `port.out` or outbound adapters.
-6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services.
+6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. Rule 6b: outbound adapters do not use each other, so the JPA adapter never uses the MongoDB one.
 7. Nothing depends on bootstrap.
 
 **Between features** (`FeatureBoundariesTest`):
@@ -78,13 +78,13 @@ A wrong import **still compiles**; these ArchUnit tests fail the build instead (
 10. Inside a feature, only the application layer uses other features; the domain and the adapters never do.
 11. `shared` depends on no feature and not on `bootstrap`. Rule 11b: no cycles between `portfolio`, `marketdata`, `shared` and `bootstrap`.
 
-Rules 9 and 10 recognise a feature by its layers, so a new feature (for example `watchlist`) is checked automatically.
+Rules 9 and 10 recognise a feature by its layers, so a new feature (for example `watchlist`) is checked automatically. Every rule starts at `cat.gencat.agaur.hexastock`, so a library package such as Spring Data's `org.springframework.data.domain` never counts as a HexaStock `domain`.
 
 **Coverage** (`ArchitectureCoverageTest`):
 
 12. Every production class lives in a known layer (sub-packages are fine), and every expected layer still has classes, so a renamed folder cannot quietly switch a rule off. A new feature or layer must be added to the rule on purpose.
 
-`ArchitectureRulesCatchViolationsTest` runs rules 1, 5, 8, 9, 10 and 11 against deliberately broken test classes in `architecture/forbidden` to prove they fail when they should.
+`ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 against deliberately broken test classes in `architecture/forbidden` to prove they fail when they should.
 
 ## Checkpoint
 

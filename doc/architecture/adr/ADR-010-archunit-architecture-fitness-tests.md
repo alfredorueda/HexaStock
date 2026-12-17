@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Superseded in part by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md): the seven layer rules below were replaced by twelve numbered rules for features and layers. The current list is in [the architecture map](../ARCHITECTURE-MAP.md). The decision to use ArchUnit stands.
+Accepted. Superseded in part by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md): the seven layer rules below were replaced by twelve numbered rules (plus 6b and 11b) for features and layers. The current list is in [the architecture map](../ARCHITECTURE-MAP.md). The decision to use ArchUnit stands.
 
 ## Context
 
@@ -10,7 +10,7 @@ Hexagonal architecture dependency rules (ADR-003) must be continuously enforced,
 
 ## Decision
 
-> **Update (issue #50):** The seven rules below are the old list. Today twelve numbered rules (plus rule 11b) check the layers inside each feature, the borders between features, cycles and package coverage. They are listed in [the architecture map](../ARCHITECTURE-MAP.md) and explained in [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). Everything is now one Maven module, so a forbidden import compiles. These tests are what fail the build. Run them alone with `./mvnw test -Dgroups=architecture`; CI runs them as its own "Architecture rules" step.
+> **Update (issue #50):** The seven rules below are the old list. Today twelve numbered rules (plus rules 6b and 11b) check the layers inside each feature, the borders between features, cycles and package coverage. They are listed in [the architecture map](../ARCHITECTURE-MAP.md) and explained in [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). Everything is now one Maven module, so a forbidden import compiles. These tests are what fail the build. Run them alone with `./mvnw test -Dgroups=architecture`; CI runs them as its own "Architecture rules" step.
 
 Use ArchUnit to express and enforce architectural rules as JUnit tests. These tests run as part of the standard `mvn verify` cycle and fail the build on any violation.
 
@@ -58,10 +58,10 @@ All rules operate on package patterns matching the project's naming convention (
 > **Update (issue #50):** The first two bullets below describe the old layout. Today:
 >
 > - root [`pom.xml`](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml): `com.tngtech.archunit:archunit` version `1.5.1` (test scope);
-> - [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java): every rule, defined once;
-> - `HexagonalArchitectureTest` (rules 1–7), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12) run the rules on the production classes;
-> - `ArchitectureRulesCatchViolationsTest` runs rules 1, 5, 8, 9, 10 and 11 on deliberately broken classes in `architecture/forbidden/` (test tree only) to prove they fail;
-> - all 36 architecture tests are tagged `architecture` and `fast`;
+> - [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java): every rule, defined once; every package pattern starts at the HexaStock root, so library packages such as `org.springframework.data.domain` are never taken for HexaStock layers;
+> - `HexagonalArchitectureTest` (rules 1–7 and 6b), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12) run the rules on the production classes;
+> - `ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 on deliberately broken classes in `architecture/forbidden/` (test tree only) to prove they fail;
+> - all 43 architecture tests are tagged `architecture` and `fast`;
 > - `.github/workflows/build.yml`: "Architecture rules" step.
 
 - `bootstrap/pom.xml`: `com.tngtech.archunit:archunit-junit5` version `1.3.0` (test scope)

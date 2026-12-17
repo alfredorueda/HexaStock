@@ -41,7 +41,7 @@ static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
    ./mvnw test -Dgroups=architecture
    ```
 
-   **Expected:** `Tests run: 36, Failures: 0` and `BUILD SUCCESS`.
+   **Expected:** `Tests run: 43, Failures: 0` and `BUILD SUCCESS`.
 
 2. Open `src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioRestController.java`. Add this field below the class line:
 
@@ -79,13 +79,13 @@ Now try a border **between features**. In `PortfolioStockOperationsService`, add
 2. Name the package a controller is allowed to call.
 3. ArchUnit reads compiled classes. Give one kind of dependency it cannot see.
 
-**Answers:** (1) Yes: all code shares one classpath. Only the test run rejects it. (2) `application.port.in`, the use-case interfaces. (3) Reflection, or a class name in a string. Exercise: rules 3, 4 and 9 (rule 9 guards the border between features). Use `GetStockPriceUseCase`, so the service never depends on a concrete provider.
+**Answers:** (1) Yes: all code shares one classpath. Only the test run rejects it. (2) `application.port.in`, the use-case interfaces. (3) Reflection, a class name in a string, or a `static final` constant (the compiler copies its value into your class). Exercise: rules 3, 4 and 9 (rule 9 guards the border between features). Use `GetStockPriceUseCase`, so the service never depends on a concrete provider.
 
 ## Go further
 
-* [Architecture map](../architecture/ARCHITECTURE-MAP.md): all twelve rules.
+* [Architecture map](../architecture/ARCHITECTURE-MAP.md): all the rules.
 * [Integration and architecture tests](../tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md).
 * [ADR-017](../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md): why one module with feature packages.
-* `ArchitectureRulesCatchViolationsTest`: proves six of the rules catch violations.
+* `ArchitectureRulesCatchViolationsTest`: runs the rules on broken example classes to prove they catch violations.
 
 Next: [the sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).

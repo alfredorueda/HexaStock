@@ -16,14 +16,14 @@ The rules are written once in `ArchitectureRules`. Four test classes in the `arc
 
 | Test class | What it checks |
 |---|---|
-| `HexagonalArchitectureTest` | Rules 1–7: the layers inside every feature. Example: the domain is plain Java. |
+| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. |
 | `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (`GetStockPriceUseCase` and domain types such as `StockPrice`). |
 | `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
 | `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that the rules really fail. |
 
 The full list of rules is in the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
-HexaStock is one Maven module, so a forbidden import still compiles. These tests make the build fail when they run. They are specific static dependency rules: they do not forbid every dependency (one outbound adapter may still use another inside the same feature), inspect reflection strings or prove runtime behavior.
+HexaStock is one Maven module, so a forbidden import still compiles. These tests make the build fail when they run. They are specific static dependency rules: they do not forbid every dependency, see reflection, class names in strings or compile-time constants, or prove runtime behavior.
 
 Run the architecture checks without a database or Docker:
 

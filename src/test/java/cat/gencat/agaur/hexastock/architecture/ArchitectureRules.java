@@ -36,7 +36,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * {@code domain} too (Spring Data's {@code Page} lives in
  * {@code org.springframework.data.domain}), and they must not count as ours.</p>
  *
- * <p>Rules 1&ndash;7 protect the layers inside a feature, rules 8&ndash;11b protect
+ * <p>Rules 1&ndash;7 and 6b protect the layers inside a feature, rules 8&ndash;11b protect
  * the borders between features and rule 12 makes sure no class escapes the checks
  * by living in an unexpected package. Rules 9 and 10 find features by their layers,
  * so a new feature is checked without editing them.</p>

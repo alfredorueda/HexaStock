@@ -12,7 +12,7 @@ HexaStock keeps several descriptions of the same system. Their overlap helps rev
 | OpenAPI | Intended HTTP shapes and documented responses | It does not establish that every runtime error follows the schema |
 | UML | Structure or interactions selected by the author | It can omit behavior or become stale |
 | ADRs | A decision, its rationale, and consequences | A decision record is not runtime verification |
-| ArchUnit | Twelve specific architecture rules, run with `./mvnw test -Dgroups=architecture` | It does not prove every architectural property |
+| ArchUnit | Specific architecture rules, run with `./mvnw test -Dgroups=architecture` | It does not prove every architectural property |
 
 Use the [API reference](../../stock-portfolio-api-specification.md), [architecture map](../../architecture/ARCHITECTURE-MAP.md), and [traceability guide](../README.md) as entry points. Read the source and tests when a claim depends on implementation details.
 
