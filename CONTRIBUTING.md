@@ -1,6 +1,6 @@
 # Contributing to HexaStock
 
-> **You are on the layered teaching branch.** This guide describes `main`, the hexagonal version, where the book and most contributions go. The package table under [Preserve the design's responsibilities](#preserve-the-designs-responsibilities) is `main`'s; for the `web`, `application`, `domain` and `persistence` layers of this branch, read [TEACHING-BRANCH.md](TEACHING-BRANCH.md). A fix to the layered code itself goes in a pull request against `teaching/lai-to-dsi-layered`; CI checks those pull requests too.
+> **You are on the layered teaching branch.** This guide describes `main`, the hexagonal version, where the book and most contributions go. The whole section [Preserve the design's responsibilities](#preserve-the-designs-responsibilities) is `main`'s: its package table, its framework limits and its ArchUnit rule numbers. For this branch, read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) for the `web`, `application`, `domain` and `persistence` layers, and the note at the end of that section for the rules. A fix to the layered code itself goes in a pull request against `teaching/lai-to-dsi-layered`; CI checks those pull requests too.
 
 HexaStock is a Java 25 and Spring Boot 4 learning project. Contributions should improve both the working example and a student's ability to understand it. Bug reports, clearer explanations, tests and small exercises are as useful as new features.
 
@@ -59,6 +59,8 @@ Use existing value objects such as `Money`, `Price` and `ShareQuantity` when the
 The ArchUnit rules, listed in the [architecture map](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions and where classes live. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
 
 Adding a new feature or layer? Add its packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features automatically.
+
+> **On the layered teaching branch** the rules are different. The domain entities may use JPA mapping annotations, each service is a Spring `@Service` with Spring's `@Transactional`, and a feature uses another feature through its `application` and `domain` packages (for example, `portfolio` gets prices through `StockPriceService`). The rules live in a class with the same name, `ArchitectureRules`, but they are numbered differently. Adding a new feature or layer on this branch? Add its packages to rule 16's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 12, 13 and 15 already check new features automatically.
 
 ## Keep requirements and implementation connected
 
