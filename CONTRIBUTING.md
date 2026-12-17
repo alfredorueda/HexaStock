@@ -70,7 +70,7 @@ For a behavioral change, update the relevant artifacts together:
 
 The `.feature` files are specifications; this repository does not run them through Cucumber. `@SpecificationRef` supplies traceability metadata, not an automatic assertion that the scenario is fully tested. Review the test's assertions as well as its reference.
 
-Clearly identify whether a document describes the current implementation, a proposed extension or an exercise. Settlement, fees and watchlists must not be presented as implemented baseline behavior without corresponding code and tests.
+Clearly identify whether a document describes the current implementation, a proposed extension or an exercise. Fees and watchlists must not be presented as implemented baseline behavior without corresponding code and tests.
 
 ## Write for a learner
 

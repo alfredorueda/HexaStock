@@ -82,7 +82,7 @@ The random demonstration provider means sale amounts vary; use controlled quotes
 
 ## 5. Beyond the Baseline
 
-- **Future evolutions:** [Behavior and extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md) separates current behavior from filtering, pagination, quote-freshness and historical-allocation proposals. Settlement, fees, reservations and watchlists are not baseline API features.
+- **Future evolutions:** [Behavior and extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md) separates current behavior from filtering, pagination, quote-freshness and historical-allocation proposals. Fees and watchlists are not baseline API features.
 - **Implementation notes and deviations:** [the behavior notes](api/BEHAVIOUR-AND-EXTENSIONS.md) cover decimal rounding, timestamps, currency assumptions and known limitations. In particular, transaction `type` filtering is not implemented, transaction DTOs are flat, and report provider failures do not automatically become zero prices.
 - **Follow-up issues:** the [extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md#reasonable-extension-exercises) identify concrete work without treating it as completed. Update requirements, OpenAPI, implementation and tests together when adopting one.
 - **Open questions on US-07 Sell Stocks:** the former questions about invalid ticker syntax and full liquidation now have explicit baseline answers in [US-07](api/US-07-SELL-STOCKS.md). Use [the comparison exercise](api/BEHAVIOUR-AND-EXTENSIONS.md#turn-former-ambiguities-into-a-review-exercise) to propose and justify a different contract.

@@ -41,7 +41,7 @@ To watch a rule fail on purpose, follow [Lesson: let the build guard the boundar
 
 `@SpecificationRef` associates a test with a requirement identifier. It is metadata, not a runner or coverage guarantee. The Gherkin files are not executed by Cucumber.
 
-There are ten baseline feature files and five advanced extension files. Settlement, reservations and fees described in the latter are not implemented baseline features merely because a specification exists.
+There are ten feature files, one per user story.
 
 A concrete gap illustrates why references need review: the transaction-history integration test supplies a `type` parameter and asserts that at least one record returns. It does not assert that all returned records have the requested type. `TransactionService` currently ignores that parameter. A passing annotated test therefore does not establish filtering support.
 

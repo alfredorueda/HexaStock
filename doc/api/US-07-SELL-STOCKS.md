@@ -48,7 +48,7 @@ The example response assumes two lots of 10 at 100.00 and 5 at 120.00, and a sal
 
 {% hint style="info" %}
 
-**Cash grows by proceeds, not profit.** `proceeds = quantity × sale price`; `costBasis` sums the original cost of the consumed shares; `profit = proceeds − costBasis`. The baseline has no settlement gate or fee deduction.
+**Cash grows by proceeds, not profit.** `proceeds = quantity × sale price`; `costBasis` sums the original cost of the consumed shares; `profit = proceeds − costBasis`. The baseline has no fee deduction.
 
 {% endhint %}
 

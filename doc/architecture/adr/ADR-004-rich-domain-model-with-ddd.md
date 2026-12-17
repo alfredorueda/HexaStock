@@ -21,7 +21,7 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 ## Alternatives considered
 
-- **Anemic domain model:** Entities as data carriers with business logic in application services. The project explicitly documents and rejects this approach in `doc/tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md`, which provides a side-by-side comparison.
+- **Anemic domain model:** Entities as data carriers with business logic in application services. Rejected: the rules would spread across services, and nothing would stop a caller from breaking them.
 - **Transaction Script:** Procedural services operating on raw data. Simpler for trivial domains but leads to scattered business rules in complex domains. Standard alternative.
 - **Event-sourced model:** Store domain events rather than current state. Would support auditability but adds complexity. Not discussed as an alternative in the repository.
 
@@ -49,11 +49,10 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 - `CONTRIBUTING.md`: domain rules and application orchestration.
 - `Money`, `Price` and `ShareQuantity` distinguish amounts, unit prices and counts.
 - Encapsulation limit: public child accessors expose mutable `Holding` and `Lot` objects. An unmodifiable collection is not a deeply immutable object graph. Callers must still follow the aggregate protocol.
-- `doc/tutorial/richVsAnemicDomainModel/`: Entire tutorial comparing rich vs anemic approaches using HexaStock's sell use case
 - Domain tests: `PortfolioTest.java`, `HoldingTest.java`, `LotTest.java`, `MoneyTest.java`, `TickerTest.java`
 
 ## Relation to other specifications
 
 - **Gherkin:** Behavioural scenarios (e.g. `sell-stocks.feature`) describe the business rules that the rich domain model enforces. The domain model is the *how*; Gherkin is the *what*.
 - **OpenAPI:** The API contract operates at the HTTP boundary. The domain model sits behind the port interface. DTOs translate between API representations and domain objects.
-- **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualise the same aggregate/entity/value-object structure this ADR formalises. The `rich-vs-anemic` tutorial diagrams explicitly compare the two approaches.
+- **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualise the same aggregate/entity/value-object structure this ADR formalises.

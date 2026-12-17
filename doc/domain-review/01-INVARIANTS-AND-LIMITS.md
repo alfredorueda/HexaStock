@@ -44,7 +44,7 @@ Constructors validate required values, but do not prove that a recorded transact
 
 ## Scope is part of correctness
 
-The project models integer shares and single-currency amounts with simplified quoting and FIFO accounting. Fees, taxes, settlement restrictions, dividends, corporate actions, order execution, and authentication are not baseline capabilities. The settlement exercise is hypothetical; do not infer universal brokerage or legal rules from it.
+The project models integer shares and single-currency amounts with simplified quoting and FIFO accounting. Fees, taxes, dividends, corporate actions, order execution, and authentication are not baseline capabilities.
 
 {% hint style="success" %}
 

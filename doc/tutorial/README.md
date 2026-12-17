@@ -55,8 +55,6 @@ The [`doc/features/`](../features/) directory contains 15 `.feature` files. The 
 | [`get-holdings-performance.feature`](../features/get-holdings-performance.feature) | US-09 | 3 |
 | [`get-stock-price.feature`](../features/get-stock-price.feature) | US-10 | 2 |
 
-The five additional files (`fifo-settlement-selling`, `reserved-lot-handling`, `rule-consistency`, `settlement-aware-selling` and `settlement-fees`) specify advanced extensions. Their presence does not mean that settlement is implemented on `main`.
-
 The baseline files include:
 - A standard header comment explaining the traceability chain
 - A `Feature:` line with the use case identifier (e.g., `US-01`)
