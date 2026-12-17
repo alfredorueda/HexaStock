@@ -1,0 +1,9 @@
+package cat.gencat.agaur.hexastock.architecture.forbidden.portfolio.application;
+
+import jakarta.persistence.EntityManager;
+
+/** FORBIDDEN (rule 7): a service that runs JPA queries itself instead of asking a repository. */
+public class ServiceThatUsesTheEntityManager {
+
+    private EntityManager entityManager;
+}
