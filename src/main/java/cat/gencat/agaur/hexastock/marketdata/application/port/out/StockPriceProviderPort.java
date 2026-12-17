@@ -3,11 +3,6 @@ package cat.gencat.agaur.hexastock.marketdata.application.port.out;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 
-import java.util.Map;
-import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
 /**
  * StockPriceProviderPort defines the secondary port for retrieving stock price information.
  * 
@@ -28,6 +23,10 @@ import java.util.stream.Collectors;
  *   <li>Historical price databases</li>
  *   <li>Mock data providers for testing</li>
  * </ul>
+ *
+ * <p>The port has one method on purpose. {@code GetStockPriceService} quotes several
+ * tickers by calling it once per ticker, so an adapter that caches quotes sees every
+ * lookup and can answer repeated tickers from its cache.</p>
  */
 public interface StockPriceProviderPort {
 
@@ -42,24 +41,4 @@ public interface StockPriceProviderPort {
      * @throws RuntimeException if the price cannot be retrieved for any reason
      */
     StockPrice fetchStockPrice(Ticker ticker);
-
-    /**
-     * Fetches the current price for each given stock ticker.
-     *
-     * <p>This method retrieves the latest available price information for the
-     * specified stock from an external data source.</p>
-     *
-     * @param sTickers The list of ticker's symbol of the stock to get the price for
-     * @return A Map<StockPrice> containing the current price and related information for each Ticker
-     * @throws RuntimeException if the price cannot be retrieved for any reason
-     */
-    default Map<Ticker, StockPrice> fetchStockPrice(Set<Ticker> sTickers) {
-
-        return sTickers.stream()
-                .collect(Collectors.toMap(
-                        Function.identity(),
-                        this::fetchStockPrice
-                ));
-
-    }
 }
