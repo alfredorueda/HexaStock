@@ -49,7 +49,7 @@ public class SpringAppConfig {
 
   @Bean
   ReportingUseCase getReportingUseCase() {
-    return new ReportingService(transactionPort, stockPriceProviderPort, portfolioPort, holdingPerformanceCalculator());
+    return new ReportingService(transactionPort, getStockPriceUseCase(), portfolioPort, holdingPerformanceCalculator());
   }
 
   @Bean
@@ -69,7 +69,7 @@ public class SpringAppConfig {
 
   @Bean
   PortfolioStockOperationsUseCase getPortfolioStockOperationsUseCase() {
-    return new PortfolioStockOperationsService(portfolioPort, stockPriceProviderPort, transactionPort);
+    return new PortfolioStockOperationsService(portfolioPort, getStockPriceUseCase(), transactionPort);
   }
 
   @Bean

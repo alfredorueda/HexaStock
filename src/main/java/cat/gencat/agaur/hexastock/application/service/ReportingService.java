@@ -4,7 +4,7 @@ import cat.gencat.agaur.hexastock.model.portfolio.HoldingPerformance;
 import cat.gencat.agaur.hexastock.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.model.portfolio.Holding;
 import cat.gencat.agaur.hexastock.model.portfolio.HoldingPerformanceCalculator;
@@ -34,16 +34,16 @@ import java.util.stream.Collectors;
 public class ReportingService implements ReportingUseCase {
 
     private final TransactionPort transactionPort;
-    private final StockPriceProviderPort stockPriceProviderPort;
+    private final GetStockPriceUseCase getStockPriceUseCase;
     private final PortfolioPort portfolioPort;
     private final HoldingPerformanceCalculator holdingPerformanceCalculator;
 
     public ReportingService(TransactionPort transactionPort,
-                            StockPriceProviderPort stockPriceProviderPort,
+                            GetStockPriceUseCase getStockPriceUseCase,
                             PortfolioPort portfolioPort,
                             HoldingPerformanceCalculator holdingPerformanceCalculator) {
         this.transactionPort = transactionPort;
-        this.stockPriceProviderPort = stockPriceProviderPort;
+        this.getStockPriceUseCase = getStockPriceUseCase;
         this.portfolioPort = portfolioPort;
         this.holdingPerformanceCalculator = holdingPerformanceCalculator;
     }
@@ -74,7 +74,7 @@ public class ReportingService implements ReportingUseCase {
                 .map(Holding::getTicker)
                 .collect(Collectors.toSet());
 
-        var quotes = stockPriceProviderPort.fetchStockPrice(tickers);
+        var quotes = getStockPriceUseCase.getPrices(tickers);
 
         // The domain calculator works with prices only; quote metadata stays here.
         var currentPrices = new HashMap<Ticker, Price>();

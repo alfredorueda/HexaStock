@@ -4,7 +4,7 @@ import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
@@ -26,7 +26,7 @@ import static org.mockito.Mockito.*;
 /**
  * Unit tests for {@link PortfolioStockOperationsService}.
  *
- * <p>The three outgoing ports ({@link PortfolioPort}, {@link StockPriceProviderPort},
+ * <p>The three outgoing ports ({@link PortfolioPort}, {@link GetStockPriceUseCase},
  * and {@link TransactionPort}) are mocked so no I/O takes place. Tests verify
  * correct orchestration: fetch portfolio, fetch price, execute domain operation,
  * persist, record transaction.</p>
@@ -35,7 +35,7 @@ import static org.mockito.Mockito.*;
 class PortfolioStockOperationsServiceTest {
 
     private PortfolioPort portfolioPort;
-    private StockPriceProviderPort stockPriceProviderPort;
+    private GetStockPriceUseCase getStockPriceUseCase;
     private TransactionPort transactionPort;
     private PortfolioStockOperationsService service;
 
@@ -44,10 +44,10 @@ class PortfolioStockOperationsServiceTest {
     @BeforeEach
     void setUp() {
         portfolioPort = mock(PortfolioPort.class);
-        stockPriceProviderPort = mock(StockPriceProviderPort.class);
+        getStockPriceUseCase = mock(GetStockPriceUseCase.class);
         transactionPort = mock(TransactionPort.class);
         service = new PortfolioStockOperationsService(
-                portfolioPort, stockPriceProviderPort, transactionPort);
+                portfolioPort, getStockPriceUseCase, transactionPort);
     }
 
     // ── buyStock ────────────────────────────────────────────────────────
@@ -67,7 +67,7 @@ class PortfolioStockOperationsServiceTest {
 
             StockPrice stockPrice = new StockPrice(AAPL, Price.of("100.00"), Instant.now());
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
-            when(stockPriceProviderPort.fetchStockPrice(AAPL)).thenReturn(stockPrice);
+            when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(stockPrice);
 
             service.buyStock(id, AAPL, ShareQuantity.of(10));
 
@@ -91,7 +91,7 @@ class PortfolioStockOperationsServiceTest {
             assertThrows(PortfolioNotFoundException.class,
                     () -> service.buyStock(id, AAPL, qty));
 
-            verifyNoInteractions(stockPriceProviderPort);
+            verifyNoInteractions(getStockPriceUseCase);
             verifyNoInteractions(transactionPort);
         }
 
@@ -104,13 +104,13 @@ class PortfolioStockOperationsServiceTest {
 
             StockPrice stockPrice = new StockPrice(AAPL, Price.of("50.00"), Instant.now());
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
-            when(stockPriceProviderPort.fetchStockPrice(AAPL)).thenReturn(stockPrice);
+            when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(stockPrice);
 
             service.buyStock(id, AAPL, ShareQuantity.of(2));
 
-            var inOrder = inOrder(portfolioPort, stockPriceProviderPort, transactionPort);
+            var inOrder = inOrder(portfolioPort, getStockPriceUseCase, transactionPort);
             inOrder.verify(portfolioPort).getPortfolioById(id);
-            inOrder.verify(stockPriceProviderPort).fetchStockPrice(AAPL);
+            inOrder.verify(getStockPriceUseCase).getPrice(AAPL);
             inOrder.verify(portfolioPort).savePortfolio(portfolio);
             inOrder.verify(transactionPort).save(any(Transaction.class));
         }
@@ -134,7 +134,7 @@ class PortfolioStockOperationsServiceTest {
 
             StockPrice sellPrice = new StockPrice(AAPL, Price.of("120.00"), Instant.now());
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
-            when(stockPriceProviderPort.fetchStockPrice(AAPL)).thenReturn(sellPrice);
+            when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(sellPrice);
 
             SellResult result = service.sellStock(id, AAPL, ShareQuantity.of(5));
 
@@ -160,7 +160,7 @@ class PortfolioStockOperationsServiceTest {
             assertThrows(PortfolioNotFoundException.class,
                     () -> service.sellStock(id, AAPL, qty));
 
-            verifyNoInteractions(stockPriceProviderPort);
+            verifyNoInteractions(getStockPriceUseCase);
             verifyNoInteractions(transactionPort);
         }
 
@@ -174,13 +174,13 @@ class PortfolioStockOperationsServiceTest {
 
             StockPrice sellPrice = new StockPrice(AAPL, Price.of("120.00"), Instant.now());
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
-            when(stockPriceProviderPort.fetchStockPrice(AAPL)).thenReturn(sellPrice);
+            when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(sellPrice);
 
             service.sellStock(id, AAPL, ShareQuantity.of(3));
 
-            var inOrder = inOrder(portfolioPort, stockPriceProviderPort, transactionPort);
+            var inOrder = inOrder(portfolioPort, getStockPriceUseCase, transactionPort);
             inOrder.verify(portfolioPort).getPortfolioById(id);
-            inOrder.verify(stockPriceProviderPort).fetchStockPrice(AAPL);
+            inOrder.verify(getStockPriceUseCase).getPrice(AAPL);
             inOrder.verify(portfolioPort).savePortfolio(portfolio);
             inOrder.verify(transactionPort).save(any(Transaction.class));
         }
