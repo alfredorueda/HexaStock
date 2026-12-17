@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, teaching/lai-to-dsi-layered]
   pull_request:
-    branches: [main]
+    branches: [main, teaching/lai-to-dsi-layered]
 
 permissions:
   contents: read
