@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
  *
  * <p>This class is part of the portfolio inbound web adapter. Each feature
  * translates its own exceptions; see also
- * {@link cat.gencat.agaur.hexastock.marketdata.adapter.in.web.MarketDataExceptionHandler}
+ * {@link cat.gencat.agaur.hexastock.marketdata.web.MarketDataExceptionHandler}
  * and {@link cat.gencat.agaur.hexastock.shared.web.SharedExceptionHandler}.
  * Spring applies every {@code @ControllerAdvice} to all controllers, so a
  * portfolio error is translated the same way whichever controller raised it.</p>

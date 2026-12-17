@@ -1,35 +1,31 @@
-package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider;
+package cat.gencat.agaur.hexastock.marketdata.provider;
 
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
-import cat.gencat.agaur.hexastock.shared.domain.Price;
-import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
-import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.JsonNode;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.JsonNode;
+
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 /**
- * AlphaVantageStockPriceAdapter implements the stock price provider port by connecting to the Alpha Vantage API using Spring Boot's RestClient.
+ * Reads stock prices from the Alpha Vantage REST API with Spring's {@link RestClient}.
  *
- * <p>This project is pedagogical and demonstrates Domain-Driven Design (DDD) and Hexagonal Architecture.
- * The domain use cases only need to know "what" (getting a stock price) without caring "how" (HTTP, JSON/XML, which provider).
- * These adapters belong to the infrastructure layer and implement the port to fetch stock prices from external providers.
- * Spring profiles make it easy to switch between providers without changing domain logic.
- * Separating domain needs from infrastructure details improves maintainability, testability, and flexibility.</p>
- *
- * This adapter is structurally identical to the FinhubStockPriceAdapter, but uses Alpha Vantage endpoints and configuration.
- * It is only active when the "alphaVantage" Spring profile is enabled.
+ * <p>Active only with the {@code alphaVantage} Spring profile. It works like
+ * {@link FinhubStockPriceProvider}, with Alpha Vantage's URL, JSON format and
+ * properties ({@code alphaVantage.api.base-url}, {@code alphaVantage.api.key},
+ * {@code alphaVantage.api.timeout}). Quotes are cached the same way.</p>
  */
 @Component
 @Profile("alphaVantage")
-public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
+public class AlphaVantageStockPriceProvider implements StockPriceProvider {
     @Value("${alphaVantage.api.key}")
     private String apiKey;
     @Value("${alphaVantage.api.base-url}")

@@ -1,8 +1,7 @@
-package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider;
+package cat.gencat.agaur.hexastock.marketdata.provider;
 
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
-import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -11,12 +10,15 @@ import java.security.SecureRandom;
 import java.time.Instant;
 
 /**
- * MockFinhubStockPriceAdapter provides random but reasonable stock prices for testing purposes.
- * It implements StockPriceProviderPort and is activated with the 'mockfinhub' Spring profile.
+ * Returns a random but reasonable price (between 10 and 1000 USD) for any ticker.
+ *
+ * <p>Active only with the {@code mockfinhub} Spring profile, so the application and
+ * its tests run without network access or API keys. It does not cache: every call
+ * returns a new random price.</p>
  */
 @Component
 @Profile("mockfinhub")
-public class MockFinhubStockPriceAdapter implements StockPriceProviderPort {
+public class MockFinhubStockPriceProvider implements StockPriceProvider {
     private final SecureRandom random = new SecureRandom();
 
     @Override

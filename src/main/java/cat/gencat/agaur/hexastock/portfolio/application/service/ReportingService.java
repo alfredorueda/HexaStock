@@ -4,7 +4,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformance;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.application.StockPriceService;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.Holding;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformanceCalculator;
@@ -34,12 +34,12 @@ import java.util.stream.Collectors;
 public class ReportingService implements ReportingUseCase {
 
     private final TransactionPort transactionPort;
-    private final GetStockPriceUseCase getStockPriceUseCase;
+    private final StockPriceService getStockPriceUseCase;
     private final PortfolioPort portfolioPort;
     private final HoldingPerformanceCalculator holdingPerformanceCalculator;
 
     public ReportingService(TransactionPort transactionPort,
-                            GetStockPriceUseCase getStockPriceUseCase,
+                            StockPriceService getStockPriceUseCase,
                             PortfolioPort portfolioPort,
                             HoldingPerformanceCalculator holdingPerformanceCalculator) {
         this.transactionPort = transactionPort;

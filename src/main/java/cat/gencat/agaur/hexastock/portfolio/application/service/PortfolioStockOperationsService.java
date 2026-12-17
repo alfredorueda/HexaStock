@@ -3,7 +3,7 @@ package cat.gencat.agaur.hexastock.portfolio.application.service;
 import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
-import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.application.StockPriceService;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
@@ -24,7 +24,7 @@ import jakarta.transaction.Transactional;
  * <p>In hexagonal architecture terms, this is an <strong>application service</strong> that:
  * <ul>
  *   <li>Implements a primary port ({@link PortfolioStockOperationsUseCase}) to be used by driving adapters</li>
- *   <li>Uses secondary ports ({@link PortfolioPort}, {@link TransactionPort}) and the market-data contract ({@link GetStockPriceUseCase}) 
+ *   <li>Uses secondary ports ({@link PortfolioPort}, {@link TransactionPort}) and the market-data contract ({@link StockPriceService}) 
  *       to communicate with driven adapters</li>
  * </ul>
  * </p>
@@ -58,7 +58,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
     /**
      * The secondary port used to retrieve current stock prices.
      */
-    private final GetStockPriceUseCase getStockPriceUseCase;
+    private final StockPriceService getStockPriceUseCase;
 
     /**
      * Constructs a new PortfolioStockOperationsService with the required secondary ports.
@@ -67,7 +67,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
      * @param getStockPriceUseCase The market-data use case that supplies current stock prices
      * @param transactionPort The port for transaction recording operations
      */
-    public PortfolioStockOperationsService(PortfolioPort portfolioPort, GetStockPriceUseCase getStockPriceUseCase, TransactionPort transactionPort) {
+    public PortfolioStockOperationsService(PortfolioPort portfolioPort, StockPriceService getStockPriceUseCase, TransactionPort transactionPort) {
         this.portfolioPort = portfolioPort;
         this.getStockPriceUseCase = getStockPriceUseCase;
         this.transactionPort = transactionPort;

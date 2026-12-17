@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
+package cat.gencat.agaur.hexastock.marketdata.web;
 
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
 import org.springframework.http.HttpStatus;

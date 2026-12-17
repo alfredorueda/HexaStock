@@ -1,8 +1,6 @@
 package cat.gencat.agaur.hexastock.bootstrap;
 
-import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
-import cat.gencat.agaur.hexastock.marketdata.application.service.GetStockPriceService;
+import cat.gencat.agaur.hexastock.marketdata.application.StockPriceService;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
@@ -27,7 +25,7 @@ import org.springframework.context.annotation.Configuration;
  * connects them to their ports. The services themselves carry no Spring
  * annotations; only this bootstrap package knows how the features are wired
  * together. For example, portfolio services receive the market-data
- * {@link GetStockPriceUseCase} here.</p>
+ * {@link StockPriceService} here.</p>
  *
  * @author Francisco José Nebrera Rodríguez
  */
@@ -36,14 +34,14 @@ import org.springframework.context.annotation.Configuration;
 public class SpringAppConfig {
 
   private final TransactionPort transactionPort;
-  private final StockPriceProviderPort stockPriceProviderPort;
+  private final StockPriceService stockPriceService;
   private final PortfolioPort portfolioPort;
 
   public SpringAppConfig(TransactionPort transactionPort,
-                         StockPriceProviderPort stockPriceProviderPort,
+                         StockPriceService stockPriceService,
                          PortfolioPort portfolioPort) {
     this.transactionPort = transactionPort;
-    this.stockPriceProviderPort = stockPriceProviderPort;
+    this.stockPriceService = stockPriceService;
     this.portfolioPort = portfolioPort;
   }
 
@@ -54,12 +52,7 @@ public class SpringAppConfig {
 
   @Bean
   ReportingUseCase getReportingUseCase() {
-    return new ReportingService(transactionPort, getStockPriceUseCase(), portfolioPort, holdingPerformanceCalculator());
-  }
-
-  @Bean
-  GetStockPriceUseCase getStockPriceUseCase() {
-    return new GetStockPriceService(stockPriceProviderPort);
+    return new ReportingService(transactionPort, stockPriceService, portfolioPort, holdingPerformanceCalculator());
   }
 
   @Bean
@@ -74,7 +67,7 @@ public class SpringAppConfig {
 
   @Bean
   PortfolioStockOperationsUseCase getPortfolioStockOperationsUseCase() {
-    return new PortfolioStockOperationsService(portfolioPort, getStockPriceUseCase(), transactionPort);
+    return new PortfolioStockOperationsService(portfolioPort, stockPriceService, transactionPort);
   }
 
   @Bean
