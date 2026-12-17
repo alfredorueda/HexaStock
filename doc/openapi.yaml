@@ -7,12 +7,16 @@ info:
     Reverse-engineered from the HexaStock codebase. Code and tests are the single source of truth.
 
     ## Architecture
-    Built with **Hexagonal Architecture** (Ports & Adapters) and **Domain-Driven Design**.
+    Feature-first packages (`portfolio`, `marketdata`) with **Hexagonal Architecture**
+    (Ports & Adapters) inside each feature, and **Domain-Driven Design**.
     Controllers are primary adapters; persistence and stock-price providers are secondary adapters.
 
     ## Error Contract
-    The application exceptions handled by `ExceptionHandlingAdvice` use
-    **Problem Detail** (`application/problem+json`). Framework parsing errors and
+    The application exceptions handled by `PortfolioExceptionHandler`,
+    `MarketDataExceptionHandler` and `SharedExceptionHandler` use
+    **Problem Detail** (`application/problem+json`, RFC 9457). Responses carry
+    `title`, `status`, `detail` and `instance`; they omit `type`, which therefore
+    means `about:blank`. Framework parsing errors and
     unhandled exceptions are not covered by a universal custom error-format guarantee.
     See the `ProblemDetail` schema under `components/schemas`.
   version: 0.0.1-SNAPSHOT
@@ -266,7 +270,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProblemDetail'
               example:
-                type: "about:blank"
                 title: "Conflict Quantity"
                 status: 409
                 detail: "Not enough shares to sell. Available: 5, Requested: 10"
@@ -376,7 +379,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProblemDetail'
               example:
-                type: "about:blank"
                 title: "Invalid Ticker"
                 status: 400
                 detail: "Invalid ticker: lowercase"
@@ -408,7 +410,6 @@ components:
           schema:
             $ref: '#/components/schemas/ProblemDetail'
           example:
-            type: "about:blank"
             title: "Portfolio Not Found"
             status: 404
             detail: "Portfolio not found with id: 550e8400-e29b-41d4-a716-446655440000"
@@ -421,7 +422,6 @@ components:
           schema:
             $ref: '#/components/schemas/ProblemDetail'
           example:
-            type: "about:blank"
             title: "Invalid Amount"
             status: 400
             detail: "Deposit amount must be positive"
@@ -434,7 +434,6 @@ components:
           schema:
             $ref: '#/components/schemas/ProblemDetail'
           example:
-            type: "about:blank"
             title: "Insufficient Funds"
             status: 409
             detail: "Insufficient funds for withdrawal"
@@ -447,26 +446,27 @@ components:
           schema:
             $ref: '#/components/schemas/ProblemDetail'
           example:
-            type: "about:blank"
             title: "External API Error"
             status: 503
-            detail: "Failed to fetch price for ticker AAPL"
+            detail: "Invalid response from Finnhub API: missing or malformed price data"
             instance: "/api/portfolios/550e8400/purchases"
 
   # ── Schemas ────────────────────────────────────────────────────────
   schemas:
-    # ·· Error schema (RFC 7807) ····································
+    # ·· Error schema (RFC 9457) ····································
     ProblemDetail:
       type: object
       description: |
-        RFC 7807 Problem Detail, produced by Spring's `ProblemDetail` class
-        via `ExceptionHandlingAdvice`.
+        RFC 9457 Problem Detail (the successor of RFC 7807), produced by Spring's
+        `ProblemDetail` class in `PortfolioExceptionHandler`,
+        `MarketDataExceptionHandler` and `SharedExceptionHandler`.
       properties:
         type:
           type: string
           format: uri
-          description: URI reference identifying the problem type
-          example: "about:blank"
+          description: |
+            URI reference identifying the problem type. HexaStock does not send it;
+            a missing `type` means `about:blank`.
         title:
           type: string
           description: Short human-readable summary
@@ -484,7 +484,6 @@ components:
           description: URI reference identifying the specific occurrence
           example: "/api/portfolios/550e8400"
       required:
-        - type
         - title
         - status
 

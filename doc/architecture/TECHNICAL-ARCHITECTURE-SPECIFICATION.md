@@ -2,6 +2,8 @@
 
 HexaStock is an educational portfolio application. It demonstrates a rich domain model, ports and adapters, two persistence implementations and automated checks. It is not a complete brokerage platform: authentication, settlement, fees and production operations are outside the implemented baseline.
 
+The code is one Maven module (Java 25, Spring Boot 4.1.3). Packages are organized by feature first (`portfolio`, `marketdata`), with a hexagon inside each feature. Next to the features sit the `shared` kernel and the `bootstrap` package, which wires everything together. See [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) and [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md).
+
 This reference describes **`main`**. Design proposals elsewhere in the book are exercises, not additional runtime capabilities. For a first encounter, start with [one sale in nine stages](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 
 ## Read in three passes
@@ -37,5 +39,7 @@ The API currently accepts a transaction `type` parameter without applying it. Re
 ## Extension backlog
 
 Useful future decisions include authorization, API versioning, migration-managed schemas, request idempotency, explicit event delivery, bounded reporting queries and deployment operations. Settlement and watchlists are separate exercises. A proposed change should identify its scenario, affected port, tests and operational consequences before being treated as part of the baseline.
+
+A new feature, such as a watchlist, gets its own package (`watchlist/` with `domain`, `application` and `adapter` layers). Add it on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check new features automatically. See [the architecture map](ARCHITECTURE-MAP.md).
 
 For setup use [the project README](../../README.md); for contribution checks use [CONTRIBUTING](../../CONTRIBUTING.md). Those guides are the maintained source for commands, rather than duplicated setup instructions here.
