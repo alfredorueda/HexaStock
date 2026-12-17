@@ -18,7 +18,7 @@ SELECT ticker,
        SUM(CASE WHEN type = 'PURCHASE'
                 THEN quantity * unit_price ELSE 0 END) AS bought_cost,
        SUM(CASE WHEN type = 'SALE' THEN profit ELSE 0 END) AS realized_gain
-FROM transactions
+FROM portfolio_transaction
 WHERE portfolio_id = :portfolioId
   AND type IN ('PURCHASE', 'SALE')
 GROUP BY ticker;

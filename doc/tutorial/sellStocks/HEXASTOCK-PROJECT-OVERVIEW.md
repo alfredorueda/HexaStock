@@ -69,7 +69,7 @@ The current API exposes some mutable children. An unmodifiable list prevents str
 
 ## What the structure does and does not guarantee
 
-All code shares one Maven module, so a wrong import still compiles. ArchUnit rules check package dependencies and that every class sits in a known package. They run with the tests and fail the build if one is broken; `./mvnw test -Dgroups=architecture` runs only them. They do not prove business correctness. They do not forbid every possible dependency either (for example, between the JPA and MongoDB adapters), and they cannot see reflection or class names in strings.
+All code shares one Maven module, so a wrong import still compiles. ArchUnit rules check package dependencies and that every class sits in a known package. They run with the tests and fail the build if one is broken; `./mvnw test -Dgroups=architecture` runs only them. They do not prove business correctness. They check only the dependencies they name (rule 6b, for example, keeps the JPA and MongoDB adapters apart), and they cannot see reflection, class names in strings or compile-time constants.
 
 `portfolio` and `marketdata` are parts of one application, not microservices. `portfolio` asks `marketdata` for prices only through `GetStockPriceUseCase`. Until issue #50 the same code was split into seven Maven modules, one per technical layer; [ADR-017](../../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains the change.
 

@@ -46,10 +46,10 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 
 | Command | What runs | Docker? |
 |---|---|---|
-| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (229 tests, about 15 s). | No |
-| `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (43 tests, a few seconds). | No |
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (about 230 tests, about 15 s). | No |
+| `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (a few seconds). | No |
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
-| `./mvnw verify` | All 314 tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
+| `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
 A new test class runs under `-Dgroups=fast` only if it has `@Tag("fast")`. Leave the tag off any test that needs Docker; `./mvnw verify` runs every test either way.
 
@@ -57,9 +57,9 @@ For database-backed tests, start Docker. Testcontainers creates the databases; y
 
 CI runs the same steps in this order: `test -Dgroups=architecture`, `test -Dgroups=fast`, then `clean verify`.
 
-Surefire runs names matching `*Test` and `*Tests`, including `*IntegrationTest`. There is no Failsafe configuration. The Maven phase name alone does not describe a test's infrastructure needs. The `fast` tag does: a fast test needs no Docker, no Spring context and no API key.
+Surefire runs names matching `*Test` and `*Tests`, including `*IntegrationTest`. There is no Failsafe configuration. The Maven phase name alone does not describe a test's infrastructure needs. The `fast` tag does: a fast test needs no Docker, no Spring Boot application and no API key. (`StockPriceCacheTest` starts only a tiny Spring context to check the quote cache.)
 
-Test results are in `target/surefire-reports/`. The JaCoCo report is in `target/site/jacoco/` after `./mvnw verify`. The totals above change as tests are added, so read current counts from the reports. Test-method counts, parameterized invocations and nested classes are different measures.
+Test results are in `target/surefire-reports/`. The JaCoCo report is in `target/site/jacoco/` after `./mvnw verify`. Test totals change as tests are added, so read current counts from the reports. Test-method counts, parameterized invocations and nested classes are different measures.
 
 ## References
 
@@ -96,7 +96,7 @@ Test results are in `target/surefire-reports/`. The JaCoCo report is in `target/
 - [Sell Stock Tutorial](sellStocks/SELL-STOCK-TUTORIAL.md) — end-to-end use case traced through every code layer
 - [Tutorial README — Traceability Chain](README.md) — `@SpecificationRef` architecture and identifier conventions
 - [Stock Portfolio API Specification](../stock-portfolio-api-specification.md) — all 10 use cases with acceptance criteria
-- [Gherkin Feature Files](../features/) — 15 `.feature` files describing behavior; executed indirectly through separately authored JUnit tests
+- [Gherkin Feature Files](../features/) — 15 `.feature` files describing behavior; they are not executed, and JUnit tests point to their scenario IDs with `@SpecificationRef`
 - [Concurrency Control: Pessimistic Locking and Optimistic Concurrency](CONCURRENCY-PESSIMISTIC-LOCKING.md) — race-condition demonstrations with real tests
 - [Architecture map](../architecture/ARCHITECTURE-MAP.md) — the feature packages and the architecture rules the ArchUnit tests check
 

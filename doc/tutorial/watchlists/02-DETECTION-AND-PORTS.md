@@ -26,7 +26,7 @@ The query methods read data without loading full aggregates. **The complete dete
 4. Create a signal containing the watchlist identity, owner/list labels, ticker, threshold, observed price, and observation time.
 5. Send each signal to the console adapter.
 
-`getPrices(Set<Ticker>)` asks the provider port for one ticker after another. It is **not one remote batch request**. An exception aborts collection; the default method does not return a partial map of successful quotes. For Level 1, test and document this fail-fast behavior. Partial success requires a deliberate new contract and tests, not silent assumptions.
+`getPrices(Set<Ticker>)` asks the provider port for one ticker after another. It is **not one remote batch request**. An exception aborts collection; `GetStockPriceService.getPrices` does not return a partial map of successful quotes. For Level 1, test and document this fail-fast behavior. Partial success requires a deliberate new contract and tests, not silent assumptions.
 
 Place projection and signal transport records with application contracts. If `BuySignal.from(TriggeredAlertView, StockPrice)` is used, keeping both application-owned avoids making the domain depend on an application projection. Rule 10 also forbids watchlist adapters from using `marketdata` types, so copy the observed `Price` and time into the signal instead of handing a `StockPrice` to the console adapter. Validate matching tickers and required values in a constructor or validated factory with controlled construction paths; a public record constructor remains callable even when a static factory exists.
 
