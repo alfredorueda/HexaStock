@@ -71,7 +71,6 @@ The following areas are identified as implicit decisions that could benefit from
 - Authentication and authorisation strategy
 - API versioning strategy
 - Database schema migration approach (Flyway/Liquibase)
-- Settlement mechanics (T+2 rules, lot reservation)
 - Resilience patterns for external API calls (circuit breaker, retry)
 - Deployment strategy (containerisation, orchestration)
 - Domain events and event-driven decoupling

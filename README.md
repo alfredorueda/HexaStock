@@ -101,7 +101,7 @@ ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=arch
 | How can I contribute? | [Contribution guide](CONTRIBUTING.md) |
 | Where is the rest of the book? | [Table of contents](SUMMARY.md) |
 
-The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists, settlement, fees and alternative lot-selection rules appear in advanced design material or exercises; they are not all implemented features of `main`.
+The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists and alternative lot-selection rules appear in exercises; they are not all implemented features of `main`.
 
 ## Acknowledgments
 

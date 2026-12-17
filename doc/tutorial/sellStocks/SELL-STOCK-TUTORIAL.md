@@ -37,7 +37,7 @@ Each stage takes 10–20 minutes.
 
 The stages follow Alice's sale from [Start Here](../../learning/START-HERE.md). She holds two AAPL lots: **10 shares bought at 100.00**, then **5 shares bought at 120.00**. She sells 12 shares at **150.00**. [Stage 1](SELL-STOCK-01-BEHAVIOUR.md) works out the result.
 
-The baseline assumes USD, whole shares and no fees, taxes or settlement.
+The baseline assumes USD, whole shares and no fees and no taxes.
 
 Stage 4 places the sale on the [original hexagonal diagram](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view).
 

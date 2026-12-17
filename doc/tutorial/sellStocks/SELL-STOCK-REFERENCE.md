@@ -13,7 +13,6 @@ This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to 
 | Domain vocabulary | [Ubiquitous Language](UBIQUITOUS-LANGUAGE.md) |
 | Aggregate boundaries | [Portfolio and Transactions](<../../DDD Portfolio and Transactions.md>) |
 | Depleted lots | [Removing empty lots](<../../Remove Lots with Zero Remaining Quantity from Portfolio Aggregate.md>) |
-| Responsibility allocation | [Rich vs Anemic Domain Model](../richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md) |
 | Ports and dependencies | [Dependency Inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md) |
 | Concurrency | [Pessimistic locking and optimistic concurrency](../CONCURRENCY-PESSIMISTIC-LOCKING.md) |
 | Testing | [Testing Strategy](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/TESTING-STRATEGY.md) |

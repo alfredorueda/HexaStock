@@ -33,11 +33,11 @@ Choose one exercise at a time:
 2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed.
 3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation.
 4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage.
-5. **Alternative business rules:** define fees, settlement eligibility or lot selection in a separate extension contract.
+5. **Alternative business rules:** define fees or lot selection in a separate extension contract.
 
 {% hint style="warning" %}
 
-**Discussed is not built.** Watchlists, settlement, reservations, fee accounting, tax reports and benchmark comparisons are not baseline endpoints. Advanced design documents may discuss them; their presence in documentation or feature files is not implementation evidence.
+**Discussed is not built.** Watchlists, fee accounting, tax reports and benchmark comparisons are not baseline endpoints. Advanced design documents may discuss them; their presence in documentation or feature files is not implementation evidence.
 
 {% endhint %}
 
