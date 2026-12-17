@@ -9,7 +9,7 @@
 | Business | Ticket sales (events, venues, holds, orders) | A personal stock portfolio |
 | First package level | Features | Features |
 | Inside each feature | **Layers** | **Hexagon** (ports and adapters) |
-| Platform | Java 25, Spring Boot 4.1, Maven | Java 25, Spring Boot 4.1, Maven |
+| Platform | Java 25, Spring Boot 4.1, Maven | Java 25, Spring Boot 4.2, Maven |
 
 Only the **architecture style** carries over.
 

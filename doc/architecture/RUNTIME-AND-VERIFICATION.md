@@ -6,7 +6,7 @@
 
 | Concern | Repository configuration |
 |---|---|
-| Runtime | Java 25; Spring Boot 4.1.3 (Spring Framework 7). See [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) |
+| Runtime | Java 25; Spring Boot 4.2.1 (Spring Framework 7.1). See [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) |
 | Packaging | One Maven module, executable JAR; run locally with `spring-boot:run` |
 | Persistence selection | Choose `jpa` or `mongodb` |
 | Quote selection | Choose `finhub`, `alphaVantage` or `mockfinhub` |

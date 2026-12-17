@@ -11,7 +11,7 @@ Four short exercises that build the same small piece of software in four differe
 
 **Inputs:** the [sell-stocks specification](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md) and its [class diagram](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml). Exercise 3 also uses the [Copilot workspace](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/README.md).
 
-**Platform:** Java 25, Maven and JUnit 6 (JUnit Jupiter). Exercise 4 adds Spring Boot 4.1. Python works for exercises 1 and 2.
+**Platform:** Java 25, Maven and JUnit 6 (JUnit Jupiter). Exercise 4 adds Spring Boot 4.2. Python works for exercises 1 and 2.
 
 **Where the kata meets HexaStock:** the kata's `Portfolio`, `Holding`, `Lot` and `SellResult` are in HexaStock's `portfolio.domain` package. `Money`, `Price`, `ShareQuantity` and `Ticker` are in `shared.domain`. One difference: in the kata, selling the last share removes the holding. In HexaStock the empty holding stays.
 

@@ -48,7 +48,7 @@
     * [ADR-015: Wire application services explicitly via @Configuration beans](doc/architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md)
     * [ADR-016: Detect MongoDB conflicts and retry the use case](doc/architecture/adr/ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md)
     * [ADR-017: Feature first, hexagonal inside, one Maven module](doc/architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md)
-    * [ADR-018: Use Java 25 and Spring Boot 4.1](doc/architecture/adr/ADR-018-java-25-and-spring-boot-4.md)
+    * [ADR-018: Use Java 25 and Spring Boot 4](doc/architecture/adr/ADR-018-java-25-and-spring-boot-4.md)
 
 * [Compare DDD, Hexagonal, Onion, and Clean](doc/architecture/DDD-HEXAGONAL-ONION-CLEAN-COMPARATIVE-STUDY.md)
 * [Teaching program](doc/architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM.md)

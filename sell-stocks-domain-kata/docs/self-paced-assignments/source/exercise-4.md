@@ -113,10 +113,10 @@ Settled as defaults, so you're not debating architecture alone. Each is a legiti
 
 ## Project setup and H2
 
-Java 25 and Spring Boot 4.1. Spring Boot 4 split some starters and moved the test annotations to new packages, so give your assistant this block — otherwise it may write Spring Boot 3 code that no longer compiles:
+Java 25 and Spring Boot 4.2. Spring Boot 4 split some starters and moved the test annotations to new packages, so give your assistant this block — otherwise it may write Spring Boot 3 code that no longer compiles:
 
 ```{.long label="Technical block — copy this"}
-Java 25, Maven, Spring Boot 4.1 (spring-boot-starter-parent).
+Java 25, Maven, Spring Boot 4.2 (spring-boot-starter-parent).
 
 Dependencies:
   spring-boot-starter-webmvc

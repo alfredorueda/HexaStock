@@ -1,4 +1,4 @@
-# ADR-018: Use Java 25 and Spring Boot 4.1
+# ADR-018: Use Java 25 and Spring Boot 4
 
 ## Status
 
@@ -11,7 +11,7 @@ HexaStock ran on Java 21 and Spring Boot 3.5.0. Java 25 is the current long-term
 ## Decision
 
 * **Java 25** (`<java.version>25</java.version>`, Temurin 25 in CI).
-* **Spring Boot 4.1.3** (Spring Framework 7, Hibernate 7, Jackson 3, JUnit 6).
+* **Spring Boot 4.2.1** (Spring Framework 7.1, Hibernate 7.4, Jackson 3, JUnit 6).
 * **Maven 3.9.16** through the Maven wrapper 3.3.4.
 
 We do not add new Java features just to show them. Clarity for students comes first.
@@ -37,11 +37,12 @@ We do not add new Java features just to show them. Clarity for students comes fi
 
 * Students use the same JDK in LAI and DSI.
 * The upgrade was done in separate commits (wrapper, Boot 4.1.3 on Java 21, then Java 25) and checked with the full test suite at each step (300 tests at the time; the suite has grown since). Apart from the rules replaced by ADR-017, the same tests ran before and after.
+* In December 2026 the project moved from Spring Boot 4.1.3 to 4.2.1 with no code change; HexaStock uses none of the APIs that 4.2 removes or deprecates, such as `RestTemplate`. LAI uses Spring Boot 4.1; the two courses share Java 25 and the Spring Boot 4 generation.
 * Contributors need JDK 25 locally. Docker is still needed only for the full `./mvnw verify`.
 
 ## Repository evidence
 
-* `pom.xml`: `spring-boot-starter-parent` 4.1.3, `java.version` 25.
+* `pom.xml`: `spring-boot-starter-parent` 4.2.1, `java.version` 25, springdoc-openapi 3.3.0.
 * `.github/workflows/build.yml`: `java-version: '25'`.
 * `src/main/resources/application.properties`: the three Jackson settings, with comments; `PortfolioRestControllerTest` checks the third.
 * `RetryOnWriteConflictAspect`, `RetryOnWriteConflictAspectTest`, `AutoConfigurationExclusionsTest`, `PortfolioRestControllerTest#returns400WhenQuantityIsMissing`.
