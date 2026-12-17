@@ -36,6 +36,6 @@ C4 -right[$OK,dashed]-> L1 : try
 C5 -right[$OK,dashed]-> L2 : try
 C6 -right[$OK,dashed]-> L3 : try
 
-rectangle "<b>GO DEEPER, after the core path</b>\n<size:12>testing · reporting · domain review</size>" as Deep <<feature>>
+rectangle "<b>GO DEEPER, after the core path</b>\n<size:12>reporting at scale · domain review · architecture styles</size>" as Deep <<feature>>
 C2 -right[hidden]-> Deep
 @enduml
