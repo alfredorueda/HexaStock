@@ -32,8 +32,15 @@ import java.util.Optional;
  *
  * <p>The controller only deals with HTTP: it reads the request, turns its values into
  * domain value objects ({@link Money}, {@link Ticker}, {@link ShareQuantity}), calls one
- * service and returns the response with the right status code. An invalid value fails
- * here, before any service runs, with {@code 400 Bad Request}.</p>
+ * service and returns the response with the right status code.</p>
+ *
+ * <p>Some values are checked here, before any service runs: a badly formed ticker
+ * ({@link Ticker#of(String)}) or a quantity that is not positive
+ * ({@link ShareQuantity#positive(int)}) answers {@code 400 Bad Request}. The rule that a
+ * deposit or a withdrawal must be positive is different: it is a business rule of the
+ * {@code Portfolio} entity, so it is checked inside the service, after the portfolio has
+ * been loaded. It also answers {@code 400}, but an unknown portfolio answers {@code 404}
+ * first.</p>
  *
  * <p>Errors become RFC 7807 Problem Details in {@link PortfolioExceptionHandler} and the
  * other {@code @ControllerAdvice} classes.</p>
