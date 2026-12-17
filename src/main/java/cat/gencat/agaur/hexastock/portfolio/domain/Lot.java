@@ -1,72 +1,74 @@
 package cat.gencat.agaur.hexastock.portfolio.domain;
 
+import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
-import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
- * Lot represents a specific purchase of shares for a particular stock.
+ * One purchase of shares: how many were bought, at what price and when, and how many
+ * are still owned.
  *
- * <p>In DDD terms, this is an <strong>Entity</strong> that belongs to the Holding aggregate.
- * It tracks the details of a single stock purchase transaction.</p>
+ * <p>Lot belongs to the Portfolio aggregate, inside a {@link Holding}. Only the holding
+ * reduces it, during a FIFO sale.</p>
  */
+@Entity
+@Table(name = "lot")
 public class Lot {
-    private LotId id;
+
+    @Id
+    private String id;
+
     private ShareQuantity initialShares;
+
     private ShareQuantity remainingShares;
+
     private Price unitPrice;
+
+    /** Purchase time; it decides the FIFO order of the lots. */
     private LocalDateTime purchasedAt;
 
-    protected Lot() {}
+    protected Lot() {
+        // for JPA
+    }
 
-    /**
-     * Constructs a Lot with the specified attributes.
-     *
-     * @param id The unique identifier for the lot
-     * @param initialShares The number of shares initially purchased
-     * @param remainingShares The number of shares currently remaining
-     * @param unitPrice The price paid per share
-     * @param purchasedAt The date and time of purchase
-     */
-    public Lot(LotId id, ShareQuantity initialShares, ShareQuantity remainingShares, Price unitPrice, LocalDateTime purchasedAt) {
-        Objects.requireNonNull(id, "Lot id must not be null");
-        Objects.requireNonNull(initialShares, "Initial shares must not be null");
-        Objects.requireNonNull(remainingShares, "Remaining shares must not be null");
-        Objects.requireNonNull(unitPrice, "Unit price must not be null");
-        Objects.requireNonNull(purchasedAt, "Purchase date must not be null");
-
-        this.id = id;
-        this.initialShares = initialShares;
-        this.remainingShares = remainingShares;
-        this.unitPrice = unitPrice;
-        this.purchasedAt = purchasedAt;
+    private Lot(String id, ShareQuantity initialShares, ShareQuantity remainingShares,
+                Price unitPrice, LocalDateTime purchasedAt) {
+        this.id = Objects.requireNonNull(id, "Lot id must not be null");
+        this.initialShares = Objects.requireNonNull(initialShares, "Initial shares must not be null");
+        this.remainingShares = Objects.requireNonNull(remainingShares, "Remaining shares must not be null");
+        this.unitPrice = Objects.requireNonNull(unitPrice, "Unit price must not be null");
+        this.purchasedAt = Objects.requireNonNull(purchasedAt, "Purchase date must not be null");
     }
 
     /**
-     * Factory method to create a new Lot for a purchase.
+     * Creates the lot of a new purchase, bought now.
      *
-     * @param quantity The number of shares purchased
-     * @param unitPrice The price paid per share
-     * @return A new Lot instance
+     * @param quantity the number of shares bought
+     * @param unitPrice the price paid per share
+     * @throws InvalidQuantityException if the quantity is not positive
      */
-    public static Lot create(ShareQuantity quantity, Price unitPrice) {
+    static Lot create(ShareQuantity quantity, Price unitPrice) {
         if (!quantity.isPositive()) {
             throw new InvalidQuantityException("Quantity must be positive");
         }
-        return new Lot(LotId.generate(), quantity, quantity, unitPrice, LocalDateTime.now());
+        return new Lot(UUID.randomUUID().toString(), quantity, quantity, unitPrice, LocalDateTime.now());
     }
 
     /**
-     * Reduces the number of remaining shares in this lot.
+     * Takes shares out of this lot because they were sold.
      *
-     * @param quantity The number of shares to reduce
-     * @throws ConflictQuantityException if attempting to reduce by more shares than remain
+     * @param quantity the number of shares sold from this lot
+     * @throws ConflictQuantityException if the lot has fewer shares than that
      */
-    public void reduce(ShareQuantity quantity) {
+    void reduce(ShareQuantity quantity) {
         if (quantity.value() > remainingShares.value()) {
             throw new ConflictQuantityException("Cannot reduce by more than remaining quantity");
         }
@@ -74,16 +76,13 @@ public class Lot {
     }
 
     /**
-     * Calculates the cost basis for a given quantity of shares from this lot.
-     *
-     * @param quantity The number of shares
-     * @return The cost basis as Money
+     * What {@code quantity} shares of this lot cost when they were bought.
      */
     public Money calculateCostBasis(ShareQuantity quantity) {
         return unitPrice.multiply(quantity);
     }
 
-    public LotId getId() {
+    public String getId() {
         return id;
     }
 

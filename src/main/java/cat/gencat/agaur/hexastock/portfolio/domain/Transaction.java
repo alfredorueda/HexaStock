@@ -1,104 +1,167 @@
 package cat.gencat.agaur.hexastock.portfolio.domain;
 
-import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
+import java.util.UUID;
 
 /**
- * Transaction represents a financial activity within a portfolio.
+ * One line of a portfolio's history: a deposit, a withdrawal, a purchase or a sale.
  *
- * <p>In DDD terms, this is an <strong>immutable ledger entry</strong> — an entity
- * with identity, created by the application layer after the aggregate mutation,
- * persisted for auditability and reporting, but never modified after creation.</p>
+ * <p>A transaction is written once and never changed (there are no setters). The
+ * services create it right after the portfolio changes, with one of the four factory
+ * methods; each one checks the fields that its kind needs.</p>
  *
- * <p>The sealed hierarchy models the four semantically distinct transaction kinds
- * as separate types, each carrying only the fields meaningful to that kind.
- * This eliminates nullable/meaningless fields and enables exhaustive pattern
- * matching in Java 21.</p>
+ * <p><strong>Why not part of the Portfolio aggregate?</strong> The history only grows
+ * and can become long. Keeping it in its own table, linked by {@code portfolioId}
+ * rather than by a JPA relationship, means a purchase does not load every past
+ * transaction. No business rule of the portfolio needs the history.</p>
  *
- * <h3>Subtypes</h3>
- * <ul>
- *   <li>{@link DepositTransaction} — cash deposited into the portfolio</li>
- *   <li>{@link WithdrawalTransaction} — cash withdrawn from the portfolio</li>
- *   <li>{@link PurchaseTransaction} — shares purchased at a given price</li>
- *   <li>{@link SaleTransaction} — shares sold, recording proceeds and profit</li>
- * </ul>
+ * <p><strong>One class, one table.</strong> The table is shared by the four kinds and
+ * the {@link TransactionType} column tells them apart. Fields that do not apply are
+ * empty: a deposit has no ticker or unit price, its quantity is zero, and only a sale
+ * has a profit other than zero. (The hexagonal branch models the four kinds as four
+ * Java types instead, because its domain model does not have to match the table.)</p>
  *
- * <h3>Why Transactions Are Separate from the Portfolio Aggregate</h3>
- * <p>Transaction history is append-only and unbounded. Including it in the
- * Portfolio aggregate would force loading all historical transactions for every
- * operation. Transactions do not participate in the invariants that the Portfolio
- * aggregate protects (cash sufficiency, share availability, FIFO ordering).</p>
+ * <p>The table is called {@code portfolio_transaction} because {@code TRANSACTION} is a
+ * reserved word in SQL.</p>
  */
-public sealed interface Transaction
-        permits DepositTransaction, WithdrawalTransaction, PurchaseTransaction, SaleTransaction {
+@Entity
+@Table(name = "portfolio_transaction")
+public class Transaction {
 
-    /** Unique identity of this transaction. */
-    TransactionId id();
+    @Id
+    private String id;
 
-    /** The portfolio this transaction belongs to. */
-    PortfolioId portfolioId();
+    private String portfolioId;
 
-    /** The type discriminator (for persistence and switch expressions). */
-    TransactionType type();
+    @Enumerated(EnumType.STRING)
+    private TransactionType type;
 
-    /** The total monetary amount of this transaction. */
-    Money totalAmount();
+    /** The stock bought or sold; {@code null} for deposits and withdrawals. */
+    private Ticker ticker;
 
-    /** When this transaction was created. */
-    LocalDateTime createdAt();
+    /** Shares bought or sold; zero for deposits and withdrawals. */
+    private ShareQuantity quantity;
 
-    // ── Convenience accessors with safe defaults for non-stock transactions ──
+    /** Price per share; {@code null} for deposits and withdrawals. */
+    private Price unitPrice;
 
-    /**
-     * Returns the ticker for stock transactions, or {@code null} for cash transactions.
-     * Prefer pattern matching over this method when possible.
-     */
-    default Ticker ticker() { return null; }
+    /** Cash moved: the deposit, the withdrawal, the purchase cost or the sale proceeds. */
+    private Money totalAmount;
 
-    /**
-     * Returns the share quantity for stock transactions, or {@link ShareQuantity#ZERO}
-     * for cash transactions.
-     */
-    default ShareQuantity quantity() { return ShareQuantity.ZERO; }
+    /** Realised profit of a sale; zero for every other kind. */
+    private Money profit;
 
-    /**
-     * Returns the unit price for stock transactions, or {@code null} for cash transactions.
-     */
-    default Price unitPrice() { return null; }
+    private LocalDateTime createdAt;
 
-    /**
-     * Returns the profit for sale transactions, or {@link Money#ZERO} for all others.
-     */
-    default Money profit() { return Money.ZERO; }
-
-    // ── Factory methods for convenience ─────────────────────────────────
-
-    static DepositTransaction createDeposit(PortfolioId portfolioId, Money amount) {
-        return new DepositTransaction(
-                TransactionId.generate(), portfolioId, amount, LocalDateTime.now());
+    protected Transaction() {
+        // for JPA
     }
 
-    static WithdrawalTransaction createWithdrawal(PortfolioId portfolioId, Money amount) {
-        return new WithdrawalTransaction(
-                TransactionId.generate(), portfolioId, amount, LocalDateTime.now());
+    private Transaction(TransactionType type, String portfolioId, Ticker ticker, ShareQuantity quantity,
+                        Price unitPrice, Money totalAmount, Money profit) {
+        this.id = UUID.randomUUID().toString();
+        this.type = type;
+        this.portfolioId = Objects.requireNonNull(portfolioId, "Portfolio id must not be null");
+        this.ticker = ticker;
+        this.quantity = Objects.requireNonNull(quantity, "Quantity must not be null");
+        this.unitPrice = unitPrice;
+        this.totalAmount = Objects.requireNonNull(totalAmount, "Total amount must not be null");
+        this.profit = Objects.requireNonNull(profit, "Profit must not be null");
+        this.createdAt = LocalDateTime.now();
     }
 
-    static PurchaseTransaction createPurchase(PortfolioId portfolioId, Ticker ticker,
-                                              ShareQuantity quantity, Price unitPrice) {
-        return new PurchaseTransaction(
-                TransactionId.generate(), portfolioId, ticker, quantity, unitPrice,
-                unitPrice.multiply(quantity), LocalDateTime.now());
+    /** Cash put into the portfolio. */
+    public static Transaction createDeposit(String portfolioId, Money amount) {
+        Objects.requireNonNull(amount, "Total amount must not be null");
+        if (!amount.isPositive()) {
+            throw new IllegalArgumentException("Deposit amount must be positive");
+        }
+        return new Transaction(TransactionType.DEPOSIT, portfolioId,
+                null, ShareQuantity.ZERO, null, amount, Money.ZERO);
     }
 
-    static SaleTransaction createSale(PortfolioId portfolioId, Ticker ticker,
-                                      ShareQuantity quantity, Price unitPrice,
-                                      Money totalAmount, Money profit) {
-        return new SaleTransaction(
-                TransactionId.generate(), portfolioId, ticker, quantity, unitPrice,
-                totalAmount, profit, LocalDateTime.now());
+    /** Cash taken out of the portfolio. */
+    public static Transaction createWithdrawal(String portfolioId, Money amount) {
+        Objects.requireNonNull(amount, "Total amount must not be null");
+        if (!amount.isPositive()) {
+            throw new IllegalArgumentException("Withdrawal amount must be positive");
+        }
+        return new Transaction(TransactionType.WITHDRAWAL, portfolioId,
+                null, ShareQuantity.ZERO, null, amount, Money.ZERO);
+    }
+
+    /** Shares bought; the total amount is {@code unitPrice × quantity}. */
+    public static Transaction createPurchase(String portfolioId, Ticker ticker,
+                                             ShareQuantity quantity, Price unitPrice) {
+        Objects.requireNonNull(ticker, "Ticker must not be null for a purchase");
+        Objects.requireNonNull(quantity, "Quantity must not be null");
+        Objects.requireNonNull(unitPrice, "Unit price must not be null for a purchase");
+        if (!quantity.isPositive()) {
+            throw new IllegalArgumentException("Purchase quantity must be positive");
+        }
+        return new Transaction(TransactionType.PURCHASE, portfolioId,
+                ticker, quantity, unitPrice, unitPrice.multiply(quantity), Money.ZERO);
+    }
+
+    /** Shares sold, with the proceeds and the realised profit of the sale. */
+    public static Transaction createSale(String portfolioId, Ticker ticker,
+                                         ShareQuantity quantity, Price unitPrice,
+                                         Money totalAmount, Money profit) {
+        Objects.requireNonNull(ticker, "Ticker must not be null for a sale");
+        Objects.requireNonNull(quantity, "Quantity must not be null");
+        Objects.requireNonNull(unitPrice, "Unit price must not be null for a sale");
+        Objects.requireNonNull(profit, "Profit must not be null for a sale");
+        if (!quantity.isPositive()) {
+            throw new IllegalArgumentException("Sale quantity must be positive");
+        }
+        return new Transaction(TransactionType.SALE, portfolioId,
+                ticker, quantity, unitPrice, totalAmount, profit);
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getPortfolioId() {
+        return portfolioId;
+    }
+
+    public TransactionType getType() {
+        return type;
+    }
+
+    public Ticker getTicker() {
+        return ticker;
+    }
+
+    public ShareQuantity getQuantity() {
+        return quantity;
+    }
+
+    public Price getUnitPrice() {
+        return unitPrice;
+    }
+
+    public Money getTotalAmount() {
+        return totalAmount;
+    }
+
+    public Money getProfit() {
+        return profit;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 }

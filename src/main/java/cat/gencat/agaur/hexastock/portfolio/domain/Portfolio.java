@@ -6,102 +6,92 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.BatchSize;
 
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
 
 /**
- * Portfolio represents an investment portfolio owned by an individual.
- * 
- * <p>In DDD terms, this is an <strong>Aggregate Root</strong> that encapsulates a collection of Holdings
- * and provides operations coordinating cash and holdings. Callers should use these
- * operations for business changes. Public child accessors still expose mutable
- * objects, so this boundary is not enforced solely by visibility.</p>
- * 
- * <p>The Portfolio domain object represents a personal investment account where users can:</p>
+ * An investment portfolio: an owner, a cash balance and the stocks bought with it.
+ *
+ * <p>Portfolio is a <strong>rich JPA entity</strong>, as in LAI: the same class is stored
+ * in the database and enforces the business rules. It is also the
+ * <strong>aggregate root</strong>: its {@link Holding}s and their {@link Lot}s change
+ * only through the methods of this class, so these rules always hold:</p>
  * <ul>
- *   <li>Deposit and withdraw money (cash management)</li>
- *   <li>Buy and sell stocks (investment management)</li>
- *   <li>Track holdings (stocks owned) and their performance</li>
- *   <li>Provide current state for reporting alongside separately stored history</li>
+ *   <li>deposits, withdrawals, purchases and sales use positive amounts and quantities;</li>
+ *   <li>the balance never goes below zero (no withdrawal or purchase without funds);</li>
+ *   <li>you can only sell shares you own, oldest first (FIFO, see {@link Holding}).</li>
  * </ul>
- * 
- * <p>Portfolio enforces critical business rules including:</p>
- * <ul>
- *   <li>Preventing purchases with insufficient funds</li>
- *   <li>Ensuring all financial operations use valid positive amounts</li>
- *   <li>Maintaining consistency between holdings and available cash</li>
- *   <li>Proper tracking of profits/losses during sell operations</li>
- * </ul>
- * 
- * <p>This entity forms the central component of the investment management domain,
- * connecting users to their financial assets and activities.</p>
+ *
+ * <p>There are no setters. The services load a portfolio, call one of these methods and
+ * JPA writes the changes when the transaction commits.</p>
  */
+@Entity
+@Table(name = "portfolio")
 public class Portfolio {
 
-    /**
-     * Unique identifier for the portfolio.
-     */
-    private PortfolioId id;
-    
-    /**
-     * Name of the portfolio owner.
-     */
+    @Id
+    private String id;
+
     private String ownerName;
-    
-    /**
-     * Current cash balance available for investment or withdrawal.
-     */
+
+    /** Cash available to buy stocks or to withdraw. */
     private Money balance;
-    
-    /**
-     * Timestamp when the portfolio was created.
-     */
+
     private LocalDateTime createdAt;
 
     /**
-     * Map of all stock holdings in this portfolio, indexed by ticker symbol.
-     * Each Holding represents ownership of a particular stock.
-     */
-    private final Map<Ticker, Holding> holdings = new HashMap<>();
-
-    protected Portfolio() {}
-    
-    /**
-     * Constructs a Portfolio with the specified attributes.
+     * The stocks this portfolio owns: one holding per ticker. A holding stays in the
+     * list even after all its shares are sold.
      *
-     * @param id The unique identifier for the portfolio
-     * @param ownerName The name of the portfolio owner
-     * @param balance The initial cash balance
-     * @param createdAt The creation timestamp
+     * <p>The {@code holding} table has the foreign key {@code portfolio_id}. Cascade and
+     * orphan removal mean holdings are saved and deleted together with their portfolio.</p>
      */
-    public Portfolio(PortfolioId id, String ownerName, Money balance, LocalDateTime createdAt) {
-        Objects.requireNonNull(id, "Portfolio id must not be null");
-        Objects.requireNonNull(ownerName, "Owner name must not be null");
-        Objects.requireNonNull(balance, "Balance must not be null");
-        Objects.requireNonNull(createdAt, "Created at must not be null");
+    // @BatchSize: when several portfolios are in the persistence context, Hibernate
+    // loads up to 30 holdings collections with one IN query instead of one SELECT
+    // per portfolio (N+1 queries become ⌈N/30⌉ + 1).
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "portfolio_id")
+    @BatchSize(size = 30)
+    private List<Holding> holdings = new ArrayList<>();
 
-        this.id = id;
-        this.ownerName = ownerName;
-        this.balance = balance;
-        this.createdAt = createdAt;
+    protected Portfolio() {
+        // for JPA
+    }
+
+    private Portfolio(String id, String ownerName, Money balance, LocalDateTime createdAt) {
+        this.id = Objects.requireNonNull(id, "Portfolio id must not be null");
+        this.ownerName = Objects.requireNonNull(ownerName, "Owner name must not be null");
+        this.balance = Objects.requireNonNull(balance, "Balance must not be null");
+        this.createdAt = Objects.requireNonNull(createdAt, "Created at must not be null");
     }
 
     /**
-     * Factory method to create a new Portfolio instance with a generated ID.
-     * 
-     * @param ownerName The name of the portfolio owner
-     * @return A new Portfolio instance with zero balance and current timestamp
+     * Creates a new, empty portfolio: a fresh id, zero balance, no holdings.
+     *
+     * @param ownerName the name of the owner
+     * @return the new portfolio, not saved yet
      */
     public static Portfolio create(String ownerName) {
-        return new Portfolio(PortfolioId.generate(), ownerName, Money.ZERO, LocalDateTime.now());
+        return new Portfolio(UUID.randomUUID().toString(), ownerName, Money.ZERO, LocalDateTime.now());
     }
 
     /**
-     * Deposits money into the portfolio's cash balance.
-     * 
-     * @param money The amount of money to deposit
-     * @throws InvalidAmountException if the deposit amount is not positive
+     * Adds cash to the balance.
+     *
+     * @param money the amount to deposit
+     * @throws InvalidAmountException if the amount is not positive
      */
     public void deposit(Money money) {
         if (!money.isPositive()) {
@@ -109,13 +99,13 @@ public class Portfolio {
         }
         this.balance = this.balance.add(money);
     }
-    
+
     /**
-     * Withdraws money from the portfolio's cash balance.
-     * 
-     * @param money The amount of money to withdraw
-     * @throws InvalidAmountException if the withdrawal amount is not positive
-     * @throws InsufficientFundsException if there are insufficient funds for the withdrawal
+     * Takes cash out of the balance.
+     *
+     * @param money the amount to withdraw
+     * @throws InvalidAmountException if the amount is not positive
+     * @throws InsufficientFundsException if the balance is smaller than the amount
      */
     public void withdraw(Money money) {
         if (!money.isPositive()) {
@@ -128,27 +118,18 @@ public class Portfolio {
     }
 
     /**
-     * Buys shares of a stock for the portfolio.
-     * 
-     * <p>This method:</p>
-     * <ol>
-     *   <li>Validates positive quantity; price validation belongs to the Price type</li>
-     *   <li>Checks if there are sufficient funds for the purchase</li>
-     *   <li>Finds or creates a Holding for the ticker</li>
-     *   <li>Adds the purchased shares to the Holding</li>
-     *   <li>Reduces the cash balance by the purchase amount</li>
-     * </ol>
-     * 
-     * @param ticker The ticker symbol of the stock to buy
-     * @param quantity The number of shares to buy
-     * @param price The price per share
+     * Buys shares: pays {@code quantity × price} from the balance and records the
+     * purchase as a new {@link Lot} of the stock's {@link Holding}.
+     *
+     * @param ticker the stock to buy
+     * @param quantity how many shares
+     * @param price the price per share
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws InsufficientFundsException if there are insufficient funds for the purchase
+     * @throws InsufficientFundsException if the balance cannot pay for the shares
      */
     public void buy(Ticker ticker, ShareQuantity quantity, Price price) {
-        // ShareQuantity allows zero for domain state (e.g. depleted lots, arithmetic results).
-        // Operational commands like buy require strictly positive quantities.
-        // See ShareQuantity Javadoc — "Design Note: Why Zero Is Allowed".
+        // ShareQuantity allows zero for state (a sold-out lot); a purchase needs at least
+        // one share. See the ShareQuantity Javadoc, "Design Note: Why Zero Is Allowed".
         if (!quantity.isPositive()) {
             throw new InvalidQuantityException("Quantity must be positive");
         }
@@ -158,127 +139,82 @@ public class Portfolio {
             throw new InsufficientFundsException("Insufficient funds to buy " + quantity + " shares of " + ticker);
         }
 
-        Holding holding = findOrCreateHolding(ticker);
+        Holding holding = findHolding(ticker).orElseGet(() -> addHolding(ticker));
         holding.buy(quantity, price);
         balance = balance.subtract(totalCost);
     }
 
     /**
-     * Sells shares of a stock from the portfolio.
-     * 
-     * <p>This method:</p>
-     * <ol>
-     *   <li>Validates positive quantity; price validation belongs to the Price type</li>
-     *   <li>Verifies the ticker exists in the portfolio's holdings</li>
-     *   <li>Executes the sale on the appropriate Holding</li>
-     *   <li>Increases the cash balance by the sale proceeds</li>
-     *   <li>Returns details about the sale, including profit/loss</li>
-     * </ol>
-     * 
-     * <p>The sale follows FIFO (First-In-First-Out) accounting principles,
-     * selling the oldest shares first to calculate cost basis and profit.</p>
-     * 
-     * @param ticker The ticker symbol of the stock to sell
-     * @param quantity The number of shares to sell
-     * @param price The price per share
-     * @return A SellResult containing proceeds, cost basis, and profit information
+     * Sells shares and adds the proceeds to the balance.
+     *
+     * <p>The holding decides which shares are sold: the oldest first (FIFO). That choice
+     * gives the cost basis and therefore the profit of the sale.</p>
+     *
+     * @param ticker the stock to sell
+     * @param quantity how many shares
+     * @param price the price per share
+     * @return proceeds, cost basis and profit of the sale
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws DomainException if the ticker is not found in holdings
+     * @throws HoldingNotFoundException if the portfolio has never owned this stock
+     * @throws ConflictQuantityException if the portfolio owns fewer shares than requested
      */
     public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
-        // ShareQuantity allows zero for domain state (e.g. depleted lots, arithmetic results).
-        // Operational commands like sell require strictly positive quantities.
-        // See ShareQuantity Javadoc — "Design Note: Why Zero Is Allowed".
+        // Same rule as buy(): a sale needs at least one share.
         if (!quantity.isPositive()) {
             throw new InvalidQuantityException("Quantity must be positive");
         }
 
-        if (!holdings.containsKey(ticker)) {
-            throw new HoldingNotFoundException("Holding not found in portfolio: " + ticker);
-        }
-
-        Holding holding = holdings.get(ticker);
+        Holding holding = findHolding(ticker)
+                .orElseThrow(() -> new HoldingNotFoundException("Holding not found in portfolio: " + ticker));
         SellResult result = holding.sell(quantity, price);
         balance = balance.add(result.proceeds());
 
         return result;
     }
 
-    /**
-     * Finds an existing Holding for the specified ticker or creates a new one if none exists.
-     * 
-     * @param ticker The ticker symbol to find or create a Holding for
-     * @return The existing or newly created Holding
-     */
-    private Holding findOrCreateHolding(Ticker ticker) {
-        return holdings.computeIfAbsent(ticker, Holding::create);
+    private Optional<Holding> findHolding(Ticker ticker) {
+        return holdings.stream()
+                .filter(holding -> holding.getTicker().equals(ticker))
+                .findFirst();
     }
 
-    /**
-     * Gets the unique identifier of this portfolio.
-     * 
-     * @return The portfolio ID
-     */
-    public PortfolioId getId() {
+    private Holding addHolding(Ticker ticker) {
+        Holding holding = Holding.create(ticker);
+        holdings.add(holding);
+        return holding;
+    }
+
+    public String getId() {
         return id;
     }
-    
-    /**
-     * Gets the name of the portfolio owner.
-     * 
-     * @return The owner's name
-     */
+
     public String getOwnerName() {
         return ownerName;
     }
-    
-    /**
-     * Gets the current cash balance of the portfolio.
-     * 
-     * @return The cash balance
-     */
+
     public Money getBalance() {
         return balance;
     }
-    
-    /**
-     * Gets the creation timestamp of the portfolio.
-     * 
-     * @return The creation timestamp
-     */
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-    
+
     /**
-     * Gets a list of all stock holdings in this portfolio.
-     * 
-     * @return A list of all Holdings
-     *
-     *
+     * Returns the holdings as a read-only copy: adding or removing a holding is not
+     * possible from outside.
      */
     public List<Holding> getHoldings() {
-        return List.copyOf(holdings.values());
+        return List.copyOf(holdings);
     }
 
     /**
-     * Adds a pre-existing Holding to this portfolio.
-     * 
-     * <p>This method should only be used for reconstituting a Portfolio from persistence,
-     * not for normal application flow.</p>
-     * 
-     * @param holding The Holding to add
-     * @throws EntityExistsException if a Holding for the same ticker already exists
+     * Returns the holding of one stock.
+     *
+     * @throws HoldingNotFoundException if the portfolio has never owned this stock
      */
-    public void addHolding(Holding holding) {
-        if(holdings.containsKey(holding.getTicker()))
-            throw new EntityExistsException("Holding " + holding.getTicker() + " already exists");
-        holdings.put(holding.getTicker(), holding);
-    }
-
-    public Holding getHolding(Ticker key) {
-        if(!holdings.containsKey(key))
-            throw new HoldingNotFoundException("Holding " + key + " not exists");
-        return holdings.get(key);
+    public Holding getHolding(Ticker ticker) {
+        return findHolding(ticker)
+                .orElseThrow(() -> new HoldingNotFoundException("Holding " + ticker + " not exists"));
     }
 }

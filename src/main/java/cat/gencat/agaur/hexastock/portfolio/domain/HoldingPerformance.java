@@ -3,12 +3,11 @@ package cat.gencat.agaur.hexastock.portfolio.domain;
 import java.math.BigDecimal;
 
 /**
- * Domain value object representing the computed performance metrics
- * for a single holding (ticker) in a portfolio.
+ * The performance of one stock in a portfolio, as computed by
+ * {@link HoldingPerformanceCalculator}.
  *
- * <p>This record lives in the domain layer so that domain services
- * can produce holding performance results without depending on
- * adapter-level DTOs.</p>
+ * <p>A value object of the domain. The application layer turns it into the JSON
+ * response of {@code GET /api/portfolios/{id}/holdings}.</p>
  */
 public record HoldingPerformance(
         String ticker,

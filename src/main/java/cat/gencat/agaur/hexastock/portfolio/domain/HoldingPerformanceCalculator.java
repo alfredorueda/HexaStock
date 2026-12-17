@@ -1,26 +1,28 @@
 package cat.gencat.agaur.hexastock.portfolio.domain;
 
-import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * Computes per-ticker performance from historical transactions, remaining lots
- * and a supplied map of current prices, without infrastructure access.
+ * Computes the performance of each stock of a portfolio from its transaction history,
+ * its remaining lots and a map of current prices.
  *
- * <p>A single transaction pass builds a {@code LinkedHashMap} of accumulators.
- * Result construction also visits historical tickers and their remaining lots.
- * With T transactions, K historical tickers and L visited lots, approximate work
- * is O(T + K + L), with O(K) additional accumulator/result space under ordinary
- * map-access assumptions. Loaded inputs require separate memory.</p>
+ * <p>A plain domain class: no Spring, no database. {@code ReportingService} loads the
+ * data and fetches the prices, then calls this class to do the arithmetic.</p>
  *
- * <p>Average historical purchase price uses division at scale 2 with HALF_UP.
- * Historical purchased cost is distinct from the remaining lots' cost basis.
- * A missing price-map entry yields zero current price and unrealized gain;
- * the application service does not catch provider exceptions to create this case.</p>
+ * <p>A single pass over the transactions builds one accumulator per ticker, in the
+ * order the tickers first appear. With T transactions, K tickers and L lots the work
+ * is roughly O(T + K + L).</p>
+ *
+ * <p>Average purchase price is divided at scale 2 with HALF_UP. A ticker missing from
+ * the price map gets a current price and an unrealised gain of zero.</p>
  */
 public class HoldingPerformanceCalculator {
 
@@ -30,14 +32,8 @@ public class HoldingPerformanceCalculator {
     /** Rounding mode for ties away from zero; distinct from HALF_EVEN. */
     static final RoundingMode ROUNDING = RoundingMode.HALF_UP;
 
-    // ──────────────────────────────────────────────────────────────────────
-    //  Mutable accumulator — package-private so tests can inspect if needed
-    // ──────────────────────────────────────────────────────────────────────
-
     /**
-     * Mutable accumulator that collects running totals for a single ticker
-     * while we iterate the transaction list.  Kept intentionally simple:
-     * three counters that map directly to the fields of {@link HoldingPerformance}.
+     * Running totals for one ticker while the transactions are read.
      */
     static final class TickerAccumulator {
         /** Total number of shares ever purchased (BUY side only). */
@@ -56,48 +52,39 @@ public class HoldingPerformanceCalculator {
         }
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    //  Public API
-    // ──────────────────────────────────────────────────────────────────────
-
     /**
-     * Calculates holding performance for every ticker that appears in the
-     * transaction list.
+     * Calculates the performance of every ticker that appears in the transactions.
      *
-     * @param portfolio     the portfolio aggregate (used to read remaining
-     *                      shares and unrealized gain from the domain model)
-     * @param transactions  full list of transactions — iterated exactly once
-     * @param currentPrices current market prices keyed by ticker
-     * @return immutable list of {@link HoldingPerformance} (one per ticker that had
-     *         at least one stock transaction); tickers with a {@code null}
-     *         ticker field (deposits / withdrawals) are silently skipped
+     * @param portfolio     the portfolio, for the remaining shares and unrealised gain
+     * @param transactions  the full history, read once; deposits and withdrawals are skipped
+     * @param currentPrices current market prices by ticker
+     * @return one {@link HoldingPerformance} per ticker with at least one stock transaction
      */
     public List<HoldingPerformance> getHoldingsPerformance(Portfolio portfolio,
-                                                   List<? extends Transaction> transactions,
-                                                   Map<Ticker, Price> currentPrices) {
+                                                           List<Transaction> transactions,
+                                                           Map<Ticker, Price> currentPrices) {
 
         // 1. Single-pass aggregation — O(T)
         var accumulators = new LinkedHashMap<Ticker, TickerAccumulator>();
 
         for (var tx : transactions) {
             // Skip non-stock transactions (deposits, withdrawals have null ticker)
-            if (tx.ticker() == null) continue;
+            if (tx.getTicker() == null) continue;
 
-            var acc = accumulators.computeIfAbsent(tx.ticker(), k -> new TickerAccumulator());
+            var acc = accumulators.computeIfAbsent(tx.getTicker(), k -> new TickerAccumulator());
 
-            // Java 21 switch expression — exhaustive, no fall-through
-            switch (tx.type()) {
+            switch (tx.getType()) {
                 case PURCHASE -> {
-                    var qty = BigDecimal.valueOf(tx.quantity().value());
+                    var qty = BigDecimal.valueOf(tx.getQuantity().value());
                     acc.totalBoughtQty = acc.totalBoughtQty.add(qty);
                     acc.totalBoughtCost = acc.totalBoughtCost.add(
-                            tx.unitPrice().value().multiply(qty));
+                            tx.getUnitPrice().value().multiply(qty));
                 }
                 case SALE -> acc.realizedGain = acc.realizedGain.add(
-                        tx.profit().amount());
+                        tx.getProfit().amount());
 
-                // Deposits and withdrawals should already be filtered by the null-ticker
-                // guard above, but the switch must be exhaustive.
+                // Deposits and withdrawals were skipped above (no ticker),
+                // but the switch must cover every type.
                 case DEPOSIT, WITHDRAWAL -> { /* no-op for stock metrics */ }
             }
         }

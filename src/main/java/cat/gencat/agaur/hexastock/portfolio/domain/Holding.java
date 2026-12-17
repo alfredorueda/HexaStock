@@ -4,54 +4,94 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.BatchSize;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 /**
- * Holding represents the ownership of a specific stock within a portfolio.
+ * The shares of one stock (one ticker) inside a {@link Portfolio}.
  *
- * <p>In DDD terms, this is an <strong>Entity</strong> that belongs to the Portfolio aggregate.
- * It tracks all lots (purchases) of a particular stock and handles the selling
- * process using the FIFO (First-In-First-Out) accounting method.</p>
+ * <p>A holding keeps one {@link Lot} per purchase, oldest first. <strong>The FIFO sale
+ * rule lives here</strong>, in {@link #sell(ShareQuantity, Price)}: a sale takes shares
+ * from the oldest lot first, then from the next one, and so on.</p>
+ *
+ * <p>Holding belongs to the Portfolio aggregate: only {@code Portfolio} calls
+ * {@code buy} and {@code sell}, which is why they are package-private.</p>
  */
+@Entity
+@Table(name = "holding")
 public class Holding {
-    private HoldingId id;
+
+    @Id
+    private String id;
+
     private Ticker ticker;
-    private final List<Lot> lots = new ArrayList<>();
 
-    protected Holding() {}
+    /**
+     * The purchases of this stock that still have shares, oldest first.
+     *
+     * <p>FIFO depends on this order. New lots are appended at the end, and
+     * {@code @OrderBy} loads the lots from the database by purchase time.</p>
+     */
+    // @BatchSize: when several holdings are in the persistence context, Hibernate
+    // loads up to 30 lots collections with one IN query instead of one SELECT each.
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "holding_id")
+    @OrderBy("purchasedAt ASC")
+    @BatchSize(size = 30)
+    private List<Lot> lots = new ArrayList<>();
 
-    public Holding(HoldingId id, Ticker ticker) {
-        Objects.requireNonNull(id, "Holding id must not be null");
-        Objects.requireNonNull(ticker, "Ticker must not be null");
-        this.id = id;
-        this.ticker = ticker;
+    protected Holding() {
+        // for JPA
     }
 
-    public static Holding create(Ticker ticker) {
-        return new Holding(HoldingId.generate(), ticker);
+    private Holding(String id, Ticker ticker) {
+        this.id = Objects.requireNonNull(id, "Holding id must not be null");
+        this.ticker = Objects.requireNonNull(ticker, "Ticker must not be null");
     }
 
     /**
-     * Buys shares of this stock, creating a new Lot to track the purchase.
-     *
-     * @param quantity The number of shares to buy
-     * @param unitPrice The price per share
+     * Creates an empty holding for a stock, with a fresh id.
      */
-    public void buy(ShareQuantity quantity, Price unitPrice) {
-        Lot lot = Lot.create(quantity, unitPrice);
-        lots.add(lot);
+    static Holding create(Ticker ticker) {
+        return new Holding(UUID.randomUUID().toString(), ticker);
     }
 
     /**
-     * Sells shares of this stock using the FIFO (First-In-First-Out) accounting method.
+     * Records a purchase as a new lot, at the end of the list (the newest).
      *
-     * @param quantity The number of shares to sell
-     * @param sellPrice The current market price per share
-     * @return A SellResult containing proceeds, cost basis, and profit information
-     * @throws ConflictQuantityException if there are not enough shares to sell
+     * @param quantity the number of shares bought
+     * @param unitPrice the price paid per share
      */
-    public SellResult sell(ShareQuantity quantity, Price sellPrice) {
+    void buy(ShareQuantity quantity, Price unitPrice) {
+        lots.add(Lot.create(quantity, unitPrice));
+    }
+
+    /**
+     * Sells shares with the FIFO (First-In, First-Out) rule.
+     *
+     * <p>It walks the lots from the oldest to the newest. From each lot it takes as many
+     * shares as it still needs, adds their purchase cost to the cost basis, and removes
+     * the lot when it is empty. Example: lots of 10 at 100 and 5 at 120; selling 12 takes
+     * 10 at 100 and 2 at 120, so the cost basis is 1240.</p>
+     *
+     * @param quantity the number of shares to sell
+     * @param sellPrice the current price per share
+     * @return proceeds ({@code quantity × sellPrice}), cost basis and profit
+     * @throws ConflictQuantityException if the holding has fewer shares than requested
+     */
+    SellResult sell(ShareQuantity quantity, Price sellPrice) {
         if (getTotalShares().isLessThan(quantity)) {
             throw new ConflictQuantityException(
                     "Not enough shares to sell. Available: " + getTotalShares().value()
@@ -70,20 +110,21 @@ public class Holding {
             lot.reduce(take);
             remaining = remaining.subtract(take);
             if (lot.isEmpty()) {
-                iterator.remove();
+                iterator.remove(); // orphanRemoval deletes the lot row at commit
             }
         }
 
         return SellResult.of(proceeds, costBasis);
     }
 
+    /** All shares still owned, adding up every lot. */
     public ShareQuantity getTotalShares() {
         return lots.stream()
                 .map(Lot::getRemainingShares)
                 .reduce(ShareQuantity.ZERO, ShareQuantity::add);
     }
 
-    public HoldingId getId() {
+    public String getId() {
         return id;
     }
 
@@ -91,47 +132,26 @@ public class Holding {
         return ticker;
     }
 
+    /** Returns the lots, oldest first, as a read-only copy. */
     public List<Lot> getLots() {
         return List.copyOf(lots);
     }
 
-    /**
-     * Persistence-only hook used to reconstitute the aggregate from storage.
-     *
-     * <p>Inserts the lot in chronological (FIFO) order by {@code purchasedAt},
-     * so that FIFO correctness does not silently depend on persistence ordering
-     * conventions alone.</p>
-     *
-     * <p>Not a business operation. Do not call from application services.</p>
-     */
-    public void addLotFromPersistence(Lot lot) {
-        boolean exists = lots.stream().anyMatch(l -> l.getId().equals(lot.getId()));
-        if (exists) {
-            throw new EntityExistsException("Lot " + lot.getId() + " already exists");
-        }
-        // Insert in FIFO order by purchasedAt to guarantee correct sell ordering
-        int insertPos = lots.size();
-        for (int i = 0; i < lots.size(); i++) {
-            if (lot.getPurchasedAt().isBefore(lots.get(i).getPurchasedAt())) {
-                insertPos = i;
-                break;
-            }
-        }
-        lots.add(insertPos, lot);
-    }
-
+    /** What the shares still owned cost when they were bought. */
     public Money getRemainingSharesPurchasePrice() {
         return lots.stream()
                 .map(l -> l.getUnitPrice().multiply(l.getRemainingShares()))
                 .reduce(Money.ZERO, Money::add);
     }
 
+    /** What the shares still owned would be worth if sold now at {@code currentPrice}. */
     public Money getTheoreticSalePrice(Price currentPrice) {
         return lots.stream()
                 .map(l -> currentPrice.multiply(l.getRemainingShares()))
                 .reduce(Money.ZERO, Money::add);
     }
 
+    /** Gain (or loss) on the shares still owned if they were sold now at {@code currentPrice}. */
     public Money getUnrealizedGain(Price currentPrice) {
         return getTheoreticSalePrice(currentPrice).subtract(getRemainingSharesPurchasePrice());
     }
