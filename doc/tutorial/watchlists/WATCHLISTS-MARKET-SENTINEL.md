@@ -22,6 +22,32 @@ Use one model to protect watchlist edits and a smaller projection to detect matc
 
 The design begins with a single scheduler and console notifications. It intentionally allows repeated matches across cycles. Reliable user-facing delivery needs further decisions, developed in stage 4 and the design review.
 
+## Where the code goes
+
+A watchlist is a new **feature**, next to `portfolio` and `marketdata`, with a hexagon inside (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
+
+```text
+watchlist/
+├── domain/                     Watchlist, WatchlistId, AlertEntry
+├── application/
+│   ├── port/in/                command use cases, MarketSentinelUseCase
+│   ├── port/out/               WatchlistRepositoryPort, WatchlistQueryPort, NotificationPort
+│   └── service/                the use-case implementations
+└── adapter/
+    ├── in/web/                 REST controller (if you expose endpoints)
+    ├── in/scheduler/           the polling scheduler
+    └── out/
+        ├── persistence/jpa/    repository and query adapters
+        └── notification/       console adapter
+```
+
+Before you start:
+
+1. Get prices only through `marketdata`'s public contract, `GetStockPriceUseCase`. Rule 9 fails if you use `StockPriceProviderPort` or a provider adapter.
+2. Wire the new services with `@Bean` methods in `SpringAppConfig` (`bootstrap`).
+3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 check the new feature automatically.
+4. Run `./mvnw test -Dgroups=architecture` often. A wrong import still compiles; these tests catch it.
+
 ## Attribution
 
 The progressive alert ideas were inspired by Stock Alarm's *How to Set Stock Price Alerts*, contributed by Lluna de Gea. The engineering contracts in these lessons are teaching proposals, not recommendations for an investment strategy.

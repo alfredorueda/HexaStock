@@ -21,7 +21,7 @@ Portfolio and financial-transaction timestamps use `LocalDateTime` without a tim
 | Historical allocations | Sale records do not preserve each consumed lot ID and allocation. |
 | HTTP replay | No idempotency-key mechanism prevents duplicate submitted operations. |
 | Quote freshness | External adapters can return cached quotes. |
-| Input errors | The custom advice covers listed application exceptions, not every malformed request. |
+| Input errors | The three exception handlers cover the [listed application exceptions](ERRORS.md), not every malformed request. |
 
 The domain's reconstruction hooks and public child methods also mean that intended aggregate encapsulation is not enforced by every available mutation path. Study [the aggregate boundary](../architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) before extending it.
 
@@ -29,13 +29,15 @@ The domain's reconstruction hooks and public child methods also mean that intend
 
 Choose one exercise at a time:
 
-1. **Filtering and pagination:** define allowed filters, stable ordering, page size and behavior for an unknown portfolio; then update the port, adapters and tests.
+1. **Filtering and pagination:** define allowed filters, stable ordering, page size and behavior for an unknown portfolio; then update the port (`TransactionPort`), both adapters in `portfolio.adapter.out.persistence` and the tests.
 2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed.
 3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation.
 4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage.
 5. **Alternative business rules:** define fees, settlement eligibility or lot selection in a separate extension contract.
 
 Watchlists, settlement, reservations, fee accounting, tax reports and benchmark comparisons are not baseline endpoints. Advanced design documents may discuss them; their presence in documentation or feature files is not implementation evidence.
+
+If you build one as a new feature, give it its own package, for example `watchlist/` with `domain`, `application.port.in`, `application.port.out`, `application.service`, `adapter.in.web` and `adapter.out.persistence`. Add the new feature on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features. See [the architecture map](../architecture/ARCHITECTURE-MAP.md).
 
 ## Turn former ambiguities into a review exercise
 

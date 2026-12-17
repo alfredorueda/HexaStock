@@ -30,8 +30,8 @@ The shared retry aspect can retry Spring concurrency failures under JPA too. Pes
 
 ## Repository evidence
 
-- `JpaPortfolioSpringDataRepository` in `adapter.out.persistence.jpa.springdatarepository`: locking query.
-- `JpaPortfolioRepository.getPortfolioById()`: call site.
+- [`JpaPortfolioSpringDataRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) in `portfolio.adapter.out.persistence.jpa.springdatarepository`: locking query.
+- [`JpaPortfolioRepository.getPortfolioById()`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java): call site.
 - Application service `@Transactional` boundaries and bootstrap `RetryOnWriteConflictAspect`.
 
 ## Relation to other specifications

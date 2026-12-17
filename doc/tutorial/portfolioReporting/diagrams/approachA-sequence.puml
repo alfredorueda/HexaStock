@@ -4,20 +4,21 @@ title Calculate a holdings report
 caption Current implementation on main
 participant "Reporting service" as S
 participant "Storage ports" as D
-participant "Quote port" as Q
+participant "GetStockPriceUseCase\n(market data)" as Q
 participant "Domain calculator" as C
 S -> D: Load portfolio
 D --> S: Portfolio (including remaining lots)
 S -> D: Load transaction history
 D --> S: All T transactions
-S -> Q: Request holding tickers
+S -> Q: getPrices(holding tickers)
 note over Q
-Sequential default lookup;
-real adapters can serve cached quotes.
+One lookup per ticker, in sequence;
+recent quotes come from the cache.
 A provider failure propagates.
 end note
 Q --> S: Quote map
-S -> C: Portfolio + history + quotes
+S -> S: Keep only each quote's Price
+S -> C: Portfolio + history + prices
 activate C
 C -> C: Accumulate historical totals
 C -> C: Combine with remaining lots

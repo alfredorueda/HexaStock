@@ -5,7 +5,7 @@ caption Proposed approach B — not implemented
 participant "Reporting use case" as S
 participant "Query adapter" as Q
 participant "Database" as D
-participant "Quote port" as P
+participant "GetStockPriceUseCase\n(market data)" as P
 S -> Q: Request metrics for portfolio
 Q -> D: Aggregate history and holding state
 note over D

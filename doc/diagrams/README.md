@@ -6,8 +6,6 @@ Editable PlantUML sources and their SVG/PNG renders should describe the same beh
 
 For a source `name.puml`, keep `Rendered/name.svg` and `Rendered/name.png` beside it. Shared styles may be included from another directory. The original hand-drawn hexagonal overview and attributed community images are separate source images, not generated PlantUML artifacts. Preserve their attribution and natural proportions.
 
-Presentation materials have their own canonical files and maintenance instructions in [AGENTS.md](../presentations/defensa-placa-permanent-dsi-ports-sortida-hexagonal/AGENTS.md); do not bulk-regenerate them as a book maintenance step.
-
 ## Render only the diagrams you changed
 
 With Java, Graphviz, and a local PlantUML JAR available, run from the repository root. Replace `/path/to/plantuml.jar` with the actual installation:

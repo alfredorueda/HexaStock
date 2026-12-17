@@ -32,9 +32,9 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
   "portfolioId": "550e8400-e29b-41d4-a716-446655440000",
   "ticker": "AAPL",
   "quantity": 12,
-  "proceeds": 1800.0,
-  "costBasis": 1240.0,
-  "profit": 560.0
+  "proceeds": 1800.00,
+  "costBasis": 1240.00,
+  "profit": 560.00
 }
 ```
 

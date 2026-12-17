@@ -26,7 +26,7 @@ A database transaction groups operations for commit or rollback. The isolation a
 | [2. MongoDB and retries](concurrency/MONGODB-RETRIES.md) | Detect a stale write and repeat the use case. | Why a retry must reload state inside a fresh transaction. |
 | [Adapter reference](../mongodb-adapter-optimistic-write-and-retry.md) | Version context, mappers and configuration. | How the MongoDB implementation preserves the expected version. |
 
-Both adapters implement `PortfolioPort`. The domain's FIFO calculation contains no database lock or version field. The application declares a transaction boundary and uses a custom retry annotation; bootstrap and the persistence adapter implement those mechanisms.
+Both adapters implement `PortfolioPort`. They live in `portfolio/adapter/out/persistence/jpa` and `portfolio/adapter/out/persistence/mongodb`. The domain's FIFO calculation contains no database lock or version field. The application declares a transaction boundary and uses a custom retry annotation (`@RetryOnWriteConflict`, in `shared.application`). The `bootstrap` package and the persistence adapters implement those mechanisms.
 
 ## Compare costs, not labels
 
@@ -38,14 +38,13 @@ The current sale service fetches the quote after loading the portfolio. Under JP
 
 ## Verify the implemented behavior
 
-Use JDK 21 and Docker for the database-backed tests. From the repository root:
+Use JDK 25, and start Docker for the database-backed tests. From the repository root:
 
 ```bash
-./mvnw install -DskipTests
-./mvnw -pl bootstrap -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictJpaIntegrationTest,RetryOnWriteConflictMongoIntegrationTest test
+./mvnw test -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictJpaIntegrationTest,RetryOnWriteConflictMongoIntegrationTest
 ```
 
-Installing first makes sibling modules and shared test artifacts available. `RetryOnWriteConflictAspectTest` checks the retry policy without a database; the other two tests exercise real databases through Testcontainers.
+`RetryOnWriteConflictAspectTest` checks the retry policy without a database; it is also part of `./mvnw test -Dgroups=fast`. The other two tests exercise real databases through Testcontainers.
 
 Do not equate one passing schedule with proof of every concurrent execution. Read which conditions each test forces and which outcomes it asserts.
 
@@ -69,8 +68,8 @@ If a stale write is rejected, should the application simply save the same calcul
 
 * _Hibernate ORM User Guide_ — § "Locking". https://docs.jboss.org/hibernate/orm/current/userguide/html\_single/Hibernate\_User\_Guide.html
 * _Jakarta Persistence (JPA) Specification_ — § "Lock Modes". https://jakarta.ee/specifications/persistence/
-* _MySQL 8.0 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html , https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html
+* _MySQL 8.4 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html , https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html
 * _Spring Data MongoDB Reference Documentation_ — § "Optimistic Locking". https://docs.spring.io/spring-data/mongodb/reference/mongodb/template-crud-operations.html
 * _MongoDB Manual_ — § "Transactions" (replica-set requirement, retryable writes). https://www.mongodb.com/docs/manual/core/transactions/
 * _Spring Framework Reference Documentation — Data Access_ — § "Declarative transaction management". https://docs.spring.io/spring-framework/reference/data-access/transaction.html
-* _Spring Retry_ — `RetryTemplate`. https://github.com/spring-projects/spring-retry
+* _Spring Framework Reference Documentation — Core_ — § "Resilience Features" (`RetryPolicy`, `RetryTemplate`). https://docs.spring.io/spring-framework/reference/core/resilience.html

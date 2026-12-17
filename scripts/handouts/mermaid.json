@@ -1,0 +1,5 @@
+{
+  "theme": "neutral",
+  "themeVariables": { "fontFamily": "Helvetica Neue, Arial, sans-serif", "fontSize": "15px" },
+  "flowchart": { "useMaxWidth": false, "nodeSpacing": 28, "rankSpacing": 30, "padding": 10 }
+}

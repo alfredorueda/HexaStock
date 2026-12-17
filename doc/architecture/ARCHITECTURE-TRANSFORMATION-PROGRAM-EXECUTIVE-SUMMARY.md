@@ -17,7 +17,7 @@ The sequence starts with one domain rule, then crosses HTTP and persistence boun
 
 ## What the repository demonstrates
 
-The baseline includes FIFO trading, a rich domain model, JPA and MongoDB adapters, quote providers, behavioral specifications, OpenAPI documentation, unit and integration tests, and seven architecture checks. OpenAPI is maintained alongside code; automatic contract-first generation is not configured.
+The baseline is one Maven module on Java 25 and Spring Boot 4, organised by feature first (`portfolio`, `marketdata`) with a hexagon inside each feature, plus the `shared` kernel and the `bootstrap` wiring package. It includes FIFO trading, a rich domain model, JPA and MongoDB adapters, quote providers, behavioral specifications, OpenAPI documentation, unit and integration tests, and ArchUnit architecture rules. See the [architecture map](ARCHITECTURE-MAP.md) and [From LAI to DSI](LAI-TO-DSI.md). OpenAPI is maintained alongside code; automatic contract-first generation is not configured.
 
 This is an educational reference, not evidence of production certification or a guaranteed organizational return. Production adoption would need additional decisions about authorization, data migrations, idempotency, operations and deployment. Proposed exercises such as watchlists and gRPC are not existing capabilities.
 

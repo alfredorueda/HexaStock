@@ -10,14 +10,16 @@ The system needs an external interface for clients to manage portfolios, execute
 
 ## Decision
 
-Expose all functionality via a REST API implemented as a primary (driving) adapter. Use Problem Detail (`ProblemDetail`, historically described here through RFC 7807) for the eight exceptions mapped by `ExceptionHandlingAdvice`. Maintain a separate DTO layer in the adapter to decouple HTTP representations from domain objects.
+> **Update (issue #50):** The single `ExceptionHandlingAdvice` was split into three handlers: one for `portfolio`, one for `marketdata` and one for `shared` (see Repository evidence). Titles and status codes did not change. Spring Framework 7 also stopped writing `"type": "about:blank"` in problem responses. RFC 9457, which replaced RFC 7807, says that a missing `type` means `about:blank`, so clients see the same meaning. See [ADR-018](ADR-018-java-25-and-spring-boot-4.md).
+
+Expose all functionality via a REST API implemented as a primary (driving) adapter. Use Problem Detail (`ProblemDetail`, historically described here through RFC 7807) for the eight exceptions mapped by the three exception handlers. Maintain a separate DTO layer in the adapter to decouple HTTP representations from domain objects.
 
 Key design decisions within the API:
 
 - Two controllers: `PortfolioRestController` (`/api/portfolios`) and `StockRestController` (`/api/stocks`).
 - Controllers depend only on input port interfaces (`*UseCase`), not on service implementations.
 - Resource creation (portfolio) returns HTTP 201 with a `Location` header.
-- A centralised `@ControllerAdvice` maps domain exceptions to appropriate HTTP status codes.
+- One `@ControllerAdvice` per feature, plus one for the shared kernel, maps exceptions to HTTP status codes. Each handler sits in the `adapter.in.web` package of the code that owns its exceptions.
 - API documentation is auto-generated via SpringDoc OpenAPI and served at `/swagger-ui.html`.
 
 ## Alternatives considered
@@ -42,11 +44,14 @@ Key design decisions within the API:
 
 - `PortfolioRestController.java`: `@RestController`, constructor injects `*UseCase` interfaces
 - `StockRestController.java`: `@RestController` for stock price lookup
-- `ExceptionHandlingAdvice.java`: `@ControllerAdvice` mapping 8 domain exception types to `ProblemDetail` responses (400, 404, 409, 503)
-- `adapters-inbound-rest/pom.xml`: `spring-boot-starter-web`, `springdoc-openapi-starter-webmvc-ui`
+- Three `@ControllerAdvice` classes map 8 exception types to `ProblemDetail` responses:
+  - [`PortfolioExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java): 404 and 409
+  - [`MarketDataExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java): 503
+  - [`SharedExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java): 400
+- Root `pom.xml`: `spring-boot-starter-webmvc`, `springdoc-openapi-starter-webmvc-ui`
 - `application.properties`: `springdoc.api-docs.path=/api-docs`, `springdoc.swagger-ui.path=/swagger-ui.html`
 - `doc/openapi.yaml`: Maintained API description with a `ProblemDetail` schema; it is not generated from or enforced against controllers automatically
-- DTOs under `adapter.in.webmodel.*`: `CreatePortfolioDTO`, `PurchaseDTO`, `SaleResponseDTO`, etc.
+- DTOs in `portfolio.adapter.in.web` (`CreatePortfolioDTO`, `PurchaseDTO`, `SaleResponseDTO`, etc.) and `marketdata.adapter.in.web` (`StockPriceDTO`)
 - `doc/calls.http`: Pre-built HTTP requests for manual API testing
 - Integration tests: REST-Assured assertions verifying status codes, `ProblemDetail` fields (`title`, `status`, `detail`)
 

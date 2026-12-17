@@ -26,17 +26,22 @@ Average historical purchase price is **not** the cost basis per remaining share.
 
 1. Load the portfolio or throw `PortfolioNotFoundException`.
 2. Load all its transactions through `TransactionPort`.
-3. Collect tickers from its holdings and request quotes through `StockPriceProviderPort`.
-4. Pass portfolio, transactions and quote map to `HoldingPerformanceCalculator`.
-5. Return domain results; the REST adapter creates response DTOs.
+3. Collect tickers from its holdings and ask market data for their quotes with `GetStockPriceUseCase.getPrices(...)`.
+4. Keep only the price of each quote, as a `Map<Ticker, Price>`.
+5. Pass portfolio, transactions and that price map to `HoldingPerformanceCalculator`.
+6. Return domain results; the REST adapter creates response DTOs.
 
-The default set-based quote method calls the single-ticker method sequentially. Sequential execution alone does not enforce a requests-per-minute quota. The real provider adapters already cache quotes; the random mock is a different test/development option.
+`GetStockPriceUseCase` is market data's public contract, so the portfolio feature never sees a provider adapter. Inside market data, `getPrices` calls the provider port once per ticker, in sequence. Sequential execution alone does not enforce a requests-per-minute quota.
+
+The real provider adapters cache each ticker's quote for five minutes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy, and `getPrices` makes one such call per ticker, so a repeated report reuses recent quotes, just like a sale. The random mock has no cache.
+
+> **A classic Spring trap.** Before issue #50, the set of tickers went to a default method inside the adapter, which then called its own cached method. A call from an object to itself never passes through the proxy, so reports were never cached. `StockPriceCacheTest` now checks that a repeated report reaches the provider only once per ticker.
 
 ## What the calculator does
 
 A `LinkedHashMap<Ticker, TickerAccumulator>` stores three totals per historical stock ticker: purchased quantity, purchased cost, and realized gain. One pass over transactions updates them. Cash transactions have a null ticker and are skipped.
 
-For each ticker, a second loop combines those totals with the holding's remaining lots and the supplied quote. The domain returns `List<HoldingPerformance>`, not a web DTO list. Average purchase price is divided to scale 2 using `HALF_UP`; this is different from `HALF_EVEN`, often called banker's rounding.
+For each ticker, a second loop combines those totals with the holding's remaining lots and the supplied price. The domain returns `List<HoldingPerformance>`, not a web DTO list. Average purchase price is divided to scale 2 using `HALF_UP`; this is different from `HALF_EVEN`, often called banker's rounding.
 
 Let T be transaction count, K distinct stock tickers in history, and L the remaining lots visited while calculating results. The transaction scan is O(T); the whole calculator is approximately O(T + K + L), assuming usual map access costs and bounded numeric sizes. Accumulators and results add O(K) space. Inputs have already been loaded and consume additional memory.
 
@@ -44,7 +49,7 @@ Let T be transaction count, K distinct stock tickers in history, and L the remai
 
 Selling the last share removes depleted lots but retains the holding. A historical ticker can therefore still appear in the report with zero remaining quantity and realized gain.
 
-The calculator supplies zero current price and unrealized gain when a ticker is absent from the supplied quote map. That local fallback does **not** mean the HTTP report catches provider failures. The service does not catch `ExternalApiException`; the REST advice maps it to 503. Distinguish a unit-test input with a missing map entry from a failed external request.
+The calculator supplies zero current price and unrealized gain when a ticker is absent from the supplied price map. That local fallback does **not** mean the HTTP report catches provider failures. The service does not catch `ExternalApiException`; `MarketDataExceptionHandler` maps it to 503. Distinguish a unit-test input with a missing map entry from a failed external request.
 
 ## Checkpoint
 

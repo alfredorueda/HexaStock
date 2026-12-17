@@ -1,0 +1,27 @@
+@startuml hexagon-inside-a-feature
+!include ../../tutorial/sellStocks/diagrams/sell-style.puml
+title <size:12><color:#087F8C>INSIDE ONE FEATURE</color></size>\nportfolio is a small hexagon
+
+top to bottom direction
+rectangle "<b>adapter.in.web</b>\n\nPortfolioRestController\nDTOs\nPortfolioExceptionHandler" as In #FFF6E5
+package "core: plain Java + @Transactional" {
+  rectangle "<b>application.port.in</b>\n\nPortfolioStockOperationsUseCase\nCashManagementUseCase · ..." as PortIn #E6F3F1
+  rectangle "<b>application.service</b>\n\nPortfolioStockOperationsService\nCashManagementService · ..." as Service #E6F3F1
+  rectangle "<b>application.port.out</b>\n\nPortfolioPort\nTransactionPort" as PortOut #E6F3F1
+  rectangle "<b>domain</b>\n\nPortfolio · Holding · Lot\nTransaction · SellResult" as Domain #E6F3F1
+}
+rectangle "<b>adapter.out.persistence</b>\n\njpa (MySQL)\nmongodb" as Out #FFF6E5
+
+In -right-> PortIn : calls
+Service -up-> PortIn : implements
+Service -right-> PortOut : calls
+Out -left-> PortOut : implements
+Service -down-> Domain : uses
+
+note right of Domain
+  Every arrow points towards the core.
+  The core owns the interfaces (ports);
+  adapters call them or implement them.
+  Checked by ArchUnit rules 1 to 7.
+end note
+@enduml

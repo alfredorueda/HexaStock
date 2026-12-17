@@ -1,0 +1,13 @@
+package cat.gencat.agaur.hexastock.architecture.forbidden.portfolio.domain;
+
+import org.springframework.data.domain.AbstractAggregateRoot;
+
+/**
+ * FORBIDDEN (rule 1): a domain class that extends a Spring Data class.
+ *
+ * <p>The Spring Data package is called {@code org.springframework.data.domain}. Rule 1
+ * still rejects it, because the rules only treat {@code domain} packages inside
+ * HexaStock as domain code.</p>
+ */
+public class PortfolioThatUsesSpringData extends AbstractAggregateRoot<PortfolioThatUsesSpringData> {
+}

@@ -10,27 +10,28 @@ The price provider is controlled rather than live. A full application test there
 
 When a domain test passes and an integration test fails, investigate mapping, setup, transactions and wiring. Do not assume wiring is the only possible cause: the tests may use different inputs or expectations.
 
-## Architecture: read the seven rules
+## Architecture: read the rules
 
-`HexagonalArchitectureTest` imports compiled production classes and checks these forbidden dependencies:
+The rules are written once in `ArchitectureRules`. Four test classes in the `architecture` test package run them. The first three check the compiled production classes:
 
-| From | Must not depend on |
+| Test class | What it checks |
 |---|---|
-| Domain (`model`) | Application |
-| Domain (`model`) | Adapters |
-| Domain (`model`) | Spring |
-| Application | Adapters |
-| Application | Spring |
-| Inbound adapters | Outbound adapters |
-| Outbound adapters | Inbound adapters |
+| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. |
+| `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (`GetStockPriceUseCase` and domain types such as `StockPrice`). |
+| `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
+| `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that the rules really fail. |
 
-These are specific static dependency rules. They do not prohibit every outbound-to-outbound dependency, inspect arbitrary reflection strings or prove runtime behavior. Maven's declared production dependencies provide another boundary, but those declarations can themselves change.
+The full list of rules is in the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
-After installing sibling modules, run the architecture checks without a database:
+HexaStock is one Maven module, so a forbidden import still compiles. These tests make the build fail when they run. They are specific static dependency rules: they do not forbid every dependency, see reflection, class names in strings or compile-time constants, or prove runtime behavior.
+
+Run the architecture checks without a database or Docker:
 
 ```bash
-./mvnw -pl bootstrap -Dtest=HexagonalArchitectureTest test
+./mvnw test -Dgroups=architecture
 ```
+
+To watch a rule fail on purpose, follow [Lesson: let the build guard the boundaries](../../learning/LESSON-GUARD-THE-BOUNDARIES.md).
 
 ## Traceability: inspect the assertions
 
@@ -50,7 +51,7 @@ For a useful test report, record the revision, command, environment, failures an
 
 ## Checkpoint
 
-A test carries `@SpecificationRef("US-08.AC-2")` but only checks that a list is nonempty. What should a reviewer do?
+A test carries `@SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION)` but only checks that a list is nonempty. What should a reviewer do?
 
 **Answer:** compare the requirement with the assertions. If the requirement is filtering, add checks for inclusion and exclusion of transaction types when implementing that behavior. The annotation alone is insufficient evidence.
 

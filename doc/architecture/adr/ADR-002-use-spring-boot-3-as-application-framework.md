@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-018](ADR-018-java-25-and-spring-boot-4.md). HexaStock now uses Spring Boot 4.2. This record is kept as history; module and file paths below refer to the old multi-module layout.
 
 ## Context
 

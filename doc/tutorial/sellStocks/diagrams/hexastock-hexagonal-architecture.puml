@@ -16,6 +16,7 @@ skinparam package {
   BackgroundColor<<driving>> #FFF3CD
   BackgroundColor<<persist>> #F8D7DA
   BackgroundColor<<market>> #F8D7DA
+  BackgroundColor<<feature>> #EFEAF7
   BorderColor #888888
 }
 
@@ -24,20 +25,20 @@ title HexaStock  -  Hexagonal Architecture (Sell Stock Use Case)
 ' ====================================================
 ' LEFT: DRIVING (PRIMARY) ADAPTER
 ' ====================================================
-package "Driving Adapter\n(adapters-inbound-rest)" <<driving>> {
+package "Driving Adapter\n(portfolio.adapter.in.web)" <<driving>> {
   [PortfolioRestController] as ctrl
 }
 
 ' ====================================================
-' CENTER: APPLICATION CORE
+' CENTER: PORTFOLIO APPLICATION CORE
 ' ====================================================
-package "Application Core" <<core>> {
+package "Application Core\n(portfolio feature)" <<core>> {
 
   () "PortfolioStockOperationsUseCase\n<<inbound port>>" as inPort
 
   [PortfolioStockOperationsService\n<<application service>>] as svc
 
-  package "Domain Model (domain/)" <<domain>> {
+  package "Domain Model\n(portfolio.domain + shared.domain)" <<domain>> {
     [Portfolio <<aggregate root>>] as portfolio
     [Holding <<entity>>] as holding
     [Lot <<entity>>] as lot
@@ -49,24 +50,31 @@ package "Application Core" <<core>> {
   }
 
   () "PortfolioPort\n<<outbound port>>" as portPort
-  () "StockPriceProviderPort\n<<outbound port>>" as pricePort
   () "TransactionPort\n<<outbound port>>" as txPort
 
-  portPort -[hidden]down- pricePort
-  pricePort -[hidden]down- txPort
+  portPort -[hidden]down- txPort
 }
 
 ' ====================================================
 ' RIGHT: DRIVEN (SECONDARY) ADAPTERS
 ' ====================================================
-package "Persistence Adapters\n(persistence-jpa)" <<persist>> {
-  [PortfolioJpaAdapter] as jpaAdapter
-  [TransactionJpaAdapter] as txJpaAdapter
+package "Persistence Adapters\n(portfolio.adapter.out.persistence.jpa)" <<persist>> {
+  [JpaPortfolioRepository] as jpaAdapter
+  [JpaTransactionRepository] as txJpaAdapter
 }
 
-package "Market Adapters\n(outbound-market)" <<market>> {
-  [FinnhubStockPriceAdapter] as finnhub
-  [AlphaVantageStockPriceAdapter] as alpha
+' ====================================================
+' RIGHT: MARKET DATA FEATURE (its own small hexagon)
+' ====================================================
+package "Market Data Feature\n(marketdata)" <<feature>> {
+  () "GetStockPriceUseCase\n<<inbound port>>" as priceUseCase
+  [GetStockPriceService\n<<application service>>] as priceSvc
+  () "StockPriceProviderPort\n<<outbound port>>" as pricePort
+
+  package "Provider Adapters\n(marketdata.adapter.out.provider)" <<market>> {
+    [FinhubStockPriceAdapter] as finnhub
+    [AlphaVantageStockPriceAdapter] as alpha
+  }
 }
 
 database "MySQL" as db
@@ -85,8 +93,12 @@ svc --> portfolio : delegates to
 
 ' Service to outbound ports
 svc --> portPort : uses
-svc --> pricePort : uses
 svc --> txPort : uses
+
+' Service to the market data feature (its public contract)
+svc --> priceUseCase : uses
+priceUseCase <|.. priceSvc : implements
+priceSvc --> pricePort : uses
 
 ' Port implementations
 portPort <|.. jpaAdapter : implements
@@ -104,13 +116,15 @@ alpha --> apis
 ' LEGEND
 ' ====================================================
 legend bottom left
-  |= Color |= Layer |= Maven Module |
-  | <#FFF3CD> | Driving Adapters | adapters-inbound-rest |
-  | <#E8F4FD> | Application Core | application |
-  | <#D4EDDA> | Domain Model | domain |
-  | <#F8D7DA> | Driven Adapters | adapters-outbound-* |
+  |= Color |= Layer |= Package |
+  | <#FFF3CD> | Driving Adapters | portfolio.adapter.in.web |
+  | <#E8F4FD> | Application Core | portfolio.application |
+  | <#D4EDDA> | Domain Model | portfolio.domain, shared.domain |
+  | <#F8D7DA> | Driven Adapters | portfolio.adapter.out.persistence, marketdata.adapter.out.provider |
+  | <#EFEAF7> | Another feature | marketdata (used only through GetStockPriceUseCase) |
+  Packages are relative to cat.gencat.agaur.hexastock (one Maven module).
   All dependencies point **inward** toward the domain.
-  The domain module has zero external dependencies.
+  The domain packages have no framework dependencies (checked by ArchUnit).
   PortfolioRestController: POST /api/portfolios/{id}/sales
   Service: orchestrates (retrieve, delegate, persist), @Transactional
   Value Objects: Money, Price, ShareQuantity, Ticker, PortfolioId
