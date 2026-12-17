@@ -36,7 +36,7 @@ We do not add new Java features just to show them. Clarity for students comes fi
 ## Consequences
 
 * Students use the same JDK in LAI and DSI.
-* The upgrade was done in separate commits (wrapper, Boot 4.1.3 on Java 21, then Java 25) and checked with the full test suite at each step: 300 tests, the same inventory before and after, except the rules replaced by ADR-017.
+* The upgrade was done in separate commits (wrapper, Boot 4.1.3 on Java 21, then Java 25) and checked with the full test suite at each step (300 tests at the time; the suite has grown since). Apart from the rules replaced by ADR-017, the same tests ran before and after.
 * Contributors need JDK 25 locally. Docker is still needed only for the full `./mvnw verify`.
 
 ## Repository evidence

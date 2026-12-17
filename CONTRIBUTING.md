@@ -16,7 +16,7 @@ Explain the resulting behavior and why it matters. A useful bug report includes 
 
 ## Set up and verify
 
-Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so run every command from the repository root. Follow the [README](README.md) for application startup.
+Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so run every command from the repository root. Follow the [README](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application) for application startup.
 
 ```bash
 # 1. Architecture rules (ArchUnit) only: a few seconds, no Docker
@@ -33,7 +33,7 @@ CI runs the same three steps in the same order. To run one test class, use `./mv
 
 Testcontainers starts its own databases. Starting Compose separately is unnecessary for the test suite.
 
-Surefire runs every class named `*Test` or `*Tests`, including `*IntegrationTest`. There is no Failsafe step. The `fast` tag, not the class name, marks a test that needs no Docker, no Spring context and no API keys. Add `@Tag("fast")` to a new test class only when that is true.
+Surefire runs every class named `*Test` or `*Tests`, including `*IntegrationTest`. There is no Failsafe step. The `fast` tag, not the class name, marks a test that needs no Docker, no Spring Boot application context and no API keys. A small plain Spring context, as in `StockPriceCacheTest`, is fine. Add `@Tag("fast")` to a new test class only when that is true.
 
 For a prose-only change, check links, examples and rendering. For changes to behavior, run the relevant tests locally and the full verification before merging. State any check that could not be run; do not describe an unexecuted check as successful.
 
@@ -80,7 +80,7 @@ Keep advanced trade-offs available, but move them into separate linked sections 
 
 For GitBook compatibility:
 
-- Use relative Markdown links for book pages and images, and register new chapters in [SUMMARY.md](SUMMARY.md).
+- Use relative Markdown links for book pages and images, and register new chapters in [SUMMARY.md](https://github.com/alfredorueda/HexaStock/blob/main/SUMMARY.md).
 - Link source code to the corresponding path on GitHub `main`; GitBook does not publish Java source files as book pages.
 - Use ordinary Markdown images so the renderer preserves their aspect ratio. Keep captions and source attribution.
 - Update diagram sources together with their rendered assets. Follow the [diagram maintenance guide](doc/diagrams/README.md).
