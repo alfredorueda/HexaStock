@@ -53,7 +53,7 @@ The difference is how the lots arrive in order:
 The **application service** on both branches. One use case is one database transaction: if the price provider fails or a rule is broken, nothing is saved.
 
 - **On `main`**, each portfolio service class carries Jakarta's `@Transactional` and has no Spring annotation. `SpringAppConfig` creates it as a bean, and that is when Spring adds the transaction.
-- **Here**, each service is a `@Service` and each method carries Spring's `@Transactional` (with `readOnly = true` for queries).
+- **Here**, each service is a `@Service` and each method carries Spring's `@Transactional` (with `readOnly = true` for queries). As in LAI, `spring.jpa.open-in-view=false`: once the service returns, a lazy collection such as `Portfolio.holdings` can no longer load, so the service builds the response records and a controller never touches an entity.
 
 On both branches `@RetryOnWriteConflict` wraps the transaction from the outside, so every retry starts a fresh one.
 
