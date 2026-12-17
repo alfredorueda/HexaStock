@@ -6,18 +6,20 @@
 
 ## Constructor injection makes the choice explicit
 
-The service constructor receives three ports in this order:
+The service constructor receives three interfaces in this order:
 
 ```java
 public PortfolioStockOperationsService(
         PortfolioPort portfolioPort,
-        StockPriceProviderPort stockPriceProviderPort,
+        GetStockPriceUseCase getStockPriceUseCase,
         TransactionPort transactionPort)
 ```
 
 This signature is an excerpt, not a complete class. The full implementation is in [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java).
 
-`SpringAppConfig` creates the service using `@Bean`. Profiles select the concrete adapters. Choose one persistence profile and one price profile:
+`PortfolioPort` and `TransactionPort` are portfolio's outbound ports. `GetStockPriceUseCase` is market data's public contract.
+
+`SpringAppConfig`, in the `bootstrap` package, creates the services with `@Bean` methods. It builds `GetStockPriceService` from the selected `StockPriceProviderPort` adapter and passes that use case to the sale service. Profiles select the concrete adapters. Choose one persistence profile and one price profile:
 
 | Profile | Quote implementation |
 |---|---|
@@ -27,17 +29,22 @@ This signature is an excerpt, not a complete class. The full implementation is i
 
 The repository's spelling is `finhub` for the profile and Java class, while the provider's name is Finnhub. The random adapter is useful for a demonstration, but fixed expected calculations need a controlled quote.
 
-For a local application without credentials, follow the [README setup](../../../README.md) and run:
+For a local application without credentials, follow the [README setup](../../../README.md) and run, from the repository root:
 
 ```bash
-./mvnw spring-boot:run -pl bootstrap -Dspring-boot.run.profiles=jpa,mockfinhub
+docker compose up -d mysql
+./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,mockfinhub
 ```
 
-The database must be running and sibling modules installed as described there. Changing only the quote profile changes provider selection; it does not make provider latency, quote freshness or failures identical.
+Wait until MySQL is ready before starting the application. Changing only the quote profile changes provider selection; it does not make provider latency, quote freshness or failures identical.
 
 ## Test the orchestration through the ports
 
-In a service unit test, provide a portfolio containing known lots, a price provider returning a fixed `StockPrice`, and a transaction port that captures the recorded sale. Instantiate the service directly.
+In a service unit test, provide a portfolio containing known lots, a `GetStockPriceUseCase` test double returning a fixed `StockPrice`, and a transaction port that captures the recorded sale. Instantiate the service directly. `PortfolioStockOperationsServiceTest` builds the service this way, with Mockito doubles for the three interfaces. It is a fast test (no Docker):
+
+```bash
+./mvnw test -Dtest=PortfolioStockOperationsServiceTest
+```
 
 Verify the result and recorded data. A call-count assertion alone does not show that the correct amount, ticker or quantity was saved. Keep the detailed FIFO arithmetic in domain tests; use the service test to check coordination and relevant failure paths.
 
@@ -45,7 +52,7 @@ This test needs no database or external API. It also cannot prove database rollb
 
 ## Extend the adapter without overstating the guarantee
 
-A new provider may fit the existing port if it can satisfy the same semantic contract. Add its implementation, configuration and adapter tests. Verify that the expected profile selects it.
+A new provider may fit the existing port if it can satisfy the same semantic contract. Put it in `marketdata/adapter/out/provider` and implement `StockPriceProviderPort`. Add its configuration and adapter tests, and verify that the expected profile selects it. The portfolio feature does not change: it still sees only `GetStockPriceUseCase`.
 
 If the new requirement introduces quote currencies, exchange timestamps or freshness constraints not represented by the port, the contract may need to evolve too. An interface reduces coupling to protocol details; it does not eliminate the need to coordinate semantic changes.
 

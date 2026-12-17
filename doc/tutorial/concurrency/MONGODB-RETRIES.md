@@ -14,14 +14,15 @@ Optimistic application concurrency does not mean that MongoDB has no internal lo
 
 Suppose two deposits read version 4 and balance 100.00. One succeeds with a balance of 150.00. The other must start a fresh attempt, read the updated state and calculate 200.00. Retrying only its old save would preserve the wrong calculation.
 
-The application annotation `@RetryOnWriteConflict` marks `deposit`, `withdraw`, `buyStock` and `sellStock`. Its implementation lives in `RetryOnWriteConflictAspect` in bootstrap.
+The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framework imports) marks `deposit`, `withdraw`, `buyStock` and `sellStock`. Its implementation is `RetryOnWriteConflictAspect` in the `bootstrap` package. The aspect uses the retry support built into Spring Framework 7: `RetryPolicy` and `RetryTemplate` from `org.springframework.core.retry`.
 
 | Policy | Current implementation |
 |---|---|
 | Attempt limit | Three total attempts by default: one initial attempt and up to two retries. |
 | Delay | Fixed 50 ms between retry attempts. |
-| Exceptions | `OptimisticLockingFailureException`, `ConcurrencyFailureException` and `MongoException`, with cause traversal. |
+| Exceptions | `OptimisticLockingFailureException`, `ConcurrencyFailureException` and `MongoException`, also when one is the cause of another exception. |
 | Ordering | Highest precedence, outside the transaction interceptor. |
+| Attempts used up | The last exception is rethrown unchanged. |
 
 The exception policy is broader than write conflicts: it includes all `MongoException` instances. It does not inspect only retryable labels or particular conflict codes. Document this behavior accurately before proposing a narrower policy.
 

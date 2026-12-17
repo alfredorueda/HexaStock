@@ -4,7 +4,7 @@
 
 ## The current read path
 
-`JpaPortfolioRepository.getPortfolioById` delegates to `findByIdForUpdate`, declared in `JpaPortfolioSpringDataRepository`:
+`JpaPortfolioRepository.getPortfolioById` delegates to `findByIdForUpdate`, declared in `JpaPortfolioSpringDataRepository`. Both live in `portfolio/adapter/out/persistence/jpa` (in the `repository` and `springdatarepository` sub-packages):
 
 ```java
 @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -42,11 +42,13 @@ The current `getPortfolioById` port does not distinguish a read-only lookup from
 
 `RetryOnWriteConflictJpaIntegrationTest` exercises concurrent deposits and checks their combined balance and attempt count. That is stronger behavioral evidence for this scenario, but it does not cover every isolation anomaly or arbitrary transaction pattern.
 
-Run the adapter tests after installing sibling modules:
+Run the JPA adapter tests with Docker running (the quotes stop your shell from expanding `*`):
 
 ```bash
-./mvnw -pl adapters-outbound-persistence-jpa test
+./mvnw test -Dtest='Jpa*Test'
 ```
+
+This runs `JpaPessimisticLockingTest` and the two JPA repository contract tests against MySQL in Testcontainers.
 
 Use the [source repository](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) to inspect the active query rather than disabling it in the learning application.
 
