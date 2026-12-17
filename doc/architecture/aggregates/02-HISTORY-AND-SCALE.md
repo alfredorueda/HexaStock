@@ -28,7 +28,7 @@ The JPA entities currently use batch size 30 for collections. Batching can reduc
 
 ## Design a paginated history extension
 
-Start by specifying the public contract: allowed filters, maximum page size, ordering and behavior for an unknown portfolio. Then add a port method, adapter query and tests together.
+Start by specifying the public contract: allowed filters, maximum page size, ordering and behavior for an unknown portfolio. Then add a port method, adapter query and tests together. The port is `TransactionPort` in `portfolio.application.port.out`; the JPA and MongoDB adapters are in `portfolio.adapter.out.persistence`.
 
 For cursor pagination, use a deterministic pair such as `(createdAt, id)` rather than a timestamp alone. Two records can have the same timestamp. The next-page condition must agree with both the ordering and the cursor.
 
