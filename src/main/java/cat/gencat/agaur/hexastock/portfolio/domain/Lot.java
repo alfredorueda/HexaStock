@@ -62,11 +62,12 @@ public class Lot {
 
     /**
      * Reduces the number of remaining shares in this lot.
+     * Package-private: only {@link Holding} calls it, during a FIFO sale.
      *
      * @param quantity The number of shares to reduce
      * @throws ConflictQuantityException if attempting to reduce by more shares than remain
      */
-    public void reduce(ShareQuantity quantity) {
+    void reduce(ShareQuantity quantity) {
         if (quantity.value() > remainingShares.value()) {
             throw new ConflictQuantityException("Cannot reduce by more than remaining quantity");
         }

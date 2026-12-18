@@ -34,24 +34,26 @@ public class Holding {
 
     /**
      * Buys shares of this stock, creating a new Lot to track the purchase.
+     * Package-private: only {@link Portfolio}, the aggregate root, calls it.
      *
      * @param quantity The number of shares to buy
      * @param unitPrice The price per share
      */
-    public void buy(ShareQuantity quantity, Price unitPrice) {
+    void buy(ShareQuantity quantity, Price unitPrice) {
         Lot lot = Lot.create(quantity, unitPrice);
         lots.add(lot);
     }
 
     /**
      * Sells shares of this stock using the FIFO (First-In-First-Out) accounting method.
+     * Package-private: only {@link Portfolio}, the aggregate root, calls it.
      *
      * @param quantity The number of shares to sell
      * @param sellPrice The current market price per share
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws ConflictQuantityException if there are not enough shares to sell
      */
-    public SellResult sell(ShareQuantity quantity, Price sellPrice) {
+    SellResult sell(ShareQuantity quantity, Price sellPrice) {
         if (getTotalShares().isLessThan(quantity)) {
             throw new ConflictQuantityException(
                     "Not enough shares to sell. Available: " + getTotalShares().value()
