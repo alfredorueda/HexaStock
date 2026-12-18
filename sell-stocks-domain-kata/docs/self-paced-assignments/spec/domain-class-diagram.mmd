@@ -1,5 +1,7 @@
 %% Portfolio domain model — class view, Mermaid edition
-%% Mirrors domain-class-diagram.puml. Source of truth for the rendered PNG in png/.
+%% Mirrors domain-class-diagram.puml for tools that read Mermaid.
+%% The PNG and SVG next to this file are rendered from the .puml.
+%% ~ marks a package-private method: only Portfolio may call it.
 classDiagram
     direction TB
 
@@ -22,8 +24,8 @@ classDiagram
             -HoldingId id
             -Ticker ticker
             -List~Lot~ lots
-            +sell(ShareQuantity, Price) SellResult
-            +buy(ShareQuantity, Price) void
+            ~sell(ShareQuantity, Price) SellResult
+            ~buy(ShareQuantity, Price) void
             +getTotalShares() ShareQuantity
             +getLots() List~Lot~
         }
@@ -35,8 +37,8 @@ classDiagram
             -ShareQuantity remainingShares
             -Price unitPrice
             -LocalDateTime purchasedAt
-            +reduce(ShareQuantity) void
-            +calculateCostBasis(ShareQuantity) Money
+            ~reduce(ShareQuantity) void
+            ~calculateCostBasis(ShareQuantity) Money
             +getRemainingShares() ShareQuantity
             +isEmpty() boolean
         }
