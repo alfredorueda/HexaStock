@@ -31,8 +31,8 @@ package "Domain Model (pure Java — no infrastructure)" <<domain>> {
     - ticker: Ticker
     - lots: List<Lot>  {ordered by purchase date}
     __
-    + sell(quantity: ShareQuantity, price: Price): SellResult
-    + buy(quantity: ShareQuantity, price: Price): void
+    ~ sell(quantity: ShareQuantity, price: Price): SellResult
+    ~ buy(quantity: ShareQuantity, price: Price): void
     + getTotalShares(): ShareQuantity
     + getLots(): List<Lot>
   }
@@ -44,7 +44,7 @@ package "Domain Model (pure Java — no infrastructure)" <<domain>> {
     - unitPrice: Price
     - purchasedAt: LocalDateTime
     __
-    + reduce(quantity: ShareQuantity): void
+    ~ reduce(quantity: ShareQuantity): void
     + calculateCostBasis(quantity: ShareQuantity): Money
     + getRemainingShares(): ShareQuantity
     + isEmpty(): boolean
@@ -55,9 +55,11 @@ package "Domain Model (pure Java — no infrastructure)" <<domain>> {
 
   note right of Portfolio
     **Aggregate Root**
-    All state changes to Holding
-    and Lot must pass through
-    Portfolio.
+    Every business change to Holding
+    and Lot passes through Portfolio.
+    **&#126;** marks a package-private
+    method: only classes in
+    portfolio.domain may call it.
   end note
 
   note right of Holding
