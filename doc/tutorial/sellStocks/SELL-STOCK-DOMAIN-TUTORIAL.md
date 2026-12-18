@@ -59,9 +59,24 @@ Write a short trace of `Portfolio.buy`: validation, lot creation and the cash ch
 
 Why is `Lot` an entity while `Ticker` is a value object? Why is `PortfolioId` a value object even though it represents identity? Use equality and state changes in your answer.
 
-### Examine the boundary
+### Explain the guard on the boundary
 
-Explain what could go wrong if a caller invokes `Holding.sell` directly and forgets to update portfolio cash. The current model exposes mutable children, so this bypass is possible. Explain the intended root-based update path and propose a way to reduce accidental bypasses.
+The build keeps every business change in `Portfolio` ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)). See it work in a practice copy:
+
+1. In `PortfolioStockOperationsService.sellStock`, replace `portfolio.sell(ticker, quantity, price)` with `portfolio.getHolding(ticker).sell(quantity, price)`. Run `./mvnw compile`, read the error, then undo the change.
+2. Add these lines to the same method, before the sale, with the imports they need. They compile. Run `./mvnw test -Dgroups=architecture`, read the rule 13 failure, then undo the change.
+
+   ```java
+   portfolio.getHolding(ticker).addLotFromPersistence(
+           new Lot(LotId.generate(), quantity, quantity, price, LocalDateTime.now()));
+   ```
+
+Then explain:
+
+- What would break if step 1 compiled? Think about shares and cash.
+- Why are `Holding.sell` and `Lot.reduce` package-private and not `private`?
+- Why can `HoldingTest` still call `holding.sell(...)`?
+- Why does `addLotFromPersistence` stay public, and why must a service never call it?
 
 ### Extend the rules: maximum sale percentage
 

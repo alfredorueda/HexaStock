@@ -59,9 +59,9 @@ The service coordinates the use case, including what to do when a portfolio is m
 
 ## Keep orchestration out of the algorithm
 
-{% hint style="warning" %}
+{% hint style="info" %}
 
-**A tempting shortcut:** loop over `portfolio.getHolding(ticker).getLots()` in the service, call `lot.reduce(...)`, then `portfolio.deposit(...)`. This copies the FIFO rule and splits the share update from its cash update. The service could credit cash for more shares than the loop sold.
+**A shortcut the design blocks:** the service could loop over `portfolio.getHolding(ticker).getLots()`, call `lot.reduce(...)` on each lot, then call `portfolio.deposit(...)`. This would copy the FIFO rule and split the share update from its cash update, so the service could credit cash for more shares than the loop sold. `Lot.reduce` is package-private, so this loop does not compile in `portfolio.application.service` ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)).
 
 {% endhint %}
 

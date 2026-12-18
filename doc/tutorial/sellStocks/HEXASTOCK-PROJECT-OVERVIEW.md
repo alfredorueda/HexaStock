@@ -70,7 +70,7 @@ See [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) for the original hexagonal diagra
 
 ## Understand the aggregate boundary
 
-`Portfolio` is the aggregate root: the intended entry point for business updates. `Holding` and `Lot` are child entities inside its consistency boundary, not independent aggregates. Transaction records are stored separately and associated by portfolio ID.
+`Portfolio` is the aggregate root: every business update enters through it. `Holding` and `Lot` are child entities inside its consistency boundary, not independent aggregates. Transaction records are stored separately and associated by portfolio ID.
 
 The domain classes live in five packages:
 
@@ -82,11 +82,11 @@ The domain classes live in five packages:
 | `marketdata.domain` | Stock prices returned by the market provider |
 | `shared.domain` | Money, unit price, share quantity and ticker value objects |
 
-The current API exposes some mutable children. An unmodifiable list prevents structural changes to the list; it does not make the objects inside it immutable. Treat root-only mutation as a design rule to preserve, not a fully enforced property of every public method.
+The build keeps business changes in `Portfolio`. `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private, so only classes in `portfolio.domain` itself, not its sub-packages, can call them; a service that calls `holding.sell(...)` does not compile ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)). `getHoldings()` and `getLots()` return copies, so a caller cannot add or remove a holding or a lot through the list. Rebuilding a stored portfolio uses a few public methods, such as `addHolding` and `addLotFromPersistence`, because the mappers live in the persistence adapters. ArchUnit rule 13 lets only those adapters call them.
 
 ## What the structure does and does not guarantee
 
-All code shares one Maven module, so a wrong import still compiles. ArchUnit rules check package dependencies and that every class sits in a known package. They run with the tests and fail the build if one is broken; `./mvnw test -Dgroups=architecture` runs only them. They do not prove business correctness. They check only the dependencies they name (rule 6b, for example, keeps the JPA and MongoDB adapters apart), and they cannot see reflection, class names in strings or compile-time constants.
+All code shares one Maven module, so a wrong import still compiles. ArchUnit rules check package dependencies, that every class sits in a known package, and that only the persistence adapters rebuild a portfolio. They run with the tests and fail the build if one is broken; `./mvnw test -Dgroups=architecture` runs only them. They do not prove business correctness. They check only the dependencies they name (rule 6b, for example, keeps the JPA and MongoDB adapters apart), and they cannot see reflection, class names in strings or compile-time constants.
 
 `portfolio` and `marketdata` are parts of one application, not microservices. `portfolio` asks `marketdata` for prices only through `GetStockPriceUseCase`. Until issue #50 the same code was split into seven Maven modules, one per technical layer; [ADR-017](../../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains the change.
 

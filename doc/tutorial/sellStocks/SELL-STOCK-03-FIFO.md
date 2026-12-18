@@ -40,7 +40,7 @@ The order matters: reject an invalid quantity, locate the holding, execute the s
 The algorithm in [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java):
 
 ```java
-public SellResult sell(ShareQuantity quantity, Price sellPrice) {
+SellResult sell(ShareQuantity quantity, Price sellPrice) {
     if (getTotalShares().isLessThan(quantity)) {
         throw new ConflictQuantityException(
                 "Not enough shares to sell. Available: " + getTotalShares().value()
@@ -67,6 +67,8 @@ public SellResult sell(ShareQuantity quantity, Price sellPrice) {
 }
 ```
 
+`sell` has no access modifier, so it is package-private: only classes in `portfolio.domain` can call it ([see below](#let-the-compiler-guard-the-root)).
+
 The availability check runs **before any mutation**, so a rejected sale changes no lot.
 
 For the 12-share example, each iteration takes from one lot:
@@ -75,23 +77,30 @@ For the 12-share example, each iteration takes from one lot:
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-fifo-lot-by-lot.svg)
 
-`iterator.remove()` safely removes the current depleted lot during traversal. `Lot.calculateCostBasis(take)` multiplies its purchase price by `take`; `Lot.reduce(take)` rejects a reduction greater than the remaining quantity and subtracts it. These methods live in [Lot.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Lot.java).
+`iterator.remove()` safely removes the current depleted lot during traversal. `Lot.calculateCostBasis(take)` multiplies its purchase price by `take`; `Lot.reduce(take)` rejects a reduction greater than the remaining quantity and subtracts it. These methods live in [Lot.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Lot.java). `Lot.reduce` is package-private too.
+
+When the last lot is sold, the loop removes the lot. `Portfolio.sell(...)` does **not** remove the now-empty holding from the portfolio map.
 
 ## Where does FIFO order come from?
 
 The loop follows the list order; it does not sort during a sale. Ordinary purchases append lots. When rebuilding a holding from persistence, `addLotFromPersistence(...)` inserts each lot in `purchasedAt` order, whatever order the adapter supplies. Equal timestamps have no tie-breaker; see [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
 
-## Understand the boundary's limits
+## Let the compiler guard the root
 
-{% hint style="warning" %}
+{% hint style="info" %}
 
-**Use the root.** The intended entry point is `Portfolio.sell(...)`. But `getHolding()` returns the real `Holding`, so Java cannot stop a service from calling `holding.sell(...)` directly. That would reduce shares without crediting cash.
+**Only the root sells.** `Portfolio.sell(...)` is the only public way to sell. `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private. `getHolding()` returns the real `Holding`, but code outside `portfolio.domain` cannot buy or sell on it. A call to `holding.sell(...)` in `PortfolioStockOperationsService` is a compile error, so no service can reduce shares without crediting cash.
 
 {% endhint %}
 
-The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) has the full analysis.
+Why not `private`? `Portfolio` and `Holding` are different classes. A `private` method in `Holding` is hidden from `Portfolio` too. Package-private is the smallest access that lets the root call its children. Java packages do not nest for access: sub-packages such as `portfolio.domain.transaction` cannot call these methods either.
 
-When the last lot is sold, the loop removes the lot. `Portfolio.sell(...)` does **not** remove the now-empty holding from the portfolio map.
+Two checks keep the design in place:
+
+* `AggregateRootOnlyTest` fails the build if one of these methods becomes public again.
+* Rebuilding a stored portfolio uses public methods, because the mappers live in `portfolio.adapter.out.persistence` ([Stage 6](SELL-STOCK-06-PERSISTENCE.md#preserve-meaning-across-the-boundary)): `addHolding`, `addLotFromPersistence` and the constructors that take an id. A rebuild skips the business rules, so ArchUnit rule 13 lets only the persistence adapters call them (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
+
+So every business change goes through `Portfolio`, and the build checks it. Two sales of the same portfolio at the same moment need one more guard: the concurrency control in [Stage 7](SELL-STOCK-07-CONSISTENCY.md). The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) lists the limits that remain.
 
 ## Checkpoint
 

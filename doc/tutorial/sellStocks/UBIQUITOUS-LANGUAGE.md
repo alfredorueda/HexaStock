@@ -35,7 +35,7 @@ An **entity** has an identity that persists as its state changes. A lot remains 
 
 A **value object** represents a value rather than an independent identity. `Money`, `Price`, `ShareQuantity` and `Ticker` make meanings explicit at method boundaries. Their constructors and factories validate particular conditions; the types alone do not guarantee every rule of a sale.
 
-An **aggregate** is a group of objects updated together to protect business rules. Here, `Portfolio` is its **root**, and `Holding` and `Lot` are children. The intended update path begins at the root.
+An **aggregate** is a group of objects updated together to protect business rules. Here, `Portfolio` is its **root**, and `Holding` and `Lot` are children. Every business update begins at the root, and the build checks it: code outside `portfolio.domain` cannot buy or sell on a `Holding` or reduce a `Lot` ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)).
 
 ![Domain model: Portfolio contains holdings and lots; Transaction is a separate historical aggregate](../../../.gitbook/assets/sell-domain-model.png)
 
