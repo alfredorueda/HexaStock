@@ -59,7 +59,7 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 
 ## How to use this book
 
-![Seven core steps in order, with labs after steps 4, 5 and 6](../.gitbook/assets/book-route.png)
+![Seven core steps in order, with the three course labs after steps 4, 5 and 6, and optional practice beside them](../.gitbook/assets/book-route.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/book-route.svg)
 
