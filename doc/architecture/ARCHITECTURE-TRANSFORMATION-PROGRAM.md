@@ -21,7 +21,7 @@ The code is one Maven module (Java 25, Spring Boot 4), organised by feature firs
 | 5. Extend behavior | Select one exercise below | Scenarios, a small implementation, relevant tests and a short ADR |
 | 6. Review a trade-off | Measure or analyse reporting behavior | An explicit assumption, observed evidence and a justified design choice |
 
-The main team lab, [Watchlists and Market Sentinel](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md), is not a one-session exercise: teams of 4 or 5 build it over two to three weeks. See extension E.
+The main team lab, [Watchlists and Market Sentinel](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md), is not a one-session exercise: teams of 4 build it over two to three weeks. See extension E.
 
 Finish each session by explaining the result to another reader. If the learner cannot explain why a test fails, adding another architectural pattern is unlikely to help.
 

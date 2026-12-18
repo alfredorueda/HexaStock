@@ -11,6 +11,6 @@ You need pandoc 3, Google Chrome (set `CHROME` for another path or Chromium), th
 | File | Role |
 |---|---|
 | `handout.html`, `handout.css` | Cover and page style (A4). The kata exercise PDFs use their own copies, `assignment.html` and `assignment.css`, kept in step by hand |
-| `handout.lua` | Turns `mermaid` blocks into pictures, labels shell blocks, uses the first `#` heading as the title |
+| `handout.lua` | Turns `mermaid` blocks into pictures, labels shell blocks, uses the first `#` heading as the title, and turns relative links into links to the file on GitHub |
 | `mermaid.json` | Diagram theme and spacing |
 | `finish-pdf.py` | Keeps only the title in the PDF metadata and adds bookmarks from the headings |
