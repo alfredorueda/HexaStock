@@ -42,15 +42,15 @@
 ## Lab assignments
 
 * [Sell stock exercises](doc/tutorial/sellStocks/SELL-STOCK-EXERCISES.md)
-* [Self-paced kata: four ways to build the sale](sell-stocks-domain-kata/README.md)
+* [Lot Selection Strategies — DDD Hexagonal Exercise](doc/tutorial/DDD-Hexagonal-exercise.md)
+* [Sell stocks kata: build the hexagon step by step](sell-stocks-domain-kata/README.md)
+* [API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
 * [Watchlists and Market Sentinel](doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md)
   * [1. Model watchlist commands](doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md)
   * [2. Detect threshold matches](doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md)
   * [3. Persist and verify](doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md)
   * [4. Extend alert behavior](doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md)
   * [Review the proposed design](doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md)
-* [Lot Selection Strategies — DDD Hexagonal Exercise](doc/tutorial/DDD-Hexagonal-exercise.md)
-* [API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
 
 ## Reference
 
