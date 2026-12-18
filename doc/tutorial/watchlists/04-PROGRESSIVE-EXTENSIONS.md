@@ -1,49 +1,57 @@
-# 4. Extend alert behavior deliberately
+# 4. Optional alert extensions
 
-**Goal:** complete one optional level after the required Level 1 assignment. Each extension changes a contract; keep its specification, schema, and tests together.
+**Goal:** extend the alert model without breaking the core. Start only when R1 to R6 pass their tests.
 
-## Level 2: several thresholds for one ticker
+Each extension changes a contract. Keep its rules, schema changes and tests together, and list it in your team README.
 
-The Level 1 collection already supports AAPL thresholds 150, 140, and 130. Add a query for one ticker's alerts and demonstrate that a price of 128 matches all three. Define response order explicitly if it matters to clients.
+## Percentage-drop alerts
 
-This exercise adds access and tests; it does not need a different collection simply because it is a new lesson.
+> **Optional** · O1
 
-## Level 3: percentage decrease
-
-Choose the reference first: a price captured when the alert is created, or a separately obtained previous close. The existing `StockPrice` type does not contain previous close. A per-alert creation reference cannot be replaced with one global ticker reference in the SQL query.
-
-For a strictly positive reference, define:
+A percentage-drop alert fires when the price has fallen at least a given percentage below a reference price. Each alert stores **its own reference price**, captured when the user creates it, and **its own drop percentage**. `StockPrice` has no previous close, so there is no single reference per ticker.
 
 ```text
-percentage decrease = 100 × (reference − observed price) / reference
+drop = 100 × (reference − observed price) / reference
 ```
 
-For reference 200 and observed price 190, the decrease is 5%. Specify whether the boundary is inclusive, permissible percentages, rounding, and reference refresh policy. Reject a zero reference. Test above, at, and below the boundary.
+For reference 200 and a 5% alert, the alert fires at 190 or below.
 
-An enum with nullable fields needs validation for permitted and forbidden combinations. Separate condition types can instead make invalid combinations harder to represent. Both are design options; neither avoids persistence migration and DTO changes.
+Rules to enforce and test:
 
-## Level 4: explanatory memo
+* The reference is positive; the percentage is above 0 and below 100.
+* The drop is computed **exactly, without rounding**: an alert exactly at the boundary fires. A division can produce endless decimals (try reference 30.00 and price 27.01), so find a comparison that needs no rounding.
+* An exact duplicate is the same ticker, reference and percentage.
+* Test just above, at and just below the boundary.
 
-Add an optional note, for example with a 500-character limit. A memo explains the user's condition; it does not implement a contextual filter. A true filter needs its own data source and predicate.
+You can model the two kinds as one alert type with optional fields, validated for allowed combinations, or as separate condition types that make invalid combinations hard to write. Either way, the mapping and the REST body change.
 
-Decide whether editing a memo changes alert identity. Usually the condition should remain the same alert. Adding a record component changes generated equality and constructor signatures, so reusing `List.contains()` over every component would accidentally permit duplicate conditions with different memos. Define a condition key or stable alert ID and test edits explicitly.
+The alerts-that-fire query must now also return percentage alerts that fire at the observed price, each compared with its own reference. The filtering stays in the database, and the sentinel still loads no aggregate. Extend the contract tests with boundary cases.
 
-## Level 5: cooldown and delivery state
+## Cooldown and delivery state
 
-Specify a non-negative cooldown and an injected clock. At exactly the end of the cooldown, define the alert as eligible again. Include a stable alert ID before tracking its delivery state.
+> **Optional** · O2
 
-Cooldown controls observable behavior. Reserving an eligible alert and recording delivery are **commands**, so introduce a delivery-state port rather than hiding `markAlertTriggered` inside a query port. Concurrent workers must claim eligibility atomically; a read-then-write check can send duplicates.
+In the core, an alert fires again in every cycle while the price stays low. A **cooldown** stops that: once an alert has fired, it is not sent again until its cooldown has passed.
 
-Two failure windows deserve separate tests:
+* Each alert may carry its own cooldown, chosen by the user. Without one, a global default from configuration applies, for example `watchlist.alert.default-cooldown`.
+* At exactly the end of the cooldown the alert is eligible again. Inject a clock so tests control time.
+* The alerts-that-fire query also **leaves out alerts that are still cooling down**, so only alerts that will really be sent come back.
+* Give each alert a stable ID, so its delivery can be tracked.
+
+**Keep delivery state apart from the aggregate**, for example in its own table keyed by alert ID. Saving a watchlist writes the whole aggregate, so a time stored inside it could be erased by any user edit. Reserving and recording a delivery are commands: put them behind their own delivery-state port, not inside the query port.
+
+**Claim atomically.** Two sentinel workers must never send the same alert twice. Reading "not sent yet" and then writing "sent" lets both workers pass the check; the claim must succeed for exactly one of them. Test it with two workers.
+
+The order of "send" and "record" decides which failure you accept:
 
 ![Send then record: a crash can duplicate delivery. Record then send: a crash can lose the notification](../../../.gitbook/assets/watchlist-delivery-failure-windows.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-delivery-failure-windows.svg)
 
-A transactional outbox can persist delivery intent atomically with relevant state. A dispatcher retries pending work; consumers or providers still need idempotency for duplicate attempts. An outbox alone does not guarantee exactly-once external delivery. A plain in-process executor can lose queued work on process failure.
+A transactional outbox stores the intent to send in the same transaction as the claim, and a dispatcher retries it. Receivers still need to tolerate duplicates: an outbox alone does not give exactly-once delivery.
 
-Define retry limits, recovery of abandoned claims, behavior after edits/deactivation, and retention of delivery history. Changing those rules may require new ports and aggregate responsibilities. Hexagonal architecture makes dependencies explicit; it does not guarantee that new requirements only change adapters.
+Also decide, and write in the README: what happens to a cooling-down alert after an edit or a deactivation, whether removing and re-adding an alert resets its cooldown, and how long delivery history is kept.
 
-**Checkpoint:** test two workers attempting the same alert and a crash after external send. State precisely which duplicate or loss guarantees your design provides.
+**Checkpoint:** test two workers claiming the same alert, and a crash right after an external send. State which duplicates or losses your design allows.
 
-Return to the [assignment guide](WATCHLISTS-MARKET-SENTINEL.md) or read the [design review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md).
+[Previous: persist, query and verify](03-PERSISTENCE-AND-TESTS.md) · Next: [review the design](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md).
