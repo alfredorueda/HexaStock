@@ -1,10 +1,10 @@
-# From LAI to DSI: same features, a new shape inside
+# From IAL to DSI: same features, a new shape inside
 
-**Prerequisite:** you built a feature-first, layered Spring Boot app in LAI. **Outcome:** you can map each LAI layer to HexaStock and explain the one big change.
+**Prerequisite:** you built a feature-first, layered Spring Boot app in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). **Outcome:** you can map each IAL layer to HexaStock and explain the one big change.
 
 ## The two projects are different apps
 
-| | LAI project | DSI project (HexaStock) |
+| | IAL project | DSI project (HexaStock) |
 |---|---|---|
 | Business | Ticket sales (events, venues, holds, orders) | A personal stock portfolio |
 | First package level | Features | Features |
@@ -15,13 +15,13 @@ Only the **architecture style** carries over.
 
 ## The picture
 
-![LAI: the service imports the repository. DSI: the adapter implements a port the core owns](../../.gitbook/assets/lai-to-dsi.png)
+![IAL: the service imports the repository. DSI: the adapter implements a port the core owns](../../.gitbook/assets/lai-to-dsi.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/lai-to-dsi.svg)
 
-## Where each LAI layer went
+## Where each IAL layer went
 
-| LAI layer | In HexaStock | Example in `portfolio` |
+| IAL layer | In HexaStock | Example in `portfolio` |
 |---|---|---|
 | `web` | `adapter/in/web` | `PortfolioRestController`, `SaleRequestDTO` |
 | `application` | `application/port/in` (interfaces) + `application/service` (classes) | `PortfolioStockOperationsUseCase` + `PortfolioStockOperationsService` |
@@ -32,7 +32,7 @@ Only the **architecture style** carries over.
 
 ## The one big change: the persistence arrow turns around
 
-In LAI, the service imports the repository, so business code depends on database code.
+In IAL, the service imports the repository, so business code depends on database code.
 
 {% hint style="info" %}
 
@@ -49,7 +49,7 @@ Why it matters:
 ## Two smaller changes
 
 1. **Use cases are interfaces.** The controller depends on `PortfolioStockOperationsUseCase`, not on the service class (ArchUnit [rule 5](ARCHITECTURE-MAP.md)).
-2. **Features talk through a contract.** `portfolio` gets prices from `marketdata` only through `GetStockPriceUseCase` ([rule 9](ARCHITECTURE-MAP.md)). In LAI you may have called another feature's service directly.
+2. **Features talk through a contract.** `portfolio` gets prices from `marketdata` only through `GetStockPriceUseCase` ([rule 9](ARCHITECTURE-MAP.md)). In IAL you may have called another feature's service directly.
 
 ## Try it
 

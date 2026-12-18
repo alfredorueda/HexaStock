@@ -25,7 +25,7 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 <td><a href="../.gitbook/assets/home-card-start-here.png">home-card-start-here.png</a></td>
 </tr>
 <tr>
-<td><strong>From LAI to DSI</strong></td>
+<td><strong>From IAL to DSI</strong></td>
 <td>Map the layers you know to ports and adapters.</td>
 <td><a href="architecture/LAI-TO-DSI.md">LAI-TO-DSI.md</a></td>
 <td><a href="../.gitbook/assets/home-card-lai-to-dsi.png">home-card-lai-to-dsi.png</a></td>
