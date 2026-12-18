@@ -7,7 +7,7 @@ This page records what happened to every Markdown file in the repository during 
 | Disposition | Meaning |
 |---|---|
 | Updated | Changed so that it matches the feature-first code, Java 25 and Spring Boot 4. |
-| New | Added during issue #50. |
+| New | Added during issue #50, or later where a section says so. |
 | Checked, no change needed | Read against the new code; nothing in it was out of date. |
 | Superseded, kept as history | An architecture decision that no longer holds. Its status line points to the decision that replaced it; the original text stays. |
 | Removed from the book | Deleted to keep the book on the basics of the course. Listed at the end of this page. |
@@ -15,11 +15,11 @@ This page records what happened to every Markdown file in the repository during 
 | Disposition | Files |
 |---|---:|
 | Updated | 85 |
-| New | 12 |
+| New | 13 |
 | Checked, no change needed | 14 |
 | Superseded, kept as history | 3 |
 | Removed from the book | 25 |
-| **Total** | **139** |
+| **Total** | **140** |
 
 ## The core learning path, before and after
 
@@ -247,14 +247,17 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 
 ### doc/tutorial/watchlists
 
+After issue #50 these pages became the statement of the main team lab, with a required core and optional parts, and the team plan page was added. The other dispositions record issue #50.
+
 | File | Audience | Disposition |
 |---|---|---|
-| [`doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md`](tutorial/watchlists/01-WATCHLIST-COMMANDS.md) | Students (optional) | Updated |
-| [`doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md`](tutorial/watchlists/02-DETECTION-AND-PORTS.md) | Students (optional) | Updated |
-| [`doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md`](tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md) | Students (optional) | Updated |
-| [`doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md`](tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md) | Students (optional) | Checked, no change needed |
-| [`doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md`](tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) | Students (optional) | Checked, no change needed |
-| [`doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md`](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) | Students (optional) | Updated |
+| [`doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md`](tutorial/watchlists/01-WATCHLIST-COMMANDS.md) | Students | Updated |
+| [`doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md`](tutorial/watchlists/02-DETECTION-AND-PORTS.md) | Students | Updated |
+| [`doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md`](tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md) | Students | Updated |
+| [`doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md`](tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md) | Students | Checked, no change needed |
+| [`doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md`](tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) | Students | Checked, no change needed |
+| [`doc/tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md`](tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md) | Students | New |
+| [`doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md`](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) | Students | Updated |
 
 ### scripts/handouts
 

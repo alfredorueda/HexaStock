@@ -1,44 +1,51 @@
-# Review the proposed Market Sentinel design
+# Review the Market Sentinel design
 
-This review evaluates the [watchlist assignment](WATCHLISTS-MARKET-SENTINEL.md), not a deployed feature. `main` has no watchlist implementation, workload measurements, or watchlist-specific ADRs. ADR-016 describes MongoDB retries, not a watchlist bounded context.
+This page reviews your team's [watchlist lab](WATCHLISTS-MARKET-SENTINEL.md), not a deployed feature: `main` has no watchlist code, workload measurements or watchlist decision records. The first section is required. The rest is optional, for teams that want to go further.
 
-Start after the four lessons. The review deliverable is a short decision record stating the required behavior, evidence, alternatives, and limitations.
+## Justify the read side in your README
 
-## What the baseline makes clear
+> **Required** · R7
 
-The proposed design separates aggregate edits, projection queries, quote retrieval, and notification effects. A thin scheduler can invoke the same application use case as a test. This supports focused tests and replaceable adapters. It does not establish throughput, reliability, or deployment readiness.
+Answer three questions in `TEAM-README.md`, in 300 to 500 words:
 
-Separate read and write models can use one store. CQRS does not inherently require events or event sourcing; separate stores introduce additional synchronization concerns. Even a shared store allows races across separate queries and external effects.
+1. **Why does the sentinel not load every watchlist?** Compare your design with a simple loop that loads every active `Watchlist` and checks each alert against a fresh price. Say what each version keeps in memory, and how many price lookups each one makes when 1,000 users watch the same ticker.
+2. **What does one cycle cost?** Let *T* be the number of distinct tickers in active watchlists and *R* the number of alerts that fire. For your code, write the number of database queries, price-provider calls and notifications in one cycle as a formula in *T* and *R*. Back it with evidence: a test, a log or a query counter.
+3. **When would this design stop being enough?** Name a sign you could measure, for example a cycle that lasts longer than the polling interval, and the first change you would try. Say why one shared database is enough here, and what would justify a separate read store.
 
-## Questions that change the design
+{% hint style="info" %}
+
+Good answers match the code you handed in, compare the two designs with numbers, and back the limit with a measurement rather than a guess.
+
+{% endhint %}
+
+## Go further
+
+> **Optional** · design review
+
+These questions are not a separate graded item. Use them to deepen your answer to R7.
+
+Separate read and write models can share one store, as yours do. CQRS needs neither events nor event sourcing; a second store adds synchronization work. Even with one store, separate queries and external effects can race.
 
 | Requirement | Evidence to collect | Possible response |
 |---|---|---|
-| Fresh observations | Provider timestamps, cache age, polling duration | Explicit maximum age and stale-quote behavior |
-| Quota compliance | Actual provider request limits and cache misses | Bounded concurrency, rate limiting, retry policy |
-| Timely detection | Distribution of cycle duration and missed transient conditions | Shorter polling or a streaming feed, if justified |
-| Many matching alerts | Maximum result size and notification latency | Pagination, bounded dispatch, fairness across tickers |
-| Multiple workers | Overlap and duplicate-claim tests | Partition ownership or atomic claims with recovery |
-| Reliable delivery | Crash-window tests and provider idempotency contract | Durable delivery intent and deduplicated retries |
+| Fresh observations | Provider timestamps, cache age, cycle duration | A maximum quote age and a rule for stale quotes |
+| Provider limits | Real request limits and cache misses | Bounded concurrency, rate limiting, retries |
+| Timely detection | Cycle duration and dips missed between polls | Shorter polling, or a streaming feed if justified |
+| Many matching alerts | Largest result size and notification latency | Paging, bounded dispatch, fairness across tickers |
+| Several workers | Overlap and duplicate-claim tests | Partitioned work or atomic claims with recovery |
+| Reliable delivery | Crash-window tests, receiver idempotency | Durable delivery intent and deduplicated retries |
 
-A stale price can change whether an alert matches. Provider limits can matter even for a small ticker set. A later polling cycle cannot necessarily recover a condition that was true only during an outage.
+Compare alternatives only against a measured bottleneck:
 
-## Compare alternatives using a measured bottleneck
+* One batched query for all observed tickers can replace one query per ticker. It must still apply the threshold inequality, not just match tickers.
+* A materialized projection can save joins, but it needs a refresh policy and a consistency contract. Do not promise a speed-up without a benchmark.
+* Paging bounds each batch, but it needs a stable order and a rule for edits made during the traversal.
+* A streaming feed changes ingestion, ordering, replay and recovery. It is not simply a faster scheduler.
 
-* A batched database query can reduce per-ticker round trips. Join a table or values set of observed `(ticker, price)` pairs and apply the **threshold inequality**; tuple equality alone does not evaluate a threshold condition.
-* A materialized projection can reduce joins, but it needs a refresh/rebuild policy and a consistency contract. Do not predict a percentage speedup without a benchmark.
-* Paging bounds returned batches, but needs stable ordering and a policy for edits during traversal. It does not automatically bound all retained state.
-* A streaming feed changes ingestion, ordering, replay, and recovery requirements. It is not simply a faster scheduler.
-* Notification adapters isolate channel details, while delivery guarantees often require application-level state and new contracts.
+No fixed number of users or tickers proves an alternative necessary. Test representative alert distributions, slow providers, bursts where every alert fires, and concurrent edits.
 
-No fixed number of users or tickers proves these alternatives necessary. Test representative alert distribution, slow providers, all-alerts-matching bursts, and concurrent edits. Measure end-to-end latency, query plans, allocation, lock waits, and failure recovery separately.
+The lab leaves out authentication to focus on architecture. An owner name is a label, not access control; a real multi-user product needs its own identity and authorization model.
 
-## Review rubric
-
-Accept the Level 1 classroom implementation when its invariants, deterministic examples, adapter mapping, and deliberately repeatable console notifications are tested. Before real external delivery, specify freshness, failure recovery, duplicate handling, identity, and authorization according to the intended product requirements.
-
-The assignment omits authentication to focus on architecture. Owner labels are not an access-control mechanism. A real multi-user extension needs an identity and authorization model; that is a separate requirement, not a property supplied by a repository port.
-
-**Discussion:** which guarantee would you add first for your chosen use case, and what evidence makes it more important than another optimization?
+**Discussion:** which guarantee would you add first for your use case, and what evidence makes it more important than another optimization?
 
 [Assignment guide](WATCHLISTS-MARKET-SENTINEL.md) · [Current architecture decisions](../../architecture/adr/README.md)

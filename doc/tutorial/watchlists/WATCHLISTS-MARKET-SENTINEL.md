@@ -1,65 +1,44 @@
 # Watchlists and Market Sentinel
 
-Build a small price-alert system in stages. An alert reports that a user-defined condition matched an observed price; it does not execute a trade or establish that buying is advisable.
+<!-- Teachers: to move an item between Required and Optional, edit its label line
+     ("> **Required** · R3" or "> **Optional** · O1") and its row in the table below. -->
+
+This is the main DDD and hexagonal lab of the course: **teams of 4 or 5, two to three weeks**. Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
 
 {% hint style="warning" %}
 
-**Status: proposed student extension.** `main` implements portfolios, trading, and reporting. It does not implement the watchlist classes, scheduler, endpoints, or persistence described here. Names introduced in these lessons are design proposals, not existing APIs.
+**Status: lab statement.** `main` does not contain a watchlist feature: your team builds it. Class and port names on these pages are suggestions that keep teams comparable. The behavior and the tests are what count.
 
 {% endhint %}
 
-Prerequisites: [sell-stock tutorial](../sellStocks/SELL-STOCK-TUTORIAL.md), [dependency inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md), and basic SQL joins.
+Prerequisites: the [sell-stock tutorial](../sellStocks/SELL-STOCK-TUTORIAL.md), [dependency inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md), [adapter contract tests](../testing/02-ADAPTER-CONTRACTS.md) and basic SQL joins.
 
-<table data-view="cards">
-<thead>
-<tr>
-<th></th>
-<th></th>
-<th></th>
-<th data-hidden data-card-target data-type="content-ref"></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>1. Model watchlist commands</strong></td>
-<td>Level 1, required: aggregate rules and unit tests.</td>
-<td>45–60 min</td>
-<td><a href="01-WATCHLIST-COMMANDS.md">01-WATCHLIST-COMMANDS.md</a></td>
-</tr>
-<tr>
-<td><strong>2. Detect threshold matches</strong></td>
-<td>Level 1, required: a service tested through ports.</td>
-<td>45–60 min</td>
-<td><a href="02-DETECTION-AND-PORTS.md">02-DETECTION-AND-PORTS.md</a></td>
-</tr>
-<tr>
-<td><strong>3. Persist and verify</strong></td>
-<td>Level 1, required: adapter contracts and query tests.</td>
-<td>45–60 min</td>
-<td><a href="03-PERSISTENCE-AND-TESTS.md">03-PERSISTENCE-AND-TESTS.md</a></td>
-</tr>
-<tr>
-<td><strong>4. Extend alert behavior</strong></td>
-<td>Levels 2–5, optional: pick one extension with explicit semantics.</td>
-<td>45–60 min</td>
-<td><a href="04-PROGRESSIVE-EXTENSIONS.md">04-PROGRESSIVE-EXTENSIONS.md</a></td>
-</tr>
-<tr>
-<td><strong>Design review</strong></td>
-<td>Evidence for reliability and scale decisions.</td>
-<td>Advanced</td>
-<td><a href="MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md">MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md</a></td>
-</tr>
-</tbody>
-</table>
+## Required and optional work
 
-Stages 1–3 form the required Level 1 assignment. Complete and demonstrate them before selecting an extension. Level 1 is accepted when its invariants, deterministic examples, adapter mapping and deliberately repeatable console notifications are tested (see the [review rubric](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md#review-rubric)). The times are planning estimates, not completion deadlines.
+Every section starts with a label line, for example **Required · R3**. Required items are the core of the lab. Optional items count only on top of a working core; they never replace it.
+
+| Item | What you build | Label | Effort | Page |
+|---|---|---|---|---|
+| R1 | Watchlist aggregate, several alerts per ticker, domain tests | **Required** | about 10 h | [1](01-WATCHLIST-COMMANDS.md) |
+| R2 | REST API with ProblemDetail errors | **Required** | about 8 h | [1](01-WATCHLIST-COMMANDS.md) |
+| R3 | Market sentinel: threshold alerts, light read side, scheduler | **Required** | about 10 h | [2](02-DETECTION-AND-PORTS.md) |
+| R4 | Notifications: a log adapter plus a second channel | **Required** | about 8 h | [2](02-DETECTION-AND-PORTS.md) |
+| R5 | MySQL persistence, read queries, indexes, mongodb profile | **Required** | about 12 h | [3](03-PERSISTENCE-AND-TESTS.md) |
+| R6 | Domain, service, contract, REST and architecture tests | **Required** | about 12 h | [1](01-WATCHLIST-COMMANDS.md), [2](02-DETECTION-AND-PORTS.md), [3](03-PERSISTENCE-AND-TESTS.md) |
+| R7 | Design justification in the team README | **Required** | about 3 h | [Review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) |
+| R8 | Team plan, git history and hand-in | **Required** | about 3 h | [Team](TEAM-PLAN-AND-HAND-IN.md) |
+| O1 | Percentage-drop alerts | **Optional** | about 10 h | [4](04-PROGRESSIVE-EXTENSIONS.md) |
+| O2 | Cooldown and delivery state | **Optional** | about 14 h | [4](04-PROGRESSIVE-EXTENSIONS.md) |
+| O3 | MongoDB adapters | **Optional** | about 12 h | [3](03-PERSISTENCE-AND-TESTS.md) |
+| O4 | Query plans with EXPLAIN | **Optional** | about 4 h | [3](03-PERSISTENCE-AND-TESTS.md) |
+
+Efforts are rough person-hours for the whole team. The required core is about 65 hours: roughly 13 to 16 hours per student. Start with the [team plan](TEAM-PLAN-AND-HAND-IN.md).
 
 ## Learning objective
 
-Use one model to protect watchlist edits and a smaller projection to detect matching alerts. Both can share a database. Separate command and query models do not require event sourcing or separate stores; adopting them should solve a concrete modeling or query need.
+Use **one model to protect edits** and **small queries to detect alerts**. The `Watchlist` aggregate guards its rules when a user changes it. The sentinel never loads aggregates: it asks the database only for the rows it needs. Both sides share one database. This is a light form of CQRS, without events or a second store.
 
-The design begins with a single scheduler and console notifications. It intentionally allows repeated matches across cycles. Reliable user-facing delivery needs further decisions, developed in stage 4 and the design review.
+This read side follows the design Alfredo Rueda wrote for the first version of this chapter.
 
 ## Where the code goes
 
@@ -71,17 +50,19 @@ A watchlist is a new **feature**, next to `portfolio` and `marketdata`, with a h
 
 ```text
 watchlist/
-├── domain/                     Watchlist, WatchlistId, AlertEntry
+├── domain/                         Watchlist, WatchlistId, AlertEntry
 ├── application/
-│   ├── port/in/                command use cases, MarketSentinelUseCase
-│   ├── port/out/               WatchlistRepositoryPort, WatchlistQueryPort, NotificationPort
-│   └── service/                the use-case implementations
+│   ├── port/in/                    command and read use cases, MarketSentinelUseCase
+│   ├── port/out/                   WatchlistRepositoryPort, WatchlistQueryPort, NotificationPort
+│   └── service/                    the use-case implementations
 └── adapter/
-    ├── in/web/                 REST controller (if you expose endpoints)
-    ├── in/scheduler/           the polling scheduler
+    ├── in/web/                     REST controller and its error handler
+    ├── in/scheduler/               the polling scheduler
     └── out/
-        ├── persistence/jpa/    repository and query adapters
-        └── notification/       console adapter
+        ├── persistence/jpa/        repository and query adapters (MySQL)
+        ├── persistence/mongodb/    the same two adapters (optional, O3)
+        ├── notification/log/       log adapter
+        └── notification/<channel>/ your second channel
 ```
 
 Before you start:
@@ -91,11 +72,9 @@ Before you start:
 3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 check the new feature automatically.
 4. Run `./mvnw test -Dgroups=architecture` often. A wrong import still compiles; these tests catch it.
 
-Start with [stage 1: model watchlist commands](01-WATCHLIST-COMMANDS.md).
-
 ## Attribution
 
-The progressive alert ideas were inspired by Stock Alarm's *How to Set Stock Price Alerts*, contributed by Lluna de Gea. The engineering contracts in these lessons are teaching proposals, not recommendations for an investment strategy.
+The alert ideas in this lab (several alerts per ticker, percentage drops and cooldowns) were inspired by Stock Alarm's *How to Set Stock Price Alerts*, contributed by Lluna de Gea. The engineering contracts in these lessons are teaching proposals, not recommendations for an investment strategy.
 
 ## Special Acknowledgment
 
@@ -103,9 +82,8 @@ This tutorial benefited from the proactive contribution of **Lluna de Gea** (Lin
 
 Lluna worked on this project with seriousness and dedication, completing the assigned exercises with a level of commitment that went well beyond the scope set by the professor. Her engagement with the subject was genuine and sustained throughout.
 
-Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. That recommendation proved directly valuable: it provided the conceptual foundation for the progressive alert-design best practices integrated into Levels 2 through 5 of this tutorial. Without her initiative, that dimension of the tutorial would not exist in its current form.
+Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. That recommendation proved directly valuable: it provided the conceptual foundation for the alert-design practices in this lab, from several alerts per ticker to percentage drops and cooldowns. Without her initiative, that dimension of the tutorial would not exist in its current form.
 
 Proactive contributions of this kind — where a student brings external knowledge into the learning process and improves the shared resource for everyone — are precisely what make a course richer. They deserve to be recognised explicitly.
-
 
 [Book home](../../BOOK-HOME.md)

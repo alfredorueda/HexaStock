@@ -1,48 +1,84 @@
-# 1. Model watchlist commands
+# 1. Model watchlist commands and their API
 
-**Goal:** protect a watchlist's rules without Spring or a database. This is a proposed extension, not current `main` behavior.
+**Goal:** protect a watchlist's rules without Spring or a database, then expose its commands over HTTP.
 
-A watchlist is a named collection of alert conditions. Each threshold alert matches when an observed price is **less than or equal to** its threshold. For AAPL thresholds 150, 140, and 130, a price of 145 matches only 150; a price of 128 matches all three.
+## The aggregate and its rules
+
+> **Required** · R1
+
+A watchlist is a named list of alerts. An alert is a ticker plus a threshold price, and it **fires** when an observed price is **at or below** its threshold. A watchlist may hold several alerts for the same ticker. For AAPL thresholds 150, 140 and 130, a price of 145 fires only the 150 alert; a price of 128 fires all three.
 
 ![Price 145 matches only the 150 alert; price 128 matches all three](../../../.gitbook/assets/watchlist-threshold-matches.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-threshold-matches.svg)
 
-## Define the model
-
-Put these types in the new `watchlist/domain` package ([where the code goes](WATCHLISTS-MARKET-SENTINEL.md#where-the-code-goes)).
+Put these types in the new `watchlist/domain` package ([where the code goes](WATCHLISTS-MARKET-SENTINEL.md#where-the-code-goes)):
 
 | Proposed type | Responsibility |
 |---|---|
 | `WatchlistId` | Identity of one watchlist |
-| `Watchlist` | Aggregate with ID, owner name, list name, active flag, and alerts |
-| `AlertEntry` | Immutable ticker and positive threshold amount |
+| `Watchlist` | Aggregate: ID, owner name, list name, active flag and its alerts |
+| `AlertEntry` | Immutable ticker and positive threshold price |
 
-Reuse the existing `Ticker` and `Money` value objects from `shared/domain`. `Money` permits negative values in other contexts, so the alert must explicitly reject non-positive thresholds after normalization. The exercise assumes a single currency. Owner name is a teaching label, not an authenticated identity.
+Reuse `Ticker` and `Money` from `shared/domain`. `Money` accepts negative values in other contexts, so the alert itself must reject a threshold that is zero or negative. `Money` keeps two decimals, so 150 and 150.00 are the same threshold. The lab uses a single currency. The owner name is a label, not a login.
 
-Use a `List<AlertEntry>` to preserve insertion order and allow several thresholds for a ticker. A `Map<Ticker, AlertEntry>` would allow only one alert per ticker, but a map to a collection or an ordered set could also model this requirement. The domain rule, not a universally preferred collection, determines the choice.
+Choose a collection that allows several alerts per ticker. A map from ticker to one alert would allow only one. An **exact duplicate** is the same ticker with the same threshold: reject it. Decide whether the aggregate returns a copy of its alerts or a read-only view, and say which in a comment.
 
-For Level 1, duplicate means the same normalized ticker and monetary threshold. A record's generated equality can express that while those are its only fields. Return an immutable copy or unmodifiable view and state which you chose: a view reflects later internal edits, a copy does not. Neither makes mutable elements immutable; here alert elements should themselves be immutable.
-
-## Required commands
-
-| Command | Contract |
+| Command | Rule |
 |---|---|
-| Create | Nonblank owner and list name; generated ID; active; no alerts |
-| Delete | Watchlist must exist |
-| Add alert | Existing watchlist; positive threshold; reject exact duplicate |
-| Remove one alert | Match ticker and threshold; reject absent alert |
-| Remove all for ticker | Reject when no alert has that ticker |
-| Activate/deactivate | Existing watchlist; repeating the desired state succeeds |
+| Create | Owner and list name not blank; new ID; active; no alerts |
+| Add alert | Positive threshold; reject an exact duplicate |
+| Remove one alert | Match ticker and threshold; reject an alert that is not there |
+| Remove all for a ticker | Reject when no alert has that ticker |
+| Activate / deactivate | Repeating the current state succeeds |
+| Delete | The watchlist must exist |
 
-Write these domain tests before persistence work: invalid names, zero/negative threshold, exact duplicate, same ticker at different thresholds, removal of one without removing the others, removal of all for one ticker, and activation transitions. Verify rejected operations leave state unchanged. Tag the test class `@Tag("fast")` and run it with `./mvnw test -Dgroups=fast`; no Docker is needed.
-
-An application service loads the aggregate, invokes its behavior, and saves through a proposed `WatchlistRepositoryPort`. A REST adapter calls an inbound use-case interface. `SpringAppConfig` in the `bootstrap` package wires the service, following [ADR-015](../../architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md). Define the HTTP contract and error mapping in your assignment before exposing endpoints; no watchlist routes exist in the baseline OpenAPI.
+An application service loads the aggregate, calls one of its methods and saves it through `WatchlistRepositoryPort`. `SpringAppConfig` wires the service, following [ADR-015](../../architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md).
 
 ![Proposed watchlist command flow](../../../.gitbook/assets/watchlist-command-flow.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-command-flow.svg)
 
-**Checkpoint:** adding AAPL at 150 twice fails; adding it at 140 succeeds. Explain why using ticker alone as the uniqueness key would violate that contract.
+### Domain tests
 
-[Assignment guide](WATCHLISTS-MARKET-SENTINEL.md) · Next: [detect matches through ports](02-DETECTION-AND-PORTS.md).
+> **Required** · R6
+
+Test without Spring: blank names, zero and negative thresholds, an exact duplicate, the same ticker at two thresholds, removing one alert while the others stay, removing all alerts of a ticker, and activation twice in a row. Check that a rejected command leaves the watchlist unchanged. Tag the class `@Tag("fast")`; `./mvnw test -Dgroups=fast` runs it without Docker.
+
+## The REST API
+
+> **Required** · R2
+
+A controller in `watchlist/adapter/in/web` calls the inbound use cases, never the services. Suggested routes:
+
+| Command | Route | Success |
+|---|---|---|
+| Create | `POST /api/watchlists` | 201 and the new ID |
+| Read | `GET /api/watchlists/{id}` | 200 with names, active flag and alerts |
+| Delete | `DELETE /api/watchlists/{id}` | 204 |
+| Add alert | `POST /api/watchlists/{id}/alerts` | 201 |
+| Remove one alert | `DELETE /api/watchlists/{id}/alerts/{ticker}/{threshold}` | 204 |
+| Remove all for a ticker | `DELETE /api/watchlists/{id}/alerts/{ticker}` | 204 |
+| Activate | `PUT /api/watchlists/{id}/activation` | 204 |
+| Deactivate | `DELETE /api/watchlists/{id}/activation` | 204 |
+
+If you change a route, write the reason in your team README.
+
+Errors use `ProblemDetail`, like the rest of HexaStock (see [API errors](../../api/ERRORS.md)). Invalid tickers and amounts already map to 400 through the shared handler. Add a watchlist handler for the rest:
+
+| Situation | Status | Title |
+|---|---|---|
+| Watchlist not found | 404 | Watchlist Not Found |
+| Alert to remove not found | 404 | Alert Not Found |
+| Blank owner or list name | 400 | Invalid Watchlist |
+| Exact duplicate alert | 409 | Duplicate Alert |
+
+### REST tests
+
+> **Required** · R6
+
+Test every route and every error row; grouped scenarios are fine. Follow the portfolio REST tests and check the status, the `title` and the body.
+
+**Checkpoint:** adding AAPL at 150 twice fails with 409; adding it at 140 succeeds. Explain why using the ticker alone as the uniqueness key would break that rule.
+
+[Team plan](TEAM-PLAN-AND-HAND-IN.md) · Next: [detect alerts and notify](02-DETECTION-AND-PORTS.md).

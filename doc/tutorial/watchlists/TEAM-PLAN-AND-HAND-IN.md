@@ -1,0 +1,81 @@
+# Plan the team work and the hand-in
+
+**Goal:** split the lab so that four or five people can work in parallel, and hand in one result that shows who did what.
+
+> **Required** · R8
+
+## Split by parts of the hexagon
+
+A hexagon has natural seams: the ports. Agree on the port interfaces first, then each person can build one side of a port and test it against fakes.
+
+| Part | Owns | Main pages |
+|---|---|---|
+| Domain and commands | `Watchlist`, `AlertEntry`, command use cases, domain tests | [1](01-WATCHLIST-COMMANDS.md) |
+| REST | Controller, request and response bodies, ProblemDetail errors, REST tests | [1](01-WATCHLIST-COMMANDS.md) |
+| Persistence and queries | JPA mapping, repository adapter, query adapter, indexes, contract tests | [3](03-PERSISTENCE-AND-TESTS.md) |
+| Sentinel and notifications | `MarketSentinelUseCase`, scheduler, both notification adapters, service test | [2](02-DETECTION-AND-PORTS.md) |
+| Tests and architecture | Shared test fixtures, architecture rules, profiles, the README | [3](03-PERSISTENCE-AND-TESTS.md), [Review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) |
+
+With four people, share the last part: each person keeps the architecture tests green for their own code, and one person edits the README.
+
+{% hint style="info" %}
+
+Write the ports **on day one**, together. A port is a short interface; once it exists, the sentinel can run against a fake query port while the persistence person is still writing SQL.
+
+{% endhint %}
+
+## A suggested calendar
+
+| Week | Team goal |
+|---|---|
+| 1 | Ports agreed; domain and its tests done; the first REST route and the log adapter work |
+| 2 | Persistence and both queries pass their contract tests; the sentinel runs one full cycle against MySQL; the second channel works |
+| 3 | Optional items, the README justification, clean-up and hand-in |
+
+In a two-week lab, week 3 disappears: keep the optional items small and write the README during week 2.
+
+## Work in git so that everyone's part is visible
+
+Grading looks at the **git history of each member**. Make that history honest and readable:
+
+* Commit your own work under your own name and email. Do not commit for a teammate.
+* Make small commits with short messages that say what changed.
+* Work on short branches and merge through pull requests. Another member reviews each one.
+* When you pair, mention your partner in the commit message.
+* Never commit passwords, tokens or API keys. Read them from environment variables.
+
+## What to hand in
+
+{% stepper %}
+{% step %}
+
+### Check the build
+
+`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile.
+
+{% endstep %}
+{% step %}
+
+### Write the team README
+
+Create `TEAM-README.md` at the root of your repository with:
+
+1. The members and the part each one owned.
+2. How to run the lab: profile, notification channel, and the environment variables it needs.
+3. The optional items you did, and where their tests are.
+4. The design justification (R7), described on the [review page](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md).
+5. Known limitations.
+
+{% endstep %}
+{% step %}
+
+### Tag the commit
+
+Tag the commit you hand in as `watchlists-handin` and push the tag. Teachers grade that commit.
+
+{% endstep %}
+{% endstepper %}
+
+**Checkpoint:** before week 1 ends, each member can name the port they own and the test that proves their side of it.
+
+[Assignment guide](WATCHLISTS-MARKET-SENTINEL.md) · Next: [model watchlist commands](01-WATCHLIST-COMMANDS.md).

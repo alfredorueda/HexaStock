@@ -2,28 +2,28 @@
 !include ../../../diagrams/style/hexastock-style.puml
 $title("WATCHLISTS / PROPOSED", "Proposed Market Sentinel · one polling cycle")
 participant "Scheduler\ninbound adapter" as S <<adapter_in>>
-participant "Detection service\nvia inbound port" as D <<application>>
+participant "Sentinel service\nvia inbound port" as D <<application>>
 participant "Query adapter\nvia query port" as Q <<adapter_out>>
 participant "GetStockPriceUseCase\n(market data)" as P <<feature>>
-participant "Console adapter\nvia notification port" as N <<adapter_out>>
-S -> D : detectBuySignals()
-D -> Q : distinct active tickers
+participant "Notification adapters\nlog + chosen channel" as N <<adapter_out>>
+S -> D : run one cycle
+D -> Q : distinct tickers in active watchlists
 Q --> D : ticker set
 D -> P : getPrices(tickers)
 note over D, P
-  Default: sequential single-ticker calls
-  Provider failure aborts collection
+  Sequential single-ticker calls
+  One failure aborts the whole lookup
 end note
 P --> D : observed quotes
 loop each observed ticker
-  D -> Q : active alerts where threshold >= price
-  Q --> D : matching projections
+  D -> Q : alerts of active watchlists\nwith threshold >= price
+  Q --> D : matching rows
   loop each match
     D -> N : signal + observation time
   end
 end
 note over D, N
-  Query methods read; notification has effects
-  Level 1 may repeat signals in later cycles
+  Queries only read; notifying is the effect
+  Without the optional cooldown, later cycles repeat signals
 end note
 @enduml

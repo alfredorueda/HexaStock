@@ -9,7 +9,7 @@ skinparam defaultTextAlignment center
 
 rectangle "<b>bootstrap</b>\n<size:12>SpringAppConfig wires the new services</size>" as Boot <<bootstrap>>
 hexagon "<b>portfolio</b>\n<size:12>existing feature</size>" as Portfolio <<feature>>
-hexagon "<b>watchlist</b>  <size:12>(proposed)</size>\nWatchlist · AlertEntry\nMarketSentinelUseCase\n<size:12>scheduler · console notifications</size>" as Watch <<feature>> $PROPOSED
+hexagon "<b>watchlist</b>  <size:12>(proposed)</size>\nWatchlist · AlertEntry\nMarketSentinelUseCase\n<size:12>scheduler · log + one more channel</size>" as Watch <<feature>> $PROPOSED
 
 package "<U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>marketdata" as MD <<feature>> {
   rectangle "<b>GetStockPriceUseCase</b>\n<size:12>public contract</size>" as Get <<port>>
