@@ -20,7 +20,7 @@ The rules are written once in `ArchitectureRules`. Four test classes in the `arc
 
 | Test class | What it checks |
 |---|---|
-| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. |
+| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the persistence adapters rebuild a stored portfolio. |
 | `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (`GetStockPriceUseCase` and domain types such as `StockPrice`). |
 | `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
 | `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that the rules really fail. |

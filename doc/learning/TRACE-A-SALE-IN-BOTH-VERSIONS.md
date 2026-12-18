@@ -34,7 +34,7 @@ The numbers 1 to 5 are the same steps on both branches.
 
 On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
 
-The loop is the same, line for line ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java)). On the teaching branch, `Holding` is also an `@Entity`, and `sell` is package-private so only `Portfolio` can call it.
+The loop is the same, line for line ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it; in production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
 
 ## The service owns the transaction
 

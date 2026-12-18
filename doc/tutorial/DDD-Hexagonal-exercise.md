@@ -58,7 +58,7 @@ Put new domain tests in `src/test/java/.../portfolio/domain` and tag the class `
 
 ## 3. Implement and connect the policy
 
-The domain chooses and consumes lots. You may use a strategy interface, enum behavior or another cohesive design; justify the abstraction with the policies it supports. Avoid repeating policy switches in controllers, services and mappers.
+The domain chooses and consumes lots (the note below the table says where each part can live). You may use a strategy interface, enum behavior or another cohesive design; justify the abstraction with the policies it supports. Avoid repeating policy switches in controllers, services and mappers.
 
 | Layer | Package | Expected change |
 |---|---|---|
@@ -68,7 +68,7 @@ The domain chooses and consumes lots. You may use a strategy interface, enum beh
 | Persistence adapters | `portfolio/adapter/out/persistence/jpa` and `.../mongodb` | Map and restore the policy without choosing the business algorithm |
 | Bootstrap | `bootstrap` (`SpringAppConfig`) | Wiring changes only if the chosen design needs them |
 
-A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: rule 12 allows sub-packages inside a known layer.
+A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: rule 12 allows sub-packages inside a known layer. Java packages do not nest for access, so a class in `portfolio.domain.lotselection` cannot call the package-private `Holding.sell` or `Lot.reduce`. A strategy there chooses lots: it reads the lot getters and returns a plan, and `Holding` consumes the lots. A strategy that consumes lots itself belongs in `portfolio.domain`. Keep any new `Holding` or `Lot` method package-private and add it to `AggregateRootOnlyTest`.
 
 A business change can legitimately affect DTOs and persistence mappings when it adds state. “Rules belong in the domain” does not mean that every other file must remain unchanged. Define how old persisted portfolios receive FIFO and how new data remains readable; the local `create-drop` setup is not a data migration strategy.
 
