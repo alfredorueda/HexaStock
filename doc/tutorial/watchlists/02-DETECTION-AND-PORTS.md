@@ -1,57 +1,73 @@
-# 2. Detect threshold matches through ports
+# 2. Detect alerts and notify
 
-**Goal:** implement and test one polling cycle with deterministic quotes. All watchlist-specific types below are proposed.
+**Goal:** run one sentinel cycle through ports, and send every fired alert through channels the core does not know.
 
-## Separate queries from effects
+## The market sentinel
 
-The detection service coordinates three capabilities:
+> **Required** · R3
 
 | Port | Responsibility |
 |---|---|
-| Proposed `WatchlistQueryPort` (`watchlist` port.out) | Distinct active tickers and matching alert projections |
-| Existing `GetStockPriceUseCase` (`marketdata` public contract) | Observed stock prices |
-| Proposed `NotificationPort` (`watchlist` port.out) | Deliver a signal to a console adapter in Level 1 |
+| `MarketSentinelUseCase` (`watchlist` port.in) | Run one cycle; the scheduler calls it |
+| `WatchlistQueryPort` (`watchlist` port.out) | The two read queries below |
+| `GetStockPriceUseCase` (`marketdata`, existing) | Prices for a set of tickers |
+| `NotificationPort` (`watchlist` port.out) | Send one signal |
 
-Prices come from another feature, so use its public contract, `GetStockPriceUseCase`, just as `portfolio` does. Using `StockPriceProviderPort` directly breaks rule 9.
+The sentinel **never loads a `Watchlist`**. It reads small rows shaped for detection through `WatchlistQueryPort`, a port separate from `WatchlistRepositoryPort`. Both ports use the same database.
 
-A scheduler is an inbound adapter (`watchlist/adapter/in/scheduler`) calling a proposed `MarketSentinelUseCase`. Keep Spring scheduling annotations in the adapter and construct the application service in `SpringAppConfig` (`bootstrap`).
+### One cycle in three steps
 
-The query methods read data without loading full aggregates. **The complete detection use case has effects:** it sends notifications. Calling it a pure query would obscure those effects, even before introducing persisted delivery state.
+1. Ask the query port for the **distinct tickers that have at least one alert in an active watchlist**. Stop if there are none.
+2. Get the prices of those tickers with **one** call to `GetStockPriceUseCase.getPrices`.
+3. For each ticker, ask the query port for the **alerts that fire at the observed price**: alerts of active watchlists whose threshold is at or above that price. Turn each row into a signal and send it.
 
-## One Level 1 cycle
+A signal carries the watchlist ID, owner and list names, ticker, threshold, observed price and observation time. Make it a validated signal: its constructor rejects missing values and a ticker that does not match the quote. Rule 10 forbids watchlist adapters from using `marketdata` types, so copy the price and the time into the signal.
 
-1. Find distinct tickers in active watchlists. Stop if none exist.
-2. Fetch one quote per distinct ticker through `GetStockPriceUseCase.getPrices(...)`.
-3. For each quote, query active alerts with `threshold_price >= currentPrice`.
-4. Create a signal containing the watchlist identity, owner/list labels, ticker, threshold, observed price, and observation time.
-5. Send each signal to the console adapter.
-
-`getPrices(Set<Ticker>)` asks the provider port for one ticker after another. It is **not one remote batch request**. An exception aborts collection; `GetStockPriceService.getPrices` does not return a partial map of successful quotes. For Level 1, test and document this fail-fast behavior. Partial success requires a deliberate new contract and tests, not silent assumptions.
-
-Place projection and signal transport records with application contracts. If `BuySignal.from(TriggeredAlertView, StockPrice)` is used, keeping both application-owned avoids making the domain depend on an application projection. Rule 10 also forbids watchlist adapters from using `marketdata` types, so copy the observed `Price` and time into the signal instead of handing a `StockPrice` to the console adapter. Validate matching tickers and required values in a constructor or validated factory with controlled construction paths; a public record constructor remains callable even when a static factory exists.
-
-`StockPrice` exposes `ticker()`, `price()`, and `time()` (`Instant`). It has no previous-close field. A quote can come from the five-minute cache, and the provider's own quote can already be older. Decide what age is acceptable before treating the result as current; a one-minute polling interval does not imply one-minute quote freshness.
+The two query methods only read. The sentinel use case as a whole has an effect: it sends notifications.
 
 ![Proposed detection cycle](../../../.gitbook/assets/market-sentinel-detection-flow.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
+The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring scheduling annotations. Read its interval from a property such as `watchlist.sentinel.interval`, and switch it off in tests.
+
+{% hint style="info" %}
+
+`getPrices` asks the provider for one ticker after another; it is not one remote request. If one ticker fails, the whole call fails: there is no partial result. Test that behaviour. Quotes can also come from a five-minute cache, so a one-minute interval does not mean one-minute-old prices.
+
+{% endhint %}
+
+## Notifications through two channels
+
+> **Required** · R4
+
+The core sends each signal through `NotificationPort` and never knows where it goes. Build two adapters:
+
+1. A **log adapter** in `notification/log` that writes one line per signal.
+2. A **second channel of your choice** in `notification/<channel>`: for example email, a webhook or a chat bot.
+
+Configuration selects one channel or both, for example `watchlist.notification.channels=log,email`. Switching channels must not change a single line of the domain, the application services or the service test. With both channels on, give the service a list of `NotificationPort`, or a small composite that knows only the port: rule 6b forbids one adapter package from using another.
+
+Read passwords and tokens from environment variables; never commit them. Test the second adapter against a local stub, such as a fake mail server or a local HTTP server (see [adapter contract tests](../testing/02-ADAPTER-CONTRACTS.md)), never a real account. Decide what happens when one channel fails, and test it.
+
 ## A deterministic service test
 
-Use active AAPL alerts at 150, 140, and 130 and an inactive watchlist containing GOOGL. Return AAPL at 145 from a fake `GetStockPriceUseCase`. Assert that:
+> **Required** · R6
 
-* Only AAPL is requested, once for the cycle.
-* The query receives the observed price 145.
-* Exactly the 150 alert is notified, with the correct ticker and observation time.
-* A second cycle can produce the same notification: Level 1 is condition matching, not threshold-crossing detection.
-* A provider exception prevents notification in this fail-fast cycle.
+Test one cycle with fakes for the query port, the price use case and the notification port. The fake query port knows active AAPL alerts at 150, 140 and 130, and no active GOOGL alert. The fake price for AAPL is 145. Assert that:
 
-Also test equality at the threshold, no active alerts, all thresholds matched, and notification failure. In the simple synchronous loop, an uncaught notification exception stops the remaining cycle, not merely the current ticker.
+* Only AAPL is quoted, once in the cycle.
+* The second query receives the observed price 145.
+* Exactly the 150 alert is notified, with the right ticker, price and observation time.
+* A second cycle sends the same notification again: the core detects a condition, not a crossing.
+* A price failure sends no notification.
 
-**Checkpoint:** a quote was below the threshold between polls but above it at both observations. The polling design cannot guarantee detection of that transient match.
+Also test a price equal to the threshold, no active alerts (no price call at all) and a price that fires every alert.
+
+**Checkpoint:** a price dipped below the threshold between two polls but was above it at both. Can the sentinel see it?
 
 ![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/watchlist-missed-between-polls.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
 
-[Previous: commands](01-WATCHLIST-COMMANDS.md) · Next: [persist and verify](03-PERSISTENCE-AND-TESTS.md).
+[Previous: commands and API](01-WATCHLIST-COMMANDS.md) · Next: [persist, query and verify](03-PERSISTENCE-AND-TESTS.md).
