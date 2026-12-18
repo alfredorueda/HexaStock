@@ -14,11 +14,11 @@ This page records what happened to every Markdown file in the repository during 
 
 | Disposition | Files |
 |---|---:|
-| Updated | 90 |
+| Updated | 85 |
 | New | 12 |
-| Checked, no change needed | 25 |
+| Checked, no change needed | 14 |
 | Superseded, kept as history | 3 |
-| Removed from the book | 9 |
+| Removed from the book | 25 |
 | **Total** | **139** |
 
 ## The core learning path, before and after
@@ -44,7 +44,7 @@ The core path is the route a student follows first: the book home, the first ste
 | [ARCHITECTURE-MAP.md](architecture/ARCHITECTURE-MAP.md) | 631 | 750 | 1 | 2 |
 | **Total** | **8,162** | **7,759** | **13** | **16** |
 
-The path is 5% shorter in words and has +3 pictures, although it now has two more pages. Ideas that several pages used to explain, such as how to run the fast tests or why a wrong import still compiles, now have one home page; the other pages give one sentence and a link. Advanced material (concurrency, reporting at scale, the domain review, specification-driven development) stays outside the core path, in the book sections after it.
+The path is 5% shorter in words and has +3 pictures, although it now has two more pages. Ideas that several pages used to explain, such as how to run the fast tests or why a wrong import still compiles, now have one home page; the other pages give one sentence and a link. Advanced material (concurrency, reporting at scale, the domain review) stays outside the core path, in the book sections after it.
 
 ## Every Markdown file
 
@@ -59,32 +59,16 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`README.md`](https://github.com/alfredorueda/HexaStock/blob/main/README.md) | Students | Updated |
 | [`SUMMARY.md`](https://github.com/alfredorueda/HexaStock/blob/main/SUMMARY.md) | Students | Updated |
 
-### Sell Stocks kata (self-paced exercises)
+### Sell stocks kata
 
 | File | Audience | Disposition |
 |---|---|---|
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.agents/skills/implement-sell-stocks/references/review-checklist.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.agents/skills/implement-sell-stocks/references/review-checklist.md) | Tooling | Updated |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.agents/skills/implement-sell-stocks/SKILL.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.agents/skills/implement-sell-stocks/SKILL.md) | Tooling | Updated |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/agents/conformance-reviewer.agent.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/agents/conformance-reviewer.agent.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/agents/domain-implementer.agent.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/agents/domain-implementer.agent.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/agents/specification-planner.agent.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/agents/specification-planner.agent.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/copilot-instructions.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/copilot-instructions.md) | Tooling | Updated |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/instructions/domain.instructions.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/instructions/domain.instructions.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/instructions/tests.instructions.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/instructions/tests.instructions.md) | Tooling | Updated |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/prompts/create-plan.prompt.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/prompts/create-plan.prompt.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/prompts/implement-approved-plan.prompt.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/prompts/implement-approved-plan.prompt.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/prompts/verify-conformance.prompt.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/.github/prompts/verify-conformance.prompt.md) | Tooling | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/AGENTS.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/AGENTS.md) | Tooling | Updated |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/docs/spec/sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/docs/spec/sell-stocks-spec.md) | Students | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/evidence/session-notes.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/evidence/session-notes.md) | Students (optional) | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/plan.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/plan.md) | Students (optional) | Checked, no change needed |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/README.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/README.md) | Students (optional) | Updated |
 | [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-1.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-1.md) | Students | New |
 | [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-2.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-2.md) | Students | New |
 | [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-3.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-3.md) | Students | New |
 | [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-4.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-4.md) | Students | New |
 | [`sell-stocks-domain-kata/docs/self-paced-assignments/source/README.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/README.md) | Instructors | New |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md) | Students (optional) | Checked, no change needed |
+| [`sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md) | Students | Updated |
 | [`sell-stocks-domain-kata/README.md`](../sell-stocks-domain-kata/README.md) | Students | New |
 
 ### doc
@@ -280,7 +264,7 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 
 ### Removed from the book
 
-These chapters were too advanced for the course and were deleted. The rich and anemic comparison included the settlement exercise; its five settlement feature files under `doc/features` were deleted with it.
+These chapters were too advanced for the course and were deleted. The rich and anemic comparison included the settlement exercise; its five settlement feature files under `doc/features` were deleted with it. The kata's old Exercise 3 workspace was deleted when the kata was rebuilt as four architecture exercises, from the domain to concurrency.
 
 | File | Audience before | Disposition |
 |---|---|---|
@@ -289,7 +273,5 @@ These chapters were too advanced for the course and were deleted. The rich and a
 | `doc/tutorial/richVsAnemicDomainModel/03-SETTLEMENT-EXERCISE.md` | Students (optional) | Removed from the book |
 | `doc/tutorial/richVsAnemicDomainModel/04-VERIFICATION.md` | Students (optional) | Removed from the book |
 | `doc/tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md` | Students (optional) | Removed from the book |
-| `doc/tutorial/specificationDrivenAI/01-SPECIFY-A-SMALL-CHANGE.md` | Students (optional) | Removed from the book |
-| `doc/tutorial/specificationDrivenAI/02-RECONCILE-SPECIFICATIONS.md` | Students (optional) | Removed from the book |
-| `doc/tutorial/specificationDrivenAI/03-EVOLVE-AND-EVALUATE.md` | Students (optional) | Removed from the book |
-| `doc/tutorial/specificationDrivenAI/SPECIFICATION-DRIVEN-DEVELOPMENT-WITH-AI.md` | Students (optional) | Removed from the book |
+| Four optional chapters under `doc/tutorial/` on a topic of a later course | Students (optional) | Removed from the book |
+| The kata's old Exercise 3 workspace: 16 Markdown files under `sell-stocks-domain-kata/docs/self-paced-assignments/` | Students (optional) | Removed from the book |
