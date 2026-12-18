@@ -13,7 +13,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException;
-import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformance;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformance;
 import cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;

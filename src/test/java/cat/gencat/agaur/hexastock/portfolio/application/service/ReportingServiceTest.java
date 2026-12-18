@@ -5,7 +5,7 @@ import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
-import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformanceCalculator;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceCalculator;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;

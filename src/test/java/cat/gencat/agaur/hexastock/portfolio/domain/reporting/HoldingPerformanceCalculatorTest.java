@@ -1,7 +1,9 @@
-package cat.gencat.agaur.hexastock.portfolio.domain;
+package cat.gencat.agaur.hexastock.portfolio.domain.reporting;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
+import cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException;
+import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
