@@ -77,7 +77,7 @@ Errors use `ProblemDetail`, like the rest of HexaStock (see [API errors](../../a
 
 > **Required** · R6
 
-Write one test per route and one per error row, following the portfolio REST tests. Check the status, the `title` and the body.
+Test every route and every error row; grouped scenarios are fine. Follow the portfolio REST tests and check the status, the `title` and the body.
 
 **Checkpoint:** adding AAPL at 150 twice fails with 409; adding it at 140 succeeds. Explain why using the ticker alone as the uniqueness key would break that rule.
 
