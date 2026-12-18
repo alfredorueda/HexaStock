@@ -47,6 +47,7 @@
 * [Sell stocks kata: build the hexagon step by step](sell-stocks-domain-kata/README.md)
 * [API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
 * [Watchlists and Market Sentinel](doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md)
+  * [Plan the team work and the hand-in](doc/tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md)
   * [1. Model watchlist commands](doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md)
   * [2. Detect threshold matches](doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md)
   * [3. Persist and verify](doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md)
