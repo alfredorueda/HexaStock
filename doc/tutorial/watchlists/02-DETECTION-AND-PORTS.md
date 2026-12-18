@@ -33,7 +33,7 @@ The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring sch
 
 {% hint style="info" %}
 
-`getPrices` asks the provider for one ticker after another; it is not one remote request. If one ticker fails, the whole call fails: there is no partial result. Test that behaviour. Quotes can also come from a five-minute cache, so a one-minute interval does not mean one-minute-old prices.
+`getPrices` asks the provider for one ticker after another; it is not one remote request. If one ticker fails, the whole call fails: there is no partial result. Test that behavior. Quotes can also come from a five-minute cache, so a one-minute interval does not mean one-minute-old prices.
 
 {% endhint %}
 

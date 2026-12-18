@@ -7,7 +7,7 @@ This is the main DDD and hexagonal lab of the course: **teams of 4 or 5, two to 
 
 {% hint style="warning" %}
 
-**Status: lab statement.** `main` does not contain a watchlist feature: your team builds it. Class and port names on these pages are suggestions that keep teams comparable. The behaviour and the tests are what count.
+**Status: lab statement.** `main` does not contain a watchlist feature: your team builds it. Class and port names on these pages are suggestions that keep teams comparable. The behavior and the tests are what count.
 
 {% endhint %}
 
