@@ -2,11 +2,17 @@
 
 This page reviews your team's [watchlist lab](WATCHLISTS-MARKET-SENTINEL.md), not a deployed feature: `main` has no watchlist code, workload measurements or watchlist decision records. The first section is required. The rest is optional, for teams that want to go further.
 
-## Justify the read side in your README
+## Justify your design in your README
 
 > **Required** · R7
 
-Answer three questions in `TEAM-README.md`, in 300 to 500 words:
+Explain your design in `TEAM-README.md`, in 500 to 800 words, in three parts. Name real classes and tests from your code.
+
+**1. The aggregate.** Which rules does your `Watchlist` guard? Name two, and the test that proves each one. Why do the alerts live inside the watchlist, and not in an aggregate of their own?
+
+**2. The hexagon.** List your feature's ports, and for each one the adapters that implement it or call it. Take one change that touched only adapters, for example your second notification channel, and say why the core did not change. Say which architecture rules protect this boundary.
+
+**3. The read side.**
 
 1. **Why does the sentinel not load every watchlist?** Compare your design with a simple loop that loads every active `Watchlist` and checks each alert against a fresh price. Say what each version keeps in memory, and how many price lookups each one makes when 1,000 users watch the same ticker.
 2. **What does one cycle cost?** Let *T* be the number of distinct tickers in active watchlists and *R* the number of alerts that fire. For your code, write the number of database queries, price-provider calls and notifications in one cycle as a formula in *T* and *R*. Back it with evidence: a test, a log or a query counter.
@@ -14,7 +20,7 @@ Answer three questions in `TEAM-README.md`, in 300 to 500 words:
 
 {% hint style="info" %}
 
-Good answers match the code you handed in, compare the two designs with numbers, and back the limit with a measurement rather than a guess.
+Good answers match the code you handed in, point to the tests that prove each claim, compare the two read designs with numbers, and back the limit with a measurement rather than a guess.
 
 {% endhint %}
 
