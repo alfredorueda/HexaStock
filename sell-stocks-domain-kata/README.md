@@ -1,32 +1,79 @@
-# Sell Stocks Domain Kata: self-paced exercises
+# Sell stocks kata: build the hexagon step by step
 
-Four short exercises that build the same small piece of software in four different ways: selling shares with FIFO cost basis. They are independent of the HexaStock code. Exercises 1 and 2 start from an empty folder, Exercise 3 from the prepared Copilot workspace, and Exercise 4 from your Exercise 2 domain.
+In this kata you build one small application, a portfolio that sells shares with FIFO cost basis, in four exercises. You start with the domain in plain Java and finish with a REST API, a database and two sales at the same moment. Every exercise grows the same project and adds one architecture idea.
 
-![Four exercises build one sale, then lead to HexaStock's hexagon](../.gitbook/assets/kata-four-exercises.png)
+![Four exercises, from the inside out: the domain, a hexagon of ports, real adapters, then two sales at once](../.gitbook/assets/kata-four-exercises.png)
 
 [Open the full-size roadmap (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/sell-stocks-domain-kata/diagrams/Rendered/kata-four-exercises.svg)
 
-| Exercise | You build… | You learn… |
+| Exercise | You build | Architecture idea |
 |---|---|---|
-| [1. Build it from a prompt](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-1-self-paced-assignment.pdf) | The sale, from a vague brief | Why an incomplete brief gives you code that passes its own tests and is still wrong |
-| [2. Build it from specifications](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-2-self-paced-assignment.pdf) | The sale from a spec, then *buy* from a spec you write | Specification first: acceptance criteria → tests → code |
-| [3. Build it with a durable working method](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-self-paced-assignment.pdf) | The same domain, with planner, implementer and reviewer agents | A plan you approve, and a review by someone who did not write the code |
-| [4. REST API and persistence](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-4-self-paced-assignment.pdf) | A Spring Boot 4 API with JPA and H2 around your domain | Feature first with layers inside, as in LAI. HexaStock then puts a hexagon inside the feature |
+| [1. Model the sale](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-1-self-paced-assignment.pdf) | The `Portfolio` aggregate, its value objects and exceptions, one test per acceptance criterion. Then buying. | The rules live inside the aggregate. The domain has no framework. |
+| [2. Put a hexagon around it](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-2-self-paced-assignment.pdf) | Use-case interfaces, an application service, two outbound ports and two in-memory adapters. ArchUnit rules. | Dependency inversion: the core owns its ports. |
+| [3. Plug in the web and the database](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-self-paced-assignment.pdf) | Spring Boot 4, a REST adapter, a JPA adapter on H2, the wiring, one contract test for two adapters. | Adapters translate. You swap one and the core does not move. |
+| [4. Two sales at the same time](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-4-self-paced-assignment.pdf) | A test with two threads, one transaction per use case, a lock when the portfolio loads. | The aggregate is the unit of consistency and of locking. |
 
-**In DSI:** the lab work is Exercises 2 and 4. Exercises 1 and 3 are not required.
+Each exercise is one lab session (2 h) plus 2 to 5 hours at home. Exercise 3 is the longest. The first page of each exercise gives its estimate.
 
-**Inputs:** the [sell-stocks specification](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md) and its [class diagram](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml). Exercise 3 also uses the [Copilot workspace](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/exercise-3-copilot-workspace/README.md).
+{% hint style="info" %}
 
-**Platform:** Java 25, Maven and JUnit 6 (JUnit Jupiter). Exercise 4 adds Spring Boot 4.2. Python works for exercises 1 and 2.
+**When to start.** Exercise 1 fits after [Sell stages 1–3](../doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md), the domain. Exercises 2 to 4 use ports, adapters and transactions, so read [Sell stages 4–9](../doc/tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) first.
 
-**Where the kata meets HexaStock:** the kata's `Portfolio`, `Holding`, `Lot` and `SellResult` are in HexaStock's `portfolio.domain` package. `Money`, `Price`, `ShareQuantity` and `Ticker` are in `shared.domain`. One difference: in the kata, selling the last share removes the holding. In HexaStock the empty holding stays.
+{% endhint %}
 
-**Next:** compare your Exercise 4 with [Stage 4 of the sell tutorial](../doc/tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md), where HexaStock puts a hexagon inside the feature.
+## Inputs
+
+The requirements are two files: the [sell-stocks specification](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md), with the acceptance criteria AC-01 to AC-24, and its [class diagram](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml). Exercise 1 turns them into code. Exercises 2 to 4 keep every rule and build around it.
+
+![The domain of the kata: Portfolio, Holding and Lot, with their value objects and exceptions](../.gitbook/assets/kata-domain-class-diagram.png)
+
+[Open the full-size class diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/domain-class-diagram.svg)
+
+A `+` marks a public method and a `~` a package-private one. Only `Portfolio`, in the same package, may call the `~` methods of `Holding` and `Lot`.
+
+## Platform
+
+* Java 25, Maven (with the wrapper, `./mvnw`), JUnit Jupiter 6, AssertJ and ArchUnit.
+* Spring Boot 4.2.1 and an H2 database from Exercise 3 on.
+* Package root: `cat.tecnocampus.sellstocks`.
+
+## How to hand in
+
+* **One Git repository** for the whole kata. Every exercise continues in the same project.
+* **One tag per exercise:** `ex1`, `ex2`, `ex3`, `ex4`.
+* **A green build** on each tagged commit: `./mvnw -B -ntp verify`.
+* **A `README.md` that grows** with each exercise. It holds the table from criteria to tests and your BUY rows (Exercise 1), the architecture rules the build checks (2, then 8, 13 and 16) with how you proved each one fails (from Exercise 2 on), and the evidence of the race and its fix (Exercise 4).
+
+## Where the kata meets HexaStock
+
+When you finish, your packages match HexaStock's `portfolio` feature.
+
+| In the kata (`cat.tecnocampus.sellstocks`) | In HexaStock (`cat.gencat.agaur.hexastock`) |
+|---|---|
+| `portfolio.domain`: `Portfolio`, `Holding`, `Lot`, `SellResult` | `portfolio.domain` |
+| `portfolio.domain`: `Money`, `Price`, `ShareQuantity`, `Ticker` | `shared.domain` |
+| `portfolio.application.port.in`: one interface per use case | `portfolio.application.port.in`: use cases in small groups |
+| `portfolio.application.port.out`: `PortfolioPort`, `StockPriceProviderPort` | `portfolio.application.port.out.PortfolioPort`; `StockPriceProviderPort` belongs to the `marketdata` feature |
+| `portfolio.application.service.PortfolioService` | `portfolio.application.service`: one service per group |
+| `portfolio.adapter.in.web` | `portfolio.adapter.in.web` |
+| `portfolio.adapter.out.jpa` | `portfolio.adapter.out.persistence.jpa`, plus a MongoDB adapter for the same port |
+| `portfolio.adapter.out.memory` and `adapter.out.price` | no in-memory adapter: service tests use Mockito mocks; prices come from `marketdata.adapter.out.provider` |
+| `bootstrap.SpringAppConfig` | `bootstrap.SpringAppConfig` |
+
+HexaStock's own ArchUnit rules live in [`ArchitectureRules.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). Some numbers differ from yours: your Rule 3 is its Rule 4 and your Rule 4 is its Rule 3. Your Rules 9, 10 and 13 are close to its Rules 5, 6b and 7.
+
+**One difference in the rules.** In the kata, selling the last share of a ticker removes the holding (AC-22). In HexaStock the empty holding stays in the portfolio; only its empty lots go.
+
+## Next
+
+* [Trace a sale through both versions](../doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md): the same sale in HexaStock and in its layered twin. Exercise 3 asks you to compare.
+* [Stage 7: protect consistency](../doc/tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) and [Concurrency: locks and retries](../doc/tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md), after Exercise 4.
+* [Architecture map](../doc/architecture/ARCHITECTURE-MAP.md): HexaStock's features, ports and the rules its build checks.
 
 <details>
 
-<summary>For maintainers: rebuild the PDFs</summary>
+<summary>For maintainers: rebuild the PDFs and the roadmap</summary>
 
-The PDFs are built from Markdown. To change one, edit [the sources](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/README.md) and run `render.sh`.
+The PDFs are built from Markdown. To change one, edit [the sources](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/README.md) and run `render.sh`. The roadmap above comes from `diagrams/kata-four-exercises.puml`; after you render it, copy the PNG to `.gitbook/assets/`.
 
 </details>
