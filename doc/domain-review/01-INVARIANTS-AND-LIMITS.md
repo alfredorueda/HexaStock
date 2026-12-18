@@ -9,24 +9,45 @@
 | Claim | Current enforcement | Boundary to inspect |
 |---|---|---|
 | Deposits and withdrawals are positive | `Portfolio.deposit` / `withdraw` | `Money` itself allows negative values for other uses |
-| Purchases require enough cash | `Portfolio.buy` | Public construction can accept a negative initial balance |
-| Sell quantity is positive | `Portfolio.sell` | `ShareQuantity.of(0)` is valid state; direct child calls differ |
+| Purchases require enough cash | `Portfolio.buy` | The reconstruction constructor accepts a negative balance; outside the domain, only persistence may call it (rule 13) |
+| Sell quantity is positive | `Portfolio.sell` | `ShareQuantity.of(0)` is valid state; `Holding.sell` accepts zero, but only `portfolio.domain` can call it |
 | Shares sold cannot exceed shares held | `Holding.sell` | Concurrent requests also need persistence coordination |
 | Lots are consumed FIFO | Insertion traversal; rehydration inserts by `purchasedAt` | Equal timestamps have no explicit secondary tie-breaker |
 | Depleted lots leave current state | Iterator removal during sale | Empty holdings remain; transactions are separate history |
 | Profit follows selected cost basis | `SellResult.of` computes proceeds minus cost | Public record construction can supply an independent profit |
 
-Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java), [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), and their focused tests. An operation path can be well guarded without every public construction or mutation path enforcing the same contract.
+Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java), [Holding.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), and their focused tests. An operation can be well guarded while a constructor skips its checks: see the `Portfolio` and `SellResult` rows above.
 
 ## Encapsulation is more than an unmodifiable collection
 
-`Portfolio.getHoldings()` and `Holding.getLots()` return list copies. Callers cannot add or remove elements through those lists, but the contained `Holding` and `Lot` instances remain mutable. `getHolding()` also returns the actual holding. Therefore “all mutations can only pass through the root” is stronger than the API currently guarantees.
+`Portfolio.getHoldings()` and `Holding.getLots()` return list copies. Callers cannot add or remove elements through those lists. The elements are still the live `Holding` and `Lot` objects, and `getHolding()` returns the live holding too. Two more guards protect the aggregate:
 
-![Selling through Portfolio moves cash; selling a fetched Holding does not](../../.gitbook/assets/review-leaky-boundary.png)
+- **The compiler.** `Holding.create`, `buy` and `sell`, and `Lot.create` and `reduce`, are package-private. Only code in `portfolio.domain` can call them. Outside that package, code can read a holding, for example with `getTotalShares()` and `getLots()`, but cannot buy or sell on it. [`AggregateRootOnlyTest`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/AggregateRootOnlyTest.java) fails the build if one of these methods becomes public again.
+- **ArchUnit rule 13.** Rebuilding a stored portfolio uses public methods: `addHolding`, `addLotFromPersistence` and the constructors that take an id. They are public because the mappers live in `portfolio.adapter.out.persistence`. [Rule 13](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) fails the build if production code outside `portfolio.domain` and the persistence adapters calls them.
+
+So every business change goes through `Portfolio`, and the build checks it.
+
+![Selling through Portfolio moves cash; a service that sells on a fetched Holding does not compile, and a service that adds a stored lot fails rule 13](../../.gitbook/assets/review-leaky-boundary.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-leaky-boundary.svg)
 
-A possible hardening exercise is to expose immutable observations and restrict child mutation. First identify mapper and test callers, define a reconstitution path, and check that persistence round trips still work. Documentation alone cannot enforce access restrictions.
+**Exercise: explain the guard.** Work on a practice branch and undo each change afterwards.
+
+1. In `PortfolioStockOperationsService.sellStock`, get a holding with `portfolio.getHolding(ticker)` and call `holding.sell(quantity, price)` on it. Run `./mvnw compile` and read the error.
+2. Explain what would break if that call compiled.
+3. Explain why these methods are package-private and not private.
+4. Now add a method to the same service that receives a `Portfolio`, a `Ticker` and a `Lot` and calls `portfolio.getHolding(ticker).addLotFromPersistence(lot)`. It compiles. Run `./mvnw test -Dgroups=architecture` and read the rule 13 failure.
+
+<details>
+
+<summary>Check your answer</summary>
+
+1. The compiler reports that `sell` is not public in `Holding` and cannot be accessed from outside its package. The service lives in `portfolio.application.service`, another package.
+2. The lots would shrink, but nothing would add the proceeds, so shares fall and cash does not rise. Every service that sold this way would also have to repeat the checks and the cash update from `Portfolio.sell`, so the sale rule would be copied in many places.
+3. `Portfolio` and `Holding` are different classes. A private `Holding.sell` would be hidden from `Portfolio` too. Package-private opens it to the classes in `portfolio.domain` and to nothing else. Java packages do not nest for access, so `portfolio.domain.transaction` cannot call it either.
+4. `addLotFromPersistence` must be public, because the mappers in `portfolio.adapter.out.persistence` call it. The compiler cannot tell a mapper from a service, so rule 13 does: the failure names the service and the call. A rebuild adds shares without taking any cash. The test fixture [`ServiceThatAddsSharesWithoutPaying`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/forbidden/portfolio/application/service/ServiceThatAddsSharesWithoutPaying.java) breaks the rule in the same way.
+
+</details>
 
 ## Value objects reduce, but do not eliminate, invalid states
 
@@ -48,7 +69,7 @@ The project models integer shares and single-currency amounts with simplified qu
 
 {% hint style="success" %}
 
-**Checkpoint:** produce one supported invariant claim, one API escape path, and one proposed improvement. Keep the latter separate from a description of existing behavior.
+**Checkpoint:** produce one supported invariant claim, one guard and the build check that enforces it, and one proposed improvement for a path that still skips a rule, such as a constructor in the table. Keep the proposal separate from a description of existing behavior.
 
 {% endhint %}
 
