@@ -6,7 +6,7 @@
 
 > **Required** · R5
 
-Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defence behind the aggregate. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
+Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defense behind the aggregate. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
 
 ![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
 
