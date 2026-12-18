@@ -1,0 +1,38 @@
+@startuml ex2-hexagon
+!include ../../../../../doc/diagrams/style/hexastock-style.puml
+$title("EXERCISE 2 / PUT A HEXAGON AROUND IT", "The core owns its ports; adapters plug in from outside")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 34
+skinparam ranksep 42
+
+rectangle "<b>PortfolioUseCasesTest</b>\nbuilds the hexagon with <b>new</b>\nand calls only inbound ports" as Test <<test>>
+rectangle "<b>REST adapter</b>\nExercise 3" as Rest <<adapter_in>> $PROPOSED
+
+frame "<b>portfolio.application</b>" as App {
+  rectangle "<b>Inbound ports</b>  · port.in\nCreatePortfolioUseCase · GetPortfolioUseCase · DepositUseCase\nBuyStockUseCase · SellStockUseCase" as In <<port>>
+  rectangle "<b>PortfolioService</b>  · service\nimplements the five use cases:\nload · ask the price · one call to Portfolio · save" as Svc <<application>>
+  rectangle "<b>PortfolioPort</b>  · port.out\nload and save a whole portfolio" as PP <<port>>
+  rectangle "<b>StockPriceProviderPort</b>  · port.out\nthe current price of a ticker" as SP <<port>>
+}
+
+rectangle "<b>portfolio.domain</b>\nPortfolio aggregate\nsell · buy · deposit\n<i>Exercise 1, unchanged</i>" as Dom <<domain>>
+
+frame "<b>portfolio.adapter.out</b>" as Out {
+  rectangle "<b>InMemoryPortfolioRepository</b>\nadapter.out.memory" as Mem <<adapter_out>>
+  rectangle "<b>JPA adapter</b>\nExercise 3" as Jpa <<adapter_out>> $PROPOSED
+  rectangle "<b>FixedStockPriceAdapter</b>\nadapter.out.price" as Fix <<adapter_out>>
+}
+
+' The caption explains the arrows: solid = calls, dashed with hollow head = implements.
+Test -[$KEY]-> In
+Rest -[dashed]-> In
+In <|.. Svc
+Svc -[$OK]right-> Dom
+Svc --> PP
+Svc --> SP
+PP <|.. Mem
+PP <|.. Jpa
+SP <|.. Fix
+@enduml
