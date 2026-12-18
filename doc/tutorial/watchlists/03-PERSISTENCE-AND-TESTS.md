@@ -1,66 +1,64 @@
-# 3. Persist and verify the proposed extension
+# 3. Persist, query and verify
 
-**Goal:** implement the write mapping and query projection against one database, then verify their shared semantics.
+**Goal:** store the aggregate and answer the two read queries in MySQL, then prove both adapters with contract tests.
 
-## Choose explicit persistence identities
+## Tables, queries and indexes
 
-A relational proposal has a `watchlist` table and child `alert_entry` rows. The watchlist ID and child foreign key must have compatible types: if the domain uses UUID text, do not silently declare a numeric foreign key in the diagram or DDL. A generated numeric child-row ID is independent of that decision.
+> **Required** · R5
 
-Persist ticker as text and threshold as a suitably sized decimal. `Ticker` is a value object; it does not require a JPA entity or many-to-many mapping. Consider a unique constraint on `(watchlist_id, ticker, threshold_price)` as a second line of defense. Aggregate checks alone do not coordinate simultaneous edits: choose optimistic versioning or a cooperating lock protocol and test a conflict.
+Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defence behind the aggregate. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
 
 ![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-schema.svg)
 
-These illustrative SQL queries assume the proposed schema; they are not existing repository queries:
+The repository adapter saves and loads whole aggregates. The query adapter answers two questions, and neither builds a `Watchlist`:
 
-```sql
-SELECT DISTINCT e.ticker
-FROM alert_entry e
-JOIN watchlist w ON w.id = e.watchlist_id
-WHERE w.active = true;
-```
+1. **Which tickers must we price?** Return each ticker once if at least one alert of an **active** watchlist uses it. Inactive lists do not count. Why: the sentinel asks for one price per ticker, however many users watch it.
+2. **Which alerts fire at this price?** Given a ticker and an observed price, return one row per alert of an **active** watchlist with that ticker and a threshold **at or above** the price. Each row holds what a signal needs: watchlist ID, owner, list name, ticker and threshold. Why: the database does the filtering, so only alerts that really fire reach Java. The active check is repeated because a list can be deactivated between the two queries.
 
-```sql
-SELECT w.id, w.owner_name, w.list_name, e.id AS alert_id,
-       e.ticker, e.threshold_price
-FROM alert_entry e
-JOIN watchlist w ON w.id = e.watchlist_id
-WHERE w.active = true
-  AND e.ticker = :ticker
-  AND e.threshold_price >= :currentPrice;
-```
+Declare indexes in the JPA mapping, because Hibernate creates the schema here. Look at the columns each query filters and joins on. An index belongs to one table: `active` and `ticker` live in different tables, so no single index covers both.
 
-The second query repeats the active check because a watchlist can change after ticker discovery. It still does not prevent deactivation between selection and delivery. Define the required observation point rather than promising a globally consistent cycle.
+{% hint style="warning" %}
 
-Indexes belong to tables: `active` and `ticker` are in different tables here, so a single ordinary index on `(active, ticker)` cannot cover both. Evaluate candidate indexes on each table with actual query plans and representative data.
+**The `mongodb` profile must keep working.** HexaStock also runs with MongoDB. If your team skips the optional MongoDB adapters (O3), switch the whole watchlist feature off under that profile: no watchlist beans, no scheduler, no routes. The application must still start, and every existing test must still pass. One simple way is to register the watchlist beans only under the `jpa` profile.
 
-## Verify the adapter contract
+{% endhint %}
 
-Put the adapters in `watchlist/adapter/out/persistence/jpa`. Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolioPortContractTest`) and one subclass per database (like `JpaPortfolioRepositoryContractTest`). These tests use Testcontainers, so run them with `./mvnw clean verify` while Docker is running.
+## Adapter contract tests
+
+> **Required** · R6
+
+Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolioPortContractTest`) and one subclass per database (like `JpaPortfolioRepositoryContractTest`). They use Testcontainers, so run `./mvnw clean verify` with Docker running.
 
 | Check | Evidence |
 |---|---|
-| Round trip | Identity, names, state, and all alert values survive save/reload |
-| Duplicate protection | Same normalized pair rejected, including concurrent edits |
-| Active filtering | Inactive alerts excluded in both queries |
-| Threshold boundary | At 145, only 150 matches among 150/140/130; equality matches |
-| Projection identity | Distinct alerts remain distinguishable when owner labels coincide |
-| Mapping consistency | Domain and SQL agree on normalization and decimal precision |
-| Error behavior | Missing watchlist and database failures follow the chosen port contract |
+| Round trip | ID, names, active flag and every alert survive save and reload |
+| Duplicates | A stored list never holds the same ticker and threshold twice, even after two concurrent edits |
+| Active filter | Inactive watchlists are left out of both queries |
+| Distinct tickers | A ticker used in two lists comes back once |
+| Threshold boundary | At 145, only 150 fires among 150, 140 and 130; equality fires |
+| Row identity | Two alerts stay apart even when owner and list names coincide |
+| Precision | Domain and database agree on two decimals |
 
-A MongoDB implementation is optional. It must pass equivalent contracts; an existing portfolio adapter does not imply a watchlist query adapter already exists. Projection mechanics, document size, and versioning need their own design.
+Finally, add every new `watchlist` package to rule 12 and to `ArchitectureCoverageTest`, and keep `./mvnw test -Dgroups=architecture` green.
 
 ![Proposed command and detection paths](../../../.gitbook/assets/cqrs-read-vs-write-overview.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
 
-## Measure before scaling
+## MongoDB adapters
 
-Let T be distinct tickers and R the matching alerts. An unpaged cycle uses approximately 1 + T database queries, T single-ticker provider calls (made one after another by `GetStockPriceService`), and R notification calls. Cache hits can reduce remote calls. Index scans and joins have their own costs; counting round trips is not a full complexity analysis.
+> **Optional** · O3
 
-The all-ticker set and quote map use memory proportional to T; each returned match list can contain many alerts. No page boundary exists unless you implement one. Measure worst-case matches as well as typical traffic. Use pagination/chunking, bounded dispatch, or query redesign when the measured requirement justifies them.
+Write the repository adapter and the query adapter for MongoDB in `persistence/mongodb`. They must pass the **same** contract tests: add one MongoDB subclass for each abstract test. One document per watchlist with its alerts inside is a natural shape; the queries then filter inside the alert list. Add an index that serves both queries and explain it. Once this works, the feature runs under the `mongodb` profile too.
 
-**Checkpoint:** propose a test where every alert matches. Explain what becomes the memory or latency bottleneck in your implementation.
+## Measure the queries
 
-Next: [choose one extension](04-PROGRESSIVE-EXTENSIONS.md).
+> **Optional** · O4
+
+Load realistic data, for example 10,000 watchlists and 50,000 alerts spread over 200 tickers. Run `EXPLAIN` and `EXPLAIN ANALYZE` on both read queries, before and after your indexes. In the README, report for each query the plan (which index, which join order, how many rows were examined), the time, and what your index changed.
+
+**Checkpoint:** in your data, which of the two queries runs more often in one cycle, and which index helps it?
+
+[Previous: detect and notify](02-DETECTION-AND-PORTS.md) · Next: [optional alert extensions](04-PROGRESSIVE-EXTENSIONS.md).
