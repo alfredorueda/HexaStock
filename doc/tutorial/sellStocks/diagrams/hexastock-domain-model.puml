@@ -28,7 +28,7 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     +sell(ticker: Ticker, quantity: ShareQuantity, price: Price): SellResult
     +getHoldings(): List<Holding>
     +getHolding(ticker: Ticker): Holding
-    +addHolding(holding: Holding): void
+    +addHolding(holding: Holding): void  {rebuild}
     +getId(): PortfolioId
     +getOwnerName(): String
     +getBalance(): Money
@@ -39,14 +39,14 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     -id: HoldingId
     -ticker: Ticker
     -lots: List<Lot>
-    +{static} create(ticker: Ticker): Holding
-    +buy(quantity: ShareQuantity, unitPrice: Price): void
-    +sell(quantity: ShareQuantity, sellPrice: Price): SellResult
+    ~{static} create(ticker: Ticker): Holding
+    ~buy(quantity: ShareQuantity, unitPrice: Price): void
+    ~sell(quantity: ShareQuantity, sellPrice: Price): SellResult
     +getTotalShares(): ShareQuantity
     +getRemainingSharesPurchasePrice(): Money
     +getTheoreticSalePrice(currentPrice: Price): Money
     +getUnrealizedGain(currentPrice: Price): Money
-    +addLotFromPersistence(lot: Lot): void
+    +addLotFromPersistence(lot: Lot): void  {rebuild}
     +getId(): HoldingId
     +getTicker(): Ticker
     +getLots(): List<Lot>
@@ -58,8 +58,8 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     -remainingShares: ShareQuantity
     -unitPrice: Price
     -purchasedAt: LocalDateTime
-    +{static} create(quantity: ShareQuantity, unitPrice: Price): Lot
-    +reduce(quantity: ShareQuantity): void
+    ~{static} create(quantity: ShareQuantity, unitPrice: Price): Lot
+    ~reduce(quantity: ShareQuantity): void
     +calculateCostBasis(quantity: ShareQuantity): Money
     +isEmpty(): boolean
     +getId(): LotId
@@ -330,5 +330,11 @@ DomainException <|-- InsufficientFundsException
 DomainException <|-- ConflictQuantityException
 DomainException <|-- HoldingNotFoundException
 DomainException <|-- EntityExistsException
+
+legend bottom right
+  **+** public
+  **&#126;** package-private: only classes in portfolio.domain may call it
+  **{rebuild}** rebuilds a stored portfolio: ArchUnit rule 13 lets only the persistence adapters call it
+endlegend
 
 @enduml

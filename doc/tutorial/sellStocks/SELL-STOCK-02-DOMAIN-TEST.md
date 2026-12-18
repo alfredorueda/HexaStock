@@ -10,7 +10,7 @@ description: Express the sale as an observable domain behaviour.
 
 ## Choose the consistency boundary
 
-An **aggregate** is a group of objects that must stay consistent together; other code should change it only through its root. Here the root is `Portfolio`. It owns the cash balance and its `Holding` entities; each holding contains `Lot` entities. A sale must keep cash and shares consistent, so application code goes through `Portfolio.sell(...)`.
+An **aggregate** is a group of objects that must stay consistent together; other code should change it only through its root. Here the root is `Portfolio`. It owns the cash balance and its `Holding` entities; each holding contains `Lot` entities. A sale must keep cash and shares consistent, so application code goes through `Portfolio.sell(...)`. The compiler enforces this: `Holding.sell` is package-private ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)).
 
 `Holding` and `Lot` have identities, but they are **not separate aggregate roots**. The historical `Transaction` is a separate aggregate, written by the application service, not a growing list inside `Portfolio`.
 

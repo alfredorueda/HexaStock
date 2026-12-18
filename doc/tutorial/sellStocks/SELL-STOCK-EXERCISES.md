@@ -42,6 +42,7 @@ These exercises accompany the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md). [Ex
   - Why is `Portfolio` the aggregate root instead of `Holding` or `Lot`?
   - What invariants would break if `Holding` were exposed as a separate aggregate?
   - Why must balance (`Money`) updates and holding modifications happen together atomically?
+  - What stops a service from calling `holding.sell(...)` directly, and why is that method package-private rather than `private`?
 - [ ] Use concrete examples from the sell operation to support your reasoning
 
 ---

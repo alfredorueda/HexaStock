@@ -59,7 +59,7 @@ Allow about 10 minutes per session, plus time to run the examples. The sessions 
 | Market-data adapters | WireMock | Requests and parsing against controlled HTTP responses. | Yes |
 | Persistence adapters | Mapper tests, Testcontainers | Representation round trips and selected database behavior. | Mappers yes, database tests no |
 | Assembled application | `@SpringBootTest`, RestAssured | Wiring and complete request flows in a configured environment. | No |
-| Architecture | ArchUnit | Rules 1–12: layers inside each feature, borders between features, no class outside a known layer. | Yes |
+| Architecture | ArchUnit | Rules 1–13: layers inside each feature, borders between features, no class outside a known layer, only the persistence adapters rebuild a stored portfolio. | Yes |
 
 Test classes live in the same feature package as the code they test. For example, `PortfolioTest` is in `src/test/java/.../portfolio/domain/`.
 
@@ -76,7 +76,7 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
 | `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
-![Tests per boundary, as counted by Surefire: 229 of 314 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
+![Tests per boundary, as counted by Surefire: 234 of 319 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-test-counts.svg)
 

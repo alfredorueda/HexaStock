@@ -28,30 +28,35 @@ public class Holding {
         this.ticker = ticker;
     }
 
-    public static Holding create(Ticker ticker) {
+    /**
+     * Opens a new, empty holding. Package-private: only {@link Portfolio} opens holdings.
+     */
+    static Holding create(Ticker ticker) {
         return new Holding(HoldingId.generate(), ticker);
     }
 
     /**
      * Buys shares of this stock, creating a new Lot to track the purchase.
+     * Package-private: only {@link Portfolio}, the aggregate root, calls it.
      *
      * @param quantity The number of shares to buy
      * @param unitPrice The price per share
      */
-    public void buy(ShareQuantity quantity, Price unitPrice) {
+    void buy(ShareQuantity quantity, Price unitPrice) {
         Lot lot = Lot.create(quantity, unitPrice);
         lots.add(lot);
     }
 
     /**
      * Sells shares of this stock using the FIFO (First-In-First-Out) accounting method.
+     * Package-private: only {@link Portfolio}, the aggregate root, calls it.
      *
      * @param quantity The number of shares to sell
      * @param sellPrice The current market price per share
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws ConflictQuantityException if there are not enough shares to sell
      */
-    public SellResult sell(ShareQuantity quantity, Price sellPrice) {
+    SellResult sell(ShareQuantity quantity, Price sellPrice) {
         if (getTotalShares().isLessThan(quantity)) {
             throw new ConflictQuantityException(
                     "Not enough shares to sell. Available: " + getTotalShares().value()
@@ -102,7 +107,8 @@ public class Holding {
      * so that FIFO correctness does not silently depend on persistence ordering
      * conventions alone.</p>
      *
-     * <p>Not a business operation. Do not call from application services.</p>
+     * <p>Not a business operation: the lot arrives without any cash leaving the portfolio.
+     * Only the persistence adapters may call it (ArchUnit rule 13).</p>
      */
     public void addLotFromPersistence(Lot lot) {
         boolean exists = lots.stream().anyMatch(l -> l.getId().equals(lot.getId()));

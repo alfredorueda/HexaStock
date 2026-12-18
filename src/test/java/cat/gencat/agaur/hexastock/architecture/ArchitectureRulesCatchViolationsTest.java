@@ -129,6 +129,26 @@ class ArchitectureRulesCatchViolationsTest {
         assertViolation(ArchitectureRules.RULE_11_SHARED_KERNEL_DOES_NOT_KNOW_FEATURES, "SharedServiceThatKnowsBootstrap");
     }
 
+    @Test
+    @DisplayName("Rule 13 rejects a service that adds stored shares to a holding")
+    void rule13RejectsAServiceThatRebuildsAPortfolio() {
+        assertViolation(ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO, "ServiceThatAddsSharesWithoutPaying");
+    }
+
+    @Test
+    @DisplayName("Rule 13 rejects a rebuild through a method reference too")
+    void rule13RejectsAMethodReference() {
+        assertViolation(ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO, "ServiceThatCopiesHoldings");
+    }
+
+    @Test
+    @DisplayName("Rule 13 lets a persistence mapper rebuild a portfolio")
+    void rule13AcceptsAPersistenceMapper() {
+        String report = report(ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO);
+        assertFalse(report.contains("MapperThatRebuildsAPortfolio"),
+                "A persistence adapter may rebuild a portfolio, but the report was:\n" + report);
+    }
+
     private static void assertViolation(ArchRule rule, String offendingClass) {
         EvaluationResult result = rule.evaluate(forbidden);
         assertTrue(result.hasViolation(), "Expected a violation of: " + rule.getDescription());

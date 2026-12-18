@@ -14,9 +14,11 @@ import java.util.*;
  * Portfolio represents an investment portfolio owned by an individual.
  * 
  * <p>In DDD terms, this is an <strong>Aggregate Root</strong> that encapsulates a collection of Holdings
- * and provides operations coordinating cash and holdings. Callers should use these
- * operations for business changes. Public child accessors still expose mutable
- * objects, so this boundary is not enforced solely by visibility.</p>
+ * and provides operations coordinating cash and holdings. It is the only way in: the methods
+ * that change a {@link Holding} or a {@link Lot} are package-private, so code outside
+ * {@code portfolio.domain} can read the children but cannot buy, sell or reduce on them. Rebuilding a stored
+ * portfolio ({@link #addHolding}, {@link Holding#addLotFromPersistence} and the constructors
+ * that take an id) is left to the persistence adapters, and ArchUnit rule 13 checks it.</p>
  * 
  * <p>The Portfolio domain object represents a personal investment account where users can:</p>
  * <ul>
@@ -264,8 +266,8 @@ public class Portfolio {
     /**
      * Adds a pre-existing Holding to this portfolio.
      * 
-     * <p>This method should only be used for reconstituting a Portfolio from persistence,
-     * not for normal application flow.</p>
+     * <p>Used only to rebuild a stored Portfolio: it skips the cash rule, so only the
+     * persistence adapters may call it (ArchUnit rule 13).</p>
      * 
      * @param holding The Holding to add
      * @throws EntityExistsException if a Holding for the same ticker already exists

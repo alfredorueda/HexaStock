@@ -25,7 +25,7 @@ The build was also heavier than needed: sibling modules had to be installed befo
    * `bootstrap`: the composition root (`SpringAppConfig`, the retry aspect).
 3. **Hexagonal inside each feature.** Each feature has `domain`, `application.port.in`, `application.port.out`, `application.service` and `adapter.in.web` / `adapter.out.*`. No empty layers are created for symmetry.
 4. **Features meet through public contracts.** A feature may use another feature only through its `application.port.in` and `domain` packages, and only from its application layer. Today this means `portfolio` asks for prices through `marketdata.application.port.in.GetStockPriceUseCase`. It never touches market-data services, ports or adapters. `marketdata` never depends on `portfolio`.
-5. **ArchUnit is the guard.** Twelve numbered rules (plus 6b and 11b) check the layers inside each feature, the borders between features, cycles and package coverage. Rule 6b keeps the outbound adapters apart (JPA never uses MongoDB), as the old Maven modules did. They run in CI as their own step. See [the architecture map](../ARCHITECTURE-MAP.md).
+5. **ArchUnit is the guard.** Thirteen numbered rules (plus 6b and 11b) check the layers inside each feature, the borders between features, cycles, package coverage, and who may rebuild a stored portfolio (rule 13). Rule 6b keeps the outbound adapters apart (JPA never uses MongoDB), as the old Maven modules did. They run in CI as their own step. See [the architecture map](../ARCHITECTURE-MAP.md).
 
 We named the inbound adapter package `adapter.in.web` (not `rest`) so that it lines up with the `web` layer students know from IAL.
 

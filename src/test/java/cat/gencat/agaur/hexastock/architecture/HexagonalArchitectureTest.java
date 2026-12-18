@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Rules 1&ndash;7 (and 6b): inside every feature, dependencies point inwards.
+ * Rule 13: inside the Portfolio aggregate, only the persistence adapters rebuild a stored portfolio.
  *
  * <pre>
  *   adapter.in ──► application.port.in ◄── application.service ──► application.port.out ◄── adapter.out
@@ -22,7 +23,7 @@ import org.junit.jupiter.api.Test;
  */
 @Tag("fast")
 @Tag("architecture")
-@DisplayName("Hexagonal rules inside each feature")
+@DisplayName("Hexagonal rules inside each feature, and the Portfolio aggregate")
 class HexagonalArchitectureTest {
 
     private static JavaClasses production;
@@ -78,5 +79,11 @@ class HexagonalArchitectureTest {
     @DisplayName("Rule 7: nothing depends on bootstrap")
     void rule07NothingDependsOnBootstrap() {
         ArchitectureRules.RULE_07_ONLY_BOOTSTRAP_WIRES.check(production);
+    }
+
+    @Test
+    @DisplayName("Rule 13: only the persistence adapters rebuild a stored portfolio")
+    void rule13OnlyPersistenceRebuildsAPortfolio() {
+        ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO.check(production);
     }
 }

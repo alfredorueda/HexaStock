@@ -4,9 +4,9 @@
 
 ## Begin with a failure
 
-A caller sells 12 shares but forgets to increase portfolio cash. The lot arithmetic may be correct, yet the portfolio is wrong. This tells us that share consumption and the cash update belong to one business operation.
+Imagine code that sells 12 shares from a holding and forgets to increase portfolio cash. The lot arithmetic is correct, yet the portfolio is wrong. This tells us that share consumption and the cash update belong to one business operation.
 
-An aggregate groups the state needed to enforce such rules. Its root is the intended entry point for updates. In HexaStock:
+An aggregate groups the state needed to enforce such rules. Its root is the only entry point for business updates, and the build checks it, as shown below. In HexaStock:
 
 - `Portfolio` owns the cash balance and holdings.
 - `Holding` groups lots for one ticker.
@@ -34,13 +34,21 @@ The two persisted representations can participate in one database transaction wi
 
 Saving the portfolio first does not mean it has already committed. The surrounding transaction completes after the service invocation. A persistence failure must roll back both writes; database integration tests are needed to establish that behavior.
 
+## See how the build guards the boundary
+
+Every business change goes through `Portfolio`, and the build checks it:
+
+- `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private, so only code in `portfolio.domain` can call them. A service can get a holding with `getHolding(...)` and read it, but `holding.sell(...)` does not compile there.
+- `getHoldings()` and `getLots()` return unmodifiable copies, so callers cannot add or remove entries through them.
+- Rebuilding a stored portfolio uses public methods such as `addHolding` and `addLotFromPersistence`, because the mappers live in `portfolio.adapter.out.persistence`. ArchUnit rule 13 fails the build if production code outside `portfolio.domain` and the persistence adapters calls them.
+
+[Lesson 1 of the domain review](../../domain-review/01-INVARIANTS-AND-LIMITS.md) explains both guards and lets you try them.
+
 ## Identify the limits of the boundary
 
-The intended update path goes through `Portfolio`, but the current API exposes mutable children. A caller can obtain a holding and invoke its methods directly. An unmodifiable returned list prevents adding or removing list entries through that list; it does not freeze its elements.
+An aggregate is not a concurrency mechanism. Two requests can load the same state unless persistence coordinates them. The JPA adapter uses pessimistic locking; MongoDB uses version checks and retries. Study [consistency](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) after understanding the single-request operation.
 
-Likewise, an aggregate is not a concurrency mechanism. Two requests can load the same state unless persistence coordinates them. The JPA adapter uses pessimistic locking; MongoDB uses version checks and retries. Study [consistency](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) after understanding the single-request operation.
-
-Do not infer that every possible portfolio state is valid merely because it has a constructor. For example, the public reconstruction constructor accepts a `Money` balance; operation-level checks and construction-time validation are different responsibilities.
+Do not infer that every possible portfolio state is valid merely because it has a constructor. For example, the reconstruction constructor accepts any `Money` balance, a negative one included. Outside `portfolio.domain`, rule 13 lets only the persistence adapters call it; operation-level checks and construction-time validation are still different responsibilities.
 
 ## Checkpoint
 

@@ -25,7 +25,7 @@ Portfolio and financial-transaction timestamps use `LocalDateTime` without a tim
 | Quote freshness | External adapters can return cached quotes. |
 | Input errors | The three exception handlers cover the [listed application exceptions](ERRORS.md), not every malformed request. |
 
-The domain's reconstruction hooks and public child methods also mean that intended aggregate encapsulation is not enforced by every available mutation path. Study [the aggregate boundary](../architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) before extending it.
+One area is already guarded by the build. Business changes to holdings and lots go through `Portfolio`, because the methods that make them are package-private. The public reconstruction hooks serve the persistence mappers, and ArchUnit rule 13 fails the build if other production code calls them. Study [the aggregate boundary](../architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) before extending it.
 
 ## Reasonable extension exercises
 

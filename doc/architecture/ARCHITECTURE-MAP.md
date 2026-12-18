@@ -94,7 +94,13 @@ A new feature such as `watchlist` is checked automatically: rules 9 and 10 spot 
 
 12. Every production class lives in a known layer (sub-packages are fine), and every expected layer still has classes, so a renamed folder cannot quietly switch a rule off. New features or layers must be added to the rule on purpose. Only exception: `HexaStockApplication`, the Spring Boot entry point in the root package.
 
-`ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 against deliberately broken classes in `architecture/forbidden`, proving they fail.
+**The Portfolio aggregate** (`HexagonalArchitectureTest`):
+
+13. Only the persistence adapters rebuild a stored portfolio. `Portfolio.addHolding`, `Holding.addLotFromPersistence` and the constructors that take an id skip the business rules: `addLotFromPersistence` adds shares without taking any cash. Only production code in `portfolio.domain` and `portfolio.adapter.out.persistence` may call them; tests may build portfolios with them.
+
+The compiler guards buying and selling. `Holding.create`, `buy` and `sell`, and `Lot.create` and `reduce`, are package-private, so only classes in the `portfolio.domain` package itself can call them. `AggregateRootOnlyTest` fails the build if one becomes public. So every business change goes through `Portfolio`.
+
+`ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10, 11 and 13 against deliberately broken classes in `architecture/forbidden`, proving they fail.
 
 ## Checkpoint
 

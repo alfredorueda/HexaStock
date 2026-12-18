@@ -11,7 +11,8 @@ import java.util.Objects;
 /**
  * Lot represents a specific purchase of shares for a particular stock.
  *
- * <p>In DDD terms, this is an <strong>Entity</strong> that belongs to the Holding aggregate.
+ * <p>In DDD terms, this is an <strong>Entity</strong> inside the Portfolio aggregate,
+ * held by a {@link Holding}.
  * It tracks the details of a single stock purchase transaction.</p>
  */
 public class Lot {
@@ -48,12 +49,13 @@ public class Lot {
 
     /**
      * Factory method to create a new Lot for a purchase.
+     * Package-private: only {@link Holding} creates lots, when shares are bought.
      *
      * @param quantity The number of shares purchased
      * @param unitPrice The price paid per share
      * @return A new Lot instance
      */
-    public static Lot create(ShareQuantity quantity, Price unitPrice) {
+    static Lot create(ShareQuantity quantity, Price unitPrice) {
         if (!quantity.isPositive()) {
             throw new InvalidQuantityException("Quantity must be positive");
         }
@@ -62,11 +64,12 @@ public class Lot {
 
     /**
      * Reduces the number of remaining shares in this lot.
+     * Package-private: only {@link Holding} calls it, during a FIFO sale.
      *
      * @param quantity The number of shares to reduce
      * @throws ConflictQuantityException if attempting to reduce by more shares than remain
      */
-    public void reduce(ShareQuantity quantity) {
+    void reduce(ShareQuantity quantity) {
         if (quantity.value() > remainingShares.value()) {
             throw new ConflictQuantityException("Cannot reduce by more than remaining quantity");
         }

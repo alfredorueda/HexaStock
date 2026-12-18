@@ -14,6 +14,7 @@ H -right-> L
 S -[hidden]down- H
 note bottom of L
   Portfolio, Holding and Lot form one aggregate.
-  Application mutations should enter through Portfolio.
+  The service enters through Portfolio: Holding.sell and
+  Lot.reduce are package-private, so it cannot call them.
 end note
 @enduml
