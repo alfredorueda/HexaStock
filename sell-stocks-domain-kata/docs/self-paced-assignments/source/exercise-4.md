@@ -161,7 +161,7 @@ public class PortfolioService implements CreatePortfolioUseCase,
 }
 ```
 
-**Why Jakarta's annotation, not Spring's?** Both work, and HexaStock makes the same choice as you. `jakarta.transaction.Transactional` is a standard annotation with no Spring class in it, so the application ring still depends only on Java, the domain and one standard API. Spring reads it anyway: it creates the service in `SpringAppConfig` and wraps it in a proxy that begins a transaction before each use case and commits after it. Spring's own annotation has more options (`readOnly`, `isolation`, `timeout`), but the core would depend on Spring. In LAI you put Spring's `@Transactional` on a `@Service`: same idea, the service owns the transaction.
+**Why Jakarta's annotation, not Spring's?** Both work, and HexaStock makes the same choice as you. `jakarta.transaction.Transactional` is a standard annotation with no Spring class in it, so the application ring still depends only on Java, the domain and one standard API. Spring reads it anyway: it creates the service in `SpringAppConfig` and wraps it in a proxy that begins a transaction before each use case and commits after it. Spring's own annotation has more options (`readOnly`, `isolation`, `timeout`), but the core would depend on Spring. In the Internet Applications Laboratory course (IAL in English, LAI in Catalan) you put Spring's `@Transactional` on a `@Service`: same idea, the service owns the transaction.
 
 Either annotation rolls back on an unchecked exception, and every domain exception is unchecked: a rejected sale changes nothing. In `PortfolioUseCasesTest` you create the service with `new`, so the annotation does nothing there. That is fine: those tests run in one thread.
 
