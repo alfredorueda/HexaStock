@@ -74,8 +74,8 @@ Step 7: [aggregates](DDD%20Portfolio%20and%20Transactions.md) and [concurrency](
 ## Lab assignments
 
 * [Sell-stock exercises](tutorial/sellStocks/SELL-STOCK-EXERCISES.md): pick one after the matching stage.
-* [Self-paced kata](../sell-stocks-domain-kata/README.md): build the sale four ways.
 * [Lot selection policies](tutorial/DDD-Hexagonal-exercise.md): LIFO, HIFO and specific lots.
+* [Sell stocks kata](../sell-stocks-domain-kata/README.md): one hexagon, four exercises.
 * [API extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md): change the contract.
 * [Watchlists and Market Sentinel](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md): a new feature, level by level.
 
