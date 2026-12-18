@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.portfolio.domain;
+package cat.gencat.agaur.hexastock.portfolio.domain.transaction;
 
 /**
  * TransactionType represents the different kinds of financial activities in a portfolio.

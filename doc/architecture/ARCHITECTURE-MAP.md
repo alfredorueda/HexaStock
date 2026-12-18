@@ -27,7 +27,9 @@ Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](a
 
 ```text
 portfolio/
-├── domain/                     Portfolio, Holding, Lot, Transaction ...   (plain Java)
+├── domain/                     Portfolio aggregate: Portfolio, Holding, Lot ...   (plain Java)
+│   ├── transaction/            Transaction aggregate: the sealed Transaction and its records
+│   └── reporting/              domain service: HoldingPerformanceCalculator
 ├── application/
 │   ├── port/in/                use cases the outside world can call
 │   ├── port/out/               what the core needs: PortfolioPort, TransactionPort

@@ -32,7 +32,7 @@ All links below target `main`. The code is one Maven module, organised by featur
 | Aggregate, holding, lot and sale result | `portfolio.domain` |
 | Money, price, quantity and ticker | `shared.domain` |
 | Market quote (`StockPrice`) | `marketdata.domain` |
-| Transaction history | `portfolio.domain` |
+| Transaction history | `portfolio.domain.transaction` |
 | Use cases and ports | `portfolio.application.service`, `portfolio.application.port.in`, `portfolio.application.port.out` |
 | Price use case used by the sale | `marketdata.application.port.in` (`GetStockPriceUseCase`) |
 | HTTP | `portfolio.adapter.in.web`, `marketdata.adapter.in.web`, `shared.adapter.in.web` (errors for invalid values) |

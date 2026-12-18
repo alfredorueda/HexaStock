@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.application.port.in;
 
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 
 import java.util.List;

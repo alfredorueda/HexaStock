@@ -1,13 +1,13 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
-import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformance;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformance;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.Holding;
-import cat.gencat.agaur.hexastock.portfolio.domain.HoldingPerformanceCalculator;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceCalculator;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Price;

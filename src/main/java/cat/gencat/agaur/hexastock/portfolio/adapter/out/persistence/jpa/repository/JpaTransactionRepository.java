@@ -5,7 +5,7 @@ import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.mapper.T
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.springdatarepository.JpaTransactionSpringDataRepository;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 

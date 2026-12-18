@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.mongodb.document;
 
-import cat.gencat.agaur.hexastock.portfolio.domain.TransactionType;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;

@@ -8,7 +8,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import org.junit.jupiter.api.*;
 import org.mockito.ArgumentCaptor;
 

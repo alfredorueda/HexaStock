@@ -1,7 +1,7 @@
 package cat.gencat.agaur.hexastock.portfolio.application.port.out;
 
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 
 import java.util.List;
 

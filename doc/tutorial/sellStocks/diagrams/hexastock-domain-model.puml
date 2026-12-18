@@ -1,7 +1,7 @@
 @startuml "HexaStock Domain Model"
 !include ../../../diagrams/style/hexastock-style.puml
 ' Large reference diagram: a lower resolution keeps the PNG within PlantUML's size limit.
-skinparam dpi 96
+skinparam dpi 84
 skinparam LineType polyline
 $title("REFERENCE / DOMAIN MODEL", "Every domain class, by package")
 
@@ -69,57 +69,6 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     +getPurchasedAt(): LocalDateTime
   }
 
-  interface Transaction <<sealed>> {
-    +id(): TransactionId
-    +portfolioId(): PortfolioId
-    +type(): TransactionType
-    +totalAmount(): Money
-    +createdAt(): LocalDateTime
-    +ticker(): Ticker
-    +quantity(): ShareQuantity
-    +unitPrice(): Price
-    +profit(): Money
-    +{static} createDeposit(portfolioId: PortfolioId, amount: Money): DepositTransaction
-    +{static} createWithdrawal(portfolioId: PortfolioId, amount: Money): WithdrawalTransaction
-    +{static} createPurchase(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price): PurchaseTransaction
-    +{static} createSale(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price, totalAmount: Money, profit: Money): SaleTransaction
-  }
-
-  class DepositTransaction <<record>> {
-    -id: TransactionId
-    -portfolioId: PortfolioId
-    -totalAmount: Money
-    -createdAt: LocalDateTime
-  }
-
-  class WithdrawalTransaction <<record>> {
-    -id: TransactionId
-    -portfolioId: PortfolioId
-    -totalAmount: Money
-    -createdAt: LocalDateTime
-  }
-
-  class PurchaseTransaction <<record>> {
-    -id: TransactionId
-    -portfolioId: PortfolioId
-    -ticker: Ticker
-    -quantity: ShareQuantity
-    -unitPrice: Price
-    -totalAmount: Money
-    -createdAt: LocalDateTime
-  }
-
-  class SaleTransaction <<record>> {
-    -id: TransactionId
-    -portfolioId: PortfolioId
-    -ticker: Ticker
-    -quantity: ShareQuantity
-    -unitPrice: Price
-    -totalAmount: Money
-    -profit: Money
-    -createdAt: LocalDateTime
-  }
-
   ' Value Objects
   class SellResult <<record>> {
     -proceeds: Money
@@ -148,34 +97,6 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     +{static} generate(): LotId
   }
 
-  class TransactionId <<record>> {
-    -value: String
-    +{static} of(value: String): TransactionId
-    +{static} generate(): TransactionId
-  }
-
-  enum TransactionType {
-    DEPOSIT
-    WITHDRAWAL
-    PURCHASE
-    SALE
-  }
-
-  ' Domain Services
-  class HoldingPerformanceCalculator {
-    +getHoldingsPerformance(portfolio: Portfolio, transactions: List<? extends Transaction>, currentPrices: Map<Ticker, Price>): List<HoldingPerformance>
-  }
-
-  class HoldingPerformance <<record>> {
-    -ticker: String
-    -quantity: BigDecimal
-    -remaining: BigDecimal
-    -averagePurchasePrice: BigDecimal
-    -currentPrice: BigDecimal
-    -unrealizedGain: BigDecimal
-    -realizedGain: BigDecimal
-  }
-
   ' Portfolio exceptions
   class InsufficientFundsException {
   }
@@ -187,6 +108,90 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
   }
 
   class EntityExistsException {
+  }
+
+  ' Second aggregate: refers to a portfolio only by PortfolioId
+  package "transaction" as transactionPkg <<domain>> {
+    interface Transaction <<sealed>> {
+      +id(): TransactionId
+      +portfolioId(): PortfolioId
+      +type(): TransactionType
+      +totalAmount(): Money
+      +createdAt(): LocalDateTime
+      +ticker(): Ticker
+      +quantity(): ShareQuantity
+      +unitPrice(): Price
+      +profit(): Money
+      +{static} createDeposit(portfolioId: PortfolioId, amount: Money): DepositTransaction
+      +{static} createWithdrawal(portfolioId: PortfolioId, amount: Money): WithdrawalTransaction
+      +{static} createPurchase(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price): PurchaseTransaction
+      +{static} createSale(portfolioId: PortfolioId, ticker: Ticker, quantity: ShareQuantity, unitPrice: Price, totalAmount: Money, profit: Money): SaleTransaction
+    }
+
+    class DepositTransaction <<record>> {
+      -id: TransactionId
+      -portfolioId: PortfolioId
+      -totalAmount: Money
+      -createdAt: LocalDateTime
+    }
+
+    class WithdrawalTransaction <<record>> {
+      -id: TransactionId
+      -portfolioId: PortfolioId
+      -totalAmount: Money
+      -createdAt: LocalDateTime
+    }
+
+    class PurchaseTransaction <<record>> {
+      -id: TransactionId
+      -portfolioId: PortfolioId
+      -ticker: Ticker
+      -quantity: ShareQuantity
+      -unitPrice: Price
+      -totalAmount: Money
+      -createdAt: LocalDateTime
+    }
+
+    class SaleTransaction <<record>> {
+      -id: TransactionId
+      -portfolioId: PortfolioId
+      -ticker: Ticker
+      -quantity: ShareQuantity
+      -unitPrice: Price
+      -totalAmount: Money
+      -profit: Money
+      -createdAt: LocalDateTime
+    }
+
+    class TransactionId <<record>> {
+      -value: String
+      +{static} of(value: String): TransactionId
+      +{static} generate(): TransactionId
+    }
+
+    enum TransactionType {
+      DEPOSIT
+      WITHDRAWAL
+      PURCHASE
+      SALE
+    }
+  }
+
+  ' Domain service: reads both aggregates, changes neither
+  package "reporting" as reportingPkg <<domain>> {
+    class HoldingPerformanceCalculator {
+      +getHoldingsPerformance(portfolio: Portfolio, transactions: List<? extends Transaction>, currentPrices: Map<Ticker, Price>): List<HoldingPerformance>
+    }
+
+    class HoldingPerformance <<record>> {
+      -ticker: String
+      -quantity: BigDecimal
+      -remaining: BigDecimal
+      -averagePurchasePrice: BigDecimal
+      -currentPrice: BigDecimal
+      -unrealizedGain: BigDecimal
+      -realizedGain: BigDecimal
+    }
   }
 }
 
@@ -312,10 +317,13 @@ StockPrice --> Price : contains
 
 Price ..> Money : multiply() returns
 
-HoldingPerformanceCalculator ..> Portfolio : uses
-HoldingPerformanceCalculator ..> Transaction : uses
-HoldingPerformanceCalculator ..> Price : current prices
+' The reporting service reads both aggregates. Writing these arrows as
+' "A <.. B" keeps their meaning (B uses A) and draws reporting below them.
+Portfolio <.. HoldingPerformanceCalculator : uses
+Transaction <.. HoldingPerformanceCalculator : uses
+Price <.. HoldingPerformanceCalculator : current prices
 HoldingPerformanceCalculator ..> HoldingPerformance : returns
+TransactionType -[hidden]-> HoldingPerformanceCalculator
 
 ' Portfolio exceptions extend the shared DomainException
 DomainException <|-- InsufficientFundsException

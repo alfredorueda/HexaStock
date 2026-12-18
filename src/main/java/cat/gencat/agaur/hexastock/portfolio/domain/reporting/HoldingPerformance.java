@@ -1,4 +1,4 @@
-package cat.gencat.agaur.hexastock.portfolio.domain;
+package cat.gencat.agaur.hexastock.portfolio.domain.reporting;
 
 import java.math.BigDecimal;
 
