@@ -1,11 +1,22 @@
 -- Pandoc filter for the CI handouts.
 -- * mermaid code blocks become inline SVG pictures (needs the Mermaid CLI, mmdc);
 -- * shell code blocks get the "Copy this block" label used by the stylesheet;
--- * the first level-1 heading becomes the document title on the cover.
+-- * the first level-1 heading becomes the document title on the cover;
+-- * relative links (CI_SETUP.md) point to the same file on GitHub, so that they
+--   still work in the PDF (HANDOUT_REPO_URL, by default the main branch).
 local mmdc = os.getenv("MMDC") or "mmdc"
 local workdir = os.getenv("HANDOUT_TMP") or "."
 local config = (os.getenv("HANDOUT_DIR") or ".") .. "/mermaid.json"
+local repo_url = os.getenv("HANDOUT_REPO_URL") or "https://github.com/alfredorueda/HexaStock/blob/main"
 local count = 0
+
+-- The handouts sit at the repository root, so a relative link is a path from the root.
+function Link(link)
+  if not link.target:match("^[%a][%w+.-]*:") and not link.target:match("^#") then
+    link.target = repo_url .. "/" .. link.target
+  end
+  return link
+end
 
 local function read_file(path)
   local f = io.open(path, "r")
