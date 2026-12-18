@@ -44,7 +44,7 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 > **Update (issue #50):** The first four bullets describe the old modules. Today:
 >
 > - the root [`pom.xml`](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml) is the only module;
-> - the rules are defined once in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) and run by `HexagonalArchitectureTest` (rules 1–7), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12);
+> - the rules are defined once in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) and run by `HexagonalArchitectureTest` (rules 1–7, 6b and 13), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12);
 > - the ports keep their names and now live in `portfolio.application.port.in/out` and `marketdata.application.port.in/out`;
 > - the composition root is [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) in the `bootstrap` package.
 

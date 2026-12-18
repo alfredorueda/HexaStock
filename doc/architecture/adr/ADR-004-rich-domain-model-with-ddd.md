@@ -12,7 +12,7 @@ The financial portfolio domain has non-trivial business rules: FIFO lot accounti
 
 Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
-- **Aggregate root:** `Portfolio` is the intended entry point for business operations that coordinate cash and shares.
+- **Aggregate root:** `Portfolio` is the only entry point for business operations that coordinate cash and shares. The business methods of `Holding` and `Lot` (create, buy, sell, reduce) are package-private; the rebuild methods stay public for persistence, and ArchUnit rule 13 guards them.
 - **Entities:** `Holding` and `Lot` have identity and lifecycle within their aggregate.
 - **Value objects:** `Money`, `Price`, `ShareQuantity`, `Ticker`, `PortfolioId`, `HoldingId`, `LotId`, `SellResult`, `HoldingPerformance`, `StockPrice` are immutable records with type-specific validation. Validation coverage differs: `Money` permits negative values, `ShareQuantity.of(0)` is valid, and the public `SellResult` constructor does not derive profit.
 - **Domain service:** `HoldingPerformanceCalculator` encapsulates computation that spans aggregate and transaction data.
@@ -29,6 +29,7 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 **Positive:**
 - Business rules (FIFO sell, funds validation, quantity checks) live inside the aggregate, making them testable without infrastructure.
+- The build keeps business changes inside `Portfolio`: the compiler stops code outside `portfolio.domain` from calling the business methods of holdings and lots, and ArchUnit rule 13 leaves rebuilds to the persistence adapters.
 - Value objects make units and selected constraints explicit; they do not prove every business invariant.
 - The rich domain model is explicit about what operations are valid and what states are reachable.
 - Domain tests verify business logic in isolation.
@@ -42,14 +43,14 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 - Where the classes live (since issue #50, see [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md)): `portfolio.domain` holds the Portfolio aggregate: `Portfolio`, `Holding`, `Lot`, their ids, `SellResult` and exceptions such as `InsufficientFundsException`; `portfolio.domain.transaction` holds the Transaction aggregate: the sealed `Transaction`, its four records, `TransactionId` and `TransactionType`; `portfolio.domain.reporting` holds the domain service `HoldingPerformanceCalculator` and its result `HoldingPerformance`; `shared.domain` holds `Money`, `Price`, `ShareQuantity`, `Ticker` and their exceptions; `marketdata.domain` holds `StockPrice`.
 - `Portfolio.java`: Javadoc explicitly states "In DDD terms, this is an Aggregate Root"; methods `buy()`, `sell()`, `deposit()`, `withdraw()` enforce invariants
-- `Holding.java`: Javadoc states "In DDD terms, this is an Entity"; `sell()` implements FIFO lot consumption
+- `Holding.java`: Javadoc states "In DDD terms, this is an Entity"; `sell()` implements FIFO lot consumption and, like `buy()`, is package-private
 - `Lot.java`: Javadoc states "In DDD terms, this is an Entity"
 - `Money.java`, `Price.java`, `ShareQuantity.java`, `Ticker.java`: Javadoc states "In DDD terms, this is a Value Object"
 - `HoldingPerformanceCalculator.java`: domain service with no infrastructure dependencies
 - `CONTRIBUTING.md`: domain rules and application orchestration.
 - `Money`, `Price` and `ShareQuantity` distinguish amounts, unit prices and counts.
-- Encapsulation limit: public child accessors expose mutable `Holding` and `Lot` objects. An unmodifiable collection is not a deeply immutable object graph. Callers must still follow the aggregate protocol.
-- Domain tests: `PortfolioTest.java`, `HoldingTest.java`, `LotTest.java`, `MoneyTest.java`, `TickerTest.java`
+- Encapsulation: `Holding.create`, `buy` and `sell`, and `Lot.create` and `reduce`, are package-private, so only code in `portfolio.domain` can call them; `AggregateRootOnlyTest` fails the build if one becomes public. `getHoldings()` and `getLots()` return unmodifiable copies. `addHolding`, `addLotFromPersistence` and the constructors that take an id stay public for the persistence mappers; ArchUnit rule 13 fails the build if production code outside `portfolio.domain` and `portfolio.adapter.out.persistence` calls them.
+- Domain tests: `PortfolioTest.java`, `HoldingTest.java`, `LotTest.java`, `AggregateRootOnlyTest.java`, `MoneyTest.java`, `TickerTest.java`
 
 ## Relation to other specifications
 

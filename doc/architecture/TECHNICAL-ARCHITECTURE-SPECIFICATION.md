@@ -57,7 +57,7 @@ Stop after each pass. No database setup is necessary to understand the first map
 
 The baseline creates portfolios, changes cash, buys and sells whole shares, records transactions, looks up quotes and reports holdings performance. FIFO consumes the oldest lots, deleting depleted lots while retaining an empty holding. Historical transactions are stored separately from the live portfolio graph.
 
-Money is interpreted as USD; there is no currency-conversion model. Amounts use decimal arithmetic, with operation-specific validation and rounding. Public access to mutable child entities means the intended aggregate boundary still depends on caller discipline. See [the consistency boundary](aggregates/01-CONSISTENCY-BOUNDARY.md).
+Money is interpreted as USD; there is no currency-conversion model. Amounts use decimal arithmetic, with operation-specific validation and rounding. The build enforces the aggregate boundary: the business methods that change a `Holding` or a `Lot` are package-private, and ArchUnit rule 13 leaves the public rebuild methods to the persistence adapters. See [the consistency boundary](aggregates/01-CONSISTENCY-BOUNDARY.md).
 
 The API currently accepts a transaction `type` parameter without applying it. Reporting reads the full transaction history. Provider failures are not silently converted into successful zero-price reports. These are material behaviors, described in [the operation pages](../stock-portfolio-api-specification.md).
 
