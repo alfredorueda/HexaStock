@@ -1,5 +1,7 @@
 # Exercise: extend lot selection policies
 
+> **Lab 2 of the course**
+
 The teaching scenario is a product team requesting alternative lot-selection policies for simulations. Your task is to add those policies while keeping business decisions in the domain and making the necessary contract and persistence changes explicit.
 
 **Level:** intermediate, after the [domain-only FIFO lessons](sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md). **Baseline:** `main` implements FIFO. LIFO, HIFO and specific-lot selection below are assignment requirements, not existing features or claims about permitted tax treatment.

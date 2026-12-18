@@ -1,5 +1,7 @@
 # API Behavior, Limits and Extension Exercises
 
+> **Optional practice.** The course has [three labs](../BOOK-HOME.md#lab-assignments); these exercises are extra material for more depth.
+
 **Goal:** distinguish the implemented baseline from work that would require a new contract and implementation.
 
 ## Representation conventions
