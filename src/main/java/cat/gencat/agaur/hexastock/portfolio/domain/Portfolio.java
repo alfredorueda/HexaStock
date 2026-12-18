@@ -24,7 +24,8 @@ import java.util.UUID;
 /**
  * An investment portfolio: an owner, a cash balance and the stocks bought with it.
  *
- * <p>Portfolio is a <strong>rich JPA entity</strong>, as in LAI: the same class is stored
+ * <p>Portfolio is a <strong>rich JPA entity</strong>, as in the Internet
+ * Applications Laboratory course (IAL in English, LAI in Catalan): the same class is stored
  * in the database and enforces the business rules. It is also the
  * <strong>aggregate root</strong>: its {@link Holding}s and their {@link Lot}s change
  * only through the methods of this class, so these rules always hold:</p>

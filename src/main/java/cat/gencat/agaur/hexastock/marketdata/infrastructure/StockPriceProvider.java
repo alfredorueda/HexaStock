@@ -18,9 +18,10 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
  * so a provider that caches quotes sees every lookup and can answer repeated tickers
  * from its cache.</p>
  *
- * <p>Coming from LAI? This is the same idea as {@code PaymentProvider} and
+ * <p>Coming from the Internet Applications Laboratory course (IAL in English, LAI in
+ * Catalan)? This is the same idea as {@code PaymentProvider} and
  * {@code RestPaymentProvider}: a small interface and a class that makes the HTTP call.
- * They live in {@code infrastructure}, the package LAI's {@code account} feature uses
+ * They live in {@code infrastructure}, the package IAL's {@code account} feature uses
  * for its {@code BCryptPasswordHasher}: technical code that talks to something outside
  * our own database.</p>
  */

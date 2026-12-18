@@ -1,20 +1,20 @@
 # The layered teaching branch
 
-This branch, `teaching/lai-to-dsi-layered`, is HexaStock written in the **layered style you learned in LAI**. It has the same REST API, the same business rules and the same API tests as [`main`](https://github.com/alfredorueda/HexaStock), which holds the **hexagonal** version and the book.
+This branch, `teaching/lai-to-dsi-layered`, is HexaStock written in the **layered style you learned in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. It has the same REST API, the same business rules and the same API tests as [`main`](https://github.com/alfredorueda/HexaStock), which holds the **hexagonal** version and the book.
 
 Keep both branches open side by side. Pick one use case, find it on each branch, and ask two questions: what does the hexagon add, and what does it cost?
 
 ## Same features, different inside
 
-Both branches have the same feature packages under `cat.gencat.agaur.hexastock`: `portfolio` and `marketdata`, plus `shared`. Only the inside of each one changes. The Spring setup package is the one exception: `bootstrap` on `main` becomes `configuration` here, the name LAI uses.
+Both branches have the same feature packages under `cat.gencat.agaur.hexastock`: `portfolio` and `marketdata`, plus `shared`. Only the inside of each one changes. The Spring setup package is the one exception: `bootstrap` on `main` becomes `configuration` here, the name IAL uses.
 
-| On `main` (hexagonal) | Here (layered, as in LAI) |
+| On `main` (hexagonal) | Here (layered, as in IAL) |
 |---|---|
 | `adapter/in/web` | `web`: controllers and request records |
 | `application/port/in` + `application/service` | `application`: services and response records |
 | `domain` (plain Java) | `domain`: rich JPA entities and business exceptions |
 | `application/port/out` + `adapter/out/persistence/jpa` and `.../mongodb` | `persistence`: Spring Data repositories |
-| `marketdata/application/port/out` + `marketdata/adapter/out/provider` | `marketdata/infrastructure`: the price providers, shaped like LAI's `PaymentProvider` and `RestPaymentProvider`, in a package named like LAI's `account/infrastructure` |
+| `marketdata/application/port/out` + `marketdata/adapter/out/provider` | `marketdata/infrastructure`: the price providers, shaped like IAL's `PaymentProvider` and `RestPaymentProvider`, in a package named like IAL's `account/infrastructure` |
 | `bootstrap` | `configuration`, plus `@Service` on every service |
 
 ## Class by class
@@ -53,7 +53,7 @@ The difference is how the lots arrive in order:
 The **application service** on both branches. One use case is one database transaction: if the price provider fails or a rule is broken, nothing is saved.
 
 - **On `main`**, each portfolio service class carries Jakarta's `@Transactional` and has no Spring annotation. `SpringAppConfig` creates it as a bean, and that is when Spring adds the transaction.
-- **Here**, each service is a `@Service` and each method carries Spring's `@Transactional` (with `readOnly = true` for queries). As in LAI, `spring.jpa.open-in-view=false`: once the service returns, a lazy collection such as `Portfolio.holdings` can no longer load, so the service builds the response records and a controller never touches an entity.
+- **Here**, each service is a `@Service` and each method carries Spring's `@Transactional` (with `readOnly = true` for queries). As in IAL, `spring.jpa.open-in-view=false`: once the service returns, a lazy collection such as `Portfolio.holdings` can no longer load, so the service builds the response records and a controller never touches an entity.
 
 On both branches `@RetryOnWriteConflict` wraps the transaction from the outside, so every retry starts a fresh one.
 
@@ -98,7 +98,7 @@ Three things changed:
 
 - **Fewer classes.** 58 production classes here, against 94 on `main` (81 without the MongoDB adapter). Storing portfolios and their history in MySQL takes 6 classes here (2 repositories and 4 converters), against 14 on `main` (2 ports, 2 adapters, 4 mappers, 4 JPA entities and 2 Spring Data repositories).
 - **No mapping code.** A new field is added once, not in the domain class, the JPA entity and the mapper.
-- **A shape you already know.** It is the LAI structure, so you can focus on the business rules first.
+- **A shape you already know.** It is the IAL structure, so you can focus on the business rules first.
 
 ## How we know both branches agree
 
@@ -107,4 +107,4 @@ Three things changed:
 
 ## The book describes `main`
 
-The book describes the hexagonal version on `main`. It is published from `main` on [GitBook](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs). Read it there or on `main`: the copy under `doc/` on this branch is not kept up to date. The chapter [From LAI to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) tells the same story from the hexagonal side.
+The book describes the hexagonal version on `main`. It is published from `main` on [GitBook](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs). Read it there or on `main`: the copy under `doc/` on this branch is not kept up to date. The chapter [From IAL to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) tells the same story from the hexagonal side.

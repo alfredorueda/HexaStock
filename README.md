@@ -1,6 +1,6 @@
 ## This is the layered teaching branch
 
-Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in LAI**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. The REST API, the business rules and the API tests are the same as on `main`.
+Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. The REST API, the business rules and the API tests are the same as on `main`.
 
 The hexagonal version, and the book that explains it, live on **[`main`](https://github.com/alfredorueda/HexaStock)**. Open both and compare the same use case: [TEACHING-BRANCH.md](TEACHING-BRANCH.md) maps every class on `main` to its counterpart here.
 
@@ -36,7 +36,7 @@ The application starts on http://localhost:8081. The book describes `main`: read
 
 # HexaStock
 
-Build a stock portfolio application in the layered style you know from LAI, with the business rules in rich JPA entities, and compare it with the hexagonal version on `main`, which keeps those rules apart from databases and HTTP. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates.
+Build a stock portfolio application in the layered style you know from IAL, with the business rules in rich JPA entities, and compare it with the hexagonal version on `main`, which keeps those rules apart from databases and HTTP. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates.
 
 You need basic Java and unit-testing knowledge to begin. You do not need prior experience with Domain-Driven Design (DDD) or hexagonal architecture.
 
@@ -104,18 +104,18 @@ This runs all the tests (about 330), including Spring tests and a real MySQL dat
 
 A *portfolio* owns cash and holdings. A holding groups purchase lots for one ticker. A sale consumes the oldest remaining lots first: First In, First Out (FIFO).
 
-The code is **one Maven module**, organized **by feature first** and **in layers inside each feature**, as in LAI. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
+The code is **one Maven module**, organized **by feature first** and **in layers inside each feature**, as in IAL. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
 
 | Package | Responsibility |
 |---|---|
 | [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
 | [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration provider. Other features use it only through `StockPriceService`. |
 | [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use (`Money`, `Price`, `ShareQuantity`, `Ticker`), the JPA converters that store them, and the shared error handling. |
-| [`configuration`](src/main/java/cat/gencat/agaur/hexastock/configuration) | Spring setup, as in LAI's `configuration` package: switches on the quote cache and retries a write that hit a database conflict. |
+| [`configuration`](src/main/java/cat/gencat/agaur/hexastock/configuration) | Spring setup, as in IAL's `configuration` package: switches on the quote cache and retries a write that hit a database conflict. |
 
-Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `infrastructure` in place of `persistence`, because its prices come from an HTTP API, not from our database. LAI uses the same name for that kind of code (`account/infrastructure`), and `StockPriceProvider` follows the shape of LAI's `PaymentProvider` and `RestPaymentProvider`. Tests sit in the same packages under `src/test/java`.
+Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `infrastructure` in place of `persistence`, because its prices come from an HTTP API, not from our database. IAL uses the same name for that kind of code (`account/infrastructure`), and `StockPriceProvider` follows the shape of IAL's `PaymentProvider` and `RestPaymentProvider`. Tests sit in the same packages under `src/test/java`.
 
-ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from LAI? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From LAI to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md).
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from IAL? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From IAL to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md).
 
 ## Continue reading
 
