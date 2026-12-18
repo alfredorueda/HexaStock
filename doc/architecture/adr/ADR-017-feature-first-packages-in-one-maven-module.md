@@ -11,7 +11,7 @@ Until this decision, HexaStock had seven Maven modules, one per technical layer:
 That layout had two problems for students:
 
 * The first thing you saw was **technology**, not **business**. To follow one feature, such as selling stocks, you had to open five modules.
-* Students arrive from LAI, where projects are organized **by feature first** (with layers inside each feature). Seven technical modules hid that the same first-level idea still applies.
+* Students arrive from the Internet Applications Laboratory course (IAL in English, LAI in Catalan), where projects are organized **by feature first** (with layers inside each feature). Seven technical modules hid that the same first-level idea still applies.
 
 The build was also heavier than needed: sibling modules had to be installed before running the application, and test helpers were shared through a test JAR.
 
@@ -27,7 +27,7 @@ The build was also heavier than needed: sibling modules had to be installed befo
 4. **Features meet through public contracts.** A feature may use another feature only through its `application.port.in` and `domain` packages, and only from its application layer. Today this means `portfolio` asks for prices through `marketdata.application.port.in.GetStockPriceUseCase`. It never touches market-data services, ports or adapters. `marketdata` never depends on `portfolio`.
 5. **ArchUnit is the guard.** Twelve numbered rules (plus 6b and 11b) check the layers inside each feature, the borders between features, cycles and package coverage. Rule 6b keeps the outbound adapters apart (JPA never uses MongoDB), as the old Maven modules did. They run in CI as their own step. See [the architecture map](../ARCHITECTURE-MAP.md).
 
-We named the inbound adapter package `adapter.in.web` (not `rest`) so that it lines up with the `web` layer students know from LAI.
+We named the inbound adapter package `adapter.in.web` (not `rest`) so that it lines up with the `web` layer students know from IAL.
 
 ## Alternatives considered
 
@@ -42,7 +42,7 @@ We named the inbound adapter package `adapter.in.web` (not `rest`) so that it li
 
 * One feature lives in one folder. Students can read the sale from the controller to the database without switching modules.
 * Simple commands: `./mvnw test -Dgroups=fast` (no Docker), `./mvnw verify` (everything). No install step.
-* The LAI → DSI step is small and clear: same feature-first top level, hexagon instead of layers inside. See [From LAI to DSI](../LAI-TO-DSI.md).
+* The IAL → DSI step is small and clear: same feature-first top level, hexagon instead of layers inside. See [From IAL to DSI](../LAI-TO-DSI.md).
 
 **Negative:**
 

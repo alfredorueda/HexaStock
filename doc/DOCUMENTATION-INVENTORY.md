@@ -23,7 +23,7 @@ This page records what happened to every Markdown file in the repository during 
 
 ## The core learning path, before and after
 
-The core path is the route a student follows first: the book home, the first steps, the sell use case in nine stages, and the architecture map. Issue #50 added two pages to it: [From LAI to DSI](architecture/LAI-TO-DSI.md) and the lesson [Let the build guard the boundaries](learning/LESSON-GUARD-THE-BOUNDARIES.md). Words are counted outside code blocks.
+The core path is the route a student follows first: the book home, the first steps, the sell use case in nine stages, and the architecture map. Issue #50 added two pages to it: [From IAL to DSI](architecture/LAI-TO-DSI.md) and the lesson [Let the build guard the boundaries](learning/LESSON-GUARD-THE-BOUNDARIES.md). Words are counted outside code blocks.
 
 | Page | Words before | Words after | Pictures before | Pictures after |
 |---|---:|---:|---:|---:|
