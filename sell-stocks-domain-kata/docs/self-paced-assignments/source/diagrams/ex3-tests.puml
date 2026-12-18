@@ -1,0 +1,50 @@
+@startuml ex3-tests
+!include ../../../../../doc/diagrams/style/hexastock-style.puml
+$title("EXERCISE 3 / NEW TESTS", "Each test makes one part real and replaces the rest")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 44
+skinparam ranksep 30
+
+frame "<b>1 · @WebMvcTest</b>  PortfolioRestControllerTest" as F1 {
+  rectangle "<b>MockMvc</b>\nHTTP without a server" as T1 <<test>>
+  rectangle "<b>controller</b>\n+ exception handler" as C1 <<adapter_in>>
+  rectangle "<b>@MockitoBean</b>\nfive use-case stubs" as S1 <<test>>
+}
+
+frame "<b>2 · Port contract</b>  AbstractPortfolioPortContractTest: 7 expectations, written once" as F2 {
+  rectangle "<b>...ContractTest</b>\nplain JUnit" as T2a <<test>>
+  rectangle "<b>InMemoryPortfolio</b>\n<b>Repository</b>" as M2 <<adapter_out>>
+  rectangle "<b>...ContractTest</b>\n@DataJpaTest" as T2b <<test>>
+  rectangle "<b>JpaPortfolio</b>\n<b>Repository</b>" as J2 <<adapter_out>>
+  database "<b>H2</b>" as H2b <<external>>
+}
+
+frame "<b>3 · @SpringBootTest</b>  SellStocksEndToEndTest" as F3 {
+  rectangle "<b>RestTestClient</b>\nreal HTTP" as T3 <<test>>
+  rectangle "<b>controller</b>" as C3 <<adapter_in>>
+  rectangle "<b>PortfolioService</b>\n+ domain" as S3 <<application>>
+  rectangle "<b>JpaPortfolio</b>\n<b>Repository</b>" as J3 <<adapter_out>>
+  database "<b>H2</b>" as H3 <<external>>
+  rectangle "<b>FixedStockPriceAdapter</b>\nthe test sets the prices" as P3 <<adapter_out>>
+}
+
+T1 -right-> C1
+C1 -right-> S1
+
+T2a -right-> M2
+M2 -[hidden]right- T2b
+T2b -right-> J2
+J2 -right-> H2b
+
+T3 -right-> C3
+C3 -right-> S3
+S3 -right-> J3
+J3 -right-> H3
+S3 --> P3
+
+' Layout only: stack the frames so their right edges line up.
+F1 -[hidden]down- F2
+F2 -[hidden]down- F3
+@enduml
