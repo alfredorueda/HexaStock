@@ -1,10 +1,10 @@
 # US-07 — Sell Stocks (domain specification)
 
-This is a **standalone kata contract**, not a copy of HexaStock's runtime API. In this exercise, full liquidation removes the holding (AC-22); HexaStock `main` retains an empty holding. Follow the supplied exercise specifications when implementing the kata.
+These are the requirements for selling shares in the sell-stocks kata: the preconditions, the FIFO rule, the money definitions and the acceptance criteria AC-01 to AC-24. The [class diagram](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml) gives the structure. Together, the two files are the requirements of Exercise 1, and the rest of the kata builds on them.
 
-The two authoritative inputs are this behavior specification and the [class diagram](domain-class-diagram.puml). Error expectations are listed in the acceptance criteria below; there are no additional `domain-model.md` or `error-contract.md` inputs to retrieve.
+The kata follows HexaStock's rules with one difference. Here, selling the whole position removes the holding (AC-22); in HexaStock `main` the empty holding stays. Every expected error is listed in the acceptance criteria below.
 
-Read in three passes: calculate the FIFO examples, group the rejection rules, then map criteria to tests. Use the class diagram to locate each responsibility.
+Read it in three passes: work out the FIFO examples, group the rejection rules, then map each criterion to a test. Use the class diagram to find the class that owns each responsibility.
 
 ---
 
@@ -132,10 +132,14 @@ fulfilled. `proceeds = 12 × 150.00 = 1800.00`;
 
 ## 6. Reading the class diagram
 
-The diagram lists domain fields and operations, not every Java construction mechanism. Constructors or factories, accessors needed to inspect the listed state, and the exceptions required by AC-10 through AC-24 are permitted. Do not add unrelated business operations or infrastructure. `SellResult` contains proceeds, cost basis, and profit; ticker and quantity remain input context, not additional result fields.
+<img src="domain-class-diagram.png" alt="The class diagram: Portfolio, Holding and Lot with their fields and operations, and the value objects" width="70%">
+
+The picture is rendered from `domain-class-diagram.puml`. `+` marks a public method and `~` a package-private one: only `Portfolio`, in the same package, may call the `~` methods of `Holding` and `Lot`.
+
+The diagram lists the domain fields and operations, not every Java detail. You may add constructors or factories, the accessors you need to inspect the listed state, and the exceptions that AC-10 to AC-24 require. Do not add business operations that no criterion needs, and keep infrastructure out of the domain. `SellResult` contains proceeds, cost basis and profit; the ticker and the quantity are input, not extra result fields.
 
 The `Holding` → `Lot` multiplicity describes a holding retained by a portfolio after a completed operation. A temporary holding during a purchase may be empty before its first lot is added. Rejected purchases must not leave it attached (AC-24).
 
 For FIFO, create lots in chronological purchase order. If purchase timestamps are equal, retain insertion order. Reject the complete operation before mutating state when a criterion requires unchanged state.
 
-Where an acceptance criterion specifies exact exception text, compare that text. Where it specifies only an exception type or message meaning, do not invent an exact-message requirement. A test count is an exercise delivery constraint, not a substitute for checking all criteria and boundary inputs.
+Where a criterion gives the exact exception message, the test checks that text. Where it gives only the exception type, or what the message means, the test checks the type and does not fix the wording. Cover every criterion and its boundary inputs: what counts is that each one has a test, not how many tests there are.

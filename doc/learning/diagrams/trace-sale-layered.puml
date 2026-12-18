@@ -1,0 +1,43 @@
+@startuml trace-sale-layered
+!include ../../diagrams/style/hexastock-style.puml
+$title("TEACHING BRANCH / LAYERED", "Alice sells 12 AAPL: the service talks to Spring Data")
+
+participant "Portfolio\nController" as W <<adapter_in>>
+participant "PortfolioStock\nOperationsService" as S <<application>>
+participant "Portfolio\n→ Holding\n(JPA entities)" as D <<domain>>
+participant "PortfolioRepository\nTransactionRepository\n(Spring Data)" as R <<adapter_out>>
+database "MySQL" as DB <<external>>
+
+[-> W : POST /api/portfolios/{id}/sales\n{ "ticker": "AAPL", "quantity": 12 }
+W -> S : sellStock(id, AAPL, 12)\n<size:12>the service class itself</size>
+activate S
+
+group Transaction: Spring @Transactional on the method
+S -> R : <b>1</b> findByIdForUpdate(id)
+R -> DB : SELECT ... FOR UPDATE
+DB --> R : rows
+R -[$KEY_COLOR]-> S : Portfolio entity, managed by JPA\n@OrderBy("purchasedAt ASC") loads\nthe lots oldest first
+
+S -> S : <b>2</b> price 150.00 from marketdata
+
+S -[$KEY_COLOR]> D : <b>3</b> sell(AAPL, 12, 150.00)
+activate D
+D -> D : Holding.sell: FIFO\n10 × 100.00 + 2 × 120.00
+D --> S : SellResult 1800.00 / 1240.00 / 560.00
+deactivate D
+
+S -[$KEY_COLOR]> S : <b>4</b> no save call:\nJPA tracks the entity it loaded
+
+S -> R : <b>5</b> transactions.save(sale)
+R -> DB : save(entity)
+end
+
+note over S, DB
+  Commit when sellStock returns: Hibernate finds what
+  changed (dirty checking) and writes it, with the history row.
+end note
+
+S --> W : SaleResponse
+deactivate S
+[<-- W : 200 SaleResponse
+@enduml

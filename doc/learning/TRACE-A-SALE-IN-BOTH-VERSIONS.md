@@ -1,0 +1,124 @@
+---
+description: Follow Alice's sale through the hexagonal version and the layered version of HexaStock.
+---
+
+# Trace a sale through both versions
+
+**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../../sell-stocks-domain-kata/README.md). **Prerequisite:** [From LAI to DSI](../architecture/LAI-TO-DSI.md). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
+
+HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in LAI. Both have the same API, the same rules and the same API tests.
+
+We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds lot 1 (10 at 100.00) and lot 2 (5 at 120.00).
+
+## The picture
+
+The numbers 1 to 5 are the same steps on both branches.
+
+![Hexagonal version: the service loads and saves the portfolio through PortfolioPort, a JPA adapter and a mapper](../../.gitbook/assets/trace-sale-hexagonal.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-hexagonal.svg)
+
+![Layered version: the service loads the Portfolio entity from a Spring Data repository and never calls save on it](../../.gitbook/assets/trace-sale-layered.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-layered.svg)
+
+| Question | `main` (hexagonal) | Teaching branch (layered) |
+| --- | --- | --- |
+| Where is FIFO? | `Holding.sell`, plain Java | `Holding.sell`, inside a JPA entity |
+| Who owns the transaction? | The service: Jakarta `@Transactional` on the class | The service: Spring `@Transactional` on each method |
+| How is the portfolio loaded? | Port → adapter → mapper | Spring Data returns the entity |
+| How is it saved? | `savePortfolio`: mapper → entity → `save` | No call: JPA writes the changes at commit |
+| Who keeps the lots in order? | `@OrderBy` **and** the domain | `@OrderBy` only |
+
+## FIFO lives in the same method
+
+On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
+
+The loop is the same, line for line ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java)). On the teaching branch, `Holding` is also an `@Entity`, and `sell` is package-private so only `Portfolio` can call it.
+
+## The service owns the transaction
+
+A word first: HexaStock also writes each buy and sell to a history, and those classes are called `Transaction` (`SaleTransaction`, `PurchaseTransaction`). They are business records, not database transactions. This section is about database transactions.
+
+One sale is one database transaction on both branches: lock the portfolio, sell, write the history. If the price provider fails or a rule is broken, nothing is saved. The controllers have no `@Transactional`.
+
+The annotation is different:
+
+* **`main`:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java) has `jakarta.transaction.Transactional` on the class and no Spring annotation. [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) creates the bean, and Spring applies the transaction.
+* **Teaching:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/PortfolioStockOperationsService.java) is a `@Service`, and each method has Spring's `@Transactional`, as in LAI.
+
+Both also retry the sale after a write conflict. See [Stage 7: protect consistency](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md).
+
+## The persistence call changes
+
+```java
+// main, shortened
+Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)   // port -> adapter -> mapper
+        .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
+SellResult sellResult = portfolio.sell(ticker, quantity, price);
+portfolioPort.savePortfolio(portfolio);                              // mapper -> entity -> save
+```
+
+```java
+// teaching branch, shortened (the real code puts the first two lines in lockPortfolio)
+Portfolio portfolio = portfolios.findByIdForUpdate(portfolioId)    // the entity itself
+        .orElseThrow(() -> new PortfolioNotFoundException(portfolioId));
+SellResult result = portfolio.sell(ticker, quantity, price);
+// no save: JPA writes the changes at commit
+```
+
+On `main`, the service only knows [`PortfolioPort`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/out/PortfolioPort.java), an interface the core owns. [`JpaPortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it. It locks the row, then [`PortfolioMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) copies the JPA entity into a new domain `Portfolio`. JPA does not track that copy. So the service must call `savePortfolio`, which maps it back and calls Spring Data `save`.
+
+On the teaching branch, [`PortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/persistence/PortfolioRepository.java) is a Spring Data interface on the `Portfolio` entity itself, with the same row lock. JPA tracks the entity it returned. At commit, Hibernate sees what changed (dirty checking): it updates the balance and lot 2, and deletes the empty lot 1.
+
+The history row is saved with an explicit call on both branches.
+
+## Lots come back oldest first
+
+FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("purchasedAt ASC")` on a JPA mapping: on [`HoldingJpaEntity`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/entity/HoldingJpaEntity.java) on `main`, on `Holding` itself on the teaching branch.
+
+`main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. The domain does not trust the adapter, and the [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
+
+The [sell stocks kata](../../sell-stocks-domain-kata/README.md) does it another way: its JPA entities use `@OrderColumn`, so the table stores each lot's position.
+
+## What the hexagon buys, and what it costs
+
+{% hint style="info" %}
+
+**It buys:**
+
+* **A plain Java domain.** Rule 1 in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) keeps JPA and Spring out, so the business shapes the model, not the tables.
+* **Swappable storage.** MongoDB is a second adapter behind `PortfolioPort`. Start with the `mongodb` profile and no service changes.
+* **Dependency inversion.** The database code depends on the core's interface, not the other way round.
+
+{% endhint %}
+
+{% hint style="warning" %}
+
+**It costs:**
+
+* **More classes.** Storing portfolios and history in MySQL takes 14 classes on `main` (2 ports, 2 adapters, 4 mappers, 4 JPA entities, 2 Spring Data repositories). The teaching branch needs 6 (2 repositories, 4 JPA `AttributeConverter`s for value objects).
+* **Mapping code.** A new field goes into the domain class, the JPA entity and the mapper.
+* **An explicit save.** The whole aggregate is copied on every load and save, and a missing `savePortfolio` loses the change.
+
+{% endhint %}
+
+## Check your answer
+
+1. On `main`, a teammate deletes `portfolioPort.savePortfolio(portfolio)` from `sellStock`. Alice sells 12 AAPL. What is in MySQL afterwards?
+2. Someone deletes `@OrderBy("purchasedAt ASC")` on both branches. Where is Alice's sale still FIFO?
+3. Why does the `main` service use Jakarta's `@Transactional` and not Spring's?
+
+<details>
+
+<summary>Check your answer</summary>
+
+1. A SALE row in the history, but the portfolio has not changed: the old balance and all 15 shares. The domain copy was never mapped back. `PortfolioStockOperationsServiceTest` fails, because it checks that `savePortfolio` is called.
+2. On `main`: `addLotFromPersistence` still sorts the lots. On the teaching branch the order is whatever the database returns. If lot 2 came first, the cost basis would be 5 × 120.00 + 7 × 100.00 = 1300.00, and the profit 500.00 instead of 560.00.
+3. HexaStock's Rule 3 (Rule 4 in the kata) lets the application layer depend only on Java, the core and `jakarta.transaction`. With Spring's annotation, the core would depend on Spring.
+
+</details>
+
+More: [the teaching branch, class by class](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md).
+
+Next: [let the build guard the boundaries](LESSON-GUARD-THE-BOUNDARIES.md).

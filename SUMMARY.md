@@ -6,6 +6,7 @@
 
 * [Start Here: Your First Steps](doc/learning/START-HERE.md)
   * [From LAI to DSI](doc/architecture/LAI-TO-DSI.md)
+  * [Trace a sale through both versions (optional)](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)
   * [Lesson: let the build guard the boundaries](doc/learning/LESSON-GUARD-THE-BOUNDARIES.md)
 * [Sell Stock Deep Dive](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)
   * [Sell Stock — Domain Layer Only](doc/tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)
@@ -42,15 +43,15 @@
 ## Lab assignments
 
 * [Sell stock exercises](doc/tutorial/sellStocks/SELL-STOCK-EXERCISES.md)
-* [Self-paced kata: four ways to build the sale](sell-stocks-domain-kata/README.md)
+* [Lot Selection Strategies — DDD Hexagonal Exercise](doc/tutorial/DDD-Hexagonal-exercise.md)
+* [Sell stocks kata: build the hexagon step by step](sell-stocks-domain-kata/README.md)
+* [API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
 * [Watchlists and Market Sentinel](doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md)
   * [1. Model watchlist commands](doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md)
   * [2. Detect threshold matches](doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md)
   * [3. Persist and verify](doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md)
   * [4. Extend alert behavior](doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md)
   * [Review the proposed design](doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md)
-* [Lot Selection Strategies — DDD Hexagonal Exercise](doc/tutorial/DDD-Hexagonal-exercise.md)
-* [API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
 
 ## Reference
 

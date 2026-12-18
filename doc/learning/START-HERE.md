@@ -38,7 +38,7 @@ You will meet *aggregate*, *value object*, *transaction* and *dependency inversi
 
 | Inside the sell tutorial | Read or do | You are ready when you can… |
 | --- | --- | --- |
-| Understand the behaviour | [Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) | calculate the example by hand |
+| Understand the behaviour | [Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) | calculate the example on paper |
 | Test a Java object | [Stage 2](../tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md) | identify setup, action and assertions |
 | Follow the rule | [Stage 3](../tutorial/sellStocks/SELL-STOCK-03-FIFO.md) | trace which lots are consumed |
 | Connect the application | [Stages 4–6](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | distinguish HTTP, orchestration and storage |
