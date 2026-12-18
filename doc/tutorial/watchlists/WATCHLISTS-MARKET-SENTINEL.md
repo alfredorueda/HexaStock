@@ -34,9 +34,13 @@ Every section starts with a label line, for example **Required · R3**. Required
 
 Efforts are rough person-hours for the whole team. The required core is about 65 hours: roughly 16 hours per student. Start with the [team plan](TEAM-PLAN-AND-HAND-IN.md).
 
-## Learning objective
+## Learning objectives
 
-Use **one model to protect edits** and **small queries to detect alerts**. The `Watchlist` aggregate guards its rules when a user changes it. The sentinel never loads aggregates: it asks the database only for the rows it needs. Both sides share one database. This is a light form of CQRS, without events or a second store.
+The lab practises the two ideas of the first part of the course on a feature your team builds from scratch, and adds one practical idea on top:
+
+* **Domain-driven design.** A `Watchlist` aggregate guards its rules every time a user changes it.
+* **Hexagonal architecture.** The watchlist is a new feature with its own hexagon: REST, the scheduler, MySQL and the notification channels reach its core only through ports.
+* **Light CQRS.** The sentinel checks every alert every minute, so it cannot load every watchlist into memory. It asks the database only for the rows it needs, through its own query port. Both sides share one database, without events or a second store.
 
 This read side follows the design Alfredo Rueda wrote for the first version of this chapter.
 
