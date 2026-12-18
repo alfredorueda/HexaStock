@@ -1,10 +1,10 @@
 ---
-description: Practise what each stage of the Sell Stock tutorial teaches, with short reasoning tasks and two optional coding extensions.
+description: Exercise 7, a new price provider, is the first lab of the course. The other exercises are optional practice for each stage of the Sell Stock tutorial.
 ---
 
 # HexaStock: Sell-Stock Exercises
 
-These exercises accompany the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md). Choose one exercise per practice session after the relevant stage. The first four are short reasoning tasks; the coding extensions take longer and are optional.
+These exercises accompany the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md). [Exercise 7](#exercise-7-add-a-third-stock-price-provider-adapter-prove-the-hexagon-works), a new price provider, is the **first lab of the course**. The others are optional practice: choose one per session after the relevant stage. The first four are short reasoning tasks; Exercise 5 is a longer coding task.
 
 ![After Stage 3: Exercises 2 and 6. After Stage 5: Exercise 1. After Stage 7: Exercise 4. After Stage 8: Exercise 3. After Stage 9: Exercises 5 and 7, the coding tasks](../../../.gitbook/assets/sell-exercise-menu.png)
 
@@ -199,6 +199,8 @@ Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` an
 ---
 
 ## Exercise 7: Add a Third Stock Price Provider Adapter (Prove the Hexagon Works)
+
+> **Lab 1 of the course**
 
 **Type:** Coding + Architecture Validation (Driven Adapter / Outbound Port) · **After:** [Stage 9](SELL-STOCK-09-VERIFICATION.md)
 

@@ -3,7 +3,7 @@
 <!-- Teachers: to move an item between Required and Optional, edit its label line
      ("> **Required** · R3" or "> **Optional** · O1") and its row in the table below. -->
 
-This is the main software architecture lab of the course: **teams of 4, two to three weeks**. Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
+This is the third and main lab of the course, a software architecture lab: **teams of 4, two to three weeks**. Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
 
 {% hint style="warning" %}
 
