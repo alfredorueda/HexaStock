@@ -110,7 +110,7 @@ ROWS = [  # title, first step, second step, what a restart does, consequence, co
 def main():
     W = 860
     svg = Svg(W, 440)
-    svg.title("Watchlists / level 5", "Two orders, two failure windows")
+    svg.title("Watchlists / optional cooldown", "Two orders, two failure windows")
     svg.text(W / 2, 92, "The process crashes between the two steps, then restarts", 15, INK_SOFT, anchor="middle")
     for r, (title, first, second, after, result, role) in enumerate(ROWS):
         y = 138 + r * 140
