@@ -1,13 +1,13 @@
 @startuml lai-to-dsi
 !include ../../diagrams/style/hexastock-style.puml
-$title("FROM LAI TO DSI", "Same features, new shape inside: the persistence arrow turns around")
+$title("FROM IAL TO DSI", "Same features, new shape inside: the persistence arrow turns around")
 
 top to bottom direction
 skinparam nodesep 46
 skinparam ranksep 60
 skinparam defaultTextAlignment center
 
-package "LAI: layers inside a feature" as LAI {
+package "IAL: layers inside a feature" as IAL {
   rectangle "<b>web</b>\n<size:12>controllers, DTOs</size>" as LWeb <<adapter_in>>
   rectangle "<b>application</b>\n<size:12>services</size>" as LApp <<application>>
   rectangle "<b>domain</b>\n<size:12>entities, rules</size>" as LDom <<domain>>
@@ -32,7 +32,7 @@ package "DSI: a hexagon inside a feature" as DSI {
 
 legend bottom
   Dashed arrows are source-code dependencies.
-  <color:#9E2C1B><b>LAI:</b></color> the business code depends on the database code.
+  <color:#9E2C1B><b>IAL:</b></color> the business code depends on the database code.
   <color:#155E35><b>DSI:</b></color> the database code depends on a port that the core owns.
 endlegend
 @enduml
