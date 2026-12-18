@@ -110,4 +110,4 @@ Cash increases by **1800.00**. The purchase cost was paid earlier; profit compar
 
 </details>
 
-Next: [From LAI to DSI](../architecture/LAI-TO-DSI.md) maps what you know from LAI. Then start the [sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
+Next: [From IAL to DSI](../architecture/LAI-TO-DSI.md) maps what you know from the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Then start the [sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).

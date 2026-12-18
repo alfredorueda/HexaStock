@@ -110,7 +110,7 @@ def card_lai_to_dsi():
     body = []
     for i, (fill, stroke) in enumerate(layers):
         body.append(rect(170, 210 + i * 130, 440, 104, fill, stroke, rx=20, width=7))
-    body.append(text(390, 130, "LAI: layers", 50, INK))
+    body.append(text(390, 130, "IAL: layers", 50, INK))
     body.append(arrow(680, 450, 900, 450, BRAND, width=18, head=46))
     body.append(hexagon(1200, 450, 300, OUT[0], OUT[1], width=8, squash=0.78))
     body.append(hexagon(1200, 450, 205, APP[0], APP[1], width=8, squash=0.78))

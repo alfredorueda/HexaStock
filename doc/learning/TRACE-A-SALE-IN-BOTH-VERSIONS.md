@@ -4,9 +4,9 @@ description: Follow Alice's sale through the hexagonal version and the layered v
 
 # Trace a sale through both versions
 
-**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../../sell-stocks-domain-kata/README.md). **Prerequisite:** [From LAI to DSI](../architecture/LAI-TO-DSI.md). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
+**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../../sell-stocks-domain-kata/README.md). **Prerequisite:** [From IAL to DSI](../architecture/LAI-TO-DSI.md). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
 
-HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in LAI. Both have the same API, the same rules and the same API tests.
+HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both have the same API, the same rules and the same API tests.
 
 We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds lot 1 (10 at 100.00) and lot 2 (5 at 120.00).
 
@@ -45,7 +45,7 @@ One sale is one database transaction on both branches: lock the portfolio, sell,
 The annotation is different:
 
 * **`main`:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java) has `jakarta.transaction.Transactional` on the class and no Spring annotation. [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) creates the bean, and Spring applies the transaction.
-* **Teaching:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/PortfolioStockOperationsService.java) is a `@Service`, and each method has Spring's `@Transactional`, as in LAI.
+* **Teaching:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/PortfolioStockOperationsService.java) is a `@Service`, and each method has Spring's `@Transactional`, as in IAL.
 
 Both also retry the sale after a write conflict. See [Stage 7: protect consistency](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md).
 

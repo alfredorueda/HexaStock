@@ -8,7 +8,7 @@ Know Java methods, interfaces, collections and basic assertions. Start with [the
 
 Use `main` as the reference implementation. Carry out student changes in a personal fork or teaching copy, following the course's submission rules. Existing JPA and MongoDB adapters are examples to study, not unfinished features to introduce again.
 
-The code is one Maven module (Java 25, Spring Boot 4), organised by feature first (`portfolio`, `marketdata`) with a hexagon inside each feature. See the [architecture map](ARCHITECTURE-MAP.md); students coming from LAI can start with [From LAI to DSI](LAI-TO-DSI.md).
+The code is one Maven module (Java 25, Spring Boot 4), organised by feature first (`portfolio`, `marketdata`) with a hexagon inside each feature. See the [architecture map](ARCHITECTURE-MAP.md); students coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan) can start with [From IAL to DSI](LAI-TO-DSI.md).
 
 ## Session sequence
 

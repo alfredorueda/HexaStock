@@ -31,7 +31,7 @@ An **outbound port** (package `port.out`; also called an *output* or *driven* po
 
 This is **dependency inversion**. At run time the call goes out: the service calls an adapter. In the source code the arrow points in: the adapter imports the port. So the core compiles without any adapter, and in Exercise 3 you can plug in a database without touching the service.
 
-Compare it with LAI. There, your service called a Spring Data repository, so the business code depended on the database library. Here it is the other way round: the database adapter will depend on the business code.
+Compare it with the Internet Applications Laboratory course (IAL in English, LAI in Catalan). There, your service called a Spring Data repository, so the business code depended on the database library. Here it is the other way round: the database adapter will depend on the business code.
 
 ## Steps
 
@@ -407,7 +407,7 @@ HexaStock has the same hexagon inside its `portfolio` feature, with a few differ
 
 - [Stage 5 of the sell tutorial: coordinate the use case](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-05-ORCHESTRATION.md)
 - [Dependency inversion through a stock sale](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) and [wiring and testing](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/dependencyInversion/WIRING-AND-TESTING.md)
-- [Architecture map: features first, a hexagon inside](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/ARCHITECTURE-MAP.md) and [from LAI to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md)
+- [Architecture map: features first, a hexagon inside](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/ARCHITECTURE-MAP.md) and [from IAL to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md)
 - [Testing strategy: rules and orchestration](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/testing/01-RULES-AND-ORCHESTRATION.md)
 - [ADR-003: hexagonal architecture](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-003-adopt-hexagonal-architecture.md), [ADR-010: ArchUnit fitness tests](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-010-archunit-architecture-fitness-tests.md) and [ADR-017: feature first, hexagonal inside](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md)
 :::

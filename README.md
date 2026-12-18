@@ -88,7 +88,7 @@ The code is **one Maven module**, organized **by feature first** and **hexagonal
 
 Inside each feature: `domain` (business rules, plain Java), `application` (use cases and the ports they need) and `adapter` (web, persistence, providers). Tests sit in the same packages under `src/test/java`.
 
-ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. See [the architecture map](doc/architecture/ARCHITECTURE-MAP.md). Coming from LAI? Read [From LAI to DSI](doc/architecture/LAI-TO-DSI.md).
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. See [the architecture map](doc/architecture/ARCHITECTURE-MAP.md). Coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan)? Read [From IAL to DSI](doc/architecture/LAI-TO-DSI.md).
 
 ## Continue reading
 
