@@ -28,7 +28,7 @@ If you write an `if` about shares or cash in an adapter, it is in the wrong plac
 
 **The controller sees only use cases.** Its constructor takes the five inbound-port interfaces. It knows neither `PortfolioService` nor the database, so five stubs are enough to test it.
 
-**The domain stays free of JPA.** In LAI you put `@Entity` on your domain classes. That is quick, but then the table shapes the class: Hibernate wants a no-argument constructor and fields it can write. Here the JPA adapter has its own classes, one per table, and a mapper copies data between the two models. You write more classes. In return, `Portfolio` keeps its private constructors and its rules.
+**The domain stays free of JPA.** In the Internet Applications Laboratory course (IAL in English, LAI in Catalan) you put `@Entity` on your domain classes. That is quick, but then the table shapes the class: Hibernate wants a no-argument constructor and fields it can write. Here the JPA adapter has its own classes, one per table, and a mapper copies data between the two models. You write more classes. In return, `Portfolio` keeps its private constructors and its rules.
 
 ![Two models: the domain keeps the rules, the JPA entities keep the table shape, and the mapper sits in the adapter. No arrow leaves the domain: it does not know the entities.](images/ex3-two-models.png){width=100%}
 
@@ -421,7 +421,7 @@ Spring and Hibernate are now on the classpath, so a wrong import compiles. Keep 
 |----|---------------------------------------|------------------------------------------|
 | 9 | Inbound adapters only call inbound ports | a controller using `port.out`, the service or an outbound adapter |
 | 10 | Adapters do not depend on each other | the JPA adapter using the in-memory one, the web adapter using JPA |
-| 11 | JPA entities live only in the JPA adapter | `@Entity` on a domain class, as in LAI |
+| 11 | JPA entities live only in the JPA adapter | `@Entity` on a domain class, as in IAL |
 | 12 | Only outbound adapters call `reconstitute` | a controller building a portfolio with any balance it likes |
 | 13 | Nothing depends on `bootstrap` | an adapter reading `SpringAppConfig` |
 
@@ -456,7 +456,7 @@ public class PriceReader { SpringAppConfig config; }
 
 ### Step 7 — Compare, write the README, tag
 
-Read [Trace a sale through both versions](https://github.com/alfredorueda/HexaStock/blob/main/doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) first: it follows Alice's sale through HexaStock and its layered twin. Then open the branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md). It is the same application, written in the layered style of LAI. Find three things:
+Read [Trace a sale through both versions](https://github.com/alfredorueda/HexaStock/blob/main/doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) first: it follows Alice's sale through HexaStock and its layered twin. Then open the branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md). It is the same application, written in the layered style of IAL. Find three things:
 
 1. In [`Portfolio`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java): the `@Entity` annotation and the `protected Portfolio()` constructor that Hibernate needs.
 2. In [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/PortfolioStockOperationsService.java): `@Service`, and a Spring Data repository used directly, with no port.
@@ -569,7 +569,7 @@ Read next:
 
 - [Stage 4 of the sell tutorial: cross the HTTP boundary](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md), [Stage 6: save and reload the aggregate](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) and [Stage 8: trace failures](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-08-ERRORS.md)
 - [Testing: adapter contracts](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/testing/02-ADAPTER-CONTRACTS.md) and [the assembled system](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md)
-- [From LAI to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md)
+- [From IAL to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md)
 - [ADR-005: REST errors as Problem Details](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-005-rest-api-with-rfc7807-errors.md), [ADR-008: JPA with a separate persistence model](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-008-mysql-jpa-with-domain-persistence-mapping.md) and [ADR-015: wiring in a configuration class](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md)
 :::
 
