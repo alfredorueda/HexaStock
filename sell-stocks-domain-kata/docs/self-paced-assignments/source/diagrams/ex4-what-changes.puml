@@ -1,0 +1,42 @@
+@startuml ex4-what-changes
+!include ../../../../../doc/diagrams/style/hexastock-style.puml
+$title("EXERCISE 4 / TWO SALES AT THE SAME TIME", "One use case is one transaction; loading the aggregate locks it")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 36
+skinparam ranksep 26
+
+rectangle "<b>NEW · ConcurrentSalesTest</b>\n@SpringBootTest, no web server\ntwo threads call sellStock(...)\nat the same moment\n3 tests × 10 repetitions" as Test <<test>>
+rectangle "<b>PortfolioRestController</b>\nadapter.in.web · <i>unchanged</i>\nopens no transaction" as Rest <<adapter_in>>
+
+rectangle "<b>SellStockUseCase</b>  · port.in" as In <<port>>
+
+rectangle " " as Tx #FFF6B5;line:A68400;line.bold {
+  rectangle "<b>PortfolioService</b>  · service\n<b>NEW · @Transactional</b> (jakarta.transaction)\none use case = one transaction:\nload → price → sell → save → commit" as Svc <<application>>
+}
+
+rectangle "<b>Portfolio</b> aggregate\ndomain · <i>unchanged</i>" as Dom <<domain>>
+
+rectangle "<b>PortfolioPort</b>  · port.out" as PP <<port>>
+rectangle "<b>StockPriceProviderPort</b>  · port.out" as SP <<port>>
+
+rectangle "<b>JpaPortfolioRepository</b>  · adapter.out.jpa\n<b>CHANGED ·</b> getPortfolioById calls\nfindByIdForUpdate, @Lock(PESSIMISTIC_WRITE)\njoins the use case's transaction" as Jpa <<adapter_out>>
+rectangle "<b>NEW · SlowStockPriceProvider</b>\nsrc/test · @Primary bean\n150.00 after 300 ms" as Slow <<test>>
+
+database "<b>H2</b>\nSELECT … FOR UPDATE\nthe row stays locked\nuntil the commit" as H2 <<external>>
+
+Test -[$KEY]-> In
+Rest --> In
+Test -[hidden]right- Rest
+In <|.. Svc
+Svc -[$OK]right-> Dom
+Svc --> PP
+Svc --> SP
+PP -[hidden]right- SP
+PP <|.. Jpa
+SP <|.. Slow
+Jpa -[$KEY]right-> H2
+
+' The caption explains the arrows and the yellow frame (the transaction).
+@enduml
