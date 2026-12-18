@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the self-paced exercise PDFs from the Markdown sources in this folder,
+# Builds the four kata exercise PDFs from the Markdown sources in this folder,
 # and the specification PDF from ../spec/sell-stocks-spec.md.
 # Needs pandoc 3, Google Chrome (or Chromium; set CHROME to its binary) and
 # Python 3 with PyMuPDF.
@@ -21,13 +21,14 @@ if [[ ${#names[@]} -eq 0 ]]; then
 fi
 
 # The specification has no front matter: title-from-h1.lua takes its first heading
-# as the title, and the cover says "Specification" instead of "Self-Paced Track".
+# as the title, and the cover says "Specification" instead of "Build the Hexagon Step by Step".
 build_spec() {
   (cd "$HERE" && pandoc "$OUT/spec/sell-stocks-spec.md" --from gfm --to html5 --standalone \
       --lua-filter title-from-h1.lua --template assignment.html --css assignment.css \
-      --metadata kicker="Specification" \
-      --metadata subtitle="Behaviour: preconditions, the FIFO rule, money definitions and acceptance criteria AC-01 to AC-24" \
-      --metadata footer="Sell Stocks Domain Kata — Specification" \
+      --resource-path=".:$OUT/spec" \
+      --metadata kicker="Specification" --metadata bodyclass="spec" \
+      --metadata subtitle="The requirements: preconditions, the FIFO rule, the money definitions and the acceptance criteria AC-01 to AC-24" \
+      --metadata footer="Sell Stocks Kata — Specification" \
       --embed-resources --output "$TMP/spec.html")
   "$CHROME" --headless --disable-gpu --no-first-run --user-data-dir="$TMP/profile" \
       --no-pdf-header-footer --print-to-pdf="$TMP/spec.pdf" "file://$TMP/spec.html" 2>/dev/null

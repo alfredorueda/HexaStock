@@ -25,7 +25,9 @@ else:
 sections = [(level, h) for level, h in headings if level > 1]
 
 pdf = fitz.open(source)
-pages = [" ".join(page.get_text().split()) for page in pdf]
+# The printed text has curly quotes; the Markdown headings have straight ones.
+straight = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
+pages = [" ".join(page.get_text().translate(straight).split()) for page in pdf]
 
 
 def page_of(heading, start):

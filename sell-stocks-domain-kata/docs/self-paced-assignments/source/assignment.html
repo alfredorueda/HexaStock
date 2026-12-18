@@ -7,9 +7,9 @@ $for(css)$
 <link rel="stylesheet" href="$css$">
 $endfor$
 </head>
-<body>
+<body$if(bodyclass)$ class="$bodyclass$"$endif$>
 <header class="cover">
-<p class="kicker">Sell Stocks Domain Kata &middot; $if(kicker)$$kicker$$else$Self-Paced Track$endif$</p>
+<p class="kicker">Sell Stocks Kata &middot; $if(kicker)$$kicker$$else$Build the Hexagon Step by Step$endif$</p>
 <h1 class="title">$title$</h1>
 $if(subtitle)$
 <p class="subtitle">$subtitle$</p>

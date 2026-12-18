@@ -1,16 +1,18 @@
-/* Layout and typography shared by the four self-paced exercise PDFs. */
+/* Layout and typography shared by the five kata PDFs: the four exercises and the specification. */
 @page { size: A4; margin: 20mm; }
 
+/* One background for the page and the text, so no panel ends early on the last page. */
 html { background: #ffffff; }
 body {
-  background: #fffdf8;
+  background: #ffffff;
   color: #1a1a1a;
   font-family: "Iowan Old Style", "Palatino", Georgia, serif;
   font-size: 11.3pt;
   line-height: 1.45;
   margin: 0;
   padding: 0 0 4mm;
-  text-align: justify;
+  /* Left-aligned: long inline code cannot stretch the gaps between words. */
+  text-align: left;
   hyphens: auto;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -35,7 +37,8 @@ h2 {
 h3 { font-size: 11.6pt; color: #7a4a1f; margin: 5mm 0 2mm; break-after: avoid; text-align: left; }
 h4 { font-size: 11.3pt; color: #16233c; margin: 3mm 0 1mm; break-after: avoid; }
 p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
-p:has(> strong:only-child), p:has(+ ul), p:has(+ ol), p:has(+ pre) { break-after: avoid; }
+p:has(> strong:only-child), p:has(+ ul), p:has(+ ol), p:has(+ pre),
+p:has(+ table), p:has(+ .checks) { break-after: avoid; }
 strong { color: #16233c; }
 a { color: #8a6d3b; text-decoration: none; }
 ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
@@ -46,6 +49,8 @@ li > ul { margin-top: 1mm; list-style: circle; }
 code {
   font-family: Menlo, Consolas, monospace; font-size: 0.82em;
   background: #f1ece0; border-radius: 2px; padding: 0.3px 2.5px;
+  /* Never draw a hyphen inside an identifier; break it anywhere instead. */
+  hyphens: manual; -webkit-hyphens: manual; overflow-wrap: anywhere;
 }
 
 /* Dark "copy this block" boxes */
@@ -54,13 +59,16 @@ pre {
   padding: 3.2mm 4mm 3.6mm; margin: 3mm 0 4mm; white-space: pre-wrap;
   break-inside: avoid; text-align: left;
 }
-/* Long prompts may continue on the next page instead of leaving half a page empty. */
-pre.long { break-inside: auto; }
+/* Long code blocks may continue on the next page instead of leaving half a page empty,
+   but keep at least three lines on each side of the break. */
+pre.long { break-inside: auto; orphans: 3; widows: 3; }
 pre code { background: none; padding: 0; font-size: 9.5pt; line-height: 1.45; color: inherit; }
 pre[data-label]::before {
-  content: attr(data-label); display: block; margin-bottom: 2.4mm;
+  /* The label stays on the same page as the first lines of code. */
+  content: attr(data-label); display: block; margin-bottom: 2.4mm; break-after: avoid;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.6pt;
-  letter-spacing: 0.22em; text-transform: uppercase; color: #b08d57;
+  /* Labels name classes and paths: print them as written. */
+  letter-spacing: 0.04em; color: #b08d57;
 }
 
 /* The product owner's notes */
@@ -75,6 +83,7 @@ blockquote p:last-child { margin: 0; }
 .question {
   background: #f6f1e4; border-left: 2.5px solid #b08d57; margin: 3mm 0 4mm;
   padding: 3mm 5mm; font-style: italic; font-size: 10.6pt; color: #2c2c2c;
+  break-inside: avoid;
 }
 .question p { margin: 0; }
 
@@ -103,10 +112,19 @@ td code { font-size: 0.86em; }
 .checks td:last-child, .checks th:last-child { width: 22mm; }
 .checks td:nth-child(2) { width: 30mm; }
 .checks td { height: 8mm; }
+/* The specification: criterion IDs on one line, no hyphenated titles. */
+.spec td:first-child { white-space: nowrap; }
+.spec td { hyphens: manual; -webkit-hyphens: manual; }
+/* Inputs such as "A-B" in the Action column never break at their hyphen. */
+.spec td:nth-child(4) code { white-space: nowrap; }
+/* The criteria table (five columns): keep the Action column narrow. */
+.spec table:has(th:nth-child(5):last-child) td:nth-child(4) { width: 16%; }
+.spec p:has(> img) { text-align: center; }
 
 /* Figure */
 figure { margin: 3mm 0 4mm; text-align: center; break-inside: avoid; }
-figure img { max-width: 86%; }
+figure img { max-width: 100%; }
+img { max-width: 100%; height: auto; }
 figcaption { font-style: italic; font-size: 9.4pt; color: #54606f; margin-top: 1.5mm; }
 
 footer {
