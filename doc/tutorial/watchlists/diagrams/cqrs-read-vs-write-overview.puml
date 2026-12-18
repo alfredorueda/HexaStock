@@ -10,12 +10,12 @@ package "Command side" {
 }
 database "Shared database" as DB <<external>>
 package "Detection side" {
-  rectangle "Detection service" as D <<application>> $PROPOSED
+  rectangle "Sentinel service" as D <<application>> $PROPOSED
   rectangle "Scheduler" as S <<adapter_in>> $PROPOSED
   rectangle "Query adapter\nActive threshold projection" as Q <<adapter_out>> $PROPOSED
 }
 rectangle "Market data feature\nGetStockPriceUseCase" as P <<feature>>
-rectangle "Console adapter\nNotification port" as N <<adapter_out>> $PROPOSED
+rectangle "Notification adapters\nlog + chosen channel" as N <<adapter_out>> $PROPOSED
 U --> C
 C --> W
 C --> R
