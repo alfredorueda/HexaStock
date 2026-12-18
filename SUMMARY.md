@@ -6,6 +6,7 @@
 
 * [Start Here: Your First Steps](doc/learning/START-HERE.md)
   * [From LAI to DSI](doc/architecture/LAI-TO-DSI.md)
+  * [Trace a sale through both versions (optional)](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)
   * [Lesson: let the build guard the boundaries](doc/learning/LESSON-GUARD-THE-BOUNDARIES.md)
 * [Sell Stock Deep Dive](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)
   * [Sell Stock — Domain Layer Only](doc/tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)

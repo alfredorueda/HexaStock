@@ -1,0 +1,50 @@
+@startuml trace-sale-hexagonal
+!include ../../diagrams/style/hexastock-style.puml
+$title("MAIN BRANCH / HEXAGONAL", "Alice sells 12 AAPL: the service talks to ports")
+
+participant "PortfolioRest\nController" as W <<adapter_in>>
+participant "PortfolioStock\nOperationsService" as S <<application>>
+participant "Portfolio\n→ Holding" as D <<domain>>
+participant "PortfolioPort\nTransactionPort" as P <<port>>
+participant "JPA adapters\n+ mappers" as A <<adapter_out>>
+database "MySQL" as DB <<external>>
+
+[-> W : POST /api/portfolios/{id}/sales\n{ "ticker": "AAPL", "quantity": 12 }
+W -> S : sellStock(id, AAPL, 12)\n<size:12>through the use-case interface</size>
+activate S
+
+group Transaction: jakarta @Transactional on the class
+S -> P : <b>1</b> getPortfolioById(id)
+P -> A : implemented by\nJpaPortfolioRepository
+A -> DB : SELECT ... FOR UPDATE
+DB --> A : PortfolioJpaEntity
+A -[$KEY_COLOR]> A : PortfolioMapper: entity → domain\naddLotFromPersistence sorts lots\nby purchase time
+A --> S : Portfolio (plain Java)
+
+S -> S : <b>2</b> price 150.00 from marketdata
+
+S -[$KEY_COLOR]> D : <b>3</b> sell(AAPL, 12, 150.00)
+activate D
+D -> D : Holding.sell: FIFO\n10 × 100.00 + 2 × 120.00
+D --> S : SellResult 1800.00 / 1240.00 / 560.00
+deactivate D
+
+S -[$KEY_COLOR]> P : <b>4</b> savePortfolio(portfolio)
+P -> A : implemented by\nJpaPortfolioRepository
+A -> A : PortfolioMapper: domain → entity
+A -> DB : Spring Data save(entity)
+
+S -> P : <b>5</b> TransactionPort.save(sale)
+P -> A : implemented by\nJpaTransactionRepository
+A -> DB : save(entity)
+end
+
+note over S, DB
+  Commit when sellStock returns: the new balance,
+  the changed lots and the history row reach MySQL.
+end note
+
+S --> W : SellResult
+deactivate S
+[<-- W : 200 SaleResponseDTO
+@enduml

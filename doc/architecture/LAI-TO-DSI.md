@@ -67,6 +67,6 @@ Why it matters:
 
 </details>
 
-More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md).
+More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) · [layered vs hexagonal](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md).
 
 Next: [let the build guard the boundaries](../learning/LESSON-GUARD-THE-BOUNDARIES.md).
