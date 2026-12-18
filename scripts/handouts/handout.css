@@ -54,7 +54,7 @@ pre {
   padding: 3.2mm 4mm 3.6mm; margin: 3mm 0 4mm; white-space: pre-wrap;
   break-inside: avoid; text-align: left;
 }
-/* Long prompts may continue on the next page instead of leaving half a page empty. */
+/* Long code blocks may continue on the next page instead of leaving half a page empty. */
 pre.long { break-inside: auto; }
 pre code { background: none; padding: 0; font-size: 9.5pt; line-height: 1.45; color: inherit; }
 pre[data-label]::before {

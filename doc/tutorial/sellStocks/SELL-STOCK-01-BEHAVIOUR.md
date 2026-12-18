@@ -28,7 +28,7 @@ The feature file is a readable specification, written in Gherkin (Given/When/The
 
 The same words appear in the specification, the Java methods and the JSON: that is the ubiquitous language.
 
-## Work the example by hand
+## Work the example on paper
 
 Each scenario starts fresh from two lots, with a sale price of **150.00**. Here is `US-07.FIFO-2`, a sale of 12 shares:
 
