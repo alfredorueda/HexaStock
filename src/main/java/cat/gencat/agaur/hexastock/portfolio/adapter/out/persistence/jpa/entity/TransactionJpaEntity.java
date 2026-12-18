@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.entity;
 
-import cat.gencat.agaur.hexastock.portfolio.domain.TransactionType;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

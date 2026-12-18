@@ -1,5 +1,6 @@
-package cat.gencat.agaur.hexastock.portfolio.domain;
+package cat.gencat.agaur.hexastock.portfolio.domain.transaction;
 
+import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 
 import java.time.LocalDateTime;

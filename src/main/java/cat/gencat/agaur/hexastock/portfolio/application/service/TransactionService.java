@@ -3,7 +3,7 @@ package cat.gencat.agaur.hexastock.portfolio.application.service;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import jakarta.transaction.Transactional;
 
 import java.util.List;

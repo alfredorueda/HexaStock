@@ -163,14 +163,14 @@ class MapperTest {
         @Test
         @DisplayName("deposit round-trip through mapper preserves all fields")
         void depositRoundTrip() {
-            var deposit = new cat.gencat.agaur.hexastock.portfolio.domain.DepositTransaction(
-                    cat.gencat.agaur.hexastock.portfolio.domain.TransactionId.of("tx-d"),
+            var deposit = new cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction(
+                    cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId.of("tx-d"),
                     PortfolioId.of("p-1"), Money.of(500), NOW);
 
             var jpa = TransactionMapper.toJpaEntity(deposit);
             var back = TransactionMapper.toModelEntity(jpa);
 
-            assertThat(back.type()).isEqualTo(cat.gencat.agaur.hexastock.portfolio.domain.TransactionType.DEPOSIT);
+            assertThat(back.type()).isEqualTo(cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType.DEPOSIT);
             assertThat(back.totalAmount()).isEqualTo(Money.of(500));
             assertThat(back.id().value()).isEqualTo("tx-d");
         }
@@ -178,15 +178,15 @@ class MapperTest {
         @Test
         @DisplayName("purchase round-trip through mapper preserves stock fields")
         void purchaseRoundTrip() {
-            var purchase = new cat.gencat.agaur.hexastock.portfolio.domain.PurchaseTransaction(
-                    cat.gencat.agaur.hexastock.portfolio.domain.TransactionId.of("tx-p"),
+            var purchase = new cat.gencat.agaur.hexastock.portfolio.domain.transaction.PurchaseTransaction(
+                    cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId.of("tx-p"),
                     PortfolioId.of("p-1"), Ticker.of("AAPL"),
                     ShareQuantity.positive(10), Price.of(150), Money.of(1500), NOW);
 
             var jpa = TransactionMapper.toJpaEntity(purchase);
             var back = TransactionMapper.toModelEntity(jpa);
 
-            assertThat(back.type()).isEqualTo(cat.gencat.agaur.hexastock.portfolio.domain.TransactionType.PURCHASE);
+            assertThat(back.type()).isEqualTo(cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType.PURCHASE);
             assertThat(back.ticker()).isEqualTo(Ticker.of("AAPL"));
             assertThat(back.quantity().value()).isEqualTo(10);
             assertThat(back.unitPrice()).isEqualTo(Price.of(150));
@@ -195,8 +195,8 @@ class MapperTest {
         @Test
         @DisplayName("sale round-trip through mapper preserves profit field")
         void saleRoundTrip() {
-            var sale = new cat.gencat.agaur.hexastock.portfolio.domain.SaleTransaction(
-                    cat.gencat.agaur.hexastock.portfolio.domain.TransactionId.of("tx-s"),
+            var sale = new cat.gencat.agaur.hexastock.portfolio.domain.transaction.SaleTransaction(
+                    cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId.of("tx-s"),
                     PortfolioId.of("p-1"), Ticker.of("MSFT"),
                     ShareQuantity.positive(5), Price.of(300),
                     Money.of(1500), Money.of(250), NOW);
@@ -204,7 +204,7 @@ class MapperTest {
             var jpa = TransactionMapper.toJpaEntity(sale);
             var back = TransactionMapper.toModelEntity(jpa);
 
-            assertThat(back.type()).isEqualTo(cat.gencat.agaur.hexastock.portfolio.domain.TransactionType.SALE);
+            assertThat(back.type()).isEqualTo(cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType.SALE);
             assertThat(back.profit()).isEqualTo(Money.of(250));
         }
     }

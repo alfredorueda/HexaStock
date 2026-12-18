@@ -6,12 +6,12 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
-import cat.gencat.agaur.hexastock.portfolio.domain.DepositTransaction;
-import cat.gencat.agaur.hexastock.portfolio.domain.PurchaseTransaction;
-import cat.gencat.agaur.hexastock.portfolio.domain.SaleTransaction;
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
-import cat.gencat.agaur.hexastock.portfolio.domain.TransactionId;
-import cat.gencat.agaur.hexastock.portfolio.domain.WithdrawalTransaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.PurchaseTransaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.SaleTransaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.WithdrawalTransaction;
 
 public final class TransactionDocumentMapper {
 

@@ -1,6 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
 
-import cat.gencat.agaur.hexastock.portfolio.domain.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
