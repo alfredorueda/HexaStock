@@ -2,7 +2,7 @@
 
 * [Welcome to HexaStock](doc/BOOK-HOME.md)
 * [Start Here: Your First Steps](doc/learning/START-HERE.md)
-  * [From LAI to DSI](doc/architecture/LAI-TO-DSI.md)
+  * [From IAL to DSI](doc/architecture/LAI-TO-DSI.md)
   * [Lesson: let the build guard the boundaries](doc/learning/LESSON-GUARD-THE-BOUNDARIES.md)
 
 ## Reference Use Case

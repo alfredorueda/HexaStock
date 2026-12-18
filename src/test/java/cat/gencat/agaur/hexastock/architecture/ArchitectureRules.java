@@ -38,11 +38,12 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * <p>Dependencies only go down. {@code infrastructure} plays the role of
  * {@code persistence} for data that does not come from our database: in
  * {@code marketdata} it holds the price providers that call Finnhub or Alpha Vantage,
- * as LAI's {@code account.infrastructure} holds the password hasher. The domain
+ * as {@code account.infrastructure} holds the password hasher in the project of the
+ * Internet Applications Laboratory course (IAL in English, LAI in Catalan). The domain
  * classes are also the JPA entities, so the domain may use JPA annotations, but
  * nothing else from a framework. {@code shared}
  * holds what every feature uses and {@code configuration} holds the technical setup
- * (cache, retry), as in LAI.</p>
+ * (cache, retry), as in IAL.</p>
  *
  * <p>The rules use package patterns such as {@code ROOT + "..domain.."}: any
  * {@code domain} package inside HexaStock, so every feature follows the same rules.
