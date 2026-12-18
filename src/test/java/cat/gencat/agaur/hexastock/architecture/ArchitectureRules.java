@@ -1,6 +1,14 @@
 package cat.gencat.agaur.hexastock.architecture;
 
+import cat.gencat.agaur.hexastock.portfolio.domain.Holding;
+import cat.gencat.agaur.hexastock.portfolio.domain.HoldingId;
+import cat.gencat.agaur.hexastock.portfolio.domain.Lot;
+import cat.gencat.agaur.hexastock.portfolio.domain.LotId;
+import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
+import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import com.tngtech.archunit.base.DescribedPredicate;
+import com.tngtech.archunit.core.domain.AccessTarget;
+import com.tngtech.archunit.core.domain.JavaAccess;
 import com.tngtech.archunit.core.domain.Dependency;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
@@ -38,7 +46,8 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  *
  * <p>Rules 1&ndash;7 and 6b protect the layers inside a feature, rules 8&ndash;11b protect
  * the borders between features and rule 12 makes sure no class escapes the checks
- * by living in an unexpected package. Rules 9 and 10 find features by their layers,
+ * by living in an unexpected package. Rule 13 protects the Portfolio aggregate: only
+ * the persistence adapters may rebuild a stored portfolio. Rules 9 and 10 find features by their layers,
  * so a new feature is checked without editing them.</p>
  *
  * <p>Important: all features share one Maven module and one classpath, so a
@@ -156,6 +165,23 @@ final class ArchitectureRules {
                     .should().beFreeOfCycles()
                     .as("Rule 11b: features, shared and bootstrap have no dependency cycles");
 
+    // ── Inside the Portfolio aggregate ───────────────────────────────────────
+
+    /*
+     * The methods that change a Holding or a Lot are package-private, so the compiler keeps
+     * them inside portfolio.domain. Rebuilding a stored portfolio cannot work that way: the
+     * mappers live in the persistence adapters, another package. This rule keeps every other
+     * class away from the rebuild methods, which skip the business rules.
+     */
+    static final ArchRule RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO =
+            noClasses().that().resideOutsideOfPackages(
+                            ROOT + "..portfolio.domain..", ROOT + "..portfolio.adapter.out.persistence..")
+                    .should().accessTargetWhere(rebuildsAStoredPortfolio())
+                    .as("Rule 13: only the persistence adapters rebuild a stored portfolio")
+                    .because("a rebuild skips the business rules: addLotFromPersistence adds shares "
+                            + "without taking any cash, so everywhere else a portfolio changes only "
+                            + "through its business methods");
+
     // ── Coverage: no class hides from the rules ──────────────────────────────
 
     static final ArchRule RULE_12_EVERY_CLASS_HAS_A_KNOWN_PLACE =
@@ -204,6 +230,35 @@ final class ArchitectureRules {
             return Optional.empty();
         }
         return Optional.of(matcher.group(1));
+    }
+
+    /**
+     * The rebuild methods: {@code Portfolio.addHolding}, {@code Holding.addLotFromPersistence}
+     * and the constructors that take a stored id. A method reference counts as well as a call.
+     */
+    private static DescribedPredicate<JavaAccess<?>> rebuildsAStoredPortfolio() {
+        return DescribedPredicate.describe("a method that rebuilds a stored portfolio",
+                access -> isRebuild(access.getTarget()));
+    }
+
+    private static boolean isRebuild(AccessTarget target) {
+        return isMethod(target, Portfolio.class, "addHolding")
+                || isMethod(target, Holding.class, "addLotFromPersistence")
+                || isConstructorWithId(target, Portfolio.class, PortfolioId.class)
+                || isConstructorWithId(target, Holding.class, HoldingId.class)
+                || isConstructorWithId(target, Lot.class, LotId.class);
+    }
+
+    private static boolean isMethod(AccessTarget target, Class<?> owner, String name) {
+        return target.getOwner().isEquivalentTo(owner) && target.getName().equals(name);
+    }
+
+    private static boolean isConstructorWithId(AccessTarget target, Class<?> owner, Class<?> idType) {
+        return target.getOwner().isEquivalentTo(owner)
+                && target instanceof AccessTarget.CodeUnitAccessTarget codeUnit
+                && codeUnit.getName().equals("<init>")
+                && !codeUnit.getRawParameterTypes().isEmpty()
+                && codeUnit.getRawParameterTypes().get(0).isEquivalentTo(idType);
     }
 
     private static boolean isPublicContractOf(String feature, JavaClass target) {

@@ -79,4 +79,10 @@ class HexagonalArchitectureTest {
     void rule07NothingDependsOnBootstrap() {
         ArchitectureRules.RULE_07_ONLY_BOOTSTRAP_WIRES.check(production);
     }
+
+    @Test
+    @DisplayName("Rule 13: only the persistence adapters rebuild a stored portfolio")
+    void rule13OnlyPersistenceRebuildsAPortfolio() {
+        ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO.check(production);
+    }
 }
