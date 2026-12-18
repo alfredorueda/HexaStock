@@ -1,5 +1,7 @@
 # Sell stocks kata: build the hexagon step by step
 
+> **Optional practice.** The course has [three labs](../doc/BOOK-HOME.md#lab-assignments); this kata is extra material for more depth.
+
 In this kata you build one small application, a portfolio that sells shares with FIFO cost basis, in four exercises. You start with the domain in plain Java and finish with a REST API, a database and two sales at the same moment. Every exercise grows the same project and adds one architecture idea.
 
 ![Four exercises, from the inside out: the domain, a hexagon of ports, real adapters, then two sales at once](../.gitbook/assets/kata-four-exercises.png)

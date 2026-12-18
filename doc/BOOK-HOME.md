@@ -73,11 +73,13 @@ Step 7: [aggregates](DDD%20Portfolio%20and%20Transactions.md) and [concurrency](
 
 ## Lab assignments
 
-* [Sell-stock exercises](tutorial/sellStocks/SELL-STOCK-EXERCISES.md): pick one after the matching stage.
-* [Lot selection policies](tutorial/DDD-Hexagonal-exercise.md): LIFO, HIFO and specific lots.
-* [Sell stocks kata](../sell-stocks-domain-kata/README.md): one hexagon, four exercises.
-* [API extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md): change the contract.
-* [Watchlists and Market Sentinel](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md): the main team lab, a required core plus optional parts.
+The course has three labs:
+
+1. [A new price provider](tutorial/sellStocks/SELL-STOCK-EXERCISES.md#exercise-7-add-a-third-stock-price-provider-adapter-prove-the-hexagon-works): Exercise 7 of the sell-stock exercises, a new adapter behind an existing port.
+2. [Lot selection policies](tutorial/DDD-Hexagonal-exercise.md): LIFO, HIFO and specific lots.
+3. [Watchlists and Market Sentinel](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md): the main software architecture lab, with a required core and optional parts.
+
+Optional practice, for more depth: the other [sell-stock exercises](tutorial/sellStocks/SELL-STOCK-EXERCISES.md), the [sell stocks kata](../sell-stocks-domain-kata/README.md) and the [API extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md).
 
 Read the book next to the [source code](https://github.com/alfredorueda/HexaStock); the [README](https://github.com/alfredorueda/HexaStock/blob/main/README.md) explains the setup. Decisions: [architecture decision records](architecture/adr/README.md). Teachers: [teaching program](architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM.md).
 

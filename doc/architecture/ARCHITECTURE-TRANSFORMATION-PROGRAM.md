@@ -57,7 +57,7 @@ As an advanced optional task, design a gRPC or command-line adapter calling an e
 
 ### E. Build watchlists, or explore reporting projections
 
-[Watchlists and Market Sentinel](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) is the main DDD and hexagonal team lab of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
+[Watchlists and Market Sentinel](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) is the main software architecture team lab of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
 
 **Acceptance evidence:** for watchlists, the required core and the hand-in described in the [team plan](../tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md). A watchlist is a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically. For reporting, distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing.
 
