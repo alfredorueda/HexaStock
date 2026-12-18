@@ -16,21 +16,26 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Only the aggregate root changes the inside of the aggregate.
  *
- * <p>{@link Portfolio} is the only class that may buy or sell on a {@link Holding},
- * and only a holding may reduce a {@link Lot}. These methods are package-private,
+ * <p>{@link Portfolio} is the only class that may open a {@link Holding} or buy and sell on it,
+ * and only a holding may create or reduce a {@link Lot}. These methods are package-private,
  * so the compiler stops a service, a controller or an adapter from calling them.
  * This test keeps them that way: making one of them public again fails the build.</p>
+ *
+ * <p>Rebuilding a stored portfolio is guarded by ArchUnit rule 13 instead, because the
+ * persistence adapters live in another package.</p>
  */
 @Tag("fast")
 @DisplayName("Only the aggregate root changes holdings and lots")
 class AggregateRootOnlyTest {
 
     @Test
-    @DisplayName("Holding.buy, Holding.sell and Lot.reduce are package-private")
+    @DisplayName("Holding.create, buy and sell, and Lot.create and reduce, are package-private")
     void stateChangesInsideTheAggregateArePackagePrivate() {
         assertAll(
+                () -> assertPackagePrivate(Holding.class, "create"),
                 () -> assertPackagePrivate(Holding.class, "buy"),
                 () -> assertPackagePrivate(Holding.class, "sell"),
+                () -> assertPackagePrivate(Lot.class, "create"),
                 () -> assertPackagePrivate(Lot.class, "reduce"));
     }
 

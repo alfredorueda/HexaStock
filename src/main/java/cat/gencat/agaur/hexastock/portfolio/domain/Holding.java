@@ -28,7 +28,10 @@ public class Holding {
         this.ticker = ticker;
     }
 
-    public static Holding create(Ticker ticker) {
+    /**
+     * Opens a new, empty holding. Package-private: only {@link Portfolio} opens holdings.
+     */
+    static Holding create(Ticker ticker) {
         return new Holding(HoldingId.generate(), ticker);
     }
 
@@ -104,7 +107,8 @@ public class Holding {
      * so that FIFO correctness does not silently depend on persistence ordering
      * conventions alone.</p>
      *
-     * <p>Not a business operation. Do not call from application services.</p>
+     * <p>Not a business operation: the lot arrives without any cash leaving the portfolio.
+     * Only the persistence adapters may call it (ArchUnit rule 13).</p>
      */
     public void addLotFromPersistence(Lot lot) {
         boolean exists = lots.stream().anyMatch(l -> l.getId().equals(lot.getId()));
