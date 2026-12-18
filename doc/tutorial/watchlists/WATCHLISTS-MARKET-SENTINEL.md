@@ -3,7 +3,7 @@
 <!-- Teachers: to move an item between Required and Optional, edit its label line
      ("> **Required** · R3" or "> **Optional** · O1") and its row in the table below. -->
 
-This is the main DDD and hexagonal lab of the course: **teams of 4 or 5, two to three weeks**. Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
+This is the main DDD and hexagonal lab of the course: **teams of 4, two to three weeks**. Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
 
 {% hint style="warning" %}
 
@@ -32,7 +32,7 @@ Every section starts with a label line, for example **Required · R3**. Required
 | O3 | MongoDB adapters | **Optional** | about 12 h | [3](03-PERSISTENCE-AND-TESTS.md) |
 | O4 | Query plans with EXPLAIN | **Optional** | about 4 h | [3](03-PERSISTENCE-AND-TESTS.md) |
 
-Efforts are rough person-hours for the whole team. The required core is about 65 hours: roughly 13 to 16 hours per student. Start with the [team plan](TEAM-PLAN-AND-HAND-IN.md).
+Efforts are rough person-hours for the whole team. The required core is about 65 hours: roughly 16 hours per student. Start with the [team plan](TEAM-PLAN-AND-HAND-IN.md).
 
 ## Learning objective
 

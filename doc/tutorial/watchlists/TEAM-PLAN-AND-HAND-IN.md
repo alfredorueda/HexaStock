@@ -1,6 +1,6 @@
 # Plan the team work and the hand-in
 
-**Goal:** split the lab so that four or five people can work in parallel, and hand in one result that shows who did what.
+**Goal:** split the lab so that the four members of the team can work in parallel, and hand in one result that shows who did what.
 
 > **Required** · R8
 
@@ -14,9 +14,9 @@ A hexagon has natural seams: the ports. Agree on the port interfaces first, then
 | REST | Controller, request and response bodies, ProblemDetail errors, REST tests | [1](01-WATCHLIST-COMMANDS.md) |
 | Persistence and queries | JPA mapping, repository adapter, query adapter, indexes, contract tests | [3](03-PERSISTENCE-AND-TESTS.md) |
 | Sentinel and notifications | `MarketSentinelUseCase`, scheduler, both notification adapters, service test | [2](02-DETECTION-AND-PORTS.md) |
-| Tests and architecture | Shared test fixtures, architecture rules, profiles, the README | [3](03-PERSISTENCE-AND-TESTS.md), [Review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) |
+| Tests and architecture (shared) | Shared test fixtures, architecture rules, profiles, the README | [3](03-PERSISTENCE-AND-TESTS.md), [Review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) |
 
-With four people, share the last part: each person keeps the architecture tests green for their own code, and one person edits the README.
+Each of the first four parts has one owner. The last part is shared: each person keeps the architecture tests green for their own code, and one person edits the README.
 
 {% hint style="info" %}
 
