@@ -16,7 +16,7 @@ import java.util.*;
  * <p>In DDD terms, this is an <strong>Aggregate Root</strong> that encapsulates a collection of Holdings
  * and provides operations coordinating cash and holdings. It is the only way in: the methods
  * that change a {@link Holding} or a {@link Lot} are package-private, so code outside
- * {@code portfolio.domain} can read the children but cannot change them. Rebuilding a stored
+ * {@code portfolio.domain} can read the children but cannot buy, sell or reduce on them. Rebuilding a stored
  * portfolio ({@link #addHolding}, {@link Holding#addLotFromPersistence} and the constructors
  * that take an id) is left to the persistence adapters, and ArchUnit rule 13 checks it.</p>
  * 
