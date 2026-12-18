@@ -48,11 +48,11 @@
 * [API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
 * [Watchlists and Market Sentinel](doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md)
   * [Plan the team work and the hand-in](doc/tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md)
-  * [1. Model watchlist commands](doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md)
-  * [2. Detect threshold matches](doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md)
-  * [3. Persist and verify](doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md)
-  * [4. Extend alert behavior](doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md)
-  * [Review the proposed design](doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md)
+  * [1. Model watchlist commands and their API](doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md)
+  * [2. Detect alerts and notify](doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md)
+  * [3. Persist, query and verify](doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md)
+  * [4. Optional alert extensions](doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md)
+  * [Review the Market Sentinel design](doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md)
 
 ## Reference
 
