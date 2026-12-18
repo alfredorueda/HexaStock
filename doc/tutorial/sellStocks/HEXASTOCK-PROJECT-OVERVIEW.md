@@ -72,11 +72,13 @@ See [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) for the original hexagonal diagra
 
 `Portfolio` is the aggregate root: the intended entry point for business updates. `Holding` and `Lot` are child entities inside its consistency boundary, not independent aggregates. Transaction records are stored separately and associated by portfolio ID.
 
-The domain classes live in three packages:
+The domain classes live in five packages:
 
 | Package | Concepts |
 |---|---|
-| `portfolio.domain` | Portfolio, holdings, lots and sale results; financial transaction records and identifiers |
+| `portfolio.domain` | The Portfolio aggregate: portfolio, holdings, lots and sale results |
+| `portfolio.domain.transaction` | The Transaction aggregate: financial transaction records and their identifiers |
+| `portfolio.domain.reporting` | A domain service that computes holding performance from a portfolio and its transactions |
 | `marketdata.domain` | Stock prices returned by the market provider |
 | `shared.domain` | Money, unit price, share quantity and ticker value objects |
 

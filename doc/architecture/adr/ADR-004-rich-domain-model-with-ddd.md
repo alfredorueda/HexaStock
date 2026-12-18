@@ -40,7 +40,7 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 ## Repository evidence
 
-- Where the classes live (since issue #50, see [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md)): `portfolio.domain` holds `Portfolio`, `Holding`, `Lot`, the ids, `SellResult`, `HoldingPerformance`, `HoldingPerformanceCalculator` and exceptions such as `InsufficientFundsException`; `shared.domain` holds `Money`, `Price`, `ShareQuantity`, `Ticker` and their exceptions; `marketdata.domain` holds `StockPrice`.
+- Where the classes live (since issue #50, see [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md)): `portfolio.domain` holds the Portfolio aggregate: `Portfolio`, `Holding`, `Lot`, their ids, `SellResult` and exceptions such as `InsufficientFundsException`; `portfolio.domain.transaction` holds the Transaction aggregate: the sealed `Transaction`, its four records, `TransactionId` and `TransactionType`; `portfolio.domain.reporting` holds the domain service `HoldingPerformanceCalculator` and its result `HoldingPerformance`; `shared.domain` holds `Money`, `Price`, `ShareQuantity`, `Ticker` and their exceptions; `marketdata.domain` holds `StockPrice`.
 - `Portfolio.java`: Javadoc explicitly states "In DDD terms, this is an Aggregate Root"; methods `buy()`, `sell()`, `deposit()`, `withdraw()` enforce invariants
 - `Holding.java`: Javadoc states "In DDD terms, this is an Entity"; `sell()` implements FIFO lot consumption
 - `Lot.java`: Javadoc states "In DDD terms, this is an Entity"
