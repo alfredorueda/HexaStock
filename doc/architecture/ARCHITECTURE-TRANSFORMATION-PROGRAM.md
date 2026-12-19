@@ -21,7 +21,7 @@ The code is one Maven module (Java 25, Spring Boot 4), organised by feature firs
 | 5. Extend behavior | Pick one extension, A to E, below | Scenarios, a small implementation, relevant tests and a short ADR |
 | 6. Review a trade-off | Measure or analyse reporting behavior | An explicit assumption, observed evidence and a justified design choice |
 
-The course has [three labs](../labs/LABS.md). Lab 1 is extension A and Lab 2 is extension C. Lab 3, [Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md), is the main team lab: teams of 4 build it over two to three weeks. See extension E. The optional [extra exercises](../extra-exercises/EXTRA-EXERCISES.md) give students more practice between sessions.
+The course has [three labs](../labs/LABS.md). Lab 1 is extension A and Lab 2 is extension C. Lab 3, [Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md), is the main team lab of the first part of the course: teams of 4 build it over two to three weeks. See extension E. The optional [extra exercises](../extra-exercises/EXTRA-EXERCISES.md) give students more practice between sessions.
 
 Finish each session by explaining the result to another reader. If the learner cannot explain why a test fails, adding another architectural pattern is unlikely to help.
 
@@ -57,7 +57,7 @@ As an advanced optional task, design a gRPC or command-line adapter calling an e
 
 ### E. Build watchlists (Lab 3), or explore reporting projections
 
-[Lab 3 · Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) is the main software architecture team lab of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
+[Lab 3 · Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) is the main software architecture team lab of the first part of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
 
 **Acceptance evidence:** for watchlists, the required core and the hand-in described in the [team plan](../labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md). A watchlist is a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically. For reporting, distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing.
 

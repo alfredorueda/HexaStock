@@ -79,7 +79,7 @@ The course has three labs. Do them in this order:
 
 1. [Lab 1 · A new price provider](labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md): a new adapter behind an existing port.
 2. [Lab 2 · Lot selection policies](labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md): LIFO and HIFO next to FIFO, with the rules in the domain.
-3. [Lab 3 · Watchlists and Market Sentinel](labs/lab-3-watchlists/LAB-3-WATCHLISTS.md): the main software architecture lab, for teams of 4, with a required core and optional parts.
+3. [Lab 3 · Watchlists and Market Sentinel](labs/lab-3-watchlists/LAB-3-WATCHLISTS.md): the main software architecture lab of the first part of the course, for teams of 4, with a required core and optional parts.
 
 [The three labs](labs/LABS.md) gives the team size, the effort and what to read before each one.
 

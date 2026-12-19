@@ -180,7 +180,7 @@ The optional extra exercises got their own folder after issue #50. The old sell 
 
 ### doc/labs
 
-The three course labs got their own folder after issue #50. Lab 1 was cut from the old sell stock page, Lab 2 is the old lot selection page, and the Lab 3 pages became the statement of the main team lab, with a required core and optional parts; the team plan page was added. The other dispositions record issue #50.
+The three course labs got their own folder after issue #50. Lab 1 was cut from the old sell stock page, Lab 2 is the old lot selection page, and the Lab 3 pages became the statement of the main team lab of the first part of the course, with a required core and optional parts; the team plan page was added. The other dispositions record issue #50.
 
 | File | Audience | Disposition |
 |---|---|---|
