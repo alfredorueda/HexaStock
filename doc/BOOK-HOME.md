@@ -43,9 +43,9 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 <td><a href="../.gitbook/assets/home-card-architecture.png">home-card-architecture.png</a></td>
 </tr>
 <tr>
-<td><strong>Lab assignments</strong></td>
-<td>Practice after the stages; more labs below.</td>
-<td><a href="tutorial/sellStocks/SELL-STOCK-EXERCISES.md">SELL-STOCK-EXERCISES.md</a></td>
+<td><strong>Labs</strong></td>
+<td>The three course labs, in order.</td>
+<td><a href="labs/LABS.md">LABS.md</a></td>
 <td><a href="../.gitbook/assets/home-card-labs.png">home-card-labs.png</a></td>
 </tr>
 <tr>
@@ -59,29 +59,40 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 
 ## How to use this book
 
-![Seven core steps in order. Lab 2, lot selection, after step 4; Lab 1, a new price provider, after step 5; Lab 3, watchlists, after step 6; optional practice beside them](../.gitbook/assets/book-route.png)
+![Seven core steps in order. Lab 2, lot selection, after step 4; Lab 1, a new price provider, after step 5; Lab 3, watchlists, after step 6. Two separate boxes hold the optional material: extra exercises and go deeper](../.gitbook/assets/book-route.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/book-route.svg)
 
-The course runs the labs in number order. Each lab sits after the step that teaches what it needs.
+The course runs the three labs in number order. Each lab sits after the step that teaches what it needs. The extra exercises are optional: pick them up whenever you want more practice.
 
 Step 7: [aggregates](DDD%20Portfolio%20and%20Transactions.md) and [concurrency](tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md).
 
 {% hint style="info" %}
 
-**Know what you are reading.** A page describes the current code, an exercise or proposal, or a review of alternatives. [Start Here](learning/START-HERE.md#understand-the-scope-of-each-reading) shows how to tell them apart. On a small screen, open a diagram's full-size link.
+**Know what you are reading.** A page describes the current code, a lab, an extra exercise, a proposal or a review of alternatives. [Start Here](learning/START-HERE.md#understand-the-scope-of-each-reading) shows how to tell them apart. On a small screen, open a diagram's full-size link.
 
 {% endhint %}
 
-## Lab assignments
+## Labs
 
-The course has three labs:
+The course has three labs. Do them in this order:
 
-1. [A new price provider](tutorial/sellStocks/SELL-STOCK-EXERCISES.md#exercise-7-add-a-third-stock-price-provider-adapter-prove-the-hexagon-works): Exercise 7 of the sell-stock exercises, a new adapter behind an existing port.
-2. [Lot selection policies](tutorial/DDD-Hexagonal-exercise.md): LIFO, HIFO and specific lots.
-3. [Watchlists and Market Sentinel](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md): the main software architecture lab, with a required core and optional parts.
+1. [Lab 1 · A new price provider](labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md): a new adapter behind an existing port.
+2. [Lab 2 · Lot selection policies](labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md): LIFO and HIFO next to FIFO, with the rules in the domain.
+3. [Lab 3 · Watchlists and Market Sentinel](labs/lab-3-watchlists/LAB-3-WATCHLISTS.md): the main software architecture lab, for teams of 4, with a required core and optional parts.
 
-Optional practice, for more depth: the other [sell-stock exercises](tutorial/sellStocks/SELL-STOCK-EXERCISES.md), the [sell stocks kata](../sell-stocks-domain-kata/README.md) and the [API extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md).
+[The three labs](labs/LABS.md) gives the team size, the effort and what to read before each one.
+
+## Extra exercises (optional)
+
+Optional practice for more depth. Start with the questions; add a coding exercise if you want one.
+
+* [Comprehension exercises](extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md): five reasoning questions placed after the sell stages.
+* Coding: [maximum sale percentage](extra-exercises/coding/MAX-SALE-PERCENTAGE.md), [API extensions](extra-exercises/coding/API-EXTENSIONS.md) and the [sell stocks kata](extra-exercises/coding/sell-stocks-kata/README.md).
+
+[About the extra exercises](extra-exercises/EXTRA-EXERCISES.md) explains how they fit together.
+
+## Keep the code at hand
 
 Read the book next to the [source code](https://github.com/alfredorueda/HexaStock); the [README](https://github.com/alfredorueda/HexaStock/blob/main/README.md) explains the setup. Decisions: [architecture decision records](architecture/adr/README.md). Teachers: [teaching program](architecture/ARCHITECTURE-TRANSFORMATION-PROGRAM.md).
 

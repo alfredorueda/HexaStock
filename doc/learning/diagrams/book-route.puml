@@ -1,6 +1,6 @@
 @startuml book-route
 !include ../../diagrams/style/hexastock-style.puml
-$title("HOW TO USE THIS BOOK", "Walk the core path in order, practise on the way")
+$title("HOW TO USE THIS BOOK", "Walk the core path in order, do the three labs on the way")
 
 top to bottom direction
 skinparam defaultTextAlignment left
@@ -9,7 +9,7 @@ skinparam ranksep 22
 
 ' Each lab box carries its own small LAB kicker. A package around the labs would
 ' push its title between steps 3 and 4 and stretch that arrow.
-!$LAB = "<size:11><color:#8A4300><b>LAB · TRY IT NOW</b></color></size>"
+!$LAB = "<size:11><color:#8A4300><b>LAB · READY AFTER THIS STEP</b></color></size>"
 
 package "CORE PATH · one page per sitting" as Core <<application>> {
   rectangle "<b>1  Start here</b>   <size:12>Alice's sale and the fast tests</size>" as C1 <<highlight>>
@@ -21,9 +21,9 @@ package "CORE PATH · one page per sitting" as Core <<application>> {
   rectangle "<b>7  Aggregates and concurrency</b>   <size:12>one consistency boundary, locks, retries</size>" as C7 <<application>>
 }
 
-rectangle "$LAB\n<b>Lab 2 · Lot selection policies</b>\n<size:12>Optional: sell-stock exercises, kata exercise 1</size>" as L1 <<adapter_in>>
-rectangle "$LAB\n<b>Lab 1 · A new price provider</b>\n<size:12>Optional: kata exercises 2–4, API extensions</size>" as L2 <<adapter_in>>
-rectangle "$LAB\n<b>Lab 3 · Watchlists</b>\n<size:12>The main lab: required core, optional parts</size>" as L3 <<adapter_in>>
+rectangle "$LAB\n<b>Lab 2 · Lot selection policies</b>\n<size:12>LIFO and HIFO next to FIFO, rules in the domain</size>" as L2 <<adapter_in>>
+rectangle "$LAB\n<b>Lab 1 · A new price provider</b>\n<size:12>a new adapter behind the price port</size>" as L1 <<adapter_in>>
+rectangle "$LAB\n<b>Lab 3 · Watchlists and Market Sentinel</b>\n<size:12>the main lab: teams of 4, required core</size>" as L3 <<adapter_in>>
 
 C1 -[$KEY]-> C2
 C2 -[$KEY]-> C3
@@ -32,10 +32,13 @@ C4 -[$KEY]-> C5
 C5 -[$KEY]-> C6
 C6 -[$KEY]-> C7
 
-C4 -right[$OK,dashed]-> L1
-C5 -right[$OK,dashed]-> L2
+C4 -right[$OK,dashed]-> L2
+C5 -right[$OK,dashed]-> L1
 C6 -right[$OK,dashed]-> L3
 
+' Optional material sits apart from the labs, with no arrows: none of it is required.
 rectangle "<b>GO DEEPER, after the core path</b>\n<size:12>reporting at scale · domain review · architecture styles</size>" as Deep <<feature>>
+rectangle "<b>EXTRA EXERCISES, optional</b>\n<size:12>comprehension questions after the sell stages</size>\n<size:12>coding: maximum sale percentage,</size>\n<size:12>API extensions, sell stocks kata</size>" as Extra <<feature>>
 C2 -right[hidden]-> Deep
+C3 -right[hidden]-> Extra
 @enduml
