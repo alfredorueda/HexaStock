@@ -74,7 +74,7 @@ Keeping final arithmetic in Java makes the rounding policy visible and independe
 
 A query adapter does not automatically violate hexagonal architecture. The key questions are who owns the contract, where policy is defined and how equivalence is verified. No option guarantees performance for millions of rows without an execution plan and measurements.
 
-## Exercise: prove equivalence before timing
+## Try it: prove equivalence before timing
 
 Use the numerical example from lesson 1, then add an empty portfolio, a fully sold position, several tickers, negative realized gain and a rounding tie. Compare the original calculator with the proposed query path. Run query tests against the actual database engine and measure under the workload from lesson 2.
 

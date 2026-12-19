@@ -1,0 +1,39 @@
+@startuml lab-1-new-price-provider
+!include ../../../diagrams/style/hexastock-style.puml
+$title("LAB 1", "A new price provider plugs into the same port")
+skinparam defaultTextAlignment center
+skinparam linetype polyline
+skinparam nodesep 22
+skinparam ranksep 40
+
+hexagon "<b>portfolio</b>\nPortfolioStockOperationsService\nPortfolioRestController\n<size:13><i>unchanged</i></size>" as PF <<feature>>
+
+hexagon " " as MD <<feature>> {
+  label "<size:18><color:$FEATURE_TEXT><b>marketdata</b></color></size>" as ML
+  ' Invisible twin of the title on the right, so that both ports sit well inside the hexagon.
+  label "<size:18>                         </size>" as MR
+  rectangle "<i>inbound port</i>\nGetStockPriceUseCase" as UC <<port>>
+  rectangle "GetStockPriceService\n<size:13><i>unchanged</i></size>" as Svc <<application>>
+  rectangle "<i>outbound port</i>\nStockPriceProviderPort\n<size:13><i>unchanged</i></size>" as Port <<port>>
+}
+
+rectangle "FinhubStockPriceAdapter\n<size:13>profile finhub</size>" as Fin <<adapter_out>>
+rectangle "AlphaVantageStockPriceAdapter\n<size:13>profile alphaVantage</size>" as AV <<adapter_out>>
+rectangle "<b>your new adapter</b>\ne.g. TwelveData\n<size:13>its own profile or property</size>" as New <<adapter_out>> $PROPOSED
+
+cloud "Finnhub API" as FinApi <<external>>
+cloud "Alpha Vantage API" as AVApi <<external>>
+cloud "your provider's API" as NewApi <<external>>
+
+PF -down-> UC : getPrice
+Svc .up.|> UC
+Svc -down-> Port
+ML -[hidden]right- Svc
+Svc -[hidden]right- MR
+Fin .up.|> Port
+AV .up.|> Port
+New -[$KEY,dashed]up-|> Port
+Fin -down-> FinApi
+AV -down-> AVApi
+New -[$KEY]down-> NewApi
+@enduml

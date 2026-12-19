@@ -2,7 +2,7 @@
 
 A report combines purchase history, remaining lots and a market quote. Before optimizing it, establish what each number means and what work the request performs.
 
-Only **Approach A**, in-memory calculation, is implemented on `main`. The other approaches below are design exercises. They do not imply existing query ports, snapshot tables or event infrastructure.
+Only **Approach A**, in-memory calculation, is implemented on `main`. The other approaches below are design studies. They do not imply existing query ports, snapshot tables or event infrastructure.
 
 ![Four approaches compared: approach A on main moves T rows into Java; B, C and the projection move K rows](../../../.gitbook/assets/reporting-approaches.png)
 

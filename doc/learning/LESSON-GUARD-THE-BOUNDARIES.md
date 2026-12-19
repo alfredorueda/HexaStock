@@ -68,7 +68,7 @@ static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
 
 In CI, the same failure stops a pull request at the "Architecture rules" step.
 
-## 4. Exercise
+## 4. Try it
 
 Now try a border **between features**. In `PortfolioStockOperationsService`, add a field of type `FinhubStockPriceAdapter` (from `marketdata.adapter.out.provider`).
 
@@ -86,7 +86,7 @@ Now try a border **between features**. In `PortfolioStockOperationsService`, add
 
 <summary>Check your answers</summary>
 
-(1) Yes: all code shares one classpath. Only the test run rejects it. (2) `application.port.in`, the use-case interfaces. (3) Reflection, a class name in a string, or a `static final` constant (the compiler copies its value into your class). Exercise: rules 3, 4 and 9 (rule 9 guards the border between features). Use `GetStockPriceUseCase`, so the service never depends on a concrete provider.
+(1) Yes: all code shares one classpath. Only the test run rejects it. (2) `application.port.in`, the use-case interfaces. (3) Reflection, a class name in a string, or a `static final` constant (the compiler copies its value into your class). Try it: rules 3, 4 and 9 (rule 9 guards the border between features). Use `GetStockPriceUseCase`, so the service never depends on a concrete provider.
 
 </details>
 

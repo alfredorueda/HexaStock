@@ -116,9 +116,10 @@ Identifiers are **never renumbered**. If a scenario is removed, its identifier i
 
 This repository includes additional tutorials that complement the traceability architecture:
 
-- [DDD & Hexagonal Architecture Exercise](DDD-Hexagonal-exercise.md) — hands-on exercise exploring the hexagonal architecture pattern
 - [Dependency Inversion for Stock Selling](DEPENDENCY-INVERSION-STOCK-SELLING.md) — tutorial on dependency inversion in the context of stock operations
 - [Concurrency Control: Pessimistic Locking and Optimistic Concurrency](CONCURRENCY-PESSIMISTIC-LOCKING.md) — tutorial on handling concurrent access to portfolios with pessimistic locking (JPA/MySQL) and optimistic concurrency with retries (MongoDB)
+
+[Lab 2 · Lot selection policies](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) is one of the [three course labs](../labs/LABS.md): it adds lot-selection rules next to the FIFO rule traced on this page.
 
 ---
 

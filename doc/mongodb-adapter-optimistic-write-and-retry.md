@@ -78,7 +78,7 @@ The first command runs the three MongoDB tests whose names start with `Mongo`. I
 
 ## Review or reproduce the design
 
-For a learning exercise, first describe the race with two deposits. Then map each responsibility above to a class and a test. Verify that a rejected attempt rolls back before a new attempt reads state, and that version context is cleaned up after completion.
+As practice, first describe the race with two deposits. Then map each responsibility above to a class and a test. Verify that a rejected attempt rolls back before a new attempt reads state, and that version context is cleaned up after completion.
 
 Do not retry only a stale save, substitute a fresh version into a stale calculation, or assume the aspect validates external side effects. These are the central correctness questions to explain in a review.
 

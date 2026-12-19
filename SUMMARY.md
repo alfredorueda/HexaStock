@@ -40,19 +40,26 @@
   * [2. Adapter contracts](doc/tutorial/testing/02-ADAPTER-CONTRACTS.md)
   * [3. Integration and architecture](doc/tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md)
 
-## Lab assignments
+## Labs
 
-* [Lab 1 · Sell stock exercises (Exercise 7)](doc/tutorial/sellStocks/SELL-STOCK-EXERCISES.md)
-* [Lab 2 · Lot selection policies](doc/tutorial/DDD-Hexagonal-exercise.md)
-* [Lab 3 · Watchlists and Market Sentinel](doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md)
-  * [Plan the team work and the hand-in](doc/tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md)
-  * [1. Model watchlist commands and their API](doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md)
-  * [2. Detect alerts and notify](doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md)
-  * [3. Persist, query and verify](doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md)
-  * [4. Optional alert extensions](doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md)
-  * [Review the Market Sentinel design](doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md)
-* [Optional · Sell stocks kata: build the hexagon step by step](sell-stocks-domain-kata/README.md)
-* [Optional · API extension exercises](doc/api/BEHAVIOUR-AND-EXTENSIONS.md)
+* [The three labs](doc/labs/LABS.md)
+* [Lab 1 · A new price provider](doc/labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md)
+* [Lab 2 · Lot selection policies](doc/labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md)
+* [Lab 3 · Watchlists and Market Sentinel](doc/labs/lab-3-watchlists/LAB-3-WATCHLISTS.md)
+  * [Plan the team work and the hand-in](doc/labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md)
+  * [1. Model watchlist commands and their API](doc/labs/lab-3-watchlists/01-WATCHLIST-COMMANDS.md)
+  * [2. Detect alerts and notify](doc/labs/lab-3-watchlists/02-DETECTION-AND-PORTS.md)
+  * [3. Persist, query and verify](doc/labs/lab-3-watchlists/03-PERSISTENCE-AND-TESTS.md)
+  * [4. Optional alert extensions](doc/labs/lab-3-watchlists/04-PROGRESSIVE-EXTENSIONS.md)
+  * [Review the Market Sentinel design](doc/labs/lab-3-watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md)
+
+## Extra exercises (optional)
+
+* [About the extra exercises](doc/extra-exercises/EXTRA-EXERCISES.md)
+* [Comprehension exercises](doc/extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md)
+* [Coding · Maximum sale percentage](doc/extra-exercises/coding/MAX-SALE-PERCENTAGE.md)
+* [Coding · API extensions](doc/extra-exercises/coding/API-EXTENSIONS.md)
+* [Coding · Sell stocks kata](doc/extra-exercises/coding/sell-stocks-kata/README.md)
 
 ## Reference
 
@@ -68,6 +75,7 @@
   * [US-08: Get Transaction History](doc/api/US-08-GET-TRANSACTION-HISTORY.md)
   * [US-09: Get Holdings Performance](doc/api/US-09-GET-HOLDINGS-PERFORMANCE.md)
   * [US-10: Get Stock Price](doc/api/US-10-GET-STOCK-PRICE.md)
+  * [API behavior and limits](doc/api/BEHAVIOUR-AND-LIMITS.md)
 * [Architecture decisions](doc/architecture/adr/README.md)
   * [ADR-001 (superseded): Use Java 21 as the baseline language and runtime](doc/architecture/adr/ADR-001-use-java-21-as-baseline-runtime.md)
   * [ADR-002 (superseded): Use Spring Boot 3 as the application framework](doc/architecture/adr/ADR-002-use-spring-boot-3-as-application-framework.md)

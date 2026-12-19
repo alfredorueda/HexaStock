@@ -14,12 +14,12 @@ This page records what happened to every Markdown file in the repository during 
 
 | Disposition | Files |
 |---|---:|
-| Updated | 85 |
-| New | 13 |
+| Updated | 88 |
+| New | 15 |
 | Checked, no change needed | 14 |
 | Superseded, kept as history | 3 |
 | Removed from the book | 25 |
-| **Total** | **140** |
+| **Total** | **145** |
 
 ## The core learning path, before and after
 
@@ -59,18 +59,6 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`README.md`](https://github.com/alfredorueda/HexaStock/blob/main/README.md) | Students | Updated |
 | [`SUMMARY.md`](https://github.com/alfredorueda/HexaStock/blob/main/SUMMARY.md) | Students | Updated |
 
-### Sell stocks kata
-
-| File | Audience | Disposition |
-|---|---|---|
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-1.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-1.md) | Students | New |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-2.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-2.md) | Students | New |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-3.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-3.md) | Students | New |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-4.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/exercise-4.md) | Students | New |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/source/README.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/source/README.md) | Instructors | New |
-| [`sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/sell-stocks-domain-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md) | Students | Updated |
-| [`sell-stocks-domain-kata/README.md`](../sell-stocks-domain-kata/README.md) | Students | New |
-
 ### doc
 
 | File | Audience | Disposition |
@@ -87,7 +75,7 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 
 | File | Audience | Disposition |
 |---|---|---|
-| [`doc/api/BEHAVIOUR-AND-EXTENSIONS.md`](api/BEHAVIOUR-AND-EXTENSIONS.md) | Students | Updated |
+| [`doc/api/BEHAVIOUR-AND-LIMITS.md`](api/BEHAVIOUR-AND-LIMITS.md) | Reference | Updated |
 | [`doc/api/ERRORS.md`](api/ERRORS.md) | Reference | Updated |
 | [`doc/api/US-01-CREATE-PORTFOLIO.md`](api/US-01-CREATE-PORTFOLIO.md) | Reference | Updated |
 | [`doc/api/US-02-GET-PORTFOLIO.md`](api/US-02-GET-PORTFOLIO.md) | Students | Updated |
@@ -167,6 +155,46 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`doc/domain-review/DDD-REVIEW-PERSONAL-INVESTMENT-PORTFOLIO.md`](domain-review/DDD-REVIEW-PERSONAL-INVESTMENT-PORTFOLIO.md) | Students (optional) | Updated |
 | [`doc/domain-review/domain-model-constructive-strategy-review.md`](domain-review/domain-model-constructive-strategy-review.md) | Students (optional) | Updated |
 
+### doc/extra-exercises
+
+The optional extra exercises got their own folder after issue #50. The old sell stock page was split three ways: Lab 1, the comprehension exercises and the maximum sale percentage exercise. The extension part of the old API behaviour page became the API extensions exercise. The kata moved here from the repository root; its files follow in the next table.
+
+| File | Audience | Disposition |
+|---|---|---|
+| [`doc/extra-exercises/EXTRA-EXERCISES.md`](extra-exercises/EXTRA-EXERCISES.md) | Students (optional) | New |
+| [`doc/extra-exercises/coding/API-EXTENSIONS.md`](extra-exercises/coding/API-EXTENSIONS.md) | Students (optional) | Updated |
+| [`doc/extra-exercises/coding/MAX-SALE-PERCENTAGE.md`](extra-exercises/coding/MAX-SALE-PERCENTAGE.md) | Students (optional) | Updated |
+| [`doc/extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md`](extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md) | Students (optional) | Updated |
+
+### doc/extra-exercises/coding/sell-stocks-kata
+
+| File | Audience | Disposition |
+|---|---|---|
+| [`doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-1.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-1.md) | Students (optional) | New |
+| [`doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-2.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-2.md) | Students (optional) | New |
+| [`doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-3.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-3.md) | Students (optional) | New |
+| [`doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-4.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/exercise-4.md) | Students (optional) | New |
+| [`doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/README.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/source/README.md) | Instructors | New |
+| [`doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md) | Students (optional) | Updated |
+| [`doc/extra-exercises/coding/sell-stocks-kata/README.md`](extra-exercises/coding/sell-stocks-kata/README.md) | Students (optional) | New |
+
+### doc/labs
+
+The three course labs got their own folder after issue #50. Lab 1 was cut from the old sell stock page, Lab 2 is the old lot selection page, and the Lab 3 pages became the statement of the main team lab, with a required core and optional parts; the team plan page was added. The other dispositions record issue #50.
+
+| File | Audience | Disposition |
+|---|---|---|
+| [`doc/labs/LABS.md`](labs/LABS.md) | Students | New |
+| [`doc/labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md`](labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) | Students | Updated |
+| [`doc/labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md`](labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) | Students | Updated |
+| [`doc/labs/lab-3-watchlists/01-WATCHLIST-COMMANDS.md`](labs/lab-3-watchlists/01-WATCHLIST-COMMANDS.md) | Students | Updated |
+| [`doc/labs/lab-3-watchlists/02-DETECTION-AND-PORTS.md`](labs/lab-3-watchlists/02-DETECTION-AND-PORTS.md) | Students | Updated |
+| [`doc/labs/lab-3-watchlists/03-PERSISTENCE-AND-TESTS.md`](labs/lab-3-watchlists/03-PERSISTENCE-AND-TESTS.md) | Students | Updated |
+| [`doc/labs/lab-3-watchlists/04-PROGRESSIVE-EXTENSIONS.md`](labs/lab-3-watchlists/04-PROGRESSIVE-EXTENSIONS.md) | Students | Checked, no change needed |
+| [`doc/labs/lab-3-watchlists/LAB-3-WATCHLISTS.md`](labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) | Students | Updated |
+| [`doc/labs/lab-3-watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md`](labs/lab-3-watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) | Students | Checked, no change needed |
+| [`doc/labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md`](labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md) | Students | New |
+
 ### doc/learning
 
 | File | Audience | Disposition |
@@ -186,7 +214,6 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | File | Audience | Disposition |
 |---|---|---|
 | [`doc/tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md`](tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) | Students | Updated |
-| [`doc/tutorial/DDD-Hexagonal-exercise.md`](tutorial/DDD-Hexagonal-exercise.md) | Students | Updated |
 | [`doc/tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md`](tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) | Students | Updated |
 | [`doc/tutorial/README.md`](tutorial/README.md) | Students (optional) | Updated |
 | [`doc/tutorial/TESTING-STRATEGY.md`](tutorial/TESTING-STRATEGY.md) | Students | Updated |
@@ -232,7 +259,6 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`doc/tutorial/sellStocks/SELL-STOCK-08-ERRORS.md`](tutorial/sellStocks/SELL-STOCK-08-ERRORS.md) | Students | Updated |
 | [`doc/tutorial/sellStocks/SELL-STOCK-09-VERIFICATION.md`](tutorial/sellStocks/SELL-STOCK-09-VERIFICATION.md) | Students | Updated |
 | [`doc/tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md`](tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md) | Students | Updated |
-| [`doc/tutorial/sellStocks/SELL-STOCK-EXERCISES.md`](tutorial/sellStocks/SELL-STOCK-EXERCISES.md) | Students | Updated |
 | [`doc/tutorial/sellStocks/SELL-STOCK-REFERENCE.md`](tutorial/sellStocks/SELL-STOCK-REFERENCE.md) | Reference | Updated |
 | [`doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md`](tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) | Students | Updated |
 | [`doc/tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md`](tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) | Students | Updated |
@@ -244,20 +270,6 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 | [`doc/tutorial/testing/01-RULES-AND-ORCHESTRATION.md`](tutorial/testing/01-RULES-AND-ORCHESTRATION.md) | Students | Updated |
 | [`doc/tutorial/testing/02-ADAPTER-CONTRACTS.md`](tutorial/testing/02-ADAPTER-CONTRACTS.md) | Students | Updated |
 | [`doc/tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md`](tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md) | Students | Updated |
-
-### doc/tutorial/watchlists
-
-After issue #50 these pages became the statement of the main team lab, with a required core and optional parts, and the team plan page was added. The other dispositions record issue #50.
-
-| File | Audience | Disposition |
-|---|---|---|
-| [`doc/tutorial/watchlists/01-WATCHLIST-COMMANDS.md`](tutorial/watchlists/01-WATCHLIST-COMMANDS.md) | Students | Updated |
-| [`doc/tutorial/watchlists/02-DETECTION-AND-PORTS.md`](tutorial/watchlists/02-DETECTION-AND-PORTS.md) | Students | Updated |
-| [`doc/tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md`](tutorial/watchlists/03-PERSISTENCE-AND-TESTS.md) | Students | Updated |
-| [`doc/tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md`](tutorial/watchlists/04-PROGRESSIVE-EXTENSIONS.md) | Students | Checked, no change needed |
-| [`doc/tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md`](tutorial/watchlists/MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) | Students | Checked, no change needed |
-| [`doc/tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md`](tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md) | Students | New |
-| [`doc/tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md`](tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) | Students | Updated |
 
 ### scripts/handouts
 
@@ -277,4 +289,4 @@ These chapters were too advanced for the course and were deleted. The rich and a
 | `doc/tutorial/richVsAnemicDomainModel/04-VERIFICATION.md` | Students (optional) | Removed from the book |
 | `doc/tutorial/richVsAnemicDomainModel/RICH_VS_ANEMIC_DOMAIN_MODEL_TUTORIAL.md` | Students (optional) | Removed from the book |
 | Four optional chapters under `doc/tutorial/` on a topic of a later course | Students (optional) | Removed from the book |
-| The kata's old Exercise 3 workspace: 16 Markdown files under `sell-stocks-domain-kata/docs/self-paced-assignments/` | Students (optional) | Removed from the book |
+| The kata's old Exercise 3 workspace: 16 Markdown files in the kata's `docs/self-paced-assignments/` folder | Students (optional) | Removed from the book |

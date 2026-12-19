@@ -100,7 +100,7 @@ US-07 acceptance criteria
 
 The three architecture test classes at the bottom of the figure run the rules listed in section 4 of the [architecture map](../../architecture/ARCHITECTURE-MAP.md). The [boundaries lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md) shows one of them failing.
 
-You can now follow a sale from HTTP request to committed response. For deeper study, use the [references](SELL-STOCK-REFERENCE.md) or choose an [exercise](SELL-STOCK-EXERCISES.md).
+You can now follow a sale from HTTP request to committed response. You are ready for [Lab 1 · A new price provider](../../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md): a new adapter behind an existing port. For deeper study, use the [references](SELL-STOCK-REFERENCE.md) or the optional [extra exercises](../../extra-exercises/EXTRA-EXERCISES.md).
 
 ## Checkpoint
 
@@ -116,4 +116,4 @@ It could miss an incorrect cash update or incorrectly retained lots. Assert cash
 
 ---
 
-[Previous](SELL-STOCK-08-ERRORS.md) · [Learning path](SELL-STOCK-TUTORIAL.md) · [Optional exercises](SELL-STOCK-EXERCISES.md) · [Next: Architecture map](../../architecture/ARCHITECTURE-MAP.md)
+[Previous](SELL-STOCK-08-ERRORS.md) · [Learning path](SELL-STOCK-TUTORIAL.md) · [Extra exercises](../../extra-exercises/EXTRA-EXERCISES.md) · [Next: Architecture map](../../architecture/ARCHITECTURE-MAP.md)

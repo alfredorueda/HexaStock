@@ -4,7 +4,7 @@ description: Follow Alice's sale through the hexagonal version and the layered v
 
 # Trace a sale through both versions
 
-**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../../sell-stocks-domain-kata/README.md). **Prerequisite:** [From IAL to DSI](../architecture/LAI-TO-DSI.md). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
+**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to DSI](../architecture/LAI-TO-DSI.md). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
 
 HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both have the same API, the same rules and the same API tests.
 
@@ -79,7 +79,7 @@ FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("
 
 `main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. The domain does not trust the adapter, and the [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
 
-The [sell stocks kata](../../sell-stocks-domain-kata/README.md) does it another way: its JPA entities use `@OrderColumn`, so the table stores each lot's position.
+The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) does it another way: its JPA entities use `@OrderColumn`, so the table stores each lot's position.
 
 ## What the hexagon buys, and what it costs
 

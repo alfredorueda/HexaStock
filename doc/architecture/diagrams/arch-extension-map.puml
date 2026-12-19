@@ -42,7 +42,7 @@ MNew .up.|> MOut
 W -[$KEY]--> MIn : prices only through\nthe public contract
 
 legend bottom
-  $A quote provider   $B storage adapters   $C lot selection   $D another inbound interface   $E watchlists or reporting projections
+  $A quote provider (Lab 1)   $B storage adapters   $C lot selection (Lab 2)   $D another inbound interface   $E watchlists (Lab 3) or reporting projections
   Dashed border: not in the baseline. A new feature or layer package (D, E) must be added on purpose to rule 12.
 endlegend
 @enduml

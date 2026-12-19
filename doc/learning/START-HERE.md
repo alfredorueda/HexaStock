@@ -1,6 +1,6 @@
 # Start Here: Your First Steps in HexaStock
 
-**Goal:** understand what the application does and choose a manageable first exercise.
+**Goal:** understand what the application does and take a small first step.
 
 You need no experience with Domain-Driven Design (DDD), Hexagonal Architecture or finance. You should be able to read a Java class and call a method.
 
@@ -44,7 +44,7 @@ You will meet *aggregate*, *value object*, *transaction* and *dependency inversi
 | Connect the application | [Stages 4–6](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | distinguish HTTP, orchestration and storage |
 | Handle failure and competition | [Stages 7–9](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) | explain rollback, concurrency and test scope |
 
-The [complete learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) gives study times and optional exercises.
+The [complete learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) gives study times. Each of the [three labs](../labs/LABS.md) comes right after the stages it needs; the [extra exercises](../extra-exercises/EXTRA-EXERCISES.md) are optional practice.
 
 ## Run the smallest useful check
 
@@ -95,7 +95,9 @@ Each feature has `domain` (rules), `application` (use cases) and `adapter` (web,
 ## Understand the scope of each reading
 
 * **Current code:** behaviour in `src/main/java`, with linked tests.
-* **Exercise or proposal:** a new requirement to design; its classes may not exist in the code.
+* **Lab:** one of the three course labs. You design and build a new requirement, so its classes are not in `main`.
+* **Extra exercise:** optional practice, either questions about the current code or a small new requirement to build.
+* **Proposal:** a possible change to the design; its classes may not exist in the code.
 * **Advanced review:** an assessment of alternatives; its recommendations are not automatically in the code.
 
 ## Checkpoint

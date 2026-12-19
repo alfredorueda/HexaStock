@@ -25,9 +25,7 @@ The editable PlantUML sources load the shared HexaStock style, directly or throu
 | 8 — Missing portfolio | Error sequence | `sell-error-portfolio-not-found.puml` |
 | 8 — Overselling | Error sequence | `sell-error-sell-more-than-owned.puml` |
 | 9 — Verification | What each test covers | `sell-charts.py` → `sell-test-scope` |
-| Exercises | Which exercise after which stage | `sell-exercise-menu.puml` |
-| Exercise 5; domain-only path | Proposed maximum-sale rule | `sell-charts.py` → `sell-max-sale-rule` |
-| Exercise 7 | A new price provider | `sell-new-price-provider.puml` |
+| Maximum sale percentage (extra exercise); domain-only path | Proposed maximum-sale rule | `sell-charts.py` → `sell-max-sale-rule` |
 
 ## Update a diagram
 
@@ -49,7 +47,7 @@ Then inspect the PNGs in `Rendered/` and copy them to `.gitbook/assets/`. The nu
 
 The successful sale uses 10 shares bought at 100.00, then 5 at 120.00, selling 12 at 150.00. Proceeds are 1800.00, cost basis 1240.00 and profit 560.00; 3 shares remain. The overselling diagram explicitly uses a separate error fixture: 10 available, 100 requested.
 
-The architecture diagram shows source dependencies; the sequence diagrams show runtime interactions. The two-sellers chart shows the order of steps, not timing. The maximum-sale chart shows Exercise 5’s proposed rule, not current behaviour. A port and its implementation are not separate network calls. The persistence diagram distinguishes `save` from later flush/commit, and the error diagrams preserve the order of validation in `main`.
+The architecture diagram shows source dependencies; the sequence diagrams show runtime interactions. The two-sellers chart shows the order of steps, not timing. The maximum-sale chart shows the rule proposed by the maximum sale percentage exercise, not current behaviour. A port and its implementation are not separate network calls. The persistence diagram distinguishes `save` from later flush/commit, and the error diagrams preserve the order of validation in `main`.
 
 Other files in this directory support older companion chapters. They are not part of the staged path; update their consumers deliberately rather than assuming every diagram describes the same scenario.
 

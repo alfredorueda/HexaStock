@@ -96,12 +96,13 @@ ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=arch
 |---|---|
 | Where should I begin? | [Beginner learning path](doc/learning/START-HERE.md) |
 | How does one sale work? | [Staged sell-stock tutorial](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) |
+| What do I build in the course? | [The three labs](doc/labs/LABS.md); for more practice, the optional [extra exercises](doc/extra-exercises/EXTRA-EXERCISES.md) |
 | What does each business term mean? | [Domain vocabulary](doc/tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) |
 | Which HTTP operations exist? | [API specification](doc/stock-portfolio-api-specification.md) and [OpenAPI](doc/openapi.yaml) |
 | How can I contribute? | [Contribution guide](CONTRIBUTING.md) |
 | Where is the rest of the book? | [Table of contents](SUMMARY.md) |
 
-The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists and alternative lot-selection rules appear in exercises; they are not all implemented features of `main`.
+The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Alternative lot-selection rules (Lab 2) and watchlists (Lab 3) are labs: students build them, so `main` does not contain them.
 
 ## Acknowledgments
 

@@ -17,11 +17,11 @@ This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to 
 | Concurrency | [Pessimistic locking and optimistic concurrency](../CONCURRENCY-PESSIMISTIC-LOCKING.md) |
 | Testing | [Testing Strategy](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/TESTING-STRATEGY.md) |
 | Reporting scale | [Holdings Performance at Scale](../portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) |
-| Additional features | [Watchlists and Market Sentinel](../watchlists/WATCHLISTS-MARKET-SENTINEL.md) |
-| Alternative lot policies | [Lot Selection Strategies](../DDD-Hexagonal-exercise.md) |
+| Additional features | [Lab 3 · Watchlists and Market Sentinel](../../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) |
+| Alternative lot policies | [Lab 2 · Lot selection policies](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) |
 | Architecture origins | [Reference sources and diagrams](HEXAGONAL-ARCHITECTURE-REFERENCE-DIAGRAMS.md) |
 
-Some companion studies introduce extensions or alternative implementations. Use the code under `src/main/java` to distinguish implemented behaviour from an exercise or proposal.
+Some companion studies introduce extensions or alternative implementations. Use the code under `src/main/java` to distinguish implemented behaviour from a lab, an exercise or a proposal.
 
 ## Source map
 
@@ -114,4 +114,4 @@ See the broader [project acknowledgements](../../ACKNOWLEDGEMENTS.md).
 
 ---
 
-[Learning path](SELL-STOCK-TUTORIAL.md) · [Exercises](SELL-STOCK-EXERCISES.md)
+[Learning path](SELL-STOCK-TUTORIAL.md) · [Comprehension exercises](../../extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md) · [Extra exercises](../../extra-exercises/EXTRA-EXERCISES.md)

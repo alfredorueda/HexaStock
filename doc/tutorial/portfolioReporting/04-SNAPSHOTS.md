@@ -1,6 +1,6 @@
 # 4. Maintain a reporting projection
 
-**Status:** advanced design exercise; no snapshot updater or outbox is implemented on `main`. **Outcome:** explain the consistency and recovery costs of precomputed reports.
+**Status:** advanced design study; no snapshot updater or outbox is implemented on `main`. **Outcome:** explain the consistency and recovery costs of precomputed reports.
 
 A projection stores data shaped for a query. For example, one row per portfolio and ticker could hold total purchased quantity and cost, remaining quantity and realized gain. Reading those rows avoids re-aggregating all historical transactions, but the system must keep them correct.
 

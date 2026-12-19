@@ -80,7 +80,7 @@ Then explain:
 
 ### Extend the rules: maximum sale percentage
 
-This is an **exercise**, not a rule of the current application:
+This rule is the optional [maximum sale percentage](../../extra-exercises/coding/MAX-SALE-PERCENTAGE.md) extra exercise. The current application has no such rule:
 
 - Positive sales of at most 10 shares have no additional percentage restriction.
 - A sale of more than 10 shares may consume at most 50% of the holding.
@@ -94,14 +94,14 @@ Choose a place for the rule, justify the choice and add an `ExcessiveSaleExcepti
 
 For each test, start from a fresh portfolio. Do not let an earlier sale change the preconditions of the next example.
 
-Full statement and deliverables: [Exercise 5](SELL-STOCK-EXERCISES.md#exercise-5-add-a-maximum-sell-percentage-invariant). The 30-share cases above are extra test ideas for it.
+Full statement and deliverables: [Maximum sale percentage](../../extra-exercises/coding/MAX-SALE-PERCENTAGE.md), one of the optional coding exercises. The 30-share cases above are extra test ideas for it.
 
 ## Further study
 
 - [Application orchestration](SELL-STOCK-05-ORCHESTRATION.md): why the service loads, delegates and saves.
 - [Persistence](SELL-STOCK-06-PERSISTENCE.md): how plain Java state is mapped to storage.
 - [Consistency](SELL-STOCK-07-CONSISTENCY.md): what transactions and concurrency control add.
-- [Additional exercises](SELL-STOCK-EXERCISES.md): extend the learning path.
+- [Extra exercises](../../extra-exercises/EXTRA-EXERCISES.md): optional practice beyond the learning path.
 
 ## References
 

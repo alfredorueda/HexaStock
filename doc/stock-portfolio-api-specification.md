@@ -82,9 +82,9 @@ The random demonstration provider means sale amounts vary; use controlled quotes
 
 ## 5. Beyond the Baseline
 
-- **Future evolutions:** [Behavior and extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md) separates current behavior from filtering, pagination, quote-freshness and historical-allocation proposals. Fees and watchlists are not baseline API features.
-- **Implementation notes and deviations:** [the behavior notes](api/BEHAVIOUR-AND-EXTENSIONS.md) cover decimal rounding, timestamps, currency assumptions and known limitations. In particular, transaction `type` filtering is not implemented, transaction DTOs are flat, and report provider failures do not automatically become zero prices.
-- **Follow-up issues:** the [extension exercises](api/BEHAVIOUR-AND-EXTENSIONS.md#reasonable-extension-exercises) identify concrete work without treating it as completed. Update requirements, OpenAPI, implementation and tests together when adopting one.
-- **Open questions on US-07 Sell Stocks:** the former questions about invalid ticker syntax and full liquidation now have explicit baseline answers in [US-07](api/US-07-SELL-STOCKS.md). Use [the comparison exercise](api/BEHAVIOUR-AND-EXTENSIONS.md#turn-former-ambiguities-into-a-review-exercise) to propose and justify a different contract.
+- **Future evolutions:** the optional [API extensions](extra-exercises/coding/API-EXTENSIONS.md) exercises separate current behavior from filtering, pagination, quote-freshness and historical-allocation proposals. Fees and watchlists are not baseline API features; watchlists are [Lab 3](labs/lab-3-watchlists/LAB-3-WATCHLISTS.md).
+- **Implementation notes and deviations:** [the behavior notes](api/BEHAVIOUR-AND-LIMITS.md) cover decimal rounding, timestamps, currency assumptions and known limitations. In particular, transaction `type` filtering is not implemented, transaction DTOs are flat, and report provider failures do not automatically become zero prices.
+- **Follow-up issues:** the same [API extensions](extra-exercises/coding/API-EXTENSIONS.md) page lists concrete work without treating it as completed. Update requirements, OpenAPI, implementation and tests together when adopting one.
+- **Open questions on US-07 Sell Stocks:** the former questions about invalid ticker syntax and full liquidation now have explicit baseline answers in [US-07](api/US-07-SELL-STOCKS.md). Use the review exercise on the [API extensions](extra-exercises/coding/API-EXTENSIONS.md) page to propose and justify a different contract.
 
 Next: [Errors and validation order](api/ERRORS.md)

@@ -1,0 +1,37 @@
+@startuml ex2-rules
+!include ../../../../../../../diagrams/style/hexastock-style.puml
+$title("EXERCISE 2 / THE RULES", "Source dependencies point inwards; a red one fails the build")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam LineType polyline
+skinparam nodesep 40
+skinparam ranksep 56
+
+frame "<b>Allowed</b>: every arrow points towards the domain" as Ok {
+  rectangle "<b>adapter.out</b>\nmemory · price" as A1 <<adapter_out>>
+  rectangle "<b>application.service</b>\nPortfolioService" as S1 <<application>>
+  rectangle "<b>application.port.in</b>\n<b>application.port.out</b>\ninterfaces only (Rules 5, 6)" as P1 <<port>>
+  rectangle "<b>domain</b>\nplain Java, no double (Rule 8)" as D1 <<domain>>
+  A1 -[$OK,dashed]-> P1 : implements\nport.out
+  S1 -[$OK,dashed]-> P1 : implements port.in,\nuses port.out
+  P1 -[$OK,dashed]-> D1
+  A1 -[$OK,dashed]-> D1
+  S1 -[$OK,dashed]-> D1
+}
+
+frame "<b>Forbidden</b>: the named rule fails the build" as Bad {
+  rectangle "<b>adapter.out</b>\nmemory · price" as A2 <<adapter_out>>
+  rectangle "<b>any framework</b>\nSpring · JPA · javax.sql" as F2 <<external>>
+  rectangle "<b>application.service</b>\nPortfolioService" as S2 <<application>>
+  rectangle "<b>domain</b>\nplain Java" as D2 <<domain>>
+  A2 <-[$ERR,dashed]- S2 : Rule 3
+  A2 -[$ERR,dashed]-> S2 : Rule 7
+  F2 <-[$ERR,dashed]- S2 : Rule 4
+  S2 -[hidden]- D2
+  A2 <-[$ERR,dashed]- D2 : Rule 2
+  F2 <-[$ERR,dashed]- D2 : Rule 1
+}
+
+D1 -[hidden]right- D2
+@enduml

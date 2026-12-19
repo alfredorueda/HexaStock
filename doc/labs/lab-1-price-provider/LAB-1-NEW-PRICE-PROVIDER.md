@@ -1,0 +1,194 @@
+---
+description: Add an adapter for another stock price provider and prove that the core of HexaStock stays the same.
+---
+
+# Lab 1 · A new price provider
+
+**About 3 hours.** Read [stages 4 to 9](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) of the Sell Stock Deep Dive first: they show the ports and adapters this lab uses.
+
+{% hint style="info" %}
+
+`main` has two adapters for real price providers. Your new adapter is the work of this lab: build it in your own copy of the repository.
+
+{% endhint %}
+
+**Goal:** Implement a **new outbound adapter** for market data that plugs into the existing port:
+
+* `src/main/java/cat/gencat/agaur/hexastock/marketdata/application/port/out/StockPriceProviderPort.java`
+
+…and demonstrate that the **domain and application core, as well as the existing REST controllers** remain unchanged.
+
+## Context (what already exists in HexaStock)
+
+HexaStock already has **two** implementations of the same outbound port (`StockPriceProviderPort`) that call external providers (plus `MockFinhubStockPriceAdapter`, which makes up random demonstration prices):
+
+* **Finnhub adapter**
+* **AlphaVantage adapter**
+
+They are both **driven adapters** (outbound): the application calls them through the port, and the adapter calls an external HTTP API.
+
+![A new adapter implements StockPriceProviderPort next to the Finnhub and Alpha Vantage adapters; portfolio and marketdata's service stay unchanged](../../../.gitbook/assets/lab-1-new-price-provider.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-1-price-provider/diagrams/Rendered/lab-1-new-price-provider.svg)
+
+Your task is to add **another real-provider adapter**, using a different provider, with the same contract and behavior.
+
+Note that `StockPriceProviderPort.fetchStockPrice(Ticker)` returns a `StockPrice` record containing a `Ticker`, a `Price` value object, and an `Instant`. Your adapter must construct this return value using the proper Value Objects.
+
+## Provider options (examples)
+
+Choose a currently available provider and check its official documentation for authentication, quote semantics and limits. A live subscription is not necessary for this lab: HTTP stubs can verify the adapter contract deterministically.
+
+The selected provider must meet these criteria:
+* it exposes a "latest price" endpoint,
+* it authenticates via API key,
+* it returns data you can map to your domain `StockPrice` model (which contains `Price` and `Ticker` value objects).
+
+## What to deliver
+
+### 1) Implement the new adapter class (and its package)
+
+The adapter belongs to the `marketdata` feature, next to the existing adapters in `src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/out/provider/`. You can put it in that package or in a sub-package of it, for example:
+
+* `cat.gencat.agaur.hexastock.marketdata.adapter.out.provider.twelvedata`
+* or `...marketdata.adapter.out.provider.marketstack`
+* or `...marketdata.adapter.out.provider.fmp`
+
+Stay inside `marketdata.adapter.out.provider`. A package such as `marketdata.adapter.out.twelvedata` is not in the list of known layers, so ArchUnit rule 12 fails (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
+
+Then implement the port:
+
+```java
+package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider.twelvedata;
+
+import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import java.time.Instant;
+
+public class TwelveDataStockPriceProviderAdapter implements StockPriceProviderPort {
+
+    @Override
+    public StockPrice fetchStockPrice(Ticker ticker) {
+        // 1) Call provider HTTP API
+        // 2) Parse JSON response
+        // 3) Map to domain Value Objects:
+        //    Price price = Price.of(parsedPrice);
+        //    return new StockPrice(ticker, price, Instant.now());
+        // 4) Handle errors/rate limits in a consistent way
+        throw new UnsupportedOperationException("TODO");
+    }
+}
+```
+
+**Strict rule:**
+
+* ✅ You may add new classes in the adapter layer
+* ❌ You must NOT change the port interface
+* ❌ You must NOT change the application services (`GetStockPriceService`, `PortfolioStockOperationsService`)
+* ❌ You must NOT change the domain (`Portfolio`, `Holding`, `Lot`)
+* ❌ You must NOT change the REST controllers
+
+This is the point of the lab: **only infrastructure changes**.
+
+### 2) Add configuration to select the provider
+
+Make it possible to switch providers without touching the core code. Use one of these approaches:
+
+**Option A: Spring Profiles (recommended for teaching)**
+
+* `application-finhub.properties` (the existing profile is spelled `finhub`)
+* `application-alphaVantage.properties` (match the existing `alphaVantage` profile)
+* `application-twelvedata.properties`
+
+Put them in `src/main/resources`. Today the Finnhub and Alpha Vantage settings live in `application.properties`, and each adapter class is switched on by its `@Profile`.
+
+Then activate via:
+
+* `./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,twelvedata` from the repository root, after `docker compose up -d` (keep a persistence profile active)
+* or `--spring.profiles.active=jpa,twelvedata` when launching the packaged application
+
+**Option B: Property-based selection**
+
+* `stock.price.provider=twelvedata`
+
+Then create conditional beans.
+
+Your final result must allow:
+
+* Finnhub (existing)
+* AlphaVantage (existing)
+* Your new provider (new)
+
+### 3) API key management (free-tier ready)
+
+* Store the API key in an environment variable or an untracked local configuration file. Committed properties should contain placeholders, not credentials.
+* If the key is missing, fail fast with a clear error message.
+
+### 4) Error handling contract (keep behavior consistent)
+
+Your adapter must handle, at minimum:
+
+* invalid ticker / symbol not found,
+* rate limit exceeded (HTTP 429 or provider-specific message),
+* provider downtime or network error.
+
+**Deliverable:** a short note describing how your adapter translates those cases into exceptions used by the application (or a consistent exception strategy already present in the codebase).
+
+Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503.
+
+### 5) Tests (prove the adapter works without breaking the hexagon)
+
+Write one of these:
+
+**Option A (strongly recommended): Adapter unit test with mocked HTTP**
+
+* Use WireMock / MockWebServer. `FinhubStockPriceAdapterTest` (WireMock, tagged `fast`) is a good model.
+* Run it alone with `./mvnw test -Dtest=<YourAdapterTest>`.
+* Verify:
+
+    * correct URL is called,
+    * ticker is passed correctly,
+    * response JSON is mapped correctly to `StockPrice` (containing `Price` and `Ticker` value objects).
+
+**Option B: Add a dedicated full-stack test with a stubbed provider**
+
+* Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so Docker must be running; `./mvnw verify` runs it.
+* Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. Then point your adapter at a local HTTP stub with deterministic quotes.
+* Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
+* Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
+
+## Proof of Hexagonal Architecture (mandatory explanation)
+
+Write a short explanation (8–12 lines) answering:
+
+1. What changed in the codebase?
+2. What did not change? (name concrete packages/classes)
+3. Why does the port make this possible?
+
+Also run `./mvnw test -Dgroups=architecture` and show that all architecture rules still pass.
+
+**Expected conclusion:**
+
+> We replaced a driven adapter (infrastructure) while keeping the domain and application core intact, proving that Hexagonal Architecture isolates the core from external dependencies.
+
+## Success criteria
+
+You can sell stocks using your new provider by changing only configuration (profile/property). The use cases and the domain behave exactly the same. `GetStockPriceService` fetches prices only through `StockPriceProviderPort`, and `PortfolioStockOperationsService` only through `GetStockPriceUseCase`. Neither knows the external API.
+
+## Go further (optional)
+
+Add a small "provider comparison" markdown note:
+
+* which endpoint you used,
+* whether the free tier provides real-time or delayed price,
+* what the call limits are.
+
+---
+
+## References
+
+- Cockburn, Alistair. "Hexagonal Architecture." 2005. https://alistair.cockburn.us/hexagonal-architecture/
+
+[The three labs](../LABS.md) · Next: [Lab 2 · Lot selection policies](../lab-2-lot-selection/LAB-2-LOT-SELECTION.md)
