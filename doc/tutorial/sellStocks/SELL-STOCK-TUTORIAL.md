@@ -13,7 +13,7 @@ The tutorial uses HexaStock's code to teach Domain-Driven Design, Hexagonal Arch
 
 ## How to use this tutorial
 
-Work through **one stage per sitting**: each page has one goal, a small task and a checkpoint. Leave the optional exercises and references until you finish the core path.
+Work through **one stage per sitting**: each page has one goal, a small task and a checkpoint. Each comprehension exercise fits right after its stage. Leave the coding exercises and the references until you finish the core path.
 
 You should know Java classes, interfaces, collections and basic JUnit. Spring helps from Stage 4 onwards. Stages 1–3 need only JDK 25 and the Maven wrapper: no database, Docker or market API key.
 
@@ -41,9 +41,14 @@ The baseline assumes USD, whole shares and no fees and no taxes.
 
 Stage 4 places the sale on the [original hexagonal diagram](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view).
 
+## Course labs
+
+Two of the [three labs](../../labs/LABS.md) build on this tutorial. [Lab 1 · A new price provider](../../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) needs Stages 4–9. [Lab 2 · Lot selection policies](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) needs only Stages 1–3.
+
 ## Optional practice and reference
 
-* [Exercises](SELL-STOCK-EXERCISES.md) — pick one after the matching stage; the coding tasks extend the baseline.
+* [Comprehension exercises](../../extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md) — short written answers; try each one after its stage.
+* [Coding exercises](../../extra-exercises/EXTRA-EXERCISES.md#optional-coding-exercises) — optional tasks that extend the baseline.
 * [References and further reading](SELL-STOCK-REFERENCE.md) — bibliography, companion chapters, source map and toolchain.
 * [Project overview](HEXASTOCK-PROJECT-OVERVIEW.md) — the broader system.
 * [Domain-only companion](SELL-STOCK-DOMAIN-TUTORIAL.md) — Stages 1–3 as three short sessions, with extra practice.

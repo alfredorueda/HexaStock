@@ -9,7 +9,7 @@
 A portfolio has cash and shares. Buying shares reduces cash and creates a purchase lot. Selling shares increases cash and consumes lots in purchase order. This First In, First Out (FIFO) rule determines the cost basis used to calculate profit.
 
 * **Implemented:** portfolio creation and lookup, deposits, withdrawals, purchases, sales, transaction history and holdings reports. Quotes come from external providers or a demonstration adapter; a cached quote is not guaranteed to be a live exchange price.
-* **Not in the baseline:** fees and watchlists. Watchlists are a lab assignment.
+* **Not in the baseline:** fees and watchlists. You build watchlists in [Lab 3](../../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md).
 
 ## Three questions organize the design
 

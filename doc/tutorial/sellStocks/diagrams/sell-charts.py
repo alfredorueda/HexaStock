@@ -11,7 +11,7 @@ Run from the repository root:
 Output (next to the PlantUML renders):
     Rendered/sell-alice-sale.svg / .png        Stage 1, Ubiquitous Language
     Rendered/sell-fifo-lot-by-lot.svg / .png   Stage 3
-    Rendered/sell-max-sale-rule.svg / .png     Exercise 5, Domain-only path
+    Rendered/sell-max-sale-rule.svg / .png     Maximum sale percentage (extra exercise), Domain-only path
     Rendered/sell-two-sellers.svg / .png       Stage 7
     Rendered/sell-test-scope.svg / .png        Stage 9
 Copy each PNG to .gitbook/assets/ after checking it.
@@ -316,9 +316,9 @@ def test_scope():
 
 
 def max_sale_rule():
-    """Exercise 5: which (held, sell) pairs does the proposed rule allow?"""
+    """Maximum sale percentage exercise: which (held, sell) pairs does the proposed rule allow?"""
     s = Svg(1000, 640)
-    s.title("EXERCISE 5 · PROPOSED RULE", "Is this sale allowed?")
+    s.title("MAXIMUM SALE PERCENTAGE · PROPOSED RULE", "Is this sale allowed?")
     # Plot area
     px, py, pw, ph = 110, 100, 600, 440
     xmax, ymax = 34, 20
@@ -358,7 +358,7 @@ def max_sale_rule():
     s.text(X(21.5), Y(16.8), "and more than 10", size=15, color=WARN[2])
     s.text(X(22), Y(4.5), "allowed", size=20, color=DOMAIN[2], weight="bold")
     s.text(X(27), Y(13.5) + 22, "50% line", size=14, color=WARN[2], weight="bold")
-    # Example points from the exercise: E1-E4 are Examples 1-4 of Exercise 5 (not exercise numbers).
+    # Example points from the exercise: E1-E4 are its Examples 1-4 (not exercise numbers).
     pts = [(3, 1, True, "E1"), (12, 10, True, "E2"), (22, 11, True, "E3"), (20, 11, False, "E4")]
     for x, y, ok, label in pts:
         colour = OK_COLOR if ok else ERR_COLOR
