@@ -1,6 +1,6 @@
-@startuml sell-new-price-provider
+@startuml lab-1-new-price-provider
 !include ../../../diagrams/style/hexastock-style.puml
-$title("EXERCISE 7", "A new price provider plugs into the same port")
+$title("LAB 1", "A new price provider plugs into the same port")
 skinparam defaultTextAlignment center
 skinparam linetype polyline
 skinparam nodesep 22

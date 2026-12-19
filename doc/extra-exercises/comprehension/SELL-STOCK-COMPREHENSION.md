@@ -1,0 +1,98 @@
+---
+description: Optional reasoning exercises, each one after a stage of the Sell Stock Deep Dive.
+---
+
+# Comprehension exercises
+
+These optional exercises go with the [Sell Stock Deep Dive](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). Each one asks for a short written answer about the code you have just read. Stages 3, 5, 7 and 8 each have one or two exercises: do each one right after the stage named in its **After:** line.
+
+![After Stage 3: Exercises 1 and 2. After Stage 5: Exercise 3. After Stage 7: Exercise 4. After Stage 8: Exercise 5](../../../.gitbook/assets/comprehension-exercise-menu.png)
+
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/comprehension/diagrams/Rendered/comprehension-exercise-menu.svg)
+
+For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
+
+---
+
+## Exercise 1: Identify Aggregate Boundaries
+**Type:** Reasoning / Explanation · **After:** [Stage 3](../../tutorial/sellStocks/SELL-STOCK-03-FIFO.md)
+
+**Goal:** Understand why Portfolio is the aggregate root and what it protects.
+
+**What to deliver:**
+- [ ] A written explanation (300-500 words) answering:
+  - Why is `Portfolio` the aggregate root instead of `Holding` or `Lot`?
+  - What invariants would break if `Holding` were exposed as a separate aggregate?
+  - Why must balance (`Money`) updates and holding modifications happen together atomically?
+  - What stops a service from calling `holding.sell(...)` directly, and why is that method package-private rather than `private`?
+- [ ] Use concrete examples from the sell operation to support your reasoning
+
+---
+
+## Exercise 2: Distinguish Value Objects from Entities
+**Type:** Reasoning / Explanation · **After:** [Stage 3](../../tutorial/sellStocks/SELL-STOCK-03-FIFO.md)
+
+**Goal:** Understand the difference between entities and value objects in DDD.
+
+**What to deliver:**
+- [ ] A written explanation (400-600 words) analyzing:
+  - Why is `Ticker` a value object while `Lot` is an entity?
+  - Why is `Money` a value object while `Portfolio` is an entity?
+  - What would happen if `SellResult` had an ID and was persisted as an entity?
+  - Why are `PortfolioId`, `HoldingId`, and `LotId` value objects even though they represent identity? (Hint: they are identity *values*, not entities themselves.)
+- [ ] Propose converting `Ticker` into an entity with validation rules (e.g., must be uppercase, 1-5 characters). Would this be a good design? Why or why not? (Note: `Ticker` already validates its format at construction time as a Value Object.)
+
+---
+
+## Exercise 3: Trace the Buy Flow
+**Type:** Execution Understanding / Documentation · **After:** [Stage 5](../../tutorial/sellStocks/SELL-STOCK-05-ORCHESTRATION.md)
+
+**Goal:** Understand how the `buyStock` use case mirrors the `sellStock` flow.
+
+**What to deliver:**
+- [ ] A written document (following [Stages 4–6 of the learning path](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md)) that traces the complete execution path for buying stocks
+- [ ] Include: REST endpoint → Controller → Inbound Port → Application Service → Domain Model → Persistence
+- [ ] Identify which classes validate business rules and where ACID guarantees are enforced
+- [ ] Note one key difference between buy and sell operations
+- [ ] Pay attention to how `ShareQuantity`, `Price`, `Money`, and `Ticker` flow through the layers
+
+---
+
+## Exercise 4: Explain the Role of @Transactional
+**Type:** Reasoning / Explanation · **After:** [Stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md)
+
+**Goal:** Understand when and why Spring transactions are needed.
+
+**What to deliver:**
+- [ ] A written explanation answering:
+  - Why is `@Transactional` on the application service, not the domain model?
+  - What would happen if `portfolioPort.savePortfolio()` succeeds but `transactionPort.save()` fails?
+  - Could the domain model enforce ACID guarantees itself? Why or why not?
+- [ ] Propose a scenario where transaction management might fail and explain the consequences
+
+---
+
+## Exercise 5: Map Domain Exceptions to HTTP Status Codes
+**Type:** Reasoning / Design · **After:** [Stage 8](../../tutorial/sellStocks/SELL-STOCK-08-ERRORS.md)
+
+**Goal:** Understand how domain exceptions become HTTP responses.
+
+**What to deliver:**
+- [ ] A table mapping each domain exception to its appropriate HTTP status code
+- [ ] For each mapping, explain WHY that status code is correct (not just "because that's what the code does")
+
+**Tip:** after you write your table, compare it with the code. Three handlers do the mapping, one per package: `PortfolioExceptionHandler` (`portfolio.adapter.in.web`), `MarketDataExceptionHandler` (`marketdata.adapter.in.web`) and `SharedExceptionHandler` (`shared.adapter.in.web`).
+
+---
+
+## References
+
+- Cockburn, Alistair. "Hexagonal Architecture." 2005. https://alistair.cockburn.us/hexagonal-architecture/
+- Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
+- Fowler, Martin. "AnemicDomainModel." *martinfowler.com*, 2003. https://martinfowler.com/bliki/AnemicDomainModel.html
+- Haerder, Theo, and Andreas Reuter. "Principles of Transaction-Oriented Database Recovery." *ACM Computing Surveys*, vol. 15, no. 4, 1983, pp. 287–317.
+- Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
+
+---
+
+Return to the [learning path](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) to continue, or pick another exercise from the stage map above. Compare your answers with a classmate: the differences show your assumptions about boundaries and invariants.
