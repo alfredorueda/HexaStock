@@ -12,7 +12,7 @@ The course runs three labs in the first part of the term, in this order. They pr
 | [Lab 2 · Lot selection policies](lab-2-lot-selection/LAB-2-LOT-SELECTION.md) | FIFO, LIFO and HIFO as a portfolio policy, decided in the domain | About 8 to 10 h | [Sell stages 1 to 3](../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md): the domain |
 | [Lab 3 · Watchlists and Market Sentinel](lab-3-watchlists/LAB-3-WATCHLISTS.md) | A new watchlist feature with its own hexagon, and a sentinel that sends price alerts | Teams of 4, two to three weeks (core: about 16 h per student) | The [architecture map](../architecture/ARCHITECTURE-MAP.md) |
 
-Lab 3 is the main lab of the course. Each lab page says what to build and what to hand in.
+Lab 3 is the main lab of this first part. The second part of the course is about microservices. Each lab page says what to build and what to hand in.
 
 {% hint style="info" %}
 

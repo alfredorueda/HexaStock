@@ -1,5 +1,5 @@
 ---
-description: The main lab of the course. Teams of 4 build a watchlist feature with its own hexagon.
+description: The main lab of the first part of the course. Teams of 4 build a watchlist feature with its own hexagon.
 ---
 
 # Lab 3 · Watchlists and Market Sentinel
@@ -7,7 +7,7 @@ description: The main lab of the course. Teams of 4 build a watchlist feature wi
 <!-- Teachers: to move an item between Required and Optional, edit its label line
      ("> **Required** · R3" or "> **Optional** · O1") and its row in the table below. -->
 
-This is the third and main lab of the course, a software architecture lab: **teams of 4, two to three weeks**. Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
+This is the third lab, and the main software architecture lab of the first part of the course. The second part of the course is about microservices. **Teams of 4, two to three weeks.** Users keep watchlists of price alerts. A *market sentinel* checks prices on a schedule and sends a notification when an alert fires. An alert never buys anything.
 
 {% hint style="warning" %}
 

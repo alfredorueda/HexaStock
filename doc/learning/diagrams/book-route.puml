@@ -23,7 +23,7 @@ package "CORE PATH · one page per sitting" as Core <<application>> {
 
 rectangle "$LAB\n<b>Lab 2 · Lot selection policies</b>\n<size:12>LIFO and HIFO next to FIFO, rules in the domain</size>" as L2 <<adapter_in>>
 rectangle "$LAB\n<b>Lab 1 · A new price provider</b>\n<size:12>a new adapter behind the price port</size>" as L1 <<adapter_in>>
-rectangle "$LAB\n<b>Lab 3 · Watchlists and Market Sentinel</b>\n<size:12>the main lab: teams of 4, required core</size>" as L3 <<adapter_in>>
+rectangle "$LAB\n<b>Lab 3 · Watchlists and Market Sentinel</b>\n<size:12>main lab of the first part of the course, teams of 4</size>" as L3 <<adapter_in>>
 
 C1 -[$KEY]-> C2
 C2 -[$KEY]-> C3
