@@ -10,7 +10,7 @@ Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the c
 
 ![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-schema.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-schema.svg)
 
 The repository adapter saves and loads whole aggregates. The query adapter answers two questions, and neither builds a `Watchlist`:
 
@@ -45,7 +45,7 @@ Finally, add every new `watchlist` package to rule 12 and to `ArchitectureCovera
 
 ![Proposed command and detection paths](../../../.gitbook/assets/cqrs-read-vs-write-overview.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
 
 ## MongoDB adapters
 

@@ -78,4 +78,4 @@ Tag the commit you hand in as `watchlists-handin` and push the tag. Teachers gra
 
 **Checkpoint:** before week 1 ends, each member can name the port they own and the test that proves their side of it.
 
-[Assignment guide](WATCHLISTS-MARKET-SENTINEL.md) · Next: [model watchlist commands](01-WATCHLIST-COMMANDS.md).
+[Lab 3 overview](LAB-3-WATCHLISTS.md) · Next: [model watchlist commands](01-WATCHLIST-COMMANDS.md).

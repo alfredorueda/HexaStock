@@ -27,7 +27,7 @@ The two query methods only read. The sentinel use case as a whole has an effect:
 
 ![Proposed detection cycle](../../../.gitbook/assets/market-sentinel-detection-flow.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
 The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring scheduling annotations. Read its interval from a property such as `watchlist.sentinel.interval`, and switch it off in tests.
 
@@ -48,7 +48,7 @@ The core sends each signal through `NotificationPort` and never knows where it g
 
 Configuration selects one channel or both, for example `watchlist.notification.channels=log,email`. Switching channels must not change a single line of the domain, the application services or the service test. With both channels on, give the service a list of `NotificationPort`, or a small composite that knows only the port: rule 6b forbids one adapter package from using another.
 
-Read passwords and tokens from environment variables; never commit them. Test the second adapter against a local stub, such as a fake mail server or a local HTTP server (see [adapter contract tests](../testing/02-ADAPTER-CONTRACTS.md)), never a real account. Decide what happens when one channel fails, and test it.
+Read passwords and tokens from environment variables; never commit them. Test the second adapter against a local stub, such as a fake mail server or a local HTTP server (see [adapter contract tests](../../tutorial/testing/02-ADAPTER-CONTRACTS.md)), never a real account. Decide what happens when one channel fails, and test it.
 
 ## A deterministic service test
 
@@ -68,6 +68,6 @@ Also test a price equal to the threshold, no active alerts (no price call at all
 
 ![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/watchlist-missed-between-polls.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
 
 [Previous: commands and API](01-WATCHLIST-COMMANDS.md) · Next: [persist, query and verify](03-PERSISTENCE-AND-TESTS.md).

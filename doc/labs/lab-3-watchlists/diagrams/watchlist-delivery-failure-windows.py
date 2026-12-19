@@ -3,7 +3,7 @@
 
 Standard library only. Writes Rendered/watchlist-delivery-failure-windows.svg and, when rsvg-convert
 is installed, Rendered/watchlist-delivery-failure-windows.png (copy the PNG to .gitbook/assets/).
-Run from anywhere: python3 doc/tutorial/watchlists/diagrams/watchlist-delivery-failure-windows.py
+Run from anywhere: python3 doc/labs/lab-3-watchlists/diagrams/watchlist-delivery-failure-windows.py
 """
 # ---- HexaStock chart kit (palette from doc/diagrams/style/hexastock-style.puml) ----
 import shutil, subprocess

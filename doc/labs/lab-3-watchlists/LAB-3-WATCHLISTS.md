@@ -1,4 +1,8 @@
-# Watchlists and Market Sentinel
+---
+description: The main lab of the course. Teams of 4 build a watchlist feature with its own hexagon.
+---
+
+# Lab 3 · Watchlists and Market Sentinel
 
 <!-- Teachers: to move an item between Required and Optional, edit its label line
      ("> **Required** · R3" or "> **Optional** · O1") and its row in the table below. -->
@@ -11,7 +15,7 @@ This is the third and main lab of the course, a software architecture lab: **tea
 
 {% endhint %}
 
-Prerequisites: the [sell-stock tutorial](../sellStocks/SELL-STOCK-TUTORIAL.md), [dependency inversion](../DEPENDENCY-INVERSION-STOCK-SELLING.md), [adapter contract tests](../testing/02-ADAPTER-CONTRACTS.md) and basic SQL joins.
+Prerequisites: the [sell-stock tutorial](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md), the [architecture map](../../architecture/ARCHITECTURE-MAP.md), [dependency inversion](../../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md), [adapter contract tests](../../tutorial/testing/02-ADAPTER-CONTRACTS.md) and basic SQL joins.
 
 ## Required and optional work
 
@@ -42,7 +46,7 @@ The lab practises the two ideas of the first part of the course on a feature you
 * **Hexagonal architecture.** The watchlist is a new feature with its own hexagon: REST, the scheduler, MySQL and the notification channels reach its core only through ports.
 * **When the domain does not fit in memory.** The sentinel checks every alert every minute, so it cannot load every watchlist into memory. It needs another pattern for reading: it asks the database only for the rows it needs, through its own query port. Both sides share one database, without events or a second store. This is a light form of CQRS.
 
-This read side follows the design Alfredo Rueda wrote for the first version of this chapter.
+This read side follows the design Alfredo Rueda wrote for the first version of this page.
 
 ## Where the code goes
 
@@ -50,7 +54,7 @@ A watchlist is a new **feature**, next to `portfolio` and `marketdata`, with a h
 
 ![The proposed watchlist feature uses marketdata only through GetStockPriceUseCase](../../../.gitbook/assets/watchlist-feature-map.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-feature-map.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-feature-map.svg)
 
 ```text
 watchlist/
@@ -78,16 +82,16 @@ Before you start:
 
 ## Attribution
 
-The alert ideas in this lab (several alerts per ticker, percentage drops and cooldowns) were inspired by Stock Alarm's *How to Set Stock Price Alerts*, contributed by Lluna de Gea. The engineering contracts in these lessons are teaching proposals, not recommendations for an investment strategy.
+The alert ideas in this lab (several alerts per ticker, percentage drops and cooldowns) were inspired by Stock Alarm's *How to Set Stock Price Alerts*, contributed by Lluna de Gea. The engineering contracts in this lab are teaching proposals, not recommendations for an investment strategy.
 
 ## Special Acknowledgment
 
-This tutorial benefited from the proactive contribution of **Lluna de Gea** (LinkedIn: [https://www.linkedin.com/in/lluna-de-gea/](https://www.linkedin.com/in/lluna-de-gea/)).
+This lab benefited from the proactive contribution of **Lluna de Gea** (LinkedIn: [https://www.linkedin.com/in/lluna-de-gea/](https://www.linkedin.com/in/lluna-de-gea/)).
 
-Lluna worked on this project with seriousness and dedication, completing the assigned exercises with a level of commitment that went well beyond the scope set by the professor. Her engagement with the subject was genuine and sustained throughout.
+Lluna worked on this project with seriousness and dedication, completing the assigned work with a level of commitment that went well beyond the scope set by the professor. Her engagement with the subject was genuine and sustained throughout.
 
-Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. That recommendation proved directly valuable: it provided the conceptual foundation for the alert-design practices in this lab, from several alerts per ticker to percentage drops and cooldowns. Without her initiative, that dimension of the tutorial would not exist in its current form.
+Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. That recommendation proved directly valuable: it provided the conceptual foundation for the alert-design practices in this lab, from several alerts per ticker to percentage drops and cooldowns. Without her initiative, that dimension of the lab would not exist in its current form.
 
 Proactive contributions of this kind — where a student brings external knowledge into the learning process and improves the shared resource for everyone — are precisely what make a course richer. They deserve to be recognised explicitly.
 
-[Book home](../../BOOK-HOME.md)
+[The three labs](../LABS.md) · Previous: [Lab 2 · Lot selection policies](../lab-2-lot-selection/LAB-2-LOT-SELECTION.md) · Next: [plan the team work and the hand-in](TEAM-PLAN-AND-HAND-IN.md)

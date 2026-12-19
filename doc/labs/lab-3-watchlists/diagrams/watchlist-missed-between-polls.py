@@ -3,7 +3,7 @@
 
 Standard library only. Writes Rendered/watchlist-missed-between-polls.svg and, when rsvg-convert is
 installed, Rendered/watchlist-missed-between-polls.png (copy the PNG to .gitbook/assets/).
-Run from anywhere: python3 doc/tutorial/watchlists/diagrams/watchlist-missed-between-polls.py
+Run from anywhere: python3 doc/labs/lab-3-watchlists/diagrams/watchlist-missed-between-polls.py
 The price curve is illustrative, not market data.
 """
 # ---- HexaStock chart kit (palette from doc/diagrams/style/hexastock-style.puml) ----

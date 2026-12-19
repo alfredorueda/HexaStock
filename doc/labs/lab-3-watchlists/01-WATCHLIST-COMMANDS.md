@@ -10,9 +10,9 @@ A watchlist is a named list of alerts. An alert is a ticker plus a threshold pri
 
 ![Price 145 matches only the 150 alert; price 128 matches all three](../../../.gitbook/assets/watchlist-threshold-matches.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-threshold-matches.svg)
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-threshold-matches.svg)
 
-Put these types in the new `watchlist/domain` package ([where the code goes](WATCHLISTS-MARKET-SENTINEL.md#where-the-code-goes)):
+Put these types in the new `watchlist/domain` package ([where the code goes](LAB-3-WATCHLISTS.md#where-the-code-goes)):
 
 | Proposed type | Responsibility |
 |---|---|
@@ -37,7 +37,7 @@ An application service loads the aggregate, calls one of its methods and saves i
 
 ![Proposed watchlist command flow](../../../.gitbook/assets/watchlist-command-flow.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-command-flow.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-command-flow.svg)
 
 ### Domain tests
 

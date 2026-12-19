@@ -3,7 +3,7 @@
 
 Standard library only. Writes Rendered/watchlist-threshold-matches.svg and, when rsvg-convert is
 installed, Rendered/watchlist-threshold-matches.png (copy the PNG to .gitbook/assets/).
-Run from anywhere: python3 doc/tutorial/watchlists/diagrams/watchlist-threshold-matches.py
+Run from anywhere: python3 doc/labs/lab-3-watchlists/diagrams/watchlist-threshold-matches.py
 """
 # ---- HexaStock chart kit (palette from doc/diagrams/style/hexastock-style.puml) ----
 import shutil, subprocess

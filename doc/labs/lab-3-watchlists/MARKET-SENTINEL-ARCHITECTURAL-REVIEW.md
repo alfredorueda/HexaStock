@@ -1,6 +1,6 @@
 # Review the Market Sentinel design
 
-This page reviews your team's [watchlist lab](WATCHLISTS-MARKET-SENTINEL.md), not a deployed feature: `main` has no watchlist code, workload measurements or watchlist decision records. The first section is required. The rest is optional, for teams that want to go further.
+This page reviews your team's [watchlist lab](LAB-3-WATCHLISTS.md), not a deployed feature: `main` has no watchlist code, workload measurements or watchlist decision records. The first section is required. The rest is optional, for teams that want to go further.
 
 ## Justify your design in your README
 
@@ -54,4 +54,4 @@ The lab leaves out authentication to focus on architecture. An owner name is a l
 
 **Discussion:** which guarantee would you add first for your use case, and what evidence makes it more important than another optimization?
 
-[Assignment guide](WATCHLISTS-MARKET-SENTINEL.md) · [Current architecture decisions](../../architecture/adr/README.md)
+[Lab 3 overview](LAB-3-WATCHLISTS.md) · [Current architecture decisions](../../architecture/adr/README.md)

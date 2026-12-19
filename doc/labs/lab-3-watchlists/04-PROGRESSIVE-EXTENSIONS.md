@@ -46,7 +46,7 @@ The order of "send" and "record" decides which failure you accept:
 
 ![Send then record: a crash can duplicate delivery. Record then send: a crash can lose the notification](../../../.gitbook/assets/watchlist-delivery-failure-windows.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/watchlist-delivery-failure-windows.svg)
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-delivery-failure-windows.svg)
 
 A transactional outbox stores the intent to send in the same transaction as the claim, and a dispatcher retries it. Receivers still need to tolerate duplicates: an outbox alone does not give exactly-once delivery.
 
