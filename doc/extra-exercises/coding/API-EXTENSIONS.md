@@ -1,0 +1,40 @@
+---
+description: Optional coding exercises. Turn a limit of the current API into a new contract, an implementation and tests.
+---
+
+# API extensions
+
+These optional coding exercises are part of the [extra exercises](../EXTRA-EXERCISES.md). Each one changes the API contract on purpose. Start from the current behavior in [API behavior and limits](../../api/BEHAVIOUR-AND-LIMITS.md).
+
+**Goal:** tell the implemented baseline apart from work that needs a new contract and a new implementation.
+
+## Reasonable extension exercises
+
+Choose one exercise at a time:
+
+1. **Filtering and pagination:** define allowed filters, stable ordering, page size and behavior for an unknown portfolio; then update the port (`TransactionPort`), both adapters in `portfolio.adapter.out.persistence` and the tests.
+2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed.
+3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation.
+4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage.
+5. **Alternative business rules:** define fees, or the API contract for choosing a portfolio's lot selection policy, in a separate extension contract. [Lab 2](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) builds the policies themselves in the domain.
+
+{% hint style="warning" %}
+
+**Discussed is not built.** Fee accounting, tax reports and benchmark comparisons are not baseline endpoints. Watchlists are missing from the baseline too: you build them in [Lab 3](../../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md). A design document or a feature file that mentions a feature is no evidence that the code exists.
+
+{% endhint %}
+
+If you build one as a new feature, give it its own package, for example `fee/` with `domain`, `application.port.in`, `application.port.out`, `application.service`, `adapter.in.web` and `adapter.out.persistence`. Add the new feature on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features. See [the architecture map](../../architecture/ARCHITECTURE-MAP.md).
+
+## Turn former ambiguities into a review exercise
+
+For a sale, compare the actual behavior with a proposed alternative:
+
+- Invalid ticker syntax currently fails at the controller boundary. What test would distinguish that from checking portfolio existence first?
+- A complete sale currently leaves an empty holding. What API, reporting and persistence changes would be needed to remove it instead?
+
+Write a short decision and examples for the alternative. Keep them labeled as proposed behavior. The [sale reference](../../api/US-07-SELL-STOCKS.md) describes the current behavior; this exercise asks you to reason about a deliberate change to it.
+
+---
+
+[Extra exercises](../EXTRA-EXERCISES.md) · [Back to the API reference](../../stock-portfolio-api-specification.md)
