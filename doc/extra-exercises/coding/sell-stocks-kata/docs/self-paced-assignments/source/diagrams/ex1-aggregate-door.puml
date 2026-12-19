@@ -1,0 +1,29 @@
+@startuml ex1-aggregate-door
+!include ../../../../../../../diagrams/style/hexastock-style.puml
+$title("EXERCISE 1 / THE AGGREGATE", "One door in: every change goes through Portfolio")
+
+top to bottom direction
+skinparam defaultTextAlignment left
+skinparam nodesep 45
+skinparam ranksep 45
+
+rectangle "<b>Code outside the domain package</b>\nthe application service (Exercise 2),\nthe adapters (Exercise 3)\n\ncalls <b>public</b> methods of Portfolio" as Caller <<application>>
+
+package "<b>Portfolio aggregate</b>\n<size:12>in portfolio.domain</size>" as Agg <<domain>> {
+  rectangle "<b>Portfolio</b>  · aggregate root\ncash balance, holdings by ticker\n\n<b>public</b> sell(ticker, quantity, price)\n<b>public</b> buy(ticker, quantity, price)\n<b>public</b> deposit(amount)\n<b>public</b> getHolding(ticker), getBalance()" as P <<domain>>
+  rectangle "<b>Value objects</b>  · records\nMoney · Price · ShareQuantity\nTicker · SellResult · the ids\n\nvalid from the moment they exist" as VO <<domain>>
+  rectangle "<b>Holding</b>  · entity\none per ticker, lots oldest first\n\nsell(...), buy(...)   <i>package-private</i>\n<b>public</b> getTotalShares(), getLots()" as H <<domain>>
+  rectangle "<b>Rules the root protects</b>\n• cash and lots change together\n• lots stay oldest first (FIFO)\n• no holding without shares\n• a rejected call changes nothing" as Rules <<highlight>>
+  rectangle "<b>Lot</b>  · entity\none purchase, shares left\n\nreduce(...)   <i>package-private</i>\ncalculateCostBasis(...)   <i>package-private</i>" as L <<domain>>
+
+  P -down-> H : 1 contains *
+  H -down-> L : 1 contains 1..*
+  P -[hidden]right- VO
+  H -[hidden]right- Rules
+}
+
+rectangle "<b>lot.reduce(...)</b> from outside\nthe package: <b>compile error</b>" as Bad <<warning>>
+
+Caller -[$OK]down-> P
+Bad -[$ERR]right-> L
+@enduml

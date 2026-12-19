@@ -1,0 +1,23 @@
+@startuml ex1-inside-out
+!include ../../../../../../../diagrams/style/hexastock-style.puml
+$title("EXERCISE 1 / MODEL THE SALE", "Build the hexagon from the inside out")
+
+left to right direction
+skinparam defaultTextAlignment center
+skinparam nodesep 50
+skinparam ranksep 70
+
+rectangle "<b>JUnit tests</b>\none test per\nacceptance criterion\n\ncall the root:\nsell · buy · deposit" as Tests <<test>>
+
+rectangle "<b>Exercises 2 and 3 · adapters</b>\nin-memory · REST · JPA" as Adapters $PROPOSED {
+  rectangle "<b>Exercise 2 · ports and application service</b>" as App <<application>> $PROPOSED {
+    rectangle "<b>Exercise 1 · domain</b>\n\nPortfolio · Holding · Lot\nMoney · Price · ShareQuantity · Ticker\nSellResult · domain exceptions" as Domain <<domain>>
+  }
+}
+
+rectangle "<b>Spring, JPA, web</b>\n\nnot in this exercise,\nand never imported\nby the domain" as Frameworks <<external>>
+
+Tests -[$KEY]-> Domain
+' Dashed: a source dependency the domain must never have.
+Domain -[$ERR,dashed]-> Frameworks
+@enduml

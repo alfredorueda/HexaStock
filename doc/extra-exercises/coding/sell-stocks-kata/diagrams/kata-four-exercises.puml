@@ -1,0 +1,84 @@
+@startuml kata-four-exercises
+!include ../../../../diagrams/style/hexastock-style.puml
+$title("SELL STOCKS KATA", "Build the hexagon step by step, from the inside out")
+
+top to bottom direction
+skinparam LineType polyline
+skinparam defaultTextAlignment center
+skinparam nodesep 26
+skinparam ranksep 34
+skinparam rectangle {
+  FontSize 13
+}
+' Every box inside an exercise has the same width, so the four containers
+' line up. The spine and the inputs keep their natural size.
+<style>
+rectangle {
+  .domain { MinimumWidth 196 }
+  .port { MinimumWidth 196 }
+  .application { MinimumWidth 196 }
+  .adapter_in { MinimumWidth 196 }
+  .adapter_out { MinimumWidth 196 }
+  .bootstrap { MinimumWidth 196 }
+  .test { MinimumWidth 196 }
+}
+</style>
+
+' One container per exercise. Its heading names the architecture idea;
+' the coloured boxes inside are what the exercise adds, coloured by role.
+' The numbered boxes form the spine: one exercise after the other, one tag each.
+' They are neutral on purpose; no single exercise is the focus.
+!$IDEA = "<size:13><color:#3F536A>"
+
+rectangle "sell-stocks-spec.md · class diagram\n<size:12>the requirements: AC-01 to AC-24</size>" as Spec <<external>>
+
+rectangle "<b>1 · Model the sale</b>   <size:12>tag ex1 · plain Java</size>\n$IDEA<i>the rules live inside the aggregate; no framework</i>" as E1 {
+  rectangle "<b>Portfolio</b> aggregate\nHolding · Lot" as E1a <<domain>>
+  rectangle "<b>Value objects</b>\nMoney · Price\nShareQuantity · Ticker\n+ the domain exceptions" as E1b <<domain>>
+  rectangle "<b>Acceptance tests</b>\none test per criterion" as E1c <<test>>
+}
+
+rectangle "<b>2 · Put a hexagon around it</b>   <size:12>tag ex2 · plain Java</size>\n$IDEA<i>dependency inversion: the core owns its ports</i>" as E2 {
+  rectangle "<b>Inbound ports</b>\nfive use cases" as E2a <<port>>
+  rectangle "<b>PortfolioService</b>\ncoordinates only" as E2b <<application>>
+  rectangle "<b>In-memory adapters</b>\nportfolio · price" as E2c <<adapter_out>>
+}
+
+rectangle "<b>3 · Plug in the web and the database</b>   <size:12>tag ex3 · Spring Boot 4</size>\n$IDEA<i>adapters translate; swap one and the core does not move</i>" as E3 {
+  rectangle "<b>REST adapter</b>\ncontroller · ProblemDetail" as E3a <<adapter_in>>
+  rectangle "<b>SpringAppConfig</b>\n@Bean wiring" as E3b <<bootstrap>>
+  rectangle "<b>JPA adapter</b>\nentities · mapper · H2" as E3c <<adapter_out>>
+}
+
+rectangle "<b>4 · Two sales at the same time</b>   <size:12>tag ex4</size>\n$IDEA<i>the aggregate is the unit of consistency and of locking</i>" as E4 {
+  rectangle "<b>Race test</b>\ntwo threads, one portfolio" as E4a <<test>>
+  rectangle "<b>One transaction</b>\nper use case" as E4b <<application>>
+  rectangle "<b>Pessimistic lock</b>\nfindByIdForUpdate" as E4c <<adapter_out>>
+}
+
+rectangle "<size:22><b>1</b></size>" as S1
+rectangle "<size:22><b>2</b></size>" as S2
+rectangle "<size:22><b>3</b></size>" as S3
+rectangle "<size:22><b>4</b></size>" as S4
+
+hexagon "<b>HexaStock</b>\nthe same packages\nin its portfolio feature" as HX <<feature>>
+
+E1a -[hidden]right- E1b
+E1b -[hidden]right- E1c
+E2a -[hidden]right- E2b
+E2b -[hidden]right- E2c
+E3a -[hidden]right- E3b
+E3b -[hidden]right- E3c
+E4a -[hidden]right- E4b
+E4b -[hidden]right- E4c
+S1 -[hidden]right- E1a
+S2 -[hidden]right- E2a
+S3 -[hidden]right- E3a
+S4 -[hidden]right- E4a
+
+Spec -[$KEY]-> S1
+S1 -[$KEY]-> S2
+S2 -[$KEY]-> S3
+S3 -[$KEY]-> S4
+S4 -[$OK,dashed]-> HX : compare
+@enduml

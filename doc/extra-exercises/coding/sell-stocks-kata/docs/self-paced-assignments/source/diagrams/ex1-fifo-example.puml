@@ -1,0 +1,29 @@
+@startuml ex1-fifo-example
+!include ../../../../../../../diagrams/style/hexastock-style.puml
+$title("EXERCISE 1 / AC-02", "Alice sells 12 AAPL at 150.00: oldest lot first")
+
+left to right direction
+skinparam defaultTextAlignment left
+skinparam nodesep 24
+skinparam ranksep 56
+skinparam LineType polyline
+
+' One table cell per share: yellow = sold, green = kept.
+!$S = "<#FFF6B5,#A68400>    "
+!$K = "<#DFF3E5,#2E9A5C>    "
+
+rectangle "<b>Lot 1</b>  bought first\n10 shares at 100.00\n\n|$S|$S|$S|$S|$S|$S|$S|$S|$S|$S|\n\n<size:12><back:#FFF6B5> sold </back>  all 10: the lot is <b>removed</b></size>" as L1 <<domain>> #FFFFFF
+rectangle "<b>Lot 2</b>  bought later\n5 shares at 120.00\n\n|$S|$S|$K|$K|$K|\n\n<size:12><back:#FFF6B5> sold </back>  2    <back:#DFF3E5> kept </back>  3 of 5</size>" as L2 <<domain>> #FFFFFF
+
+rectangle "<b>Portfolio.sell</b>\n<b>(AAPL, 12, 150.00)</b>\n\n10 from Lot 1\n+ 2 from Lot 2" as Sale
+
+rectangle "<b>Proceeds  1800.00</b>\n12 × 150.00\n<size:12>cash 0.00 → 1800.00</size>" as Proceeds <<highlight>>
+rectangle "<b>Cost basis  1240.00</b>\n10 × 100.00 + 2 × 120.00\n<size:12>what the sold shares cost</size>" as Cost
+rectangle "<b>Profit  560.00</b>\n1800.00 − 1240.00\n<size:12>proceeds minus cost basis</size>" as Profit
+
+L1 -[$KEY]-> Sale
+L2 -[$KEY]-> Sale
+Sale --> Proceeds
+Sale --> Cost
+Sale --> Profit
+@enduml
