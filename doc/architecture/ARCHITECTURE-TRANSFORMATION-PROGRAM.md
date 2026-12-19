@@ -18,22 +18,22 @@ The code is one Maven module (Java 25, Spring Boot 4), organised by feature firs
 | 2. Test the rule | Follow [the domain lessons](../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md) | A focused test and an explanation of its assertions |
 | 3. Trace a use case | Follow [the HTTP and service stages](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | A dependency map distinguishing calls from source dependencies |
 | 4. Compare persistence | Inspect the two port implementations and shared contract tests | One shared behavior and one adapter-specific concurrency mechanism |
-| 5. Extend behavior | Select one exercise below | Scenarios, a small implementation, relevant tests and a short ADR |
+| 5. Extend behavior | Pick one extension, A to E, below | Scenarios, a small implementation, relevant tests and a short ADR |
 | 6. Review a trade-off | Measure or analyse reporting behavior | An explicit assumption, observed evidence and a justified design choice |
 
-The main team lab, [Watchlists and Market Sentinel](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md), is not a one-session exercise: teams of 4 build it over two to three weeks. See extension E.
+The course has [three labs](../labs/LABS.md). Lab 1 is extension A and Lab 2 is extension C. Lab 3, [Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md), is the main team lab: teams of 4 build it over two to three weeks. See extension E. The optional [extra exercises](../extra-exercises/EXTRA-EXERCISES.md) give students more practice between sessions.
 
 Finish each session by explaining the result to another reader. If the learner cannot explain why a test fails, adding another architectural pattern is unlikely to help.
 
 ## Extension choices
 
-![Where extensions A to E land: a quote provider and the watchlist near market data, storage adapters, lot selection and a new inbound adapter inside portfolio](../../.gitbook/assets/arch-extension-map.png)
+![Where extensions A to E land: a quote provider (Lab 1) and the watchlist (Lab 3) near market data; storage adapters, lot selection (Lab 2) and a new inbound adapter inside portfolio](../../.gitbook/assets/arch-extension-map.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-extension-map.svg)
 
-### A. Add a quote provider
+### A. Add a quote provider (Lab 1)
 
-Implement `StockPriceProviderPort` for a new provider or a deterministic local fixture, in `marketdata/adapter/out/provider`. Specify ticker mapping, error handling, freshness and test behavior before changing configuration. See [the sell exercises](../tutorial/sellStocks/SELL-STOCK-EXERCISES.md).
+Implement `StockPriceProviderPort` for a new provider or a deterministic local fixture, in `marketdata/adapter/out/provider`. Specify ticker mapping, error handling, freshness and test behavior before changing configuration. [Lab 1 · A new price provider](../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) asks for a real provider; HTTP stubs only test it. The local fixture is the lighter variant.
 
 **Acceptance evidence:** existing business rules still pass; adapter-specific response and failure mappings are verified; the domain does not import the provider client; `./mvnw test -Dgroups=architecture` passes.
 
@@ -43,11 +43,11 @@ JPA/MySQL and MongoDB already exist. Trace one shared contract test through both
 
 **Acceptance evidence:** identify the transaction boundary, a real concurrency failure and the retry behavior. Do not claim that interchangeable interfaces make all operational semantics identical.
 
-### C. Extend lot selection
+### C. Extend lot selection (Lab 2)
 
-Use [the lot-strategy exercise](../tutorial/DDD-Hexagonal-exercise.md) to specify a policy other than FIFO. State which policies are supported in the assignment and retain the baseline behavior by default.
+This is [Lab 2 · Lot selection policies](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md): specify a policy other than FIFO. State which policies the lab supports and retain the baseline behavior by default.
 
-**Acceptance evidence:** deterministic ordering, partial-lot arithmetic, insufficient-quantity rejection and a justified home for the policy. This is an educational accounting exercise, not tax guidance.
+**Acceptance evidence:** deterministic ordering, partial-lot arithmetic, insufficient-quantity rejection and a justified home for the policy. This is an educational accounting lab, not tax guidance.
 
 ### D. Add another inbound interface
 
@@ -55,11 +55,11 @@ As an advanced optional task, design a gRPC or command-line adapter calling an e
 
 **Acceptance evidence:** transport mapping, error semantics and unchanged domain tests. A new transport must not copy FIFO into its handler.
 
-### E. Build watchlists, or explore reporting projections
+### E. Build watchlists (Lab 3), or explore reporting projections
 
-[Watchlists and Market Sentinel](../tutorial/watchlists/WATCHLISTS-MARKET-SENTINEL.md) is the main software architecture team lab of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
+[Lab 3 · Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) is the main software architecture team lab of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
 
-**Acceptance evidence:** for watchlists, the required core and the hand-in described in the [team plan](../tutorial/watchlists/TEAM-PLAN-AND-HAND-IN.md). A watchlist is a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically. For reporting, distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing.
+**Acceptance evidence:** for watchlists, the required core and the hand-in described in the [team plan](../labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md). A watchlist is a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically. For reporting, distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing.
 
 ## A repeatable engineering workflow
 

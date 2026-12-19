@@ -1,6 +1,6 @@
 # Contributing to HexaStock
 
-HexaStock is a Java 25 and Spring Boot 4 learning project. Contributions should improve both the working example and a student's ability to understand it. Bug reports, clearer explanations, tests and small exercises are as useful as new features.
+HexaStock is a Java 25 and Spring Boot 4 learning project. Contributions should improve both the working example and a student's ability to understand it. Bug reports, clearer explanations, tests and small examples are as useful as new features.
 
 If you are new to the project, begin with [Start Here](doc/learning/START-HERE.md) and follow one sale through the [staged tutorial](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). You do not need to read the entire book before fixing a typo or improving an example.
 
@@ -70,7 +70,7 @@ For a behavioral change, update the relevant artifacts together:
 
 The `.feature` files are specifications; this repository does not run them through Cucumber. `@SpecificationRef` supplies traceability metadata, not an automatic assertion that the scenario is fully tested. Review the test's assertions as well as its reference.
 
-Clearly identify whether a document describes the current implementation, a proposed extension or an exercise. Fees and watchlists must not be presented as implemented baseline behavior without corresponding code and tests.
+Clearly identify whether a document describes the current implementation, one of the three labs, an optional extra exercise or a proposed extension. Keep the three course labs (`doc/labs/`) apart from the optional extra exercises (`doc/extra-exercises/`): a lab is never called an exercise, and an extra exercise is never called a lab. Fees and watchlists must not be presented as implemented baseline behavior without corresponding code and tests.
 
 ## Write for a learner
 

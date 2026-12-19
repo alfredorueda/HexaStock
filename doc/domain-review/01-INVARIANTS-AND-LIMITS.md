@@ -31,7 +31,7 @@ So every business change goes through `Portfolio`, and the build checks it.
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-leaky-boundary.svg)
 
-**Exercise: explain the guard.** Work on a practice branch and undo each change afterwards.
+**Try it: explain the guard.** Work on a practice branch and undo each change afterwards.
 
 1. In `PortfolioStockOperationsService.sellStock`, get a holding with `portfolio.getHolding(ticker)` and call `holding.sell(quantity, price)` on it. Run `./mvnw compile` and read the error.
 2. Explain what would break if that call compiled.

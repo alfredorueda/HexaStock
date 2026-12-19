@@ -2,7 +2,7 @@
 
 **Goal:** observe the relationship between a regression, a test failure and a required status check.
 
-Allow about 10–15 minutes, including CI queue and execution time. Use a personal fork for the exercise. The [walkthrough](CI_DISCIPLINE_WALKTHROUGH.md) explains the mechanism; this page is the practical run sheet.
+Allow about 10–15 minutes, including CI queue and execution time. Use a personal fork for the demonstration. The [walkthrough](CI_DISCIPLINE_WALKTHROUGH.md) explains the mechanism; this page is the practical run sheet.
 
 ## 1. Prepare the learning repository
 
@@ -37,7 +37,7 @@ Run:
 
 Tests checking the purchase balance should fail, for example in `PortfolioTest`. Explain the failure before looking at CI: a purchase creates shares without paying for them.
 
-Stage only the intended file and push the exercise branch:
+Stage only the intended file and push the demo branch:
 
 ```bash
 git add src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java
@@ -66,7 +66,7 @@ git push
 
 Wait for checks on the new commit. The successful full build also runs the database-backed tests. Other rules may still affect merge availability.
 
-Close the demonstration pull request without merging. The exercise's purpose is to observe protection, not to add deliberate regressions to the project history.
+Close the demonstration pull request without merging. The demonstration's purpose is to observe protection, not to add deliberate regressions to the project history.
 
 ## 5. Discuss what was demonstrated
 
