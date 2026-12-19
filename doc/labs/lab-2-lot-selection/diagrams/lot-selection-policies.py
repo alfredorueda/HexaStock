@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draws lot-selection-policies: the shared FIFO / LIFO / HIFO example of the lot-selection exercise.
+"""Draws lot-selection-policies: the shared FIFO / LIFO / HIFO example of Lab 2, lot selection policies.
 
 Standard library only. Writes Rendered/lot-selection-policies.svg and, when rsvg-convert is
 installed, Rendered/lot-selection-policies.png (copy the PNG to .gitbook/assets/).
-Run from anywhere: python3 doc/tutorial/lotSelection/diagrams/lot-selection-policies.py
+Run from anywhere: python3 doc/labs/lab-2-lot-selection/diagrams/lot-selection-policies.py
 """
 # ---- HexaStock chart kit (palette from doc/diagrams/style/hexastock-style.puml) ----
 import shutil, subprocess

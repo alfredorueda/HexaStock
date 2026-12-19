@@ -1,10 +1,14 @@
-# Exercise: extend lot selection policies
+---
+description: Let each portfolio choose how a sale picks its lots (FIFO, LIFO or HIFO), with the rules in the domain.
+---
 
-> **Lab 2 of the course**
+# Lab 2 · Lot selection policies
+
+**About 8 to 10 hours** for the mandatory part, sections 1 to 3. Read [stages 1 to 3](../../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md) of the Sell Stock Deep Dive first: they cover the domain and its FIFO rule.
 
 The teaching scenario is a product team requesting alternative lot-selection policies for simulations. Your task is to add those policies while keeping business decisions in the domain and making the necessary contract and persistence changes explicit.
 
-**Level:** intermediate, after the [domain-only FIFO lessons](sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md). **Baseline:** `main` implements FIFO. LIFO, HIFO and specific-lot selection below are assignment requirements, not existing features or claims about permitted tax treatment.
+**Baseline:** `main` implements FIFO. LIFO, HIFO and specific-lot selection below are requirements of this lab. They are new features, and they say nothing about which methods tax law permits.
 
 ## 1. Define the behavior before choosing a pattern
 
@@ -42,9 +46,9 @@ Use three chronologically ordered lots and sell 12 shares at $150:
 | LIFO | 5 newest + 7 middle | $1,460 | $1,800 | $340 |
 | HIFO | 8 middle + 4 newest | $1,480 | $1,800 | $320 |
 
-![FIFO, LIFO and HIFO on the same three lots: cost basis $1,260, $1,460 and $1,480](../../.gitbook/assets/lot-selection-policies.png)
+![FIFO, LIFO and HIFO on the same three lots: cost basis $1,260, $1,460 and $1,480](../../../.gitbook/assets/lot-selection-policies.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/lotSelection/diagrams/Rendered/lot-selection-policies.svg)
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-2-lot-selection/diagrams/Rendered/lot-selection-policies.svg)
 
 All three leave 11 shares and credit $1,800. Their remaining lots and cost basis differ. Verify the calculations manually before implementing a strategy.
 
@@ -88,11 +92,11 @@ This is an optional extension. Assess it separately from the mandatory three-pol
 
 ## 5. Optional: verify both existing persistence adapters
 
-`main` already contains JPA/MySQL and MongoDB adapters. The updated exercise is to extend their mappings for policy state and compare save/reload behavior, rather than add MongoDB from scratch.
+`main` already contains JPA/MySQL and MongoDB adapters. In this part you extend both mappings for the policy state and compare their save/reload behavior.
 
 Choose one persistence profile at runtime: `jpa` or `mongodb`. Reuse the existing portfolio and transaction ports, keep technology-specific types in adapters and run the relevant shared contracts (for example `JpaPortfolioRepositoryContractTest` and `MongoPortfolioRepositoryContractTest`) with `./mvnw clean verify`; Docker must be running. Domain tests remain independent of the selected storage technology.
 
-Also explain the different concurrency mechanisms: JPA uses a locking portfolio lookup; MongoDB uses version checks and transactions, with bounded application retry. Passing the same round-trip contract does not prove identical locking behavior. See [the concurrency lessons](CONCURRENCY-PESSIMISTIC-LOCKING.md).
+Also explain the different concurrency mechanisms: JPA uses a locking portfolio lookup; MongoDB uses version checks and transactions, with bounded application retry. Passing the same round-trip contract does not prove identical locking behavior. See [the concurrency lessons](../../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md).
 
 ## Submission and assessment
 
@@ -104,6 +108,8 @@ A good explanation can trace one sale from request to chosen lots and show which
 
 ## References
 
-- [Sell-stock walkthrough](sellStocks/SELL-STOCK-TUTORIAL.md) and [architecture map](../architecture/ARCHITECTURE-MAP.md).
+- [Sell-stock walkthrough](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) and [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 - Eric Evans, *Domain-Driven Design*, 2003; Vaughn Vernon, *Implementing Domain-Driven Design*, 2013.
 - Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, *Design Patterns*, 1994, for the Strategy pattern.
+
+[The three labs](../LABS.md) · Previous: [Lab 1 · A new price provider](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) · Next: [Lab 3 · Watchlists and Market Sentinel](../lab-3-watchlists/LAB-3-WATCHLISTS.md)
