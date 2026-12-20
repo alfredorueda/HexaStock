@@ -45,6 +45,12 @@ The real provider adapters cache each ticker's quote for five minutes with `@Cac
 
 {% endhint %}
 
+{% hint style="info" %}
+
+**Batch quotes in production.** The paid plans of some providers quote many tickers in one request; Alpha Vantage's realtime bulk quotes, for example, are a premium endpoint. HexaStock uses the free plans, which quote one ticker per request, so `getPrices` asks once per ticker. On a paid plan, market data could read the cache ticker by ticker and send only the missing tickers in one batch request. That change stays inside market data: the use case and the portfolio feature do not move.
+
+{% endhint %}
+
 ## What the calculator does
 
 A `LinkedHashMap<Ticker, TickerAccumulator>` stores three totals per historical stock ticker: purchased quantity, purchased cost, and realized gain. One pass over transactions updates them. Cash transactions have a null ticker and are skipped.
