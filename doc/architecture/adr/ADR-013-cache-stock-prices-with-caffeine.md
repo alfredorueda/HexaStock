@@ -23,6 +23,7 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 - **Redis:** Distributed cache suitable for multi-instance deployments. Adds infrastructure complexity for a single-instance educational project. Standard alternative.
 - **No caching:** Every request hits the external API. Would exhaust free-tier API quotas quickly. Rejected.
 - **EhCache:** Another popular Java cache. This repository does not benchmark it against Caffeine. Standard alternative.
+- **Provider batch quotes:** The paid plans of some providers return many tickers in one request (Alpha Vantage's realtime bulk quotes, for example). This complements the cache: a production deployment on such a plan could send the tickers missing from the cache in one request. Deferred: the course uses the free plans, which quote one ticker per request.
 - **Longer TTL:** Would reduce API calls further but increase the staleness of price data. 5 minutes is a balance between freshness and API quota preservation for a non-HFT use case.
 
 ## Consequences
