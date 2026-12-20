@@ -82,7 +82,7 @@ Before you start:
 
 ## Attribution
 
-The alert ideas in this lab (several alerts per ticker, percentage drops and cooldowns) were inspired by Stock Alarm's *How to Set Stock Price Alerts*, contributed by Lluna de Gea. The engineering contracts in this lab are teaching proposals, not recommendations for an investment strategy.
+The alert ideas in this lab (several alerts per ticker, percentage drops and cooldowns) were inspired by [Stock Alarm's *How to Set Stock Price Alerts*](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts), contributed by Lluna de Gea. The engineering contracts in this lab are teaching proposals, not recommendations for an investment strategy.
 
 ## Special Acknowledgment
 
