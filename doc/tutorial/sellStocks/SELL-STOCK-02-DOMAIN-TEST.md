@@ -37,7 +37,7 @@ For what `SellResult` and `Price` do *not* check, see [invariants and their limi
 
 ## Turn the scenario into a test
 
-The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with `US-07.FIFO-2`. Read that method first.
+The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with [`US-07.FIFO-2`](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature#L73-L87), the Gherkin scenario it checks. Read that method first.
 
 For a standalone version without hidden test fixtures, you can put this complete class in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/SellStockTutorialTest.java` in a practice checkout, next to `PortfolioTest`:
 
