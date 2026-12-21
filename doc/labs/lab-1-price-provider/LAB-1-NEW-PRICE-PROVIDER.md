@@ -44,6 +44,12 @@ The selected provider must meet these criteria:
 * it authenticates via API key,
 * it returns data you can map to your domain `StockPrice` model (which contains `Price` and `Ticker` value objects).
 
+{% hint style="warning" %}
+
+**Check which markets the free plan covers.** Free plans often quote US stocks only. Twelve Data's free plan, for example, has no European stocks, Spanish ones included: the API answers with an error instead of a price. Test your adapter with US tickers such as `AAPL` or `MSFT`.
+
+{% endhint %}
+
 ## What to deliver
 
 ### 1) Implement the new adapter class (and its package)
