@@ -78,24 +78,6 @@ Then explain:
 - Why can `HoldingTest` still call `holding.sell(...)`?
 - Why does `addLotFromPersistence` stay public, and why must a service never call it?
 
-### Extend the rules: maximum sale percentage
-
-This rule is the optional [maximum sale percentage](../../extra-exercises/coding/MAX-SALE-PERCENTAGE.md) extra exercise. The current application has no such rule:
-
-- Positive sales of at most 10 shares have no additional percentage restriction.
-- A sale of more than 10 shares may consume at most 50% of the holding.
-- Existing availability checks still apply.
-
-![Allowed and forbidden sales by shares held and shares to sell: up to 10 is always allowed, above 10 the limit is half the holding](../../../.gitbook/assets/sell-max-sale-rule.png)
-
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-max-sale-rule.svg)
-
-Choose a place for the rule, justify the choice and add an `ExcessiveSaleException`. Put it in the portfolio domain package (`portfolio.domain`), next to `ConflictQuantityException`, and make it extend `DomainException` (from `shared.domain`) like the other domain exceptions. Test a holding of 30 shares: selling 10 succeeds, selling 15 succeeds, and selling 16 fails without changing cash or lots. Also test an insufficient-shares request and zero quantity.
-
-For each test, start from a fresh portfolio. Do not let an earlier sale change the preconditions of the next example.
-
-Full statement and deliverables: [Maximum sale percentage](../../extra-exercises/coding/MAX-SALE-PERCENTAGE.md), one of the optional coding exercises. The 30-share cases above are extra test ideas for it.
-
 ## Further study
 
 - [Application orchestration](SELL-STOCK-05-ORCHESTRATION.md): why the service loads, delegates and saves.

@@ -25,7 +25,7 @@ The editable PlantUML sources load the shared HexaStock style, directly or throu
 | 8 — Missing portfolio | Error sequence | `sell-error-portfolio-not-found.puml` |
 | 8 — Overselling | Error sequence | `sell-error-sell-more-than-owned.puml` |
 | 9 — Verification | What each test covers | `sell-charts.py` → `sell-test-scope` |
-| Maximum sale percentage (extra exercise); domain-only path | Proposed maximum-sale rule | `sell-charts.py` → `sell-max-sale-rule` |
+| Maximum sale percentage (extra exercise) | Proposed maximum-sale rule | `sell-charts.py` → `sell-max-sale-rule` |
 
 ## Update a diagram
 
