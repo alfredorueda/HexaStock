@@ -26,6 +26,16 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
   - Why must balance (`Money`) updates and holding modifications happen together atomically?
   - What stops a service from calling `holding.sell(...)` directly, and why is that method package-private rather than `private`?
 - [ ] Use concrete examples from the sell operation to support your reasoning
+- [ ] See the guard work in a practice copy ([Stage 3](../../tutorial/sellStocks/SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)), undoing each change afterwards:
+  1. In `PortfolioStockOperationsService.sellStock`, replace `portfolio.sell(ticker, quantity, price)` with `portfolio.getHolding(ticker).sell(quantity, price)`. Run `./mvnw compile`.
+  2. Add these lines before the sale, with their imports. They compile; run `./mvnw test -Dgroups=architecture`.
+
+     ```java
+     portfolio.getHolding(ticker).addLotFromPersistence(
+             new Lot(LotId.generate(), quantity, quantity, price, LocalDateTime.now()));
+     ```
+
+  Explain both failures. Then explain why `HoldingTest` can still call `holding.sell(...)`, and why `addLotFromPersistence` stays public although a service must never call it.
 
 ---
 
@@ -53,7 +63,7 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 - [ ] A written document (following [Stages 4–6 of the learning path](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md)) that traces the complete execution path for buying stocks
 - [ ] Include: REST endpoint → Controller → Inbound Port → Application Service → Domain Model → Persistence
 - [ ] Identify which classes validate business rules and where ACID guarantees are enforced
-- [ ] Note one key difference between buy and sell operations
+- [ ] Note one key difference between buy and sell operations, for example why buying adds one lot while a sale may consume several
 - [ ] Pay attention to how `ShareQuantity`, `Price`, `Money`, and `Ticker` flow through the layers
 
 ---
