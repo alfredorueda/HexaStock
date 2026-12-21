@@ -49,41 +49,12 @@ Depleted lots are removed during the loop. The empty holding itself remains in t
 
 {% endhint %}
 
-## Practice at increasing difficulty
-
-### Trace a purchase
-
-Write a short trace of `Portfolio.buy`: validation, lot creation and the cash change. Compare it with a sale. Explain why buying creates a lot while selling may consume several lots.
-
-### Explain identity and value
-
-Why is `Lot` an entity while `Ticker` is a value object? Why is `PortfolioId` a value object even though it represents identity? Use equality and state changes in your answer.
-
-### Explain the guard on the boundary
-
-The build keeps every business change in `Portfolio` ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)). See it work in a practice copy:
-
-1. In `PortfolioStockOperationsService.sellStock`, replace `portfolio.sell(ticker, quantity, price)` with `portfolio.getHolding(ticker).sell(quantity, price)`. Run `./mvnw compile`, read the error, then undo the change.
-2. Add these lines to the same method, before the sale, with the imports they need. They compile. Run `./mvnw test -Dgroups=architecture`, read the rule 13 failure, then undo the change.
-
-   ```java
-   portfolio.getHolding(ticker).addLotFromPersistence(
-           new Lot(LotId.generate(), quantity, quantity, price, LocalDateTime.now()));
-   ```
-
-Then explain:
-
-- What would break if step 1 compiled? Think about shares and cash.
-- Why are `Holding.sell` and `Lot.reduce` package-private and not `private`?
-- Why can `HoldingTest` still call `holding.sell(...)`?
-- Why does `addLotFromPersistence` stay public, and why must a service never call it?
-
 ## Further study
 
 - [Application orchestration](SELL-STOCK-05-ORCHESTRATION.md): why the service loads, delegates and saves.
 - [Persistence](SELL-STOCK-06-PERSISTENCE.md): how plain Java state is mapped to storage.
 - [Consistency](SELL-STOCK-07-CONSISTENCY.md): what transactions and concurrency control add.
-- [Extra exercises](../../extra-exercises/EXTRA-EXERCISES.md): optional practice beyond the learning path.
+- [Comprehension exercises](../../extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md): optional written practice; Exercises 1 and 2 fit right after this path.
 
 ## References
 
