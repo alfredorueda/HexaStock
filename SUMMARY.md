@@ -123,7 +123,6 @@
 * [Classroom demonstration: one sale in 30 minutes](doc/demo/Agenda.md)
 * [Maintain diagrams](doc/diagrams/README.md)
 * [Contributing](CONTRIBUTING.md)
-* [Documentation inventory (issue #50)](doc/DOCUMENTATION-INVENTORY.md)
 * [Acknowledgements](doc/ACKNOWLEDGEMENTS.md)
 
 ## Legal
