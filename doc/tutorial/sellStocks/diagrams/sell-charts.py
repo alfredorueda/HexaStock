@@ -11,7 +11,7 @@ Run from the repository root:
 Output (next to the PlantUML renders):
     Rendered/sell-alice-sale.svg / .png        Stage 1, Ubiquitous Language
     Rendered/sell-fifo-lot-by-lot.svg / .png   Stage 3
-    Rendered/sell-max-sale-rule.svg / .png     Maximum sale percentage (extra exercise), Domain-only path
+    Rendered/sell-max-sale-rule.svg / .png     Maximum sale percentage (extra exercise)
     Rendered/sell-two-sellers.svg / .png       Stage 7
     Rendered/sell-test-scope.svg / .png        Stage 9
 Copy each PNG to .gitbook/assets/ after checking it.

@@ -6,9 +6,7 @@ description: Optional coding exercise. Add a new business rule to the Portfolio 
 
 This optional coding exercise adds a new invariant to the sale: a sale of more than 10 shares may take at most half of a holding.
 
-**Type:** Mixed (Design + Coding + Reasoning) · **After:** [Stage 9](../../tutorial/sellStocks/SELL-STOCK-09-VERIFICATION.md)
-
-The [domain-only path](../../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md#extend-the-rules-maximum-sale-percentage) introduces the same rule after Stage 3, with extra test ideas.
+**Type:** Mixed (Design + Coding + Reasoning) · **After:** [Stage 9](../../tutorial/sellStocks/SELL-STOCK-09-VERIFICATION.md), or the [domain-only path](../../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)
 
 **Goal:** Implement a non-trivial business invariant using Domain-Driven Design principles.
 
@@ -47,6 +45,7 @@ The percentage is calculated using the number of shares **held before the sale**
 * The rule applies **per holding (per ticker)**, not to the whole portfolio.
 * The rule is **not** evaluated per lot.
 * The invariant must be checked **before any state change occurs**.
+* The existing checks still apply: a sale of zero shares, or of more shares than the holding has, is rejected as today.
 
 ## Examples (AAPL)
 
@@ -101,7 +100,7 @@ Justify your choice using DDD concepts:
 ### 2. Implementation (code)
 
 * Enforce the rule in the appropriate domain class
-* Introduce a new domain exception: `ExcessiveSaleException` in the `portfolio.domain` package, next to `ConflictQuantityException`
+* Introduce a new domain exception: `ExcessiveSaleException` in the `portfolio.domain` package, next to `ConflictQuantityException`. Make it extend `DomainException` (from `shared.domain`), like the other domain exceptions
 * Ensure the invariant is validated **before any mutation**
 
 ### 3. Test (code)
@@ -112,6 +111,8 @@ Write at least some tests proving:
 * Selling **more than 10** shares succeeds only if it is **≤ 50%** of the holding
 * Selling **more than 10** shares and **exceeding 50%** fails with `ExcessiveSaleException`
 * Tests run **without infrastructure** (pure domain unit tests using `ShareQuantity`, `Price`, etc.)
+
+More test ideas, with a holding of 30 shares: selling 10 succeeds, selling 15 succeeds, and selling 16 fails without changing cash or lots. Also test a sale of more shares than the holding has, and a sale of zero shares. Start each test from a fresh portfolio, so that an earlier sale does not change the starting point of the next example.
 
 Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` and tag the class with `@Tag("fast")`, like `PortfolioTest`. Then run `./mvnw test -Dgroups=fast` (no Docker needed).
 
