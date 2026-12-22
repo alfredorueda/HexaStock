@@ -43,8 +43,6 @@ At runtime, the service still calls an adapter object through these interfaces. 
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-architecture-overview.svg)
 
-For the original hexagonal drawing and its attribution, see [Stage 4](sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md).
-
 ## Locate the responsibilities
 
 | Participant | Responsibility in the sale |
