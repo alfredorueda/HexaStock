@@ -39,7 +39,7 @@ The stages follow Alice's sale from [Start Here](../../learning/START-HERE.md). 
 
 The baseline assumes USD, whole shares and no fees and no taxes.
 
-Stage 4 places the sale on the [original hexagonal diagram](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view).
+Stage 4 places the sale on the [ports and feature packages](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities).
 
 ## Course labs
 

@@ -108,7 +108,7 @@ The API behaviour is specified in project documents; SpringDoc generates the run
 
 ## Acknowledgements
 
-Thank you to [Víctor García](https://www.linkedin.com/in/garcia-victor/) for his collaboration on the original hexagonal architecture diagram. The staged edition retains the [original hexagonal overview in Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#the-original-hexagonal-view) alongside the new diagrams.
+Thank you to [Víctor García](https://www.linkedin.com/in/garcia-victor/) for his collaboration on the hexagonal architecture diagram of the first editions of this tutorial.
 
 See the broader [project acknowledgements](../../ACKNOWLEDGEMENTS.md).
 

@@ -4,7 +4,7 @@ Editable PlantUML sources and their SVG/PNG renders should describe the same beh
 
 ## Sources and exceptions
 
-For a source `name.puml`, keep `Rendered/name.svg` and `Rendered/name.png` beside it. Shared styles may be included from another directory. The original hand-drawn hexagonal overview and attributed community images are separate source images, not generated PlantUML artifacts. Preserve their attribution and natural proportions.
+For a source `name.puml`, keep `Rendered/name.svg` and `Rendered/name.png` beside it. Shared styles may be included from another directory. The attributed community images are separate source images, not generated PlantUML artifacts. Preserve their attribution and natural proportions.
 
 ## Visual language
 

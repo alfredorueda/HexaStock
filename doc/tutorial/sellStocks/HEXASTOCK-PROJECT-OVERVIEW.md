@@ -66,7 +66,7 @@ For `POST /api/portfolios/{id}/sales`:
 
 An inbound port describes what a caller can ask the application to do. An outbound port describes a capability the application needs. The application calls an outbound interface at runtime, while the concrete adapter depends on that interface in source code. This distinction is the basis of dependency inversion.
 
-See [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) for the original hexagonal diagram and [Stage 5](SELL-STOCK-05-ORCHESTRATION.md) for the service.
+See [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) for the dependency map and [Stage 5](SELL-STOCK-05-ORCHESTRATION.md) for the service.
 
 ## Understand the aggregate boundary
 

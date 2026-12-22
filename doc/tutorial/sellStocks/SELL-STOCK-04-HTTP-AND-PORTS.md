@@ -79,22 +79,6 @@ The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port*
 
 **Source to inspect:** [SaleResponseDTO.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/SaleResponseDTO.java).
 
-## The original hexagonal view
-
-Ports sit on the edge of the hexagon. The REST adapter is on the left; persistence and market adapters are on the right.
-
-![The original HexaStock hexagon: core, ports, domain model and adapters](../../../.gitbook/assets/hexastock-hexagonal-code-dependencies.png)
-
-[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
-
-*Original diagram developed with the collaboration of Víctor García.*
-
-{% hint style="info" %}
-
-**Some labels are older than the code.** The adapters are now `JpaPortfolioRepository`, `JpaTransactionRepository` and `FinhubStockPriceAdapter`. The service gets prices through `GetStockPriceUseCase` from `marketdata`, not `StockPriceProviderPort` ([Stage 5](SELL-STOCK-05-ORCHESTRATION.md)).
-
-{% endhint %}
-
 ## Checkpoint
 
 A client sends quantity `0`. Does the service load a portfolio? Where is the quantity rejected, and why does the domain retain its own check?
