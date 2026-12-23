@@ -144,7 +144,7 @@ describe('withdrawing', () => {
 });
 
 describe('a portfolio that cannot be shown', () => {
-  it('says that it does not exist', async () => {
+  it('says that it does not exist, and leads to the ones that do', async () => {
     const missing = { status: 404, body: { title: 'Portfolio Not Found', status: 404, detail: 'No portfolio p1' } };
     fakeServer({
       'GET /api/portfolios/p1': missing,
@@ -152,7 +152,9 @@ describe('a portfolio that cannot be shown', () => {
       'GET /api/portfolios/p1/transactions': missing,
     });
     openAt('');
-    expect(await screen.findByText('Portfolio Not Found')).toBeInTheDocument();
+    expect(await screen.findByText('This portfolio is not here')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to your portfolios' })).toHaveAttribute('href', '/');
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
   });
 
   it('says that the application is not answering', async () => {

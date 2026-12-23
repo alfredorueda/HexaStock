@@ -1,13 +1,14 @@
 import { ArrowLeftRight, ChartColumn, ChartPie, History, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useOutletContext, useParams, useSearchParams } from 'react-router';
+import { problemOf } from '@/api/problem';
 import { useHoldings, usePortfolio, useTransactions } from '@/api/queries';
 import type { Holding, Portfolio, Transaction } from '@/api/types';
 import { type Position, type Valuation, colourSlots, toPosition, valuate } from '@/portfolio/model/valuation';
 import { ActionSheet, actionFrom } from '@/trade/ActionSheet';
 import { ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
-import { Failure, Loading, Skeleton } from '@/shared/ui/States';
+import { Empty, Failure, Loading, Skeleton } from '@/shared/ui/States';
 import styles from './pages.module.css';
 
 export type PortfolioView = {
@@ -59,6 +60,9 @@ function LoadedPortfolio({ id }: { id: string }) {
     if (complete && !sameAs(shown, latest)) setShown(latest);
   }
 
+  // To try again would not bring it back, so the way out is the list of the ones that exist.
+  if (queries.some((query) => query.error && problemOf(query.error).status === 404)) return <Gone />;
+
   if (shown) {
     const positions = shown.holdings.map(toPosition);
     const view: PortfolioView = {
@@ -95,6 +99,16 @@ function LoadedPortfolio({ id }: { id: string }) {
         <Skeleton height={260} />
       </div>
     </Loading>
+  );
+}
+
+function Gone() {
+  return (
+    <Card>
+      <Empty title="This portfolio is not here" action={<ButtonLink to="/">Go to your portfolios</ButtonLink>}>
+        It may be an old address, or a portfolio of somebody else.
+      </Empty>
+    </Card>
   );
 }
 

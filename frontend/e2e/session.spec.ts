@@ -53,7 +53,7 @@ test('the portfolio of somebody else looks like one that does not exist', async 
   await register(stranger, somebody('Mallory'));
   await expect(stranger.getByText('Private savings')).toHaveCount(0);
   await stranger.goto(address);
-  await expect(stranger.getByRole('heading', { name: 'Portfolio Not Found' })).toBeVisible();
+  await expect(stranger.getByRole('heading', { name: 'This portfolio is not here' })).toBeVisible();
   await expect(stranger.getByText('Private savings')).toHaveCount(0);
 });
 
