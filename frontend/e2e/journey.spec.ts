@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
-import { complaints, createPortfolio, deposit, expectSoundPage, register, signIn, signOut, somebody } from './support';
+import {
+  aPast,
+  complaints,
+  createPortfolio,
+  deposit,
+  expectSoundPage,
+  register,
+  signIn,
+  signOut,
+  somebody,
+} from './support';
 
 // The whole visit of a new user, once for each size and theme.
 test('register, buy, sell, sign out and come back', async ({ page }) => {
@@ -37,7 +47,20 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
   await expect(sheet.getByText('You sold 4 shares of AAPL')).toBeVisible();
   await expectSoundPage(page, 'receipt of a sale');
   await sheet.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByText('The line starts tomorrow')).toBeVisible();
   await expectSoundPage(page, 'overview');
+
+  // A new portfolio has no past, so the test lends it one.
+  await page.route('**/value-history', (route) => route.fulfill({ json: aPast(200) }));
+  await page.reload();
+  const chart = page.getByRole('region', { name: 'Value over time' });
+  await expect(chart.getByText('Today')).toBeVisible();
+  await chart.getByText('30 days', { exact: true }).click();
+  await chart.locator('.recharts-surface').hover();
+  await expect(chart.getByText('Today')).toBeHidden();
+  await expectSoundPage(page, 'overview with a past');
+  await chart.getByRole('button', { name: 'Show table' }).click();
+  await expect(chart.getByRole('row')).toHaveCount(31);
 
   const tabs = page.getByRole('navigation', { name: 'Pages of Savings' });
   await tabs.getByRole('link', { name: 'Holdings' }).click();

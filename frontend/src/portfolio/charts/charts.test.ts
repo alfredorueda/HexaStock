@@ -1,4 +1,4 @@
-import { niceAxis } from './axis';
+import { dateAxis, niceAxis } from './axis';
 import { ringPiece, spans } from './geometry';
 
 describe('the axis', () => {
@@ -11,6 +11,28 @@ describe('the axis', () => {
   it('writes every mark in one style', () => {
     const { ticks, format } = niceAxis([26_000]);
     expect(ticks.map(format)).toEqual(['$0', '$10K', '$20K', '$30K']);
+  });
+
+  it('fits a line without zero, and does not turn a small change into a cliff', () => {
+    expect(niceAxis([31_000, 38_500], { zero: false }).ticks).toEqual([30_000, 32_000, 34_000, 36_000, 38_000, 40_000]);
+    expect(niceAxis([10_000, 10_004], { zero: false }).ticks).toEqual([9_900, 10_000, 10_100, 10_200]);
+    const { ticks, format } = niceAxis([20_000, 21_000], { zero: false });
+    expect(ticks.map(format)).toEqual(['$20,000', '$20,250', '$20,500', '$20,750', '$21,000']);
+  });
+
+  it('marks months in a long period and Mondays in a short one', () => {
+    const day = (month: number, date: number) => new Date(2026, month, date).getTime();
+    const year = dateAxis(day(0, 5), day(11, 23));
+    expect(year.ticks.map(year.format)).toEqual([
+      'Feb 2026',
+      'Apr 2026',
+      'Jun 2026',
+      'Aug 2026',
+      'Oct 2026',
+      'Dec 2026',
+    ]);
+    const month = dateAxis(day(2, 3), day(2, 31));
+    expect(month.ticks.map(month.format)).toEqual(['Mar 9', 'Mar 16', 'Mar 23', 'Mar 30']);
   });
 
   it('survives having nothing to show', () => {

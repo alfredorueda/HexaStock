@@ -15,9 +15,10 @@ import { NotFound } from './NotFound';
 // The chart library is only needed here, so it is downloaded only when this page is opened.
 const StatisticsPage = lazy(() => import('@/portfolio/pages/StatisticsPage'));
 
-/** An answer such as 404 or 409 will not change by asking again; a lost connection may. */
+/** An answer such as 404 or 409, or 501 (not possible here), will not change by asking again; a lost connection may. */
+const isFinal = (status: number) => (status >= 400 && status < 500) || status === 501;
 const shouldRetry = (failures: number, error: Error) =>
-  failures < 2 && !(error instanceof ApiError && error.status >= 400 && error.status < 500);
+  failures < 2 && !(error instanceof ApiError && isFinal(error.status));
 
 const newClient = () =>
   new QueryClient({ defaultOptions: { queries: { retry: shouldRetry, retryDelay: 600, staleTime: 5_000 } } });

@@ -4,7 +4,7 @@ import { byDate } from './valuation';
 
 /*
  * Every figure here comes from the recorded transactions: money that moved and gains that were
- * realised. The API has no price history, so there is no "value over time" and none is estimated.
+ * realised. What the shares were worth on a day needs past prices: see valueHistory.ts.
  */
 
 const HOUR = 3_600_000;

@@ -150,6 +150,50 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The figures of one day, above the value chart. Always there, so nothing moves when they change. */
+.dayRow {
+  min-height: 74px;
+  margin: 0 4px 6px;
+}
+.dayRow p {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.dayRow dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 32px;
+}
+.dayRow dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.dayRow dt[data-line]::before {
+  content: '';
+  width: 14px;
+  border-top: 2px solid var(--series-1);
+}
+.dayRow dt[data-line='money-in']::before {
+  border-top: 2px dashed var(--ink-3);
+}
+.dayRow dd {
+  font-size: 17px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 699px) {
+  .dayRow dl {
+    justify-content: space-between;
+    gap: 2px 8px;
+  }
+  .dayRow dd {
+    font-size: 15px;
+  }
+}
+
 /* Table twin */
 .tableScroll {
   max-height: 300px;

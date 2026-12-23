@@ -8,13 +8,15 @@ type Props = {
   title: string;
   note: string;
   legend?: { label: string; colour: string }[];
+  /** Choices that change the figures, for the chart and the table alike. */
+  controls?: ReactNode;
   columns: Column[];
   rows: ReactNode[][];
   children: ReactNode;
 };
 
 /** A chart and the same figures as a table: nothing can be read only by hovering. */
-export function ChartCard({ title, note, legend, columns, rows, children }: Props) {
+export function ChartCard({ title, note, legend, controls, columns, rows, children }: Props) {
   const [asTable, setAsTable] = useState(false);
   return (
     <Card
@@ -26,6 +28,7 @@ export function ChartCard({ title, note, legend, columns, rows, children }: Prop
         </button>
       }
     >
+      {controls}
       {asTable ? (
         <div className={styles.tableScroll}>
           <table className={styles.table}>

@@ -48,6 +48,15 @@ export async function deposit(page: Page, amount: string) {
   await expect(page.getByRole('dialog')).toBeHidden();
 }
 
+/** The value at the end of each of the last days, as the API gives it: a steady gain on ten thousand dollars. */
+export const aPast = (days: number) =>
+  Array.from({ length: days }, (_, i) => {
+    const day = new Date();
+    day.setDate(day.getDate() - (days - i));
+    // The Swedish format is the ISO one, but in local time.
+    return { date: day.toLocaleDateString('sv'), value: 9_900 + i * 1.5, netDeposits: 10_000 };
+  });
+
 /** No accessibility problem that axe can find (WCAG 2.2 A and AA), and nothing wider than the screen. */
 export async function expectSoundPage(page: Page, where: string) {
   // A half-faded panel has half its contrast, so wait until everything has stopped moving.

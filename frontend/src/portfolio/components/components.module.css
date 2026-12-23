@@ -36,3 +36,27 @@
     display: none;
   }
 }
+
+/* Value over time */
+.valueControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+.valueControls p {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+@media (max-width: 699px) {
+  .valueControls [role='radiogroup'] {
+    display: flex;
+    flex: 1 0 100%;
+  }
+  .valueControls label {
+    padding: 0 4px;
+    font-size: 13.5px;
+  }
+}

@@ -1,6 +1,6 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, send } from './client';
-import type { CreatedPortfolio, Holding, Portfolio, Quote, SaleReceipt, Transaction } from './types';
+import type { ClosingValue, CreatedPortfolio, Holding, Portfolio, Quote, SaleReceipt, Transaction } from './types';
 
 /** How often prices are asked for again while a page that shows them is open. */
 export const PRICE_REFRESH_MS = 15_000;
@@ -11,6 +11,7 @@ const keys = {
   details: (id: string) => ['portfolio', id, 'details'] as const,
   holdings: (id: string) => ['portfolio', id, 'holdings'] as const,
   transactions: (id: string) => ['portfolio', id, 'transactions'] as const,
+  valueHistory: (id: string) => ['value-history', id] as const,
   quote: (symbol: string) => ['quote', symbol] as const,
 };
 
@@ -42,6 +43,17 @@ export const useTransactions = (id: string) =>
   useQuery({
     queryKey: keys.transactions(id),
     queryFn: () => send(api.GET('/api/portfolios/{id}/transactions', path(id))) as Promise<Transaction[]>,
+  });
+
+/**
+ * The value at the end of each past day. An order cannot change it, so its key is apart from the
+ * rest of the portfolio and nothing asks for it again after buying or selling.
+ */
+export const useValueHistory = (id: string) =>
+  useQuery({
+    queryKey: keys.valueHistory(id),
+    queryFn: () => send(api.GET('/api/portfolios/{id}/value-history', path(id))) as Promise<ClosingValue[]>,
+    staleTime: 60 * 60_000,
   });
 
 export const useQuote = (symbol: string) =>

@@ -33,8 +33,11 @@ included (`ddl-auto=create-drop`), so register again after a restart.
 
 `demomarket` is a price provider for showing the application. `mockfinhub` returns an unrelated random price on every
 call, so gains jump by hundreds of dollars between two refreshes. With `demomarket` a price depends only on the ticker
-and the clock: it moves smoothly and two requests at the same moment agree. The levels are invented, not real quotes.
-`finhub` and `alphaVantage` work too, with their keys.
+and the moment: it wanders like a real one, two requests at the same moment agree, and the past is known, so the chart
+of the value over time works. The levels are invented, not real quotes.
+
+`finhub` and `alphaVantage` work too, with their keys, but only for current prices: without past ones that chart is not
+shown.
 
 ### Fill a demonstration portfolio
 
@@ -42,14 +45,13 @@ and the clock: it moves smoothly and two requests at the same moment agree. The 
 npm run demo
 ```
 
-Run it once, with MySQL and `demomarket`. In about a minute it creates a user with two portfolios through the public API,
+Run it once, with MySQL and `demomarket`. In a few seconds it creates a user with two portfolios and a year of movements,
 and prints the e-mail and the password to sign in with. That password is public (`scripts/demo-user.mjs`), so use it only
 with disposable local data.
 
-The command has two steps, which also work on their own. `npm run seed` creates the data. The API dates every movement
-"now", so the monthly charts would show a single bar; `npm run seed:dates` spreads the dates over the last twelve months.
-This second step is a trick for demonstrations: it rewrites the dates directly in the MySQL container. Amounts, prices
-and order do not change.
+The command has two steps. `npm run seed` creates the data through the public API, which dates every movement "now".
+`npm run seed:history` is a trick for demonstrations: in the MySQL container, it spreads the movements over the last
+twelve months and gives each order the closing price of its new day.
 
 ## Check it
 
@@ -82,5 +84,6 @@ Three decisions worth knowing:
   `localStorage`, except the chosen theme.
 - **The rules stay in the backend.** The forms warn when an order looks too large, but they still send it. The domain
   decides, and its answer (Problem Details) is shown as it comes.
-- **There is no "value over time" chart**, because the API has no price history. "Invested capital" is drawn from the
-  recorded purchases and sales, and says so.
+- **The value over time is worked out, not stored.** The transactions say how much cash and how many shares there were
+  on any day, and the price provider says how each day closed (`GET /api/portfolios/{id}/value-history`). The last point
+  is the total on the page, so the two always agree.

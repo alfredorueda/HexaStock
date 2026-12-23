@@ -23,6 +23,7 @@ const reads = {
   'GET /api/portfolios/p1/transactions': {
     body: [deposit('2026-01-01T09:00:00', 2000), purchase('2026-01-02T09:00:00', 'AAPL', 10, 100)],
   },
+  'GET /api/portfolios/p1/value-history': { body: [] },
   'GET /api/stocks/AAPL': { body: { symbol: 'AAPL', price: 120, time: '2026-01-02T09:00:00Z', currency: 'USD' } },
 };
 

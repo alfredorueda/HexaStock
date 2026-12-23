@@ -2,6 +2,7 @@ import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { TransactionList } from '@/portfolio/components/TransactionList';
+import { ValueCard } from '@/portfolio/components/ValueCard';
 import { allocation, byDate, isOpen } from '@/portfolio/model/valuation';
 import { GainBars } from '@/portfolio/charts/GainBars';
 import { Donut } from '@/portfolio/charts/Donut';
@@ -47,6 +48,7 @@ export function OverviewPage() {
         />
         <Figure label="Realised gain" value={<Delta value={valuation.realised} />} note="from past sales" />
       </dl>
+      <ValueCard portfolioId={view.portfolio.id} valuation={valuation} />
       <div className={styles.columns}>
         <Card title="Unrealised gain per holding" note="At current prices, against what the shares you hold cost.">
           {open.length > 0 ? (

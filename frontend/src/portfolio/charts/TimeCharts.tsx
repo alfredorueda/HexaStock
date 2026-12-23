@@ -18,18 +18,18 @@ import { niceAxis } from './axis';
 import styles from './charts.module.css';
 
 const HEIGHT = 260;
-const MARGIN = { top: 8, right: 14, bottom: 0, left: 0 };
-const TICK = { fill: 'var(--ink-2)', fontSize: 12.5 };
+export const MARGIN = { top: 8, right: 14, bottom: 0, left: 0 };
+export const TICK = { fill: 'var(--ink-2)', fontSize: 12.5 };
 const HOVER = { fill: 'var(--ink)', fillOpacity: 0.05 };
 
 const gainFill = (value: number) => (value < 0 ? 'var(--loss-fill)' : 'var(--gain-fill)');
 
-const grid = <CartesianGrid vertical={false} stroke="var(--grid)" />;
+export const grid = <CartesianGrid vertical={false} stroke="var(--grid)" />;
 const zeroLine = <ReferenceLine y={0} stroke="var(--axis)" />;
 
 /** Recharts looks for its own components among the children, so this returns one instead of wrapping it. */
-function moneyAxis(values: number[]) {
-  const { ticks, format } = niceAxis(values);
+export function moneyAxis(values: number[], options?: { zero: boolean }) {
+  const { ticks, format } = niceAxis(values, options);
   return (
     <YAxis
       ticks={ticks}
@@ -43,10 +43,18 @@ function moneyAxis(values: number[]) {
   );
 }
 
-function Frame({ children, label }: { children: ReactElement; label: string }) {
+export function Frame({
+  children,
+  label,
+  height = HEIGHT,
+}: {
+  children: ReactElement;
+  label: string;
+  height?: number;
+}) {
   return (
     <div role="group" aria-label={label}>
-      <ResponsiveContainer width="100%" height={HEIGHT}>
+      <ResponsiveContainer width="100%" height={height}>
         {children}
       </ResponsiveContainer>
     </div>
