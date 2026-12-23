@@ -1,5 +1,5 @@
 // The demonstration user. Its password is public, so use it only with disposable local data.
-export const DEMO = { email: 'demo@example.com', displayName: 'Demo Investor', password: 'demo-investor-1' };
+export const DEMO = { email: 'demo@example.com', displayName: 'Alex Rivera', password: 'demo-investor-1' };
 
 export const BASE = process.env.HEXASTOCK_API ?? 'http://localhost:8081';
 

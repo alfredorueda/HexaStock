@@ -32,9 +32,10 @@ describe('the ring', () => {
     expect(spans([1], 0.01)).toEqual([{ from: 0, to: 1 }]);
   });
 
-  it('turns the corners it passes', () => {
-    const corners = (path: string) => path.split('L').length;
-    expect(corners(ringPiece(0.01, 0.1, 100, 90, 70))).toBe(4);
-    expect(corners(ringPiece(0.1, 0.4, 100, 90, 70))).toBe(8);
+  it('takes the long way round for more than half of the ring', () => {
+    expect(ringPiece(0, 0.25, 100, 90, 70)).toBe(
+      'M100.00 10.00A90 90 0 0 1 190.00 100.00L170.00 100.00A70 70 0 0 0 100.00 30.00Z',
+    );
+    expect(ringPiece(0, 0.75, 100, 90, 70)).toContain('A90 90 0 1 1 10.00 100.00');
   });
 });

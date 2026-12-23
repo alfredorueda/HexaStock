@@ -6,7 +6,7 @@ import { ringPiece, spans } from './geometry';
 
 const SIZE = 240;
 const OUTER = 114;
-const INNER = 88;
+const INNER = 86;
 
 type Props = {
   slices: Slice[];
@@ -16,10 +16,10 @@ type Props = {
 };
 
 /**
- * The allocation donut, as a hexagon: each part takes its share of the outline. The legend beside
- * it carries the same names and figures as text, so the drawing itself is hidden from screen readers.
+ * How the value is shared out. The legend beside it carries the same names and figures as text, so
+ * the drawing itself is hidden from screen readers.
  */
-export function HexRing({ slices, active, onActivate, children }: Props) {
+export function Donut({ slices, active, onActivate, children }: Props) {
   const placed = spans(
     slices.map((slice) => slice.share),
     0.007,

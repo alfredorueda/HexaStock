@@ -4,11 +4,13 @@ import { Link } from 'react-router';
 import { TransactionList } from '@/portfolio/components/TransactionList';
 import { allocation, byDate, isOpen } from '@/portfolio/model/valuation';
 import { GainBars } from '@/portfolio/charts/GainBars';
-import { HexRing } from '@/portfolio/charts/HexRing';
-import { clock, money, percent, signedMoney } from '@/shared/format/format';
+import { Donut } from '@/portfolio/charts/Donut';
+import { useUser } from '@/auth/session';
+import { clock, greeting, money, percent, signedMoney } from '@/shared/format/format';
 import { ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Delta } from '@/shared/ui/Delta';
+import { MovingMoney } from '@/shared/ui/MovingMoney';
 import { Empty } from '@/shared/ui/States';
 import { StockMark } from '@/shared/ui/StockMark';
 import ui from '@/shared/ui/ui.module.css';
@@ -28,8 +30,16 @@ export function OverviewPage() {
     <div className={styles.stack}>
       <Hero view={view} />
       <dl className={styles.figures}>
-        <Figure label="Cash" value={money(valuation.cash)} note="ready to invest or withdraw" />
-        <Figure label="Invested" value={money(valuation.invested)} note="cost of the shares you hold" />
+        <Figure
+          label="Cash"
+          value={<MovingMoney value={valuation.cash} moment={transactions.length} />}
+          note="ready to invest or withdraw"
+        />
+        <Figure
+          label="Invested"
+          value={<MovingMoney value={valuation.invested} moment={transactions.length} />}
+          note="cost of the shares you hold"
+        />
         <Figure
           label="Unrealised gain"
           value={<Delta value={valuation.unrealised} />}
@@ -83,25 +93,40 @@ export function OverviewPage() {
 
 function Hero({ view }: { view: PortfolioView }) {
   const { valuation, positions, slots } = view;
+  const user = useUser();
   const [active, setActive] = useState<string | null>(null);
   const slices = allocation(positions, valuation.cash, slots);
   const shown = slices.find((slice) => slice.name === active);
   return (
     <section className={`${styles.hero} on-ink`} aria-label="Value and allocation">
       <div className={styles.heroValue}>
+        <p className={styles.greeting}>
+          {greeting(new Date())}
+          {user && `, ${user.displayName.split(' ')[0]}`}
+        </p>
         <p className={styles.heroLabel}>Total value</p>
-        <p className={styles.heroNumber}>{money(valuation.total)}</p>
+        <p className={styles.heroNumber}>
+          <MovingMoney value={valuation.total} moment={view.transactions.length} />
+        </p>
         <p className={styles.heroGain}>
           <Delta value={valuation.unrealised} ratio={valuation.unrealisedRatio} pill />
           <span>on the shares you hold</span>
         </p>
+        <div className={styles.heroActions}>
+          <ButtonLink to="?do=buy" look="accent">
+            Buy
+          </ButtonLink>
+          <ButtonLink to="?do=sell" look="quiet">
+            Sell
+          </ButtonLink>
+        </div>
         <PriceStatus view={view} />
       </div>
       <div className={styles.heroRing}>
-        <HexRing slices={slices} active={active} onActivate={setActive}>
+        <Donut slices={slices} active={active} onActivate={setActive}>
           <span className={styles.ringName}>{shown?.name ?? 'In shares'}</span>
           <strong>{percent(shown?.share ?? (valuation.total ? valuation.holdingsValue / valuation.total : 0))}</strong>
-        </HexRing>
+        </Donut>
       </div>
       <ul className={styles.heroLegend} aria-label="Allocation of the total value">
         {slices.map((slice) => (

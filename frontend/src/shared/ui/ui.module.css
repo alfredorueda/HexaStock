@@ -301,13 +301,13 @@
   }
 }
 
-/* Stock mark: a small hexagon in the colour of the stock */
+/* Stock mark: a dot in the colour of the stock */
 .mark {
   flex: none;
   display: inline-block;
-  width: 12px;
-  height: 13.5px;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
 /* Sheet */

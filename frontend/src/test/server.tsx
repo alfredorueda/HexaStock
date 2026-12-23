@@ -9,7 +9,7 @@ export type Call = { method: string; path: string; body: unknown; token: string 
 type Answer = { status?: number; body?: unknown };
 
 /** Replaces the network. Each route answers a fixed value; the calls made are recorded. */
-export function fakeServer(routes: Record<string, Answer | ((call: Call) => Answer)>) {
+export function fakeServer(routes: Record<string, Answer | ((call: Call) => Answer | Promise<Answer>)>) {
   const calls: Call[] = [];
   vi.stubGlobal('fetch', async (input: Request) => {
     const text = await input.text();
@@ -22,7 +22,7 @@ export function fakeServer(routes: Record<string, Answer | ((call: Call) => Answ
     calls.push(call);
     const route = routes[`${call.method} ${call.path}`];
     if (!route) throw new TypeError(`No route for ${call.method} ${call.path}`);
-    const { status = 200, body } = typeof route === 'function' ? route(call) : route;
+    const { status = 200, body } = typeof route === 'function' ? await route(call) : route;
     return new Response(body === undefined ? null : JSON.stringify(body), {
       status,
       headers: { 'Content-Type': status < 400 ? 'application/json' : 'application/problem+json' },

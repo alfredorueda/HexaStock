@@ -16,15 +16,17 @@ export function Frame() {
         Skip to content
       </a>
       <aside className={styles.sidebar}>
-        <Link to="/" className={styles.home} aria-label="HexaStock, all portfolios">
+        <Link to="/" className={styles.home}>
           <Logo />
+          <span className="sr-only">All portfolios</span>
         </Link>
         <PortfolioNav />
         <AccountBar />
       </aside>
       <header className={styles.topbar}>
-        <Link to="/" className={styles.home} aria-label="HexaStock, all portfolios">
+        <Link to="/" className={styles.home}>
           <Logo />
+          <span className="sr-only">All portfolios</span>
         </Link>
         <div className={styles.topActions}>
           <ThemeButton />
@@ -52,7 +54,7 @@ function PortfolioNav() {
         {portfolios.data?.map((portfolio) => (
           <li key={portfolio.id}>
             <NavLink to={`/portfolios/${portfolio.id}`}>
-              <span className={styles.navHex} aria-hidden />
+              <span className={styles.navDot} aria-hidden />
               <span className={styles.navName}>{portfolio.name}</span>
             </NavLink>
           </li>

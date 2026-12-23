@@ -70,6 +70,12 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
 }
+.greeting {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 .heroLabel {
   color: var(--ink-2);
   font-weight: 550;
@@ -88,11 +94,20 @@
   gap: 6px 10px;
   color: var(--ink-2);
 }
+.heroActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.heroActions a {
+  min-width: 108px;
+  min-height: 44px;
+}
 .priceStatus {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 28px;
+  margin-top: 18px;
   font-size: 13.5px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
@@ -459,7 +474,7 @@
   .portfolioHead h1 {
     font-size: 22px;
   }
-  .headActions > :last-child {
+  .headActions .headOrder {
     display: none;
   }
   .headActions a {
@@ -506,12 +521,13 @@
   .tradeTab > span:first-child {
     display: grid;
     place-items: center;
-    width: 58px;
-    height: 66px;
-    margin-top: -24px;
+    width: 56px;
+    height: 56px;
+    margin-top: -20px;
     background: var(--brand);
     color: var(--on-brand);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--surface);
   }
 
   .hero {

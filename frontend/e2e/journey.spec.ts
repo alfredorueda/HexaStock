@@ -18,9 +18,10 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
 
   await createPortfolio(page, 'Savings');
   await deposit(page, '10000');
+  await expect(page.getByText(/^Good (morning|afternoon|evening), Ada$/)).toBeVisible();
   await expect(page.getByText('$10,000.00').first()).toBeVisible();
 
-  await page.getByRole('link', { name: 'Buy or sell' }).filter({ visible: true }).first().click();
+  await page.getByRole('link', { name: 'Buy', exact: true }).click();
   const sheet = page.getByRole('dialog');
   await sheet.getByLabel('Stock', { exact: true }).fill('AAPL');
   await sheet.getByLabel('Shares', { exact: true }).fill('10');
@@ -29,8 +30,7 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
   await sheet.getByRole('button', { name: 'Buy 10 shares of AAPL' }).click();
   await expect(sheet).toBeHidden();
 
-  await page.getByRole('link', { name: 'Buy or sell' }).filter({ visible: true }).first().click();
-  await sheet.getByText('Sell', { exact: true }).click();
+  await page.getByRole('link', { name: 'Sell', exact: true }).click();
   await sheet.getByRole('button', { name: 'AAPL' }).click();
   await sheet.getByLabel('Shares', { exact: true }).fill('4');
   await sheet.getByRole('button', { name: 'Sell 4 shares of AAPL' }).click();

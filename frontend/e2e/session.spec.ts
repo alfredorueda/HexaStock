@@ -76,7 +76,7 @@ test('an account, a deposit and an order with the keyboard alone', async ({ page
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog')).toBeHidden();
 
-  await page.getByRole('link', { name: 'Buy or sell' }).first().focus();
+  await page.getByRole('link', { name: 'Buy', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByLabel('Stock', { exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
@@ -88,7 +88,7 @@ test('an order larger than the cash is refused in the words of the server', asyn
   await register(page, somebody());
   await createPortfolio(page, 'Savings');
   await deposit(page, '10');
-  await page.getByRole('link', { name: 'Buy or sell' }).first().click();
+  await page.getByRole('link', { name: 'Buy', exact: true }).click();
   const sheet = page.getByRole('dialog');
   await sheet.getByLabel('Stock', { exact: true }).fill('AAPL');
   await sheet.getByLabel('Shares', { exact: true }).fill('10');

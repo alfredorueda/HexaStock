@@ -1,4 +1,4 @@
-/* Hexagonal ring */
+/* Allocation donut */
 .ring {
   position: relative;
   width: 100%;
@@ -11,7 +11,7 @@
   height: 100%;
 }
 .ring path {
-  stroke-width: 3;
+  stroke-width: 2;
   stroke-linejoin: round;
   transition: opacity 0.15s;
 }

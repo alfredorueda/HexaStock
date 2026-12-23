@@ -27,6 +27,16 @@
   font-weight: 680;
   letter-spacing: -0.02em;
 }
+.name {
+  display: grid;
+  line-height: 1.2;
+}
+.name small {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
 .sidebar {
   display: none;
 }
@@ -77,15 +87,15 @@
   display: grid;
   gap: 2px;
 }
-.navHex {
+.navDot {
   flex: none;
-  width: 14px;
-  height: 16px;
-  margin-inline: 1.5px;
+  width: 9px;
+  height: 9px;
+  margin-inline: 4px;
   background: var(--line-strong);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  border-radius: 50%;
 }
-.nav a[aria-current='page'] .navHex {
+.nav a[aria-current='page'] .navDot {
   background: var(--brand);
 }
 .navName {

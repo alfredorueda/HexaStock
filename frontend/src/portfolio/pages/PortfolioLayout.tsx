@@ -1,7 +1,8 @@
-import { ArrowLeftRight, ChartColumn, Hexagon, History, Layers } from 'lucide-react';
+import { ArrowLeftRight, ChartColumn, ChartPie, History, Layers } from 'lucide-react';
+import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useOutletContext, useParams, useSearchParams } from 'react-router';
 import { useHoldings, usePortfolio, useTransactions } from '@/api/queries';
-import type { Portfolio, Transaction } from '@/api/types';
+import type { Holding, Portfolio, Transaction } from '@/api/types';
 import { type Position, type Valuation, colourSlots, toPosition, valuate } from '@/portfolio/model/valuation';
 import { ActionSheet, actionFrom } from '@/trade/ActionSheet';
 import { ButtonLink } from '@/shared/ui/Button';
@@ -24,7 +25,7 @@ export type PortfolioView = {
 export const usePortfolioView = () => useOutletContext<PortfolioView>();
 
 const TABS = [
-  { to: '', label: 'Overview', Icon: Hexagon },
+  { to: '', label: 'Overview', Icon: ChartPie },
   { to: 'holdings', label: 'Holdings', Icon: Layers },
   { to: 'activity', label: 'Activity', Icon: History },
   { to: 'statistics', label: 'Statistics', Icon: ChartColumn },
@@ -33,20 +34,40 @@ const TABS = [
 /** Loads one portfolio and gives the same figures to its four pages, so they can never disagree. */
 export function PortfolioLayout() {
   const { id = '' } = useParams();
+  return <LoadedPortfolio key={id} id={id} />;
+}
+
+type Loaded = { portfolio: Portfolio; holdings: Holding[]; transactions: Transaction[]; pricedAt: number };
+
+function LoadedPortfolio({ id }: { id: string }) {
   const portfolio = usePortfolio(id);
   const holdings = useHoldings(id);
   const transactions = useTransactions(id);
   const queries = [portfolio, holdings, transactions];
+  const [shown, setShown] = useState<Loaded | null>(null);
 
+  // After a trade the cash, the shares and the history arrive one by one. Showing each as it comes
+  // would give a wrong total for a moment, so the page waits until the three have arrived.
   if (portfolio.data && holdings.data && transactions.data) {
-    const positions = holdings.data.map(toPosition);
-    const view: PortfolioView = {
+    const latest = {
       portfolio: portfolio.data,
-      positions,
-      valuation: valuate(portfolio.data.balance, positions),
+      holdings: holdings.data,
       transactions: transactions.data,
-      slots: colourSlots(transactions.data),
       pricedAt: holdings.dataUpdatedAt,
+    };
+    const complete = shown === null || !queries.some((query) => query.isFetching);
+    if (complete && !sameAs(shown, latest)) setShown(latest);
+  }
+
+  if (shown) {
+    const positions = shown.holdings.map(toPosition);
+    const view: PortfolioView = {
+      portfolio: shown.portfolio,
+      positions,
+      valuation: valuate(shown.portfolio.balance, positions),
+      transactions: shown.transactions,
+      slots: colourSlots(shown.transactions),
+      pricedAt: shown.pricedAt,
       refreshing: holdings.isFetching,
       refreshFailed: holdings.isRefetchError || portfolio.isRefetchError,
       refresh: () => void holdings.refetch(),
@@ -77,11 +98,16 @@ export function PortfolioLayout() {
   );
 }
 
+const sameAs = (a: Loaded | null, b: Loaded) =>
+  a !== null && (Object.keys(b) as (keyof Loaded)[]).every((key) => a[key] === b[key]);
+
 function PortfolioFrame({ view }: { view: PortfolioView }) {
   const base = `/portfolios/${view.portfolio.id}`;
   const [params, setParams] = useSearchParams();
   const action = actionFrom(params);
   const { pathname } = useLocation();
+  // The first card of the overview has its own buttons to buy and sell.
+  const ordersAbove = pathname !== base || view.transactions.length === 0;
   const close = () => setParams({}, { replace: true });
 
   return (
@@ -92,9 +118,11 @@ function PortfolioFrame({ view }: { view: PortfolioView }) {
           <ButtonLink to="?do=deposit" look="quiet">
             Move cash
           </ButtonLink>
-          <ButtonLink to="?do=buy" look="primary">
-            Buy or sell
-          </ButtonLink>
+          {ordersAbove && (
+            <ButtonLink to="?do=buy" look="primary" className={styles.headOrder}>
+              Buy or sell
+            </ButtonLink>
+          )}
         </div>
       </header>
 

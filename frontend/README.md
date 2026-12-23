@@ -39,19 +39,17 @@ and the clock: it moves smoothly and two requests at the same moment agree. The 
 ### Fill a demonstration portfolio
 
 ```bash
-npm run seed
+npm run demo
 ```
 
-It creates a user with two portfolios through the public API in about 50 seconds, and prints the e-mail and the password
-to sign in with. That password is public (`scripts/demo-user.mjs`), so use it only with disposable local data. The API dates every movement "now", so the
-monthly charts then show a single bar. To see a year of history, spread the dates over the last twelve months:
+Run it once, with MySQL and `demomarket`. In about a minute it creates a user with two portfolios through the public API,
+and prints the e-mail and the password to sign in with. That password is public (`scripts/demo-user.mjs`), so use it only
+with disposable local data.
 
-```bash
-npm run seed:dates
-```
-
-This second step is a demonstration trick, not a feature: it rewrites the dates directly in the MySQL container.
-Amounts, prices and order do not change.
+The command has two steps, which also work on their own. `npm run seed` creates the data. The API dates every movement
+"now", so the monthly charts would show a single bar; `npm run seed:dates` spreads the dates over the last twelve months.
+This second step is a trick for demonstrations: it rewrites the dates directly in the MySQL container. Amounts, prices
+and order do not change.
 
 ## Check it
 

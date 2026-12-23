@@ -51,3 +51,6 @@ export const date = (value: string | number | Date) => dateFormat.format(new Dat
 export const time = (value: string | number | Date) => timeFormat.format(new Date(value));
 export const clock = (value: string | number | Date) => clockFormat.format(new Date(value));
 export const dateTime = (value: string | number | Date) => `${date(value)}, ${time(value)}`;
+
+export const greeting = (now: Date) =>
+  now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening';

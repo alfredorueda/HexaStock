@@ -44,6 +44,11 @@ const subscribe = (listener: () => void) => {
 
 export const useSession = () => useSyncExternalStore(subscribe, () => state);
 
+export function useUser(): User | null {
+  const session = useSession();
+  return session.status === 'signed-in' ? session.user : null;
+}
+
 /** Starts using a session that the server has just opened or continued. */
 export function begin(answer: SignedIn) {
   accessToken = { value: answer.accessToken, endsAt: Date.parse(answer.accessTokenExpiresAt) };

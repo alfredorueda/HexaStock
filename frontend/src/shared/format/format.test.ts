@@ -1,4 +1,4 @@
-import { cents, money, percent, shares, signedMoney, signedPercent } from './format';
+import { cents, money, percent, shares, signedMoney, signedPercent, greeting } from './format';
 
 describe('money', () => {
   it('has a real minus sign and two decimals', () => {
@@ -28,4 +28,11 @@ it('writes percentages with one decimal', () => {
 it('knows the singular', () => {
   expect(shares(1)).toBe('1 share');
   expect(shares(1200)).toBe('1,200 shares');
+});
+
+describe('greeting', () => {
+  it('follows the clock of the reader', () => {
+    const at = (hour: number) => greeting(new Date(2026, 0, 1, hour));
+    expect([at(7), at(12), at(18), at(23)]).toEqual(['Good morning', 'Good afternoon', 'Good evening', 'Good evening']);
+  });
 });

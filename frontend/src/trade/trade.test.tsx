@@ -51,6 +51,33 @@ describe('what a person types', () => {
 });
 
 describe('buying', () => {
+  it('never shows a total in which the cash is gone but the shares are missing', async () => {
+    let bought = false;
+    fakeServer({
+      ...reads,
+      'POST /api/portfolios/p1/purchases': () => {
+        bought = true;
+        return {};
+      },
+      'GET /api/portfolios/p1': () => ({ body: { ...portfolio, balance: bought ? 640 : 1000 } }),
+      'GET /api/portfolios/p1/holdings': async () => {
+        if (bought) await new Promise((resolve) => setTimeout(resolve, 80));
+        return { body: [{ ...holding, remaining: bought ? 13 : 10 }] };
+      },
+    });
+    openAt('?do=buy&ticker=AAPL');
+    await userEvent.type(await screen.findByLabelText('Shares'), '3');
+    const seen = new Set<string>();
+    const watcher = new MutationObserver(() => {
+      for (const sum of document.body.textContent?.match(/Total value\$[\d,.]+/g) ?? []) seen.add(sum);
+    });
+    watcher.observe(document.body, { subtree: true, childList: true, characterData: true });
+    await userEvent.click(screen.getByRole('button', { name: 'Buy 3 shares of AAPL' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    watcher.disconnect();
+    expect([...seen]).toEqual(['Total value$2,200.00']);
+  });
+
   it('shows the price and the cost, sends the order and closes', async () => {
     const calls = fakeServer({ ...reads, 'POST /api/portfolios/p1/purchases': {} });
     openAt('?do=buy&ticker=AAPL');

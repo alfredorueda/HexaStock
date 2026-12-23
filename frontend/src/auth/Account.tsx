@@ -5,13 +5,8 @@ import type { User } from '@/api/types';
 import { ThemeButton } from '@/app/ThemeButton';
 import { Button } from '@/shared/ui/Button';
 import { ProblemBanner } from '@/shared/ui/States';
-import { signOut, useSession } from './session';
+import { signOut, useUser } from './session';
 import styles from './auth.module.css';
-
-const useUser = (): User | null => {
-  const session = useSession();
-  return session.status === 'signed-in' ? session.user : null;
-};
 
 /** Goes back to the first page, so that the next user does not start on an address of this one. */
 const useLeave = () => {
