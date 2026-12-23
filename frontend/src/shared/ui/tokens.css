@@ -1,30 +1,30 @@
 /*
  * Design tokens. Components use roles (--ink, --gain, --series-3), never raw colours.
  *
- * Honey (the hexagon's colour) marks what can be acted on or is selected. Green and red mean
- * gain and loss and nothing else. The series colours identify stocks: their order was checked
- * for colour-blind separation on these surfaces, so keep it.
+ * Blue marks what can be acted on or is selected. Green and red mean gain and loss and nothing
+ * else. The series colours identify stocks: their order was checked for colour-blind separation
+ * on these surfaces, so keep it.
  */
 :root {
   color-scheme: light;
-  --page: #f2f4f6;
+  --page: #f3f5f9;
   --surface: #ffffff;
-  --sunken: #f5f7f9;
-  --ink: #12161f;
-  --ink-2: #535c6b;
-  --ink-3: #667081;
-  --line: #e1e5ea;
-  --line-strong: #c4cbd5;
-  --control: #8a94a3;
+  --sunken: #f4f6fa;
+  --ink: #0f1a33;
+  --ink-2: #4d5a74;
+  --ink-3: #5f6c86;
+  --line: #dfe4ed;
+  --line-strong: #bfc8d8;
+  --control: #8490a6;
 
-  --honey: #f4b428;
-  --honey-hover: #ffc443;
-  --honey-soft: #fdf1d2;
-  --honey-text: #8a5a00;
-  --on-honey: #1b1404;
+  --brand: #1f5ae0;
+  --brand-hover: #1748bd;
+  --brand-soft: #e5edfd;
+  --brand-text: #1b4fc4;
+  --on-brand: #ffffff;
 
-  --action: #12161f;
-  --action-hover: #2a3140;
+  --action: #0e2350;
+  --action-hover: #1d3a78;
   --on-action: #ffffff;
 
   --gain: #0b7a45;
@@ -42,15 +42,15 @@
   --series-6: #008a17;
   --series-7: #6a4ce2;
   --series-8: #ec4647;
-  --series-other: #98a2b0;
-  --series-cash: #c4cbd5;
+  --series-other: #95a1b5;
+  --series-cash: #bfc8d8;
 
-  --grid: #e8ebef;
-  --axis: #c4cbd5;
+  --grid: #e6eaf1;
+  --axis: #bfc8d8;
 
-  --shadow-card: 0 1px 2px rgb(18 22 31 / 5%);
-  --shadow-float: 0 12px 32px -8px rgb(18 22 31 / 24%), 0 2px 6px rgb(18 22 31 / 8%);
-  --scrim: rgb(18 22 31 / 46%);
+  --shadow-card: 0 1px 2px rgb(15 26 51 / 5%);
+  --shadow-float: 0 12px 32px -8px rgb(15 26 51 / 24%), 0 2px 6px rgb(15 26 51 / 8%);
+  --scrim: rgb(15 26 51 / 46%);
 
   --font: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-s: 8px;
@@ -63,24 +63,24 @@
 :root[data-theme='dark'],
 .on-ink {
   color-scheme: dark;
-  --page: #0b0e13;
-  --surface: #141921;
-  --sunken: #1b212b;
-  --ink: #eef1f5;
-  --ink-2: #a3acba;
-  --ink-3: #8690a0;
-  --line: #252d39;
-  --line-strong: #3a4453;
-  --control: #6b7688;
+  --page: #080d19;
+  --surface: #101a2e;
+  --sunken: #17233c;
+  --ink: #ecf1fa;
+  --ink-2: #a5b1c8;
+  --ink-3: #8794af;
+  --line: #21304c;
+  --line-strong: #36486c;
+  --control: #687899;
 
-  --honey: #f7be3f;
-  --honey-hover: #ffd069;
-  --honey-soft: #33290f;
-  --honey-text: #f7be3f;
+  --brand: #2f6bf0;
+  --brand-hover: #1f5ae0;
+  --brand-soft: #15264a;
+  --brand-text: #8fb5ff;
 
-  --action: #f7be3f;
-  --action-hover: #ffd069;
-  --on-action: #1b1404;
+  --action: #2f6bf0;
+  --action-hover: #1f5ae0;
+  --on-action: #ffffff;
 
   --gain: #4cc98a;
   --gain-fill: #2fae72;
@@ -97,22 +97,22 @@
   --series-6: #0aac23;
   --series-7: #9887ef;
   --series-8: #eb6263;
-  --series-other: #7d8797;
-  --series-cash: #4a5567;
+  --series-other: #7b8aa8;
+  --series-cash: #475a7d;
 
-  --grid: #232a35;
-  --axis: #3a4453;
+  --grid: #1e2b45;
+  --axis: #36486c;
 
   --shadow-card: none;
-  --shadow-float: 0 16px 40px -8px rgb(0 0 0 / 70%), 0 0 0 1px #2c3542;
+  --shadow-float: 0 16px 40px -8px rgb(0 0 0 / 70%), 0 0 0 1px #2a3a5a;
   --scrim: rgb(0 0 0 / 62%);
 }
 
 /* A panel that stays dark in both themes, such as the portfolio header. */
 .on-ink {
-  --surface: #12161f;
+  --surface: #0c1c40;
   color: var(--ink);
 }
 :root[data-theme='dark'] .on-ink {
-  --surface: #141921;
+  --surface: #101a2e;
 }

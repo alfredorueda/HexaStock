@@ -31,8 +31,8 @@
   background: var(--sunken);
 }
 .chip[aria-pressed='true'] {
-  border-color: var(--honey);
-  background: var(--honey-soft);
+  border-color: var(--brand);
+  background: var(--brand-soft);
 }
 .company {
   color: var(--ink-2);

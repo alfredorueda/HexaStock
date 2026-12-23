@@ -5,13 +5,13 @@ const ROWS = 9;
 const COLUMNS = 8;
 /** The cells that are filled, by row and column: a small swarm, not a pattern. */
 const FILLED: Record<string, string> = {
-  '2-4': 'var(--honey)',
-  '3-4': 'color-mix(in srgb, var(--honey) 38%, transparent)',
-  '3-5': 'color-mix(in srgb, var(--honey) 62%, transparent)',
-  '4-5': 'color-mix(in srgb, var(--honey) 16%, transparent)',
-  '5-3': 'color-mix(in srgb, var(--honey) 10%, transparent)',
-  '1-6': 'color-mix(in srgb, var(--honey) 22%, transparent)',
-  '6-5': 'color-mix(in srgb, var(--honey) 8%, transparent)',
+  '2-4': 'var(--brand)',
+  '3-4': 'color-mix(in srgb, var(--brand) 38%, transparent)',
+  '3-5': 'color-mix(in srgb, var(--brand) 62%, transparent)',
+  '4-5': 'color-mix(in srgb, var(--brand) 16%, transparent)',
+  '5-3': 'color-mix(in srgb, var(--brand) 10%, transparent)',
+  '1-6': 'color-mix(in srgb, var(--brand) 22%, transparent)',
+  '6-5': 'color-mix(in srgb, var(--brand) 8%, transparent)',
 };
 
 const corner = (cx: number, cy: number, r: number, i: number) => {

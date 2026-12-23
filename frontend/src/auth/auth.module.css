@@ -31,7 +31,7 @@
 }
 .promise em {
   font-style: normal;
-  color: var(--honey);
+  color: var(--brand-text);
 }
 .panel {
   position: relative;
@@ -78,11 +78,11 @@
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: var(--radius-m);
-  background: var(--honey-soft);
+  background: var(--brand-soft);
 }
 .notice svg {
   margin-top: 2px;
-  color: var(--honey-text);
+  color: var(--brand-text);
 }
 .notice strong {
   font-weight: 620;
@@ -115,8 +115,8 @@
   place-items: center;
   width: 34px;
   height: 38px;
-  background: var(--honey);
-  color: var(--on-honey);
+  background: var(--brand);
+  color: var(--on-brand);
   font-size: 13px;
   font-weight: 680;
   letter-spacing: 0.02em;

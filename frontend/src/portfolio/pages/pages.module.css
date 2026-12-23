@@ -53,7 +53,7 @@
   inset: auto 0 -1px;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: var(--honey);
+  background: var(--brand);
 }
 .tradeTab {
   display: none !important;
@@ -286,7 +286,7 @@
 .split span {
   display: block;
   height: 100%;
-  background: var(--honey);
+  background: var(--brand);
 }
 .cardFoot {
   display: flex;
@@ -495,7 +495,7 @@
     display: none;
   }
   .tabs a[aria-current='page'] > svg {
-    color: var(--honey-text);
+    color: var(--brand-text);
   }
   .tabs .tradeTab {
     display: grid !important;
@@ -509,8 +509,8 @@
     width: 58px;
     height: 66px;
     margin-top: -24px;
-    background: var(--honey);
-    color: var(--on-honey);
+    background: var(--brand);
+    color: var(--on-brand);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
 

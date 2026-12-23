@@ -30,11 +30,11 @@
   background: var(--action-hover);
 }
 .accent {
-  background: var(--honey);
-  color: var(--on-honey);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 .accent:hover:not(:disabled) {
-  background: var(--honey-hover);
+  background: var(--brand-hover);
 }
 .quiet {
   background: transparent;
