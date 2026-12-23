@@ -58,11 +58,11 @@ public class DemoMarketStockPriceAdapter implements StockPriceProviderPort, Clos
 
     private static final Map<String, Double> LEVELS = Map.ofEntries(
             Map.entry("AAPL", 230.0),
+            Map.entry("ADBE", 340.0),
             Map.entry("AMZN", 210.0),
             Map.entry("F", 10.0),
             Map.entry("GOOGL", 180.0),
             Map.entry("KO", 70.0),
-            Map.entry("MCD", 260.0),
             Map.entry("META", 600.0),
             Map.entry("MSFT", 440.0),
             Map.entry("NVDA", 150.0),
