@@ -1,5 +1,14 @@
 package cat.gencat.agaur.hexastock.bootstrap;
 
+import cat.gencat.agaur.hexastock.identity.application.port.in.RegistrationUseCase;
+import cat.gencat.agaur.hexastock.identity.application.port.in.SessionUseCase;
+import cat.gencat.agaur.hexastock.identity.application.port.out.AccessTokenPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.PasswordHasherPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.RefreshSecretPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.SessionPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.UserPort;
+import cat.gencat.agaur.hexastock.identity.application.service.RegistrationService;
+import cat.gencat.agaur.hexastock.identity.application.service.SessionService;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
 import cat.gencat.agaur.hexastock.marketdata.application.service.GetStockPriceService;
@@ -16,9 +25,13 @@ import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioStockOp
 import cat.gencat.agaur.hexastock.portfolio.application.service.ReportingService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.TransactionService;
 import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceCalculator;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.time.Clock;
+import java.time.Duration;
 
 /**
  * Composition root of HexaStock.
@@ -79,6 +92,24 @@ public class SpringAppConfig {
 
   @Bean
   TransactionUseCase getTransactionUseCase() {
-    return new TransactionService(transactionPort);
+    return new TransactionService(portfolioPort, transactionPort);
+  }
+
+  @Bean
+  Clock clock() {
+    return Clock.systemUTC();
+  }
+
+  @Bean
+  RegistrationUseCase getRegistrationUseCase(UserPort userPort, PasswordHasherPort passwordHasherPort, Clock clock) {
+    return new RegistrationService(userPort, passwordHasherPort, clock);
+  }
+
+  @Bean
+  SessionUseCase getSessionUseCase(UserPort userPort, SessionPort sessionPort, PasswordHasherPort passwordHasherPort,
+                                   AccessTokenPort accessTokenPort, RefreshSecretPort refreshSecretPort, Clock clock,
+                                   @Value("${hexastock.security.session-lifetime}") Duration sessionLifetime) {
+    return new SessionService(userPort, sessionPort, passwordHasherPort, accessTokenPort, refreshSecretPort,
+            clock, sessionLifetime);
   }
 }

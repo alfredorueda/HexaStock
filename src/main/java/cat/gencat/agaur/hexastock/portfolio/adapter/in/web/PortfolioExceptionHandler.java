@@ -4,6 +4,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFo
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException;
+import cat.gencat.agaur.hexastock.portfolio.domain.InvalidPortfolioNameException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -30,6 +31,16 @@ public class PortfolioExceptionHandler {
     public ProblemDetail portfolioNotFoundExceptionHandler(PortfolioNotFoundException ex) {
         ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
         pd.setTitle("Portfolio Not Found");
+        pd.setDetail(ex.getMessage());
+        return pd;
+    }
+
+    @ExceptionHandler(InvalidPortfolioNameException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    public ProblemDetail invalidPortfolioNameExceptionHandler(InvalidPortfolioNameException ex) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+        pd.setTitle("Invalid Portfolio Name");
         pd.setDetail(ex.getMessage());
         return pd;
     }

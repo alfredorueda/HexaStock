@@ -13,6 +13,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Lot;
 import cat.gencat.agaur.hexastock.portfolio.domain.LotId;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Tag;
@@ -39,13 +40,14 @@ class MapperTest {
         @Test
         @DisplayName("toModelEntity maps all scalar fields from JPA entity to domain")
         void toModelEntity_mapsScalarFields() {
-            PortfolioJpaEntity jpa = new PortfolioJpaEntity("p-1", "Alice",
+            PortfolioJpaEntity jpa = new PortfolioJpaEntity("p-1", "user-alice", "Savings",
                     new BigDecimal("1000.00"), NOW);
 
             Portfolio domain = PortfolioMapper.toModelEntity(jpa);
 
             assertThat(domain.getId()).isEqualTo(PortfolioId.of("p-1"));
-            assertThat(domain.getOwnerName()).isEqualTo("Alice");
+            assertThat(domain.getOwner()).isEqualTo(UserId.of("user-alice"));
+            assertThat(domain.getName()).isEqualTo("Savings");
             assertThat(domain.getBalance()).isEqualTo(Money.of(1000));
             assertThat(domain.getCreatedAt()).isEqualTo(NOW);
         }
@@ -53,12 +55,13 @@ class MapperTest {
         @Test
         @DisplayName("toJpaEntity maps all scalar fields from domain to JPA entity")
         void toJpaEntity_mapsScalarFields() {
-            Portfolio domain = new Portfolio(PortfolioId.of("p-2"), "Bob", Money.of(500), NOW);
+            Portfolio domain = new Portfolio(PortfolioId.of("p-2"), UserId.of("user-bob"), "Retirement", Money.of(500), NOW);
 
             PortfolioJpaEntity jpa = PortfolioMapper.toJpaEntity(domain);
 
             assertThat(jpa.getId()).isEqualTo("p-2");
-            assertThat(jpa.getOwnerName()).isEqualTo("Bob");
+            assertThat(jpa.getOwnerId()).isEqualTo("user-bob");
+            assertThat(jpa.getName()).isEqualTo("Retirement");
             assertThat(jpa.getBalance()).isEqualByComparingTo(new BigDecimal("500.00"));
             assertThat(jpa.getCreatedAt()).isEqualTo(NOW);
         }
@@ -66,7 +69,7 @@ class MapperTest {
         @Test
         @DisplayName("toModelEntity reconstructs holdings from JPA entity")
         void toModelEntity_reconstructsHoldings() {
-            PortfolioJpaEntity jpa = new PortfolioJpaEntity("p-3", "Carol",
+            PortfolioJpaEntity jpa = new PortfolioJpaEntity("p-3", "user-carol", "Savings",
                     BigDecimal.ZERO, NOW);
             HoldingJpaEntity holdingJpa = new HoldingJpaEntity("h-1", "AAPL");
             LotJpaEntity lotJpa = new LotJpaEntity("lot-1", 10, 10,

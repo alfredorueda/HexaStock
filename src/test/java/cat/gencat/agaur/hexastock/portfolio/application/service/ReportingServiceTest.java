@@ -15,6 +15,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 
 import java.math.BigDecimal;
@@ -37,6 +38,8 @@ import static org.mockito.Mockito.*;
 @Tag("fast")
 @DisplayName("ReportingService")
 class ReportingServiceTest {
+
+    private static final UserId ALICE = UserId.of("user-alice");
 
     // ── Mocks for the three outgoing ports ──────────────────────────────
     private PortfolioPort portfolioPort;
@@ -78,7 +81,7 @@ class ReportingServiceTest {
                     .thenReturn(Optional.empty());
 
             assertThrows(PortfolioNotFoundException.class,
-                    () -> reportingService.getHoldingsPerformance(unknownId));
+                    () -> reportingService.getHoldingsPerformance(ALICE, unknownId));
 
             // Verify no further port calls were made
             verifyNoInteractions(transactionPort);
@@ -94,14 +97,14 @@ class ReportingServiceTest {
         @DisplayName("empty portfolio with no holdings — returns empty list")
         @SpecificationRef(value = "US-09.AC-2", level = TestLevel.DOMAIN, feature = "get-holdings-performance.feature")
         void emptyPortfolio() {
-            var portfolio = Portfolio.create("Owner");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             var id = portfolio.getId();
 
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of());
             when(getStockPriceUseCase.getPrices(Set.of())).thenReturn(Map.of());
 
-            var result = reportingService.getHoldingsPerformance(id.value());
+            var result = reportingService.getHoldingsPerformance(ALICE, id.value());
 
             assertTrue(result.isEmpty());
         }
@@ -110,7 +113,7 @@ class ReportingServiceTest {
         @DisplayName("portfolio with one holding — delegates to calculator correctly")
         @SpecificationRef(value = "US-09.AC-1", level = TestLevel.DOMAIN, feature = "get-holdings-performance.feature")
         void singleHolding() {
-            var portfolio = Portfolio.create("Owner");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));
             portfolio.buy(AAPL, ShareQuantity.of(10), Price.of("100.00"));
             var id = portfolio.getId();
@@ -124,7 +127,7 @@ class ReportingServiceTest {
             when(getStockPriceUseCase.getPrices(Set.of(AAPL)))
                     .thenReturn(Map.of(AAPL, livePrice));
 
-            var result = reportingService.getHoldingsPerformance(id.value());
+            var result = reportingService.getHoldingsPerformance(ALICE, id.value());
 
             assertEquals(1, result.size());
             var h = result.getFirst();
@@ -140,7 +143,7 @@ class ReportingServiceTest {
         @Test
         @DisplayName("verifies correct port call sequence")
         void portCallSequence() {
-            var portfolio = Portfolio.create("Owner");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));
             portfolio.buy(AAPL, ShareQuantity.of(5), Price.of("50.00"));
             var id = portfolio.getId();
@@ -149,7 +152,7 @@ class ReportingServiceTest {
             when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of());
             when(getStockPriceUseCase.getPrices(anySet())).thenReturn(Map.of());
 
-            reportingService.getHoldingsPerformance(id.value());
+            reportingService.getHoldingsPerformance(ALICE, id.value());
 
             // Verify ordering: portfolio first, then transactions, then prices
             var inOrder = inOrder(portfolioPort, transactionPort, getStockPriceUseCase);

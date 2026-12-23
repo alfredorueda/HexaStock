@@ -12,6 +12,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Lot;
 import cat.gencat.agaur.hexastock.portfolio.domain.LotId;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -34,6 +35,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public abstract class AbstractPortfolioPortContractTest {
 
+    protected static final UserId ALICE = UserId.of("user-alice");
+    protected static final UserId BOB = UserId.of("user-bob");
+
     protected static final LocalDateTime NOW = LocalDateTime.of(2025, 6, 15, 10, 0);
 
     /** Subclasses provide the implementation under test. */
@@ -46,7 +50,7 @@ public abstract class AbstractPortfolioPortContractTest {
             feature = "create-portfolio.feature")
     @DisplayName("create and retrieve portfolio preserves all scalar fields")
     protected void createAndGetById_roundTrip() {
-        Portfolio portfolio = new Portfolio(PortfolioId.of("p-1"), "Alice", Money.of(1000), NOW);
+        Portfolio portfolio = new Portfolio(PortfolioId.of("p-1"), ALICE, "Savings", Money.of(1000), NOW);
         port().createPortfolio(portfolio);
 
         Optional<Portfolio> result = port().getPortfolioById(PortfolioId.of("p-1"));
@@ -54,7 +58,8 @@ public abstract class AbstractPortfolioPortContractTest {
         assertThat(result).isPresent();
         Portfolio found = result.get();
         assertThat(found.getId()).isEqualTo(PortfolioId.of("p-1"));
-        assertThat(found.getOwnerName()).isEqualTo("Alice");
+        assertThat(found.getOwner()).isEqualTo(ALICE);
+        assertThat(found.getName()).isEqualTo("Savings");
         assertThat(found.getBalance()).isEqualTo(Money.of(1000));
         assertThat(found.getCreatedAt()).isEqualTo(NOW);
     }
@@ -64,7 +69,7 @@ public abstract class AbstractPortfolioPortContractTest {
     @Test
     @DisplayName("savePortfolio persists updated balance")
     protected void savePortfolio_updatesBalance() {
-        Portfolio portfolio = new Portfolio(PortfolioId.of("p-2"), "Bob", Money.ZERO, NOW);
+        Portfolio portfolio = new Portfolio(PortfolioId.of("p-2"), BOB, "Savings", Money.ZERO, NOW);
         port().createPortfolio(portfolio);
 
         portfolio.deposit(Money.of(500));
@@ -74,19 +79,21 @@ public abstract class AbstractPortfolioPortContractTest {
         assertThat(found.getBalance()).isEqualTo(Money.of(500));
     }
 
-    // ── getAllPortfolios ──────────────────────────────────────────────
+    // ── getPortfoliosOf ───────────────────────────────────────────────
 
     @Test
     @SpecificationRef(value = "US-03.AC-1", level = TestLevel.INTEGRATION,
             feature = "list-portfolios.feature")
-    @DisplayName("getAllPortfolios returns all saved portfolios")
-    protected void getAllPortfolios_returnsAll() {
-        port().createPortfolio(new Portfolio(PortfolioId.of("p-a"), "Alice", Money.ZERO, NOW));
-        port().createPortfolio(new Portfolio(PortfolioId.of("p-b"), "Bob", Money.ZERO, NOW));
+    @DisplayName("getPortfoliosOf returns every portfolio of the owner and nobody else's")
+    protected void getPortfoliosOf_returnsOnlyTheOwners() {
+        port().createPortfolio(new Portfolio(PortfolioId.of("p-a"), ALICE, "Savings", Money.ZERO, NOW));
+        port().createPortfolio(new Portfolio(PortfolioId.of("p-b"), ALICE, "Trading", Money.ZERO, NOW));
+        port().createPortfolio(new Portfolio(PortfolioId.of("p-c"), BOB, "Savings", Money.ZERO, NOW));
 
-        List<Portfolio> all = port().getAllPortfolios();
-        assertThat(all).hasSize(2);
-        assertThat(all).extracting(p -> p.getId().value()).containsExactlyInAnyOrder("p-a", "p-b");
+        assertThat(port().getPortfoliosOf(ALICE)).extracting(p -> p.getId().value())
+                .containsExactlyInAnyOrder("p-a", "p-b");
+        assertThat(port().getPortfoliosOf(BOB)).extracting(p -> p.getId().value()).containsExactly("p-c");
+        assertThat(port().getPortfoliosOf(UserId.of("user-carol"))).isEmpty();
     }
 
     // ── Empty result for nonexistent ID ──────────────────────────────
@@ -106,7 +113,7 @@ public abstract class AbstractPortfolioPortContractTest {
             feature = "buy-stocks.feature")
     @DisplayName("round-trip preserves holdings and lots within a portfolio")
     protected void portfolioWithHoldingsAndLots_roundTrip() {
-        Portfolio portfolio = new Portfolio(PortfolioId.of("p-h"), "Carol", Money.of(5000), NOW);
+        Portfolio portfolio = new Portfolio(PortfolioId.of("p-h"), ALICE, "Savings", Money.of(5000), NOW);
         Holding holding = new Holding(HoldingId.of("h-1"), Ticker.of("AAPL"));
         Lot lot = new Lot(LotId.of("lot-1"), ShareQuantity.of(10), ShareQuantity.of(10),
                 Price.of(150), NOW);

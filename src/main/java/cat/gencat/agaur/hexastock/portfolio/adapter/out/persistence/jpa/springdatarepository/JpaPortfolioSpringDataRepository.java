@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -48,4 +49,6 @@ public interface JpaPortfolioSpringDataRepository extends JpaRepository <Portfol
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM PortfolioJpaEntity p WHERE p.id = :id")
     Optional<PortfolioJpaEntity> findByIdForUpdate(@Param("id") String id);
+
+    List<PortfolioJpaEntity> findByOwnerId(String ownerId);
 }

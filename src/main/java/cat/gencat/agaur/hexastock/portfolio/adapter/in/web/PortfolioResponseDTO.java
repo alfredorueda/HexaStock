@@ -6,14 +6,14 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 
 public record PortfolioResponseDTO(
     String id,
-    String ownerName,
+    String name,
     BigDecimal balance,
     LocalDateTime createdAt
 ) {
     public static PortfolioResponseDTO from(Portfolio p) {
         return new PortfolioResponseDTO(
             p.getId().value(),
-            p.getOwnerName(),
+            p.getName(),
             p.getBalance().amount(),
             p.getCreatedAt()
         );

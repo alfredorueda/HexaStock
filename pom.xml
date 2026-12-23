@@ -57,6 +57,12 @@
             <version>${springdoc-openapi.version}</version>
         </dependency>
 
+        <!-- Users: Spring Security, password hashing and signed tokens (JWT) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
+        </dependency>
+
         <!-- Outbound persistence adapters: JPA/MySQL and MongoDB, selected by profile -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -115,6 +121,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-mongodb-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

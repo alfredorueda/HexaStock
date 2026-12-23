@@ -16,11 +16,13 @@ import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,6 +40,9 @@ import java.util.Optional;
  *   <li>Stock purchases and sales</li>
  *   <li>Transaction history retrieval</li>
  * </ul>
+ * 
+ * <p>Every operation runs on behalf of the signed-in user. The controller only says who
+ * that is; the use cases decide whether the portfolio is theirs.</p>
  * 
  * <p>It demonstrates the separation of concerns in hexagonal architecture by:
  * <ul>
@@ -85,13 +90,13 @@ public class PortfolioRestController {
      * <p>Returns HTTP 201 Created with a Location header pointing to the newly
      * created resource at {@code /api/portfolios/{id}}.</p>
      * 
-     * @param request DTO containing the owner name
+     * @param request DTO containing the name of the portfolio
      * @return The newly created portfolio representation with HTTP 201 Created status
      *         and Location header
      */
     @PostMapping
-    public ResponseEntity<CreatePortfolioResponseDTO> createPortfolio(@RequestBody CreatePortfolioDTO request) {
-        Portfolio portfolio = portfolioLifecycleUseCase.createPortfolio(request.ownerName());
+    public ResponseEntity<CreatePortfolioResponseDTO> createPortfolio(Principal principal, @RequestBody CreatePortfolioDTO request) {
+        Portfolio portfolio = portfolioLifecycleUseCase.createPortfolio(userOf(principal), request.name());
         CreatePortfolioResponseDTO responseDTO = CreatePortfolioResponseDTO.from(portfolio);
         
         URI location = ServletUriComponentsBuilder
@@ -110,24 +115,24 @@ public class PortfolioRestController {
      * 
      * @param id The unique identifier of the portfolio
      * @return The requested portfolio with HTTP 200 OK status
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      */
     @GetMapping("/{id}")
-    public ResponseEntity<PortfolioResponseDTO> getPortfolio(@PathVariable String id) {
-        Portfolio portfolio = portfolioLifecycleUseCase.getPortfolio(PortfolioId.of(id));
+    public ResponseEntity<PortfolioResponseDTO> getPortfolio(Principal principal, @PathVariable String id) {
+        Portfolio portfolio = portfolioLifecycleUseCase.getPortfolio(userOf(principal), PortfolioId.of(id));
         return ResponseEntity.ok(PortfolioResponseDTO.from(portfolio));
     }
 
     /**
-     * Retrieves all portfolios in the system.
+     * Retrieves the portfolios of the signed-in user.
      *
      * <p>GET /api/portfolios</p>
      *
-     * @return List of PortfolioResponseDTOs for all portfolios
+     * @return List of PortfolioResponseDTOs for the user's portfolios
      */
     @GetMapping
-    public ResponseEntity<List<PortfolioResponseDTO>> getAllPortfolios() {
-        List<Portfolio> portfolios = portfolioLifecycleUseCase.getAllPortfolios();
+    public ResponseEntity<List<PortfolioResponseDTO>> getPortfolios(Principal principal) {
+        List<Portfolio> portfolios = portfolioLifecycleUseCase.getPortfolios(userOf(principal));
         List<PortfolioResponseDTO> dtos = portfolios.stream()
             .map(PortfolioResponseDTO::from)
             .toList();
@@ -142,12 +147,12 @@ public class PortfolioRestController {
      * @param id The ID of the portfolio to deposit into
      * @param request DTO containing the deposit amount
      * @return HTTP 200 OK with no content
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if the deposit amount is not positive
      */
     @PostMapping("/{id}/deposits")
-    public ResponseEntity<Void> deposit(@PathVariable String id, @RequestBody DepositRequestDTO request) {
-        cashManagementUseCase.deposit(PortfolioId.of(id), Money.of(request.amount()));
+    public ResponseEntity<Void> deposit(Principal principal, @PathVariable String id, @RequestBody DepositRequestDTO request) {
+        cashManagementUseCase.deposit(userOf(principal), PortfolioId.of(id), Money.of(request.amount()));
         return ResponseEntity.ok().build();
     }
 
@@ -159,13 +164,13 @@ public class PortfolioRestController {
      * @param id The ID of the portfolio to withdraw from
      * @param request DTO containing the withdrawal amount
      * @return HTTP 200 OK with no content
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidAmountException if the withdrawal amount is not positive
      * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if there are insufficient funds
      */
     @PostMapping("/{id}/withdrawals")
-    public ResponseEntity<Void> withdraw(@PathVariable String id, @RequestBody WithdrawalRequestDTO request) {
-        cashManagementUseCase.withdraw(PortfolioId.of(id), Money.of(request.amount()));
+    public ResponseEntity<Void> withdraw(Principal principal, @PathVariable String id, @RequestBody WithdrawalRequestDTO request) {
+        cashManagementUseCase.withdraw(userOf(principal), PortfolioId.of(id), Money.of(request.amount()));
         return ResponseEntity.ok().build();
     }
     
@@ -185,13 +190,13 @@ public class PortfolioRestController {
      * @param id The ID of the portfolio to buy stock for
      * @param request DTO containing the ticker symbol and quantity
      * @return HTTP 200 OK with no content
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
      * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if there are insufficient funds
      */
     @PostMapping("/{id}/purchases")
-    public ResponseEntity<Void> buyStock(@PathVariable String id, @RequestBody PurchaseDTO request) {
-        portfolioStockOperationsUseCase.buyStock(PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+    public ResponseEntity<Void> buyStock(Principal principal, @PathVariable String id, @RequestBody PurchaseDTO request) {
+        portfolioStockOperationsUseCase.buyStock(userOf(principal), PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok().build();
     }
 
@@ -212,14 +217,14 @@ public class PortfolioRestController {
      * @param id The ID of the portfolio to sell stock from
      * @param request DTO containing the ticker symbol and quantity
      * @return The sale result information with HTTP 200 OK status
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
      * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     @PostMapping("/{id}/sales")
-    public ResponseEntity<SaleResponseDTO> sellStock(@PathVariable String id, @RequestBody SaleRequestDTO request) {
-        SellResult result = portfolioStockOperationsUseCase.sellStock(PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+    public ResponseEntity<SaleResponseDTO> sellStock(Principal principal, @PathVariable String id, @RequestBody SaleRequestDTO request) {
+        SellResult result = portfolioStockOperationsUseCase.sellStock(userOf(principal), PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok(new SaleResponseDTO(id, request.ticker(), request.quantity(), result));
     }
 
@@ -231,15 +236,17 @@ public class PortfolioRestController {
      * @param id The ID of the portfolio to get transactions for
      * @param type Optional transaction type to filter by (e.g., "DEPOSIT", "WITHDRAWAL", "PURCHASE", "SALE")
      * @return A list of transactions with HTTP 200 OK status
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      */
     @GetMapping("/{id}/transactions")
     public ResponseEntity<List<TransactionDTO>> getTransactions(
+            Principal principal,
             @PathVariable String id,
             @RequestParam(required = false) String type
             ) {
 
         List<Transaction> transactions = transactionUseCase.getTransactions(
+                userOf(principal),
                 id,
                 Optional.ofNullable(type)
         );
@@ -248,9 +255,9 @@ public class PortfolioRestController {
     }
 
     @GetMapping("/{id}/holdings")
-    public ResponseEntity<List<HoldingDTO>> getHoldings(@PathVariable String id) {
+    public ResponseEntity<List<HoldingDTO>> getHoldings(Principal principal, @PathVariable String id) {
 
-        List<HoldingDTO> lHoldings = reportingUseCase.getHoldingsPerformance(id).stream()
+        List<HoldingDTO> lHoldings = reportingUseCase.getHoldingsPerformance(userOf(principal), id).stream()
                 .map(hp -> new HoldingDTO(
                         hp.ticker(), hp.quantity(), hp.remaining(),
                         hp.averagePurchasePrice(), hp.currentPrice(),
@@ -258,5 +265,13 @@ public class PortfolioRestController {
                 .toList();
 
         return ResponseEntity.ok(lHoldings);
+    }
+
+    /**
+     * The signed-in user. The name of the principal is the subject of the access token,
+     * which Spring Security has already checked. This adapter needs no Spring Security type.
+     */
+    private static UserId userOf(Principal principal) {
+        return UserId.of(principal.getName());
     }
 }

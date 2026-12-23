@@ -2,6 +2,7 @@ package cat.gencat.agaur.hexastock.portfolio.application.port.in;
 
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 import java.util.List;
 import java.util.Optional;
@@ -34,10 +35,11 @@ public interface TransactionUseCase {
      * deposits, withdrawals, stock purchases, and stock sales. The results can be
      * optionally filtered by transaction type.</p>
      * 
+     * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to retrieve transactions for
      * @param type Optional transaction type to filter by (e.g., "DEPOSIT", "WITHDRAWAL", "PURCHASE", "SALE")
      * @return A list of TransactionDTO objects representing the transaction history
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      */
-    List<Transaction> getTransactions(String portfolioId, Optional<String> type);
+    List<Transaction> getTransactions(UserId user, String portfolioId, Optional<String> type);
 }

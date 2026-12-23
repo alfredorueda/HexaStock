@@ -43,7 +43,7 @@ class MongoPortfolioRepositoryContractTest extends AbstractPortfolioPortContract
 
     @Override @Test protected void createAndGetById_roundTrip()                { super.createAndGetById_roundTrip(); }
     @Override @Test protected void savePortfolio_updatesBalance()              { super.savePortfolio_updatesBalance(); }
-    @Override @Test protected void getAllPortfolios_returnsAll()               { super.getAllPortfolios_returnsAll(); }
+    @Override @Test protected void getPortfoliosOf_returnsOnlyTheOwners()      { super.getPortfoliosOf_returnsOnlyTheOwners(); }
     @Override @Test protected void getPortfolioById_nonexistent_returnsEmpty() { super.getPortfolioById_nonexistent_returnsEmpty(); }
     @Override @Test protected void portfolioWithHoldingsAndLots_roundTrip()    { super.portfolioWithHoldingsAndLots_roundTrip(); }
 }

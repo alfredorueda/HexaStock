@@ -6,6 +6,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,8 @@ import static org.mockito.Mockito.doAnswer;
 @DisplayName("RetryOnWriteConflict integration with MongoDB")
 class RetryOnWriteConflictMongoIntegrationTest {
 
+    private static final UserId ALICE = UserId.of("user-alice");
+
     @Container
     static final MongoDBContainer MONGODB = new MongoDBContainer("mongo:7.0.12").withReplicaSet();
 
@@ -68,14 +71,14 @@ class RetryOnWriteConflictMongoIntegrationTest {
     @Test
     @DisplayName("concurrent stale writes trigger retry of full use case")
     void concurrentConflict_triggersRetry() throws Exception {
-        Portfolio created = portfolioLifecycleUseCase.createPortfolio("retry-mongodb");
+        Portfolio created = portfolioLifecycleUseCase.createPortfolio(ALICE, "retry-mongodb");
         PortfolioId portfolioId = created.getId();
 
         forceStaleConcurrentReadsOnFirstAttempt(portfolioId);
         runConcurrentDeposits(portfolioId, Money.of(100), Money.of(100));
 
         assertThat(retryAttemptCounter.get()).isGreaterThan(2);
-        assertThat(portfolioLifecycleUseCase.getPortfolio(portfolioId).getBalance())
+        assertThat(portfolioLifecycleUseCase.getPortfolio(ALICE, portfolioId).getBalance())
                 .isEqualTo(Money.of(200));
     }
 
@@ -114,7 +117,7 @@ class RetryOnWriteConflictMongoIntegrationTest {
 
     private void executeDepositWhenReleased(CountDownLatch startLatch, PortfolioId portfolioId, Money amount) {
         awaitLatch(startLatch);
-        cashManagementUseCase.deposit(portfolioId, amount);
+        cashManagementUseCase.deposit(ALICE, portfolioId, amount);
     }
 
     private static void awaitLatch(CountDownLatch latch) {

@@ -1,0 +1,111 @@
+package cat.gencat.agaur.hexastock.bootstrap;
+
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import jakarta.servlet.DispatcherType;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtValidators;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
+
+/**
+ * Who may call the API, and the keys that prove it.
+ *
+ * <p>Everything needs an access token except signing in, its three companions and the API
+ * documentation. A new endpoint is therefore closed until somebody opens it here.</p>
+ *
+ * <p>Whether a user may see one particular portfolio is not decided here. That is a rule
+ * of the portfolio use cases, which know who the owner is.</p>
+ */
+@Configuration
+@OpenAPIDefinition(info = @Info(title = "HexaStock", version = "experiment"),
+        security = @SecurityRequirement(name = "accessToken"))
+@SecurityScheme(name = "accessToken", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
+public class SecurityConfig {
+
+    private static final int MIN_KEY_BYTES = 32;
+
+    /** The rules for HTTP requests. A test that starts the use cases without a web server has none. */
+    @Bean
+    @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
+    SecurityFilterChain apiSecurity(HttpSecurity http, SecurityProblems problems) throws Exception {
+        return http
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                // Another site cannot make a browser send the Authorization header, and the refresh
+                // cookie is SameSite=Strict, so there is no request for a CSRF token to protect.
+                .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(requests -> requests
+                        // The error page describes a request that has already passed these checks.
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/*").permitAll()
+                        .requestMatchers("/api-docs/**", "/api-docs.yaml", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .anyRequest().authenticated())
+                .oauth2ResourceServer(server -> server
+                        .jwt(jwt -> { })
+                        .authenticationEntryPoint(problems)
+                        .accessDeniedHandler(problems))
+                .exceptionHandling(errors -> errors
+                        .authenticationEntryPoint(problems)
+                        .accessDeniedHandler(problems))
+                .build();
+    }
+
+    /** bcrypt today; the prefix that Spring stores with each hash allows a stronger algorithm later. */
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+    /** The same application signs and checks the tokens, so one secret key is enough. */
+    @Bean
+    SecretKey signingKey(@Value("${hexastock.security.signing-key}") String base64) {
+        return new SecretKeySpec(decode(base64), "HmacSHA256");
+    }
+
+    @Bean
+    JwtEncoder jwtEncoder(SecretKey signingKey) {
+        return new NimbusJwtEncoder(new ImmutableSecret<>(signingKey));
+    }
+
+    @Bean
+    JwtDecoder jwtDecoder(SecretKey signingKey, @Value("${hexastock.security.issuer}") String issuer) {
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(signingKey).macAlgorithm(MacAlgorithm.HS256).build();
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(issuer));
+        return decoder;
+    }
+
+    private static byte[] decode(String base64) {
+        byte[] key;
+        try {
+            key = Base64.getDecoder().decode(base64.strip());
+        } catch (IllegalArgumentException e) {
+            key = new byte[0];
+        }
+        if (key.length < MIN_KEY_BYTES) {
+            throw new IllegalStateException("HEXASTOCK_SIGNING_KEY must hold at least " + MIN_KEY_BYTES
+                    + " random bytes in Base64. Create one with: openssl rand -base64 48");
+        }
+        return key;
+    }
+}

@@ -2,6 +2,7 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
+import cat.gencat.agaur.hexastock.WithApiSecurity;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
@@ -20,12 +21,18 @@ import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.SellResult;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithAnonymousUser;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -42,6 +49,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(PortfolioRestController.class)
+@WithApiSecurity
+@WithMockUser("user-alice")
 @DisplayName("PortfolioRestController – WebMvc slice tests")
 class PortfolioRestControllerTest {
 
@@ -60,11 +69,12 @@ class PortfolioRestControllerTest {
     private ReportingUseCase reportingUseCase;
 
     private static final String PORTFOLIO_ID = "p-1";
-    private static final String OWNER = "Alice";
+    private static final UserId ALICE = UserId.of("user-alice");
+    private static final String NAME = "Savings";
     private static final LocalDateTime NOW = LocalDateTime.of(2025, 6, 15, 10, 0);
 
     private Portfolio samplePortfolio() {
-        return new Portfolio(PortfolioId.of(PORTFOLIO_ID), OWNER, Money.of(1000), NOW);
+        return new Portfolio(PortfolioId.of(PORTFOLIO_ID), ALICE, NAME, Money.of(1000), NOW);
     }
 
     // ── Create Portfolio ─────────────────────────────────────────────
@@ -78,20 +88,20 @@ class PortfolioRestControllerTest {
                 feature = "create-portfolio.feature")
         @DisplayName("returns 201 Created with Location header and response body")
         void returns201WithLocationAndBody() throws Exception {
-            Portfolio portfolio = new Portfolio(PortfolioId.of(PORTFOLIO_ID), OWNER, Money.ZERO, NOW);
-            when(portfolioLifecycleUseCase.createPortfolio(OWNER)).thenReturn(portfolio);
+            Portfolio portfolio = new Portfolio(PortfolioId.of(PORTFOLIO_ID), ALICE, NAME, Money.ZERO, NOW);
+            when(portfolioLifecycleUseCase.createPortfolio(ALICE, NAME)).thenReturn(portfolio);
 
             mockMvc.perform(post("/api/portfolios")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"ownerName\":\"Alice\"}"))
+                            .content("{\"name\":\"Savings\"}"))
                     .andExpect(status().isCreated())
                     .andExpect(header().string("Location", containsString("/api/portfolios/p-1")))
                     .andExpect(jsonPath("$.id").value(PORTFOLIO_ID))
-                    .andExpect(jsonPath("$.ownerName").value(OWNER))
+                    .andExpect(jsonPath("$.name").value(NAME))
                     .andExpect(jsonPath("$.cashBalance").value(0.00))
                     .andExpect(jsonPath("$.currency").value("USD"));
 
-            verify(portfolioLifecycleUseCase).createPortfolio(OWNER);
+            verify(portfolioLifecycleUseCase).createPortfolio(ALICE, NAME);
         }
     }
 
@@ -106,13 +116,13 @@ class PortfolioRestControllerTest {
                 feature = "get-portfolio.feature")
         @DisplayName("returns 200 OK with portfolio data")
         void returns200WithPortfolioData() throws Exception {
-            when(portfolioLifecycleUseCase.getPortfolio(PortfolioId.of(PORTFOLIO_ID)))
+            when(portfolioLifecycleUseCase.getPortfolio(ALICE, PortfolioId.of(PORTFOLIO_ID)))
                     .thenReturn(samplePortfolio());
 
             mockMvc.perform(get("/api/portfolios/{id}", PORTFOLIO_ID))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value(PORTFOLIO_ID))
-                    .andExpect(jsonPath("$.ownerName").value(OWNER))
+                    .andExpect(jsonPath("$.name").value(NAME))
                     .andExpect(jsonPath("$.balance").value(1000.00));
         }
 
@@ -121,7 +131,7 @@ class PortfolioRestControllerTest {
                 feature = "get-portfolio.feature")
         @DisplayName("returns 404 when portfolio not found")
         void returns404WhenNotFound() throws Exception {
-            when(portfolioLifecycleUseCase.getPortfolio(any()))
+            when(portfolioLifecycleUseCase.getPortfolio(any(), any()))
                     .thenThrow(new PortfolioNotFoundException("unknown"));
 
             mockMvc.perform(get("/api/portfolios/{id}", "unknown"))
@@ -142,7 +152,7 @@ class PortfolioRestControllerTest {
                 feature = "list-portfolios.feature")
         @DisplayName("returns 200 OK with list of portfolios")
         void returns200WithList() throws Exception {
-            when(portfolioLifecycleUseCase.getAllPortfolios())
+            when(portfolioLifecycleUseCase.getPortfolios(ALICE))
                     .thenReturn(List.of(samplePortfolio()));
 
             mockMvc.perform(get("/api/portfolios"))
@@ -156,7 +166,7 @@ class PortfolioRestControllerTest {
                 feature = "list-portfolios.feature")
         @DisplayName("returns 200 OK with empty list when no portfolios exist")
         void returns200WithEmptyList() throws Exception {
-            when(portfolioLifecycleUseCase.getAllPortfolios()).thenReturn(List.of());
+            when(portfolioLifecycleUseCase.getPortfolios(ALICE)).thenReturn(List.of());
 
             mockMvc.perform(get("/api/portfolios"))
                     .andExpect(status().isOk())
@@ -181,7 +191,7 @@ class PortfolioRestControllerTest {
                     .andExpect(status().isOk());
 
             verify(cashManagementUseCase).deposit(
-                    PortfolioId.of(PORTFOLIO_ID),
+                    ALICE, PortfolioId.of(PORTFOLIO_ID),
                     Money.of(new BigDecimal("500.00")));
         }
 
@@ -191,7 +201,7 @@ class PortfolioRestControllerTest {
         @DisplayName("returns 404 when portfolio not found")
         void returns404WhenNotFound() throws Exception {
             doThrow(new PortfolioNotFoundException(PORTFOLIO_ID))
-                    .when(cashManagementUseCase).deposit(any(), any());
+                    .when(cashManagementUseCase).deposit(any(), any(), any());
 
             mockMvc.perform(post("/api/portfolios/{id}/deposits", PORTFOLIO_ID)
                             .contentType(MediaType.APPLICATION_JSON)
@@ -210,7 +220,7 @@ class PortfolioRestControllerTest {
                     .andExpect(status().isOk());
 
             verify(cashManagementUseCase).deposit(
-                    PortfolioId.of(PORTFOLIO_ID),
+                    ALICE, PortfolioId.of(PORTFOLIO_ID),
                     Money.of(new BigDecimal("500.00")));
         }
     }
@@ -232,7 +242,7 @@ class PortfolioRestControllerTest {
                     .andExpect(status().isOk());
 
             verify(cashManagementUseCase).withdraw(
-                    PortfolioId.of(PORTFOLIO_ID),
+                    ALICE, PortfolioId.of(PORTFOLIO_ID),
                     Money.of(new BigDecimal("200.00")));
         }
 
@@ -242,7 +252,7 @@ class PortfolioRestControllerTest {
         @DisplayName("returns 409 when insufficient funds")
         void returns409WhenInsufficientFunds() throws Exception {
             doThrow(new InsufficientFundsException("Not enough cash"))
-                    .when(cashManagementUseCase).withdraw(any(), any());
+                    .when(cashManagementUseCase).withdraw(any(), any(), any());
 
             mockMvc.perform(post("/api/portfolios/{id}/withdrawals", PORTFOLIO_ID)
                             .contentType(MediaType.APPLICATION_JSON)
@@ -269,7 +279,7 @@ class PortfolioRestControllerTest {
                     .andExpect(status().isOk());
 
             verify(portfolioStockOperationsUseCase).buyStock(
-                    PortfolioId.of(PORTFOLIO_ID),
+                    ALICE, PortfolioId.of(PORTFOLIO_ID),
                     Ticker.of("AAPL"),
                     ShareQuantity.positive(10));
         }
@@ -280,7 +290,7 @@ class PortfolioRestControllerTest {
         @DisplayName("returns 409 when insufficient funds for purchase")
         void returns409WhenInsufficientFunds() throws Exception {
             doThrow(new InsufficientFundsException("Not enough cash for purchase"))
-                    .when(portfolioStockOperationsUseCase).buyStock(any(), any(), any());
+                    .when(portfolioStockOperationsUseCase).buyStock(any(), any(), any(), any());
 
             mockMvc.perform(post("/api/portfolios/{id}/purchases", PORTFOLIO_ID)
                             .contentType(MediaType.APPLICATION_JSON)
@@ -314,7 +324,7 @@ class PortfolioRestControllerTest {
         @DisplayName("returns 200 OK with sale response on successful sale")
         void returns200WithSaleResponse() throws Exception {
             SellResult sellResult = SellResult.of(Money.of(1500), Money.of(1000));
-            when(portfolioStockOperationsUseCase.sellStock(any(), any(), any()))
+            when(portfolioStockOperationsUseCase.sellStock(any(), any(), any(), any()))
                     .thenReturn(sellResult);
 
             mockMvc.perform(post("/api/portfolios/{id}/sales", PORTFOLIO_ID)
@@ -333,7 +343,7 @@ class PortfolioRestControllerTest {
         @DisplayName("returns 409 when selling more shares than owned")
         void returns409WhenConflictQuantity() throws Exception {
             doThrow(new ConflictQuantityException("Cannot sell more than owned"))
-                    .when(portfolioStockOperationsUseCase).sellStock(any(), any(), any());
+                    .when(portfolioStockOperationsUseCase).sellStock(any(), any(), any(), any());
 
             mockMvc.perform(post("/api/portfolios/{id}/sales", PORTFOLIO_ID)
                             .contentType(MediaType.APPLICATION_JSON)
@@ -346,7 +356,7 @@ class PortfolioRestControllerTest {
         @DisplayName("returns 404 when holding not found for sale")
         void returns404WhenHoldingNotFound() throws Exception {
             doThrow(new HoldingNotFoundException("AAPL"))
-                    .when(portfolioStockOperationsUseCase).sellStock(any(), any(), any());
+                    .when(portfolioStockOperationsUseCase).sellStock(any(), any(), any(), any());
 
             mockMvc.perform(post("/api/portfolios/{id}/sales", PORTFOLIO_ID)
                             .contentType(MediaType.APPLICATION_JSON)
@@ -372,7 +382,7 @@ class PortfolioRestControllerTest {
                     PortfolioId.of(PORTFOLIO_ID),
                     Money.of(500),
                     NOW);
-            when(transactionUseCase.getTransactions(eq(PORTFOLIO_ID), any()))
+            when(transactionUseCase.getTransactions(eq(ALICE), eq(PORTFOLIO_ID), any()))
                     .thenReturn(List.of(tx));
 
             mockMvc.perform(get("/api/portfolios/{id}/transactions", PORTFOLIO_ID))
@@ -387,7 +397,7 @@ class PortfolioRestControllerTest {
         @Test
         @DisplayName("passes type filter parameter to use case")
         void passesTypeFilter() throws Exception {
-            when(transactionUseCase.getTransactions(PORTFOLIO_ID, Optional.of("DEPOSIT")))
+            when(transactionUseCase.getTransactions(ALICE, PORTFOLIO_ID, Optional.of("DEPOSIT")))
                     .thenReturn(List.of());
 
             mockMvc.perform(get("/api/portfolios/{id}/transactions", PORTFOLIO_ID)
@@ -395,7 +405,7 @@ class PortfolioRestControllerTest {
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$", hasSize(0)));
 
-            verify(transactionUseCase).getTransactions(PORTFOLIO_ID, Optional.of("DEPOSIT"));
+            verify(transactionUseCase).getTransactions(ALICE, PORTFOLIO_ID, Optional.of("DEPOSIT"));
         }
     }
 
@@ -418,7 +428,7 @@ class PortfolioRestControllerTest {
                     new BigDecimal("175.00"),
                     new BigDecimal("250.00"),
                     new BigDecimal("0.00"));
-            when(reportingUseCase.getHoldingsPerformance(PORTFOLIO_ID))
+            when(reportingUseCase.getHoldingsPerformance(ALICE, PORTFOLIO_ID))
                     .thenReturn(List.of(hp));
 
             mockMvc.perform(get("/api/portfolios/{id}/holdings", PORTFOLIO_ID))
@@ -428,5 +438,34 @@ class PortfolioRestControllerTest {
                     .andExpect(jsonPath("$[0].currentPrice").value(175.00))
                     .andExpect(jsonPath("$[0].unrealizedGain").value(250.00));
         }
+    }
+
+    // ── Without a token ──────────────────────────────────────────────
+
+    @ParameterizedTest(name = "{0} {1}")
+    @CsvSource({
+            "POST, /api/portfolios",
+            "GET,  /api/portfolios",
+            "GET,  /api/portfolios/p-1",
+            "POST, /api/portfolios/p-1/deposits",
+            "POST, /api/portfolios/p-1/withdrawals",
+            "POST, /api/portfolios/p-1/purchases",
+            "POST, /api/portfolios/p-1/sales",
+            "GET,  /api/portfolios/p-1/transactions",
+            "GET,  /api/portfolios/p-1/holdings"
+    })
+    @WithAnonymousUser
+    @DisplayName("returns 401 and calls no use case when nobody is signed in")
+    void returns401WithoutToken(String method, String path) throws Exception {
+        mockMvc.perform(request(HttpMethod.valueOf(method), path)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("WWW-Authenticate", containsString("Bearer")))
+                .andExpect(jsonPath("$.title").value("Sign In Required"))
+                .andExpect(jsonPath("$.status").value(401));
+
+        verifyNoInteractions(portfolioLifecycleUseCase, cashManagementUseCase,
+                portfolioStockOperationsUseCase, transactionUseCase, reportingUseCase);
     }
 }

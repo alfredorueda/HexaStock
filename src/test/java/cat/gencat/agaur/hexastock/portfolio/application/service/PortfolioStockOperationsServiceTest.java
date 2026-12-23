@@ -15,6 +15,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.SellResult;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 
 import java.time.Instant;
@@ -34,6 +35,8 @@ import static org.mockito.Mockito.*;
 @Tag("fast")
 @DisplayName("PortfolioStockOperationsService")
 class PortfolioStockOperationsServiceTest {
+
+    private static final UserId ALICE = UserId.of("user-alice");
 
     private PortfolioPort portfolioPort;
     private GetStockPriceUseCase getStockPriceUseCase;
@@ -62,7 +65,7 @@ class PortfolioStockOperationsServiceTest {
         @SpecificationRef(value = "US-06.AC-1", level = TestLevel.DOMAIN,
                 feature = "buy-stocks.feature")
         void buysStockSuccessfully() {
-            Portfolio portfolio = Portfolio.create("Alice");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));
             PortfolioId id = portfolio.getId();
 
@@ -70,7 +73,7 @@ class PortfolioStockOperationsServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(stockPrice);
 
-            service.buyStock(id, AAPL, ShareQuantity.of(10));
+            service.buyStock(ALICE, id, AAPL, ShareQuantity.of(10));
 
             // Domain state mutated: balance reduced by 10 × $100.00
             assertEquals(Money.of("4000.00"), portfolio.getBalance());
@@ -90,7 +93,7 @@ class PortfolioStockOperationsServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.empty());
 
             assertThrows(PortfolioNotFoundException.class,
-                    () -> service.buyStock(id, AAPL, qty));
+                    () -> service.buyStock(ALICE, id, AAPL, qty));
 
             verifyNoInteractions(getStockPriceUseCase);
             verifyNoInteractions(transactionPort);
@@ -99,7 +102,7 @@ class PortfolioStockOperationsServiceTest {
         @Test
         @DisplayName("should verify correct port call sequence: portfolio → price → save → transaction")
         void portCallSequence() {
-            Portfolio portfolio = Portfolio.create("Alice");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));
             PortfolioId id = portfolio.getId();
 
@@ -107,7 +110,7 @@ class PortfolioStockOperationsServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(stockPrice);
 
-            service.buyStock(id, AAPL, ShareQuantity.of(2));
+            service.buyStock(ALICE, id, AAPL, ShareQuantity.of(2));
 
             var inOrder = inOrder(portfolioPort, getStockPriceUseCase, transactionPort);
             inOrder.verify(portfolioPort).getPortfolioById(id);
@@ -128,7 +131,7 @@ class PortfolioStockOperationsServiceTest {
         @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.DOMAIN,
                 feature = "sell-stocks.feature")
         void sellsStockSuccessfully() {
-            Portfolio portfolio = Portfolio.create("Bob");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));
             portfolio.buy(AAPL, ShareQuantity.of(10), Price.of("100.00"));
             PortfolioId id = portfolio.getId();
@@ -137,7 +140,7 @@ class PortfolioStockOperationsServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(sellPrice);
 
-            SellResult result = service.sellStock(id, AAPL, ShareQuantity.of(5));
+            SellResult result = service.sellStock(ALICE, id, AAPL, ShareQuantity.of(5));
 
             assertNotNull(result);
             // 5 shares × $120 = $600 proceeds
@@ -159,7 +162,7 @@ class PortfolioStockOperationsServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.empty());
 
             assertThrows(PortfolioNotFoundException.class,
-                    () -> service.sellStock(id, AAPL, qty));
+                    () -> service.sellStock(ALICE, id, AAPL, qty));
 
             verifyNoInteractions(getStockPriceUseCase);
             verifyNoInteractions(transactionPort);
@@ -168,7 +171,7 @@ class PortfolioStockOperationsServiceTest {
         @Test
         @DisplayName("should verify correct port call sequence: portfolio → price → save → transaction")
         void portCallSequence() {
-            Portfolio portfolio = Portfolio.create("Bob");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));
             portfolio.buy(AAPL, ShareQuantity.of(10), Price.of("100.00"));
             PortfolioId id = portfolio.getId();
@@ -177,7 +180,7 @@ class PortfolioStockOperationsServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
             when(getStockPriceUseCase.getPrice(AAPL)).thenReturn(sellPrice);
 
-            service.sellStock(id, AAPL, ShareQuantity.of(3));
+            service.sellStock(ALICE, id, AAPL, ShareQuantity.of(3));
 
             var inOrder = inOrder(portfolioPort, getStockPriceUseCase, transactionPort);
             inOrder.verify(portfolioPort).getPortfolioById(id);

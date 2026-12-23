@@ -2,6 +2,7 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.mongodb.doc
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.FieldType;
@@ -16,7 +17,10 @@ public class PortfolioDocument {
 
     @Id
     private String id;
-    private String ownerName;
+    @Indexed
+    private String ownerId;
+
+    private String name;
 
     @Field(targetType = FieldType.DECIMAL128)
     private BigDecimal balance;
@@ -30,15 +34,16 @@ public class PortfolioDocument {
     protected PortfolioDocument() {
     }
 
-    public PortfolioDocument(String id, String ownerName, BigDecimal balance, LocalDateTime createdAt,
+    public PortfolioDocument(String id, String ownerId, String name, BigDecimal balance, LocalDateTime createdAt,
                              List<HoldingDocument> holdings) {
-        this(id, ownerName, balance, createdAt, holdings, null);
+        this(id, ownerId, name, balance, createdAt, holdings, null);
     }
 
-    public PortfolioDocument(String id, String ownerName, BigDecimal balance, LocalDateTime createdAt,
+    public PortfolioDocument(String id, String ownerId, String name, BigDecimal balance, LocalDateTime createdAt,
                              List<HoldingDocument> holdings, Long version) {
         this.id = id;
-        this.ownerName = ownerName;
+        this.ownerId = ownerId;
+        this.name = name;
         this.balance = balance;
         this.createdAt = createdAt;
         this.holdings = holdings;
@@ -49,8 +54,12 @@ public class PortfolioDocument {
         return id;
     }
 
-    public String getOwnerName() {
-        return ownerName;
+    public String getOwnerId() {
+        return ownerId;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public BigDecimal getBalance() {

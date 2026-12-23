@@ -7,6 +7,7 @@ import com.mongodb.MongoException;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -62,7 +63,7 @@ class MongoOptimisticLockingTest {
     @DisplayName("concurrent stale saves on same portfolio trigger optimistic lock conflict")
     void concurrentStaleSave_detectsConflict() throws Exception {
         PortfolioId portfolioId = PortfolioId.of("p-lock");
-        repository.createPortfolio(new Portfolio(portfolioId, "LockTest", Money.of(1000), NOW));
+        repository.createPortfolio(new Portfolio(portfolioId, UserId.of("user-alice"), "LockTest", Money.of(1000), NOW));
 
         CyclicBarrier readBarrier = new CyclicBarrier(2);
         ExecutorService executor = Executors.newFixedThreadPool(2);

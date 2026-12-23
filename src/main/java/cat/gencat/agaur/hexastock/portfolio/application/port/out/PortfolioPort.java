@@ -3,6 +3,7 @@ package cat.gencat.agaur.hexastock.portfolio.application.port.out;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 import java.util.List;
 import java.util.Optional;
@@ -58,9 +59,12 @@ public interface PortfolioPort {
     void savePortfolio(Portfolio portfolio);
 
     /**
-     * Retrieves all portfolios from the persistence store.
+     * Retrieves the portfolios that belong to one user.
      *
+     * <p>No method returns everybody's portfolios: no use case needs them.</p>
+     *
+     * @param owner The user whose portfolios are wanted
      * @return List of Portfolio domain objects
      */
-    List<Portfolio> getAllPortfolios();
+    List<Portfolio> getPortfoliosOf(UserId owner);
 }

@@ -16,6 +16,7 @@ import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import jakarta.transaction.Transactional;
 
 /**
@@ -61,6 +62,11 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
     private final GetStockPriceUseCase getStockPriceUseCase;
 
     /**
+     * Loads a portfolio only if it belongs to the user who asks.
+     */
+    private final OwnedPortfolios ownedPortfolios;
+
+    /**
      * Constructs a new PortfolioStockOperationsService with the required secondary ports.
      * 
      * @param portfolioPort The port for portfolio persistence operations
@@ -71,6 +77,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
         this.portfolioPort = portfolioPort;
         this.getStockPriceUseCase = getStockPriceUseCase;
         this.transactionPort = transactionPort;
+        this.ownedPortfolios = new OwnedPortfolios(portfolioPort);
     }
 
     /**
@@ -86,18 +93,18 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
      * </ol>
      * </p>
      * 
+     * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to buy stock for
      * @param ticker The ticker symbol of the stock to buy
      * @param quantity The number of shares to buy
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
      * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if there are insufficient funds for the purchase
      */
     @Override
     @RetryOnWriteConflict
-    public void buyStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity) {
-        Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)
-                .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
+    public void buyStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity) {
+        Portfolio portfolio = ownedPortfolios.load(user, portfolioId);
 
         StockPrice stockPrice = getStockPriceUseCase.getPrice(ticker);
         Price price = stockPrice.price();
@@ -126,20 +133,20 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
      * <p>The sale follows FIFO (First-In-First-Out) accounting principles,
      * selling the oldest shares first to calculate cost basis and profit.</p>
      * 
+     * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to sell stock from
      * @param ticker The ticker symbol of the stock to sell
      * @param quantity The number of shares to sell
      * @return A SellResult containing proceeds, cost basis, and profit information
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
      * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     @Override
     @RetryOnWriteConflict
-    public SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity) {
-        Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)
-                .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
+    public SellResult sellStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity) {
+        Portfolio portfolio = ownedPortfolios.load(user, portfolioId);
 
         StockPrice stockPrice = getStockPriceUseCase.getPrice(ticker);
         Price price = stockPrice.price();

@@ -1,8 +1,10 @@
 package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
 
+import cat.gencat.agaur.hexastock.ApiUser;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -22,6 +24,9 @@ import static org.hamcrest.Matchers.*;
  * so contributors can run the full suite without a real Finnhub API key.
  * <b>Testcontainers</b> automatically starts a MySQL instance when Docker is available.</p>
  *
+ * <p>Every request is sent by a signed-in user. {@link ApiUser} registers and signs in through
+ * the API, so these tests also prove that a real token opens the portfolio endpoints.</p>
+ *
  * <pre>
  * # Quick start
  * docker info          # ensure Docker is running
@@ -36,16 +41,27 @@ abstract class AbstractPortfolioRestIntegrationTest {
     @LocalServerPort
     int port;
 
+    /** The signed-in user who sends the requests. */
+    ApiUser user;
+
     @BeforeEach
     void setUp() {
         RestAssured.port = port;
         RestAssured.baseURI = "http://localhost";
+        // A new user for every test, so no test sees the portfolios of another one.
+        user = ApiUser.signUp();
+        user.useForEveryRequest();
+    }
+
+    @AfterEach
+    void signOutOfRestAssured() {
+        ApiUser.stopUsingAnyUser();
     }
 
     // ── JSON body builders ──────────────────────────────────────────────
 
-    String jsonCreatePortfolio(String ownerName) {
-        return "{\"ownerName\": \"" + ownerName + "\"}";
+    String jsonCreatePortfolio(String name) {
+        return "{\"name\": \"" + name + "\"}";
     }
 
     String jsonAmount(int amount) {
@@ -59,16 +75,16 @@ abstract class AbstractPortfolioRestIntegrationTest {
     // ── RestAssured helper methods ──────────────────────────────────────
 
     /** Creates a portfolio, asserts 201 + standard fields, returns the generated id. */
-    String createPortfolio(String ownerName) {
+    String createPortfolio(String name) {
         return RestAssured.given()
                 .contentType(ContentType.JSON)
-                .body(jsonCreatePortfolio(ownerName))
+                .body(jsonCreatePortfolio(name))
                 .post("/api/portfolios")
             .then()
                 .statusCode(201)
                 .header("Location", containsString("/api/portfolios/"))
                 .body("id", notNullValue())
-                .body("ownerName", equalTo(ownerName))
+                .body("name", equalTo(name))
                 .body("cashBalance", equalTo(0.0f))
                 .body("currency", equalTo("USD"))
                 .extract().path("id");
@@ -134,7 +150,7 @@ abstract class AbstractPortfolioRestIntegrationTest {
                 .statusCode(200);
     }
 
-    /** GET all portfolios and assert 200. */
+    /** GET the portfolios of the signed-in user and assert 200. */
     ValidatableResponse getAllPortfolios() {
         return RestAssured.given()
                 .get("/api/portfolios")

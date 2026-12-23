@@ -2,6 +2,7 @@ package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
+import cat.gencat.agaur.hexastock.WithApiSecurity;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -23,6 +25,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(StockRestController.class)
+@WithApiSecurity
+@WithMockUser("user-alice")
 @DisplayName("StockRestController – WebMvc slice tests")
 class StockRestControllerTest {
 

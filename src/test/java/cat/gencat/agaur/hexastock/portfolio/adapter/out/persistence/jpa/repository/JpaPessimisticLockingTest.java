@@ -52,7 +52,7 @@ class JpaPessimisticLockingTest {
     @DisplayName("findByIdForUpdate acquires a pessimistic lock on the row")
     void findByIdForUpdate_acquiresPessimisticLock() {
         // Arrange: persist a portfolio
-        PortfolioJpaEntity entity = new PortfolioJpaEntity("p-lock", "LockTest",
+        PortfolioJpaEntity entity = new PortfolioJpaEntity("p-lock", "user-alice", "LockTest",
                 new BigDecimal("1000.00"), NOW);
         springDataRepository.saveAndFlush(entity);
         em.clear();

@@ -9,6 +9,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -65,6 +66,8 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("HoldingPerformanceCalculator")
 class HoldingPerformanceCalculatorTest {
 
+    private static final UserId ALICE = UserId.of("user-alice");
+
     private HoldingPerformanceCalculator calculator;
 
     // ── Reusable tickers ────────────────────────────────────────────────
@@ -83,7 +86,7 @@ class HoldingPerformanceCalculatorTest {
 
     /** Shorthand for creating a portfolio with enough cash for any test. */
     private static Portfolio portfolioWithCash(String cash) {
-        var p = Portfolio.create("Test Owner");
+        var p = Portfolio.create(ALICE, "Savings");
         p.deposit(Money.of(cash));
         return p;
     }
@@ -120,7 +123,7 @@ class HoldingPerformanceCalculatorTest {
         @DisplayName("should return empty list for empty portfolio with no transactions")
         @SpecificationRef(value = "US-09.AC-2", level = TestLevel.DOMAIN, feature = "get-holdings-performance.feature")
         void emptyPortfolioNoTransactions() {
-            var portfolio = Portfolio.create("Empty");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             var result = calculator.getHoldingsPerformance(
                     portfolio, List.of(), Map.of());
 
@@ -481,7 +484,7 @@ class HoldingPerformanceCalculatorTest {
         @Test
         @DisplayName("should throw HoldingNotFoundException")
         void shouldThrowWhenHoldingMissing() {
-            var portfolio = Portfolio.create("Empty");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             // Transaction references AAPL but portfolio has no such holding
             var txs = List.of(
                     Transaction.createPurchase(portfolio.getId(), AAPL,

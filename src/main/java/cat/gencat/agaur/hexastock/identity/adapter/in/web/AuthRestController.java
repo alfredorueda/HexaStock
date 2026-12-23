@@ -1,0 +1,79 @@
+package cat.gencat.agaur.hexastock.identity.adapter.in.web;
+
+import cat.gencat.agaur.hexastock.identity.application.exception.SessionEndedException;
+import cat.gencat.agaur.hexastock.identity.application.port.in.RegistrationUseCase;
+import cat.gencat.agaur.hexastock.identity.application.port.in.SessionUseCase;
+import cat.gencat.agaur.hexastock.identity.application.port.in.SignedIn;
+import cat.gencat.agaur.hexastock.identity.domain.DisplayName;
+import cat.gencat.agaur.hexastock.identity.domain.EmailAddress;
+import cat.gencat.agaur.hexastock.identity.domain.Password;
+import cat.gencat.agaur.hexastock.identity.domain.RefreshToken;
+import cat.gencat.agaur.hexastock.identity.domain.User;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * AuthRestController is the primary adapter for accounts and sessions.
+ *
+ * <p>These four requests are the only ones that work without an access token.</p>
+ */
+@RestController
+@RequestMapping("/api/auth")
+@SecurityRequirements
+public class AuthRestController {
+
+    private final RegistrationUseCase registrationUseCase;
+    private final SessionUseCase sessionUseCase;
+    private final RefreshCookie refreshCookie;
+
+    public AuthRestController(RegistrationUseCase registrationUseCase, SessionUseCase sessionUseCase,
+                              RefreshCookie refreshCookie) {
+        this.registrationUseCase = registrationUseCase;
+        this.sessionUseCase = sessionUseCase;
+        this.refreshCookie = refreshCookie;
+    }
+
+    /** POST /api/auth/register: creates an account. The user signs in afterwards. */
+    @PostMapping("/register")
+    public ResponseEntity<UserDTO> register(@RequestBody RegisterDTO request) {
+        User user = registrationUseCase.register(
+                EmailAddress.of(request.email()),
+                DisplayName.of(request.displayName()),
+                Password.of(request.password()));
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserDTO.from(user));
+    }
+
+    /** POST /api/auth/sign-in: starts a session. */
+    @PostMapping("/sign-in")
+    public ResponseEntity<SignedInDTO> signIn(@RequestBody SignInDTO request) {
+        return answer(sessionUseCase.signIn(EmailAddress.of(request.email()), request.password()));
+    }
+
+    /** POST /api/auth/refresh: gives a new access token to a browser that is still signed in. */
+    @PostMapping("/refresh")
+    public ResponseEntity<SignedInDTO> refresh(@Parameter(hidden = true) @CookieValue(name = RefreshCookie.NAME, required = false) String cookie) {
+        RefreshToken token = RefreshToken.parse(cookie).orElseThrow(SessionEndedException::new);
+        return answer(sessionUseCase.refresh(token));
+    }
+
+    /** POST /api/auth/sign-out: closes the session and removes the cookie. */
+    @PostMapping("/sign-out")
+    public ResponseEntity<Void> signOut(@Parameter(hidden = true) @CookieValue(name = RefreshCookie.NAME, required = false) String cookie) {
+        RefreshToken.parse(cookie).ifPresent(sessionUseCase::signOut);
+        return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, refreshCookie.cleared()).build();
+    }
+
+    private ResponseEntity<SignedInDTO> answer(SignedIn signedIn) {
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, refreshCookie.holding(signedIn.refreshToken(), signedIn.sessionExpiresAt()))
+                .body(SignedInDTO.from(signedIn));
+    }
+}

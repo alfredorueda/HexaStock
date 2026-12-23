@@ -49,6 +49,8 @@ class ArchitectureCoverageTest {
             "identity.application.port.in",
             "identity.application.port.out",
             "identity.application.service",
+            "identity.adapter.in.web",
+            "identity.adapter.out.security",
             "identity.adapter.out.persistence.jpa",
             "identity.adapter.out.persistence.mongodb",
             "marketdata.domain",

@@ -149,6 +149,21 @@ class ArchitectureRulesCatchViolationsTest {
                 "A persistence adapter may rebuild a portfolio, but the report was:\n" + report);
     }
 
+    @Test
+    @DisplayName("Rule 14 rejects a portfolio use case that does not ask who is calling")
+    void rule14RejectsAUseCaseWithoutAUser() {
+        assertViolation(ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING,
+                "UseCaseThatForgetsTheUser.close(");
+    }
+
+    @Test
+    @DisplayName("Rule 14 accepts a portfolio use case that takes the user first")
+    void rule14AcceptsAUseCaseWithAUser() {
+        String report = report(ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING);
+        assertFalse(report.contains("UseCaseThatForgetsTheUser.open("),
+                "A use case that takes the user first is right, but the report was:\n" + report);
+    }
+
     private static void assertViolation(ArchRule rule, String offendingClass) {
         EvaluationResult result = rule.evaluate(forbidden);
         assertTrue(result.hasViolation(), "Expected a violation of: " + rule.getDescription());
