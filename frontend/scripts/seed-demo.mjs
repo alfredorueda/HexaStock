@@ -1,12 +1,10 @@
-// Creates a demonstration user with two portfolios using only the public API, in about 50 seconds.
+// Creates a demonstration user with two portfolios using only the public API.
 //   npm run seed                              (backend on http://localhost:8081)
 //   HEXASTOCK_API=http://host:port npm run seed
 //
-// It waits between orders on purpose: with the demomarket profile the prices move with the
-// clock, so orders sent at different moments get different prices and there are gains and losses.
+// All the orders are sent now, one after another, so there are hardly any gains yet: "npm run demo" also runs
+// demo-history.mjs, which spreads them over the last twelve months.
 import { DEMO, asDemoUser } from './demo-user.mjs';
-
-const PACE_MS = Number(process.env.SEED_PACE_MS ?? 1500);
 
 const call = await asDemoUser();
 
@@ -56,7 +54,7 @@ const PORTFOLIOS = [
     ],
   },
   {
-    name: 'Weekend trades',
+    name: 'Short-term trades',
     steps: [
       deposit(6000),
       buy('TSLA', 9),
@@ -72,18 +70,11 @@ const PORTFOLIOS = [
   },
 ];
 
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function fill({ name, steps }, totalMs) {
+async function fill({ name, steps }) {
   const { id } = await call('POST', '/api/portfolios', { name });
-  for (const [resource, body] of steps) {
-    await call('POST', `/api/portfolios/${id}/${resource}`, body);
-    await pause(totalMs / steps.length);
-  }
-  console.log(`${name}: ${steps.length} movements  ${id}`);
+  for (const [resource, body] of steps) await call('POST', `/api/portfolios/${id}/${resource}`, body);
+  console.log(`${name}: ${steps.length} movements`);
 }
 
-const duration = PACE_MS * Math.max(...PORTFOLIOS.map((p) => p.steps.length));
-console.log(`Filling ${PORTFOLIOS.length} portfolios. This takes about ${Math.round(duration / 1000)} seconds.`);
-await Promise.all(PORTFOLIOS.map((portfolio) => fill(portfolio, duration)));
+await Promise.all(PORTFOLIOS.map(fill));
 console.log(`Sign in as ${DEMO.email} with the password ${DEMO.password}`);

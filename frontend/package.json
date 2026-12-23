@@ -14,8 +14,8 @@
     "e2e": "playwright test",
     "generate:api": "node scripts/generate-api.mjs",
     "seed": "node scripts/seed-demo.mjs",
-    "demo": "npm run -s seed && npm run -s seed:dates",
-    "seed:dates": "node scripts/spread-demo-dates.mjs"
+    "demo": "npm run -s seed && npm run -s seed:history",
+    "seed:history": "node scripts/demo-history.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
