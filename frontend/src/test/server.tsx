@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router';
 import { vi } from 'vitest';
 import { ToastProvider } from '@/shared/ui/toast';
 
-export type Call = { method: string; path: string; body: unknown };
+export type Call = { method: string; path: string; body: unknown; token: string | null };
 type Answer = { status?: number; body?: unknown };
 
 /** Replaces the network. Each route answers a fixed value; the calls made are recorded. */
@@ -13,7 +13,12 @@ export function fakeServer(routes: Record<string, Answer | ((call: Call) => Answ
   const calls: Call[] = [];
   vi.stubGlobal('fetch', async (input: Request) => {
     const text = await input.text();
-    const call = { method: input.method, path: new URL(input.url).pathname, body: text ? JSON.parse(text) : undefined };
+    const call = {
+      method: input.method,
+      path: new URL(input.url).pathname,
+      body: text ? JSON.parse(text) : undefined,
+      token: input.headers.get('Authorization'),
+    };
     calls.push(call);
     const route = routes[`${call.method} ${call.path}`];
     if (!route) throw new TypeError(`No route for ${call.method} ${call.path}`);

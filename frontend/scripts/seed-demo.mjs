@@ -1,22 +1,14 @@
-// Fills two demonstration portfolios using only the public API, in about 50 seconds.
+// Creates a demonstration user with two portfolios using only the public API, in about 50 seconds.
 //   npm run seed                              (backend on http://localhost:8081)
 //   HEXASTOCK_API=http://host:port npm run seed
 //
 // It waits between orders on purpose: with the demomarket profile the prices move with the
 // clock, so orders sent at different moments get different prices and there are gains and losses.
-const BASE = process.env.HEXASTOCK_API ?? 'http://localhost:8081';
+import { DEMO, asDemoUser } from './demo-user.mjs';
+
 const PACE_MS = Number(process.env.SEED_PACE_MS ?? 1500);
 
-async function call(method, path, body) {
-  const response = await fetch(BASE + path, {
-    method,
-    headers: { 'Content-Type': 'application/json' },
-    body: body && JSON.stringify(body),
-  });
-  const text = await response.text();
-  if (!response.ok) throw new Error(`${method} ${path} answered ${response.status}: ${text}`);
-  return text ? JSON.parse(text) : null;
-}
+const call = await asDemoUser();
 
 const deposit = (amount) => ['deposits', { amount }];
 const withdraw = (amount) => ['withdrawals', { amount }];
@@ -83,7 +75,7 @@ const PORTFOLIOS = [
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fill({ name, steps }, totalMs) {
-  const { id } = await call('POST', '/api/portfolios', { ownerName: name });
+  const { id } = await call('POST', '/api/portfolios', { name });
   for (const [resource, body] of steps) {
     await call('POST', `/api/portfolios/${id}/${resource}`, body);
     await pause(totalMs / steps.length);
@@ -94,3 +86,4 @@ async function fill({ name, steps }, totalMs) {
 const duration = PACE_MS * Math.max(...PORTFOLIOS.map((p) => p.steps.length));
 console.log(`Filling ${PORTFOLIOS.length} portfolios. This takes about ${Math.round(duration / 1000)} seconds.`);
 await Promise.all(PORTFOLIOS.map((portfolio) => fill(portfolio, duration)));
+console.log(`Sign in as ${DEMO.email} with the password ${DEMO.password}`);

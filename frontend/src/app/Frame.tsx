@@ -2,6 +2,7 @@ import { LayoutGrid } from 'lucide-react';
 import { Suspense } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { usePortfolios } from '@/api/queries';
+import { AccountBar, AccountMenu } from '@/auth/Account';
 import { Skeleton } from '@/shared/ui/States';
 import { Logo } from './Logo';
 import { ThemeButton } from './ThemeButton';
@@ -19,15 +20,16 @@ export function Frame() {
           <Logo />
         </Link>
         <PortfolioNav />
-        <div className={styles.sidebarFoot}>
-          <ThemeButton />
-        </div>
+        <AccountBar />
       </aside>
       <header className={styles.topbar}>
         <Link to="/" className={styles.home} aria-label="HexaStock, all portfolios">
           <Logo />
         </Link>
-        <ThemeButton />
+        <div className={styles.topActions}>
+          <ThemeButton />
+          <AccountMenu />
+        </div>
       </header>
       <main id="content" className={styles.main}>
         <Suspense fallback={<Skeleton height={420} />}>
@@ -51,7 +53,7 @@ function PortfolioNav() {
           <li key={portfolio.id}>
             <NavLink to={`/portfolios/${portfolio.id}`}>
               <span className={styles.navHex} aria-hidden />
-              <span className={styles.navName}>{portfolio.ownerName}</span>
+              <span className={styles.navName}>{portfolio.name}</span>
             </NavLink>
           </li>
         ))}

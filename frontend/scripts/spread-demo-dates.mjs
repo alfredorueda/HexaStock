@@ -1,4 +1,4 @@
-// OPTIONAL, for demonstrations only. Spreads the movements of the demo over the last twelve months.
+// OPTIONAL, for demonstrations only. Spreads the movements of the demonstration user over the last twelve months.
 //
 // The API dates every movement "now", as it should, so a fresh demo has its whole history in one
 // minute and the monthly charts show a single bar. This script reads the movements through the API
@@ -8,16 +8,13 @@
 //   npm run seed:dates -- --print   only print the SQL
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { asDemoUser } from './demo-user.mjs';
 
-const BASE = process.env.HEXASTOCK_API ?? 'http://localhost:8081';
 const DAY = 86_400_000;
 const SPAN_DAYS = 355;
 
-const get = async (path) => {
-  const response = await fetch(BASE + path);
-  if (!response.ok) throw new Error(`GET ${path} answered ${response.status}`);
-  return response.json();
-};
+const call = await asDemoUser();
+const get = (path) => call('GET', path);
 
 const two = (n) => String(n).padStart(2, '0');
 const sqlDate = (date) =>

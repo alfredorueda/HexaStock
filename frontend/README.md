@@ -1,6 +1,6 @@
 # HexaStock front end
 
-A React application for the HexaStock API: portfolios, orders, history and statistics. It is an experiment
+A React application for the HexaStock API: user accounts, portfolios, orders, history and statistics. It is an experiment
 that lives on its own branch; `main`, the book and the course labs do not depend on it.
 
 ## Run it
@@ -9,6 +9,8 @@ You need JDK 25, Docker and Node 22 or newer.
 
 ```bash
 docker compose up -d mysql
+export HEXASTOCK_SIGNING_KEY=$(openssl rand -base64 48)
+export HEXASTOCK_SECURE_COOKIE=false
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,demomarket
 ```
 
@@ -20,8 +22,11 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. Vite forwards `/api` to `http://localhost:8081`, so the browser sees one origin and the
+Open <http://localhost:5173> and create an account. Vite forwards `/api` to `http://localhost:8081`, so the browser sees one origin and the
 backend needs no CORS configuration. To use another address, set `HEXASTOCK_API`.
+
+The signing key proves that an access token is genuine. Each run may have a new one: it only ends the open sessions.
+The second variable lets every browser keep the session cookie on `http://localhost`.
 
 ### Prices for a demonstration
 
@@ -36,7 +41,8 @@ and the clock: it moves smoothly and two requests at the same moment agree. The 
 npm run seed
 ```
 
-It creates two portfolios through the public API in about 50 seconds. The API dates every movement "now", so the
+It creates a user with two portfolios through the public API in about 50 seconds, and prints the e-mail and the password
+to sign in with. That password is public (`scripts/demo-user.mjs`), so use it only with disposable local data. The API dates every movement "now", so the
 monthly charts then show a single bar. To see a year of history, spread the dates over the last twelve months:
 
 ```bash
@@ -48,28 +54,33 @@ Amounts, prices and order do not change.
 
 ## Check it
 
-| Command                | What it does                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------- |
-| `npm run lint`         | ESLint, with no warnings allowed                                              |
-| `npm test`             | Unit and component tests (Vitest, Testing Library)                            |
-| `npm run build`        | Type check and production build                                               |
-| `npm run generate:api` | Writes `src/api/schema.d.ts` again from the running application's `/api-docs` |
+| Command                | What it does                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run lint`         | ESLint, with no warnings allowed                                                                                                     |
+| `npm test`             | Unit and component tests (Vitest, Testing Library)                                                                                   |
+| `npm run build`        | Type check and production build                                                                                                      |
+| `npm run e2e`          | Drives the running application in Chrome: three screen sizes, both themes, accessibility (axe), keyboard, several tabs and two users |
+| `npm run generate:api` | Writes `src/api/schema.d.ts` again from the running application's `/api-docs`                                                        |
 
 ## Find your way
 
 The folders follow the backend: business first, technology second.
 
-| Folder                                        | What lives there                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `src/portfolio/model`                         | Valuation and statistics: plain functions over what the API returns, with most of the tests |
-| `src/portfolio/pages`, `components`, `charts` | The screens of a portfolio                                                                  |
-| `src/trade`                                   | Order and cash forms                                                                        |
-| `src/api`                                     | The generated types, the client, the queries and the translation of Problem Details         |
-| `src/shared/ui`                               | The design system: tokens, buttons, fields, sheets, states                                  |
-| `src/app`                                     | Routes and the frame around the pages                                                       |
+| Folder                                        | What lives there                                                                                  |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/portfolio/model`                         | Valuation and statistics: plain functions over what the API returns, with most of the tests       |
+| `src/portfolio/pages`, `components`, `charts` | The screens of a portfolio                                                                        |
+| `src/trade`                                   | Order and cash forms                                                                              |
+| `src/auth`                                    | Registering, signing in and out, and the session: where the tokens live and when they are renewed |
+| `src/api`                                     | The generated types, the client, the queries and the translation of Problem Details               |
+| `src/shared/ui`                               | The design system: tokens, buttons, fields, sheets, states                                        |
+| `src/app`                                     | Routes and the frame around the pages                                                             |
 
-Two decisions worth knowing:
+Three decisions worth knowing:
 
+- **No script can read what keeps you signed in.** The access token lives in memory (`src/auth/session.ts`) and lasts ten
+  minutes. The refresh token is in an `HttpOnly` cookie and works once, so tabs take turns to use it. Nothing goes to
+  `localStorage`, except the chosen theme.
 - **The rules stay in the backend.** The forms warn when an order looks too large, but they still send it. The domain
   decides, and its answer (Problem Details) is shown as it comes.
 - **There is no "value over time" chart**, because the API has no price history. "Invested capital" is drawn from the

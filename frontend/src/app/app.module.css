@@ -93,13 +93,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.sidebarFoot {
+.topActions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  gap: 6px;
 }
 
 @media (min-width: 1100px) {

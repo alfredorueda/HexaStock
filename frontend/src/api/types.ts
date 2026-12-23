@@ -9,6 +9,8 @@ type Schemas = components['schemas'];
  */
 type Sent<T> = { [K in keyof T]-?: NonNullable<T[K]> };
 
+export type User = Sent<Schemas['UserDTO']>;
+export type SignedIn = Omit<Sent<Schemas['SignedInDTO']>, 'user'> & { user: User };
 export type Portfolio = Sent<Schemas['PortfolioResponseDTO']>;
 export type CreatedPortfolio = Sent<Schemas['CreatePortfolioResponseDTO']>;
 export type Holding = Sent<Schemas['HoldingDTO']>;

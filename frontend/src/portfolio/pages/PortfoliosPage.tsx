@@ -93,7 +93,7 @@ function PortfolioCard({ portfolio, holdings, failed }: CardProps) {
   const inShares = valuation?.total ? valuation.holdingsValue / valuation.total : 0;
   return (
     <Link to={`/portfolios/${portfolio.id}`} className={styles.portfolioCard}>
-      <h2>{portfolio.ownerName}</h2>
+      <h2>{portfolio.name}</h2>
       {valuation ? (
         <>
           <p className={styles.cardValue}>{money(valuation.total)}</p>
@@ -142,7 +142,7 @@ function CreateSheet({ onClose }: { onClose: () => void }) {
     if (!name.trim()) return;
     create.mutate(name.trim(), {
       onSuccess: (portfolio) => {
-        toast(`Portfolio ${portfolio.ownerName} created`);
+        toast(`Portfolio ${portfolio.name} created`);
         void navigate(`/portfolios/${portfolio.id}`, { replace: true });
       },
     });
@@ -152,13 +152,13 @@ function CreateSheet({ onClose }: { onClose: () => void }) {
     <Sheet title="New portfolio" onClose={onClose}>
       <form className={styles.form} onSubmit={submit} noValidate>
         <Field
-          label="Owner name"
+          label="Portfolio name"
           value={name}
           onChange={(event) => setName(event.target.value)}
           error={error}
-          hint="Who the portfolio belongs to."
+          hint="Such as Savings, or the goal it is for."
           autoComplete="off"
-          maxLength={80}
+          maxLength={60}
           data-start
         />
         {create.isError && <ProblemBanner error={create.error} />}

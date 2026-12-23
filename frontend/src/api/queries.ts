@@ -56,8 +56,7 @@ export const useQuote = (symbol: string) =>
 export function useCreatePortfolio() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (ownerName: string) =>
-      send(api.POST('/api/portfolios', { body: { ownerName } })) as Promise<CreatedPortfolio>,
+    mutationFn: (name: string) => send(api.POST('/api/portfolios', { body: { name } })) as Promise<CreatedPortfolio>,
     onSuccess: () => client.invalidateQueries({ queryKey: keys.portfolios }),
   });
 }

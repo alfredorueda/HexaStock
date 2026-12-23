@@ -7,7 +7,7 @@ import { deposit, purchase } from '@/test/transactions';
 import { fakeServer, renderApp } from '@/test/server';
 import { parseAmount, parseShares } from './input';
 
-const portfolio = { id: 'p1', ownerName: 'Savings', balance: 1000, createdAt: '2026-01-01T09:00:00' };
+const portfolio = { id: 'p1', name: 'Savings', balance: 1000, createdAt: '2026-01-01T09:00:00' };
 const holding = {
   ticker: 'AAPL',
   quantity: 10,

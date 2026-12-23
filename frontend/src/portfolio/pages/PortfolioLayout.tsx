@@ -87,7 +87,7 @@ function PortfolioFrame({ view }: { view: PortfolioView }) {
   return (
     <>
       <header className={styles.portfolioHead}>
-        <h1>{view.portfolio.ownerName}</h1>
+        <h1>{view.portfolio.name}</h1>
         <div className={styles.headActions}>
           <ButtonLink to="?do=deposit" look="quiet">
             Move cash
@@ -98,7 +98,7 @@ function PortfolioFrame({ view }: { view: PortfolioView }) {
         </div>
       </header>
 
-      <nav className={styles.tabs} aria-label={`Pages of ${view.portfolio.ownerName}`}>
+      <nav className={styles.tabs} aria-label={`Pages of ${view.portfolio.name}`}>
         {TABS.map(({ to, label, Icon }, i) => (
           <NavLink key={label} to={to ? `${base}/${to}` : base} end style={{ order: i < 2 ? i : i + 1 }}>
             <Icon size={21} strokeWidth={1.9} aria-hidden />
