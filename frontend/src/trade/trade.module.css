@@ -3,6 +3,8 @@
 }
 .form {
   display: grid;
+  /* Never wider than the panel: the row of stocks scrolls sideways instead of pushing. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 .chips {

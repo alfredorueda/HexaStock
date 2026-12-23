@@ -59,7 +59,14 @@ export async function expectSoundPage(page: Page, where: string) {
     .analyze();
   const found = violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).join(', ')}`);
   expect.soft(found, `accessibility of ${where}`).toEqual([]);
-  const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  // An open panel scrolls on its own, so the page alone does not show what is cut off inside it.
+  const extra = await page.evaluate(() =>
+    Math.max(
+      ...[document.documentElement, ...document.querySelectorAll('dialog[open], dialog[open] > *')].map(
+        (box) => box.scrollWidth - box.clientWidth,
+      ),
+    ),
+  );
   expect.soft(extra, `pixels outside the screen in ${where}`).toBe(0);
 }
 
