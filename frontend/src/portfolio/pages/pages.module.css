@@ -248,68 +248,6 @@
   color: var(--ink-2);
 }
 
-/* Portfolio list */
-.together {
-  margin-bottom: 18px;
-}
-.portfolioGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 18px;
-}
-.portfolioCard {
-  display: block;
-  height: 100%;
-  min-height: 196px;
-  padding: 20px 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow-card);
-  text-decoration: none;
-  transition:
-    border-color 0.15s,
-    transform 0.2s var(--ease);
-}
-.portfolioCard:hover {
-  border-color: var(--control);
-  transform: translateY(-2px);
-}
-.portfolioCard h2 {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.portfolioCard p {
-  color: var(--ink-2);
-}
-.portfolioCard .cardValue {
-  margin: 10px 0 2px;
-  color: var(--ink);
-  font-size: 30px;
-  line-height: 1.2;
-  font-weight: 640;
-  letter-spacing: -0.025em;
-}
-.split {
-  height: 6px;
-  margin: 18px 0 10px;
-  border-radius: 3px;
-  background: var(--line);
-  overflow: hidden;
-}
-.split span {
-  display: block;
-  height: 100%;
-  background: var(--brand);
-}
-.cardFoot {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13.5px;
-}
-
 /* Holdings and history tables */
 .holdings th,
 .holdings td,
@@ -464,8 +402,7 @@
 }
 
 @media (max-width: 699px) {
-  .stack,
-  .portfolioGrid {
+  .stack {
     gap: 14px;
   }
   .portfolioHead {

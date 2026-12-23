@@ -1,6 +1,15 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, send } from './client';
-import type { ClosingValue, CreatedPortfolio, Holding, Portfolio, Quote, SaleReceipt, Transaction } from './types';
+import type {
+  ClosingPrice,
+  ClosingValue,
+  CreatedPortfolio,
+  Holding,
+  Portfolio,
+  Quote,
+  SaleReceipt,
+  Transaction,
+} from './types';
 
 /** How often prices are asked for again while a page that shows them is open. */
 export const PRICE_REFRESH_MS = 15_000;
@@ -12,6 +21,7 @@ const keys = {
   holdings: (id: string) => ['portfolio', id, 'holdings'] as const,
   transactions: (id: string) => ['portfolio', id, 'transactions'] as const,
   valueHistory: (id: string) => ['value-history', id] as const,
+  closingPrices: (symbol: string, from: string, to: string) => ['closing-prices', symbol, from, to] as const,
   quote: (symbol: string) => ['quote', symbol] as const,
 };
 
@@ -39,21 +49,40 @@ export const useHoldings = (id: string) => useQuery(holdingsQuery(id));
 
 export const useHoldingsOfAll = (ids: string[]) => useQueries({ queries: ids.map(holdingsQuery) });
 
-export const useTransactions = (id: string) =>
-  useQuery({
-    queryKey: keys.transactions(id),
-    queryFn: () => send(api.GET('/api/portfolios/{id}/transactions', path(id))) as Promise<Transaction[]>,
-  });
+const transactionsQuery = (id: string) => ({
+  queryKey: keys.transactions(id),
+  queryFn: () => send(api.GET('/api/portfolios/{id}/transactions', path(id))) as Promise<Transaction[]>,
+});
+
+export const useTransactions = (id: string) => useQuery(transactionsQuery(id));
+
+export const useTransactionsOfAll = (ids: string[]) => useQueries({ queries: ids.map(transactionsQuery) });
 
 /**
  * The value at the end of each past day. An order cannot change it, so its key is apart from the
  * rest of the portfolio and nothing asks for it again after buying or selling.
  */
-export const useValueHistory = (id: string) =>
-  useQuery({
-    queryKey: keys.valueHistory(id),
-    queryFn: () => send(api.GET('/api/portfolios/{id}/value-history', path(id))) as Promise<ClosingValue[]>,
-    staleTime: 60 * 60_000,
+const valueHistoryQuery = (id: string) => ({
+  queryKey: keys.valueHistory(id),
+  queryFn: () => send(api.GET('/api/portfolios/{id}/value-history', path(id))) as Promise<ClosingValue[]>,
+  staleTime: 60 * 60_000,
+});
+
+export const useValueHistory = (id: string) => useQuery(valueHistoryQuery(id));
+
+export const useValueHistoryOfAll = (ids: string[]) => useQueries({ queries: ids.map(valueHistoryQuery) });
+
+/** How each stock closed on the days of a period, both included. They never change. */
+export const useClosingPricesOfAll = (symbols: string[], from: string, to: string) =>
+  useQueries({
+    queries: symbols.map((symbol) => ({
+      queryKey: keys.closingPrices(symbol, from, to),
+      queryFn: () =>
+        send(
+          api.GET('/api/stocks/{symbol}/closing-prices', { params: { path: { symbol }, query: { from, to } } }),
+        ) as Promise<ClosingPrice[]>,
+      staleTime: Infinity,
+    })),
   });
 
 export const useQuote = (symbol: string) =>

@@ -15,6 +15,7 @@ export type Portfolio = Sent<Schemas['PortfolioResponseDTO']>;
 export type CreatedPortfolio = Sent<Schemas['CreatePortfolioResponseDTO']>;
 export type Holding = Sent<Schemas['HoldingDTO']>;
 export type ClosingValue = Sent<Schemas['ClosingValueDTO']>;
+export type ClosingPrice = Sent<Schemas['ClosingPriceDTO']>;
 export type Quote = Sent<Schemas['StockPriceDTO']>;
 export type SaleReceipt = Sent<Schemas['SaleResponseDTO']>;
 

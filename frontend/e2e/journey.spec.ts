@@ -62,6 +62,18 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
   await chart.getByRole('button', { name: 'Show table' }).click();
   await expect(chart.getByRole('row')).toHaveCount(31);
 
+  await page.getByRole('link', { name: 'All portfolios' }).first().click();
+  const everything = page.getByRole('region', { name: 'Everything together' });
+  await expect(everything.getByText('All your portfolios')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Your stocks' }).getByText('AAPL')).toBeVisible();
+  await expectSoundPage(page, 'portfolios');
+  await everything.getByRole('slider').hover();
+  await expect(everything.getByText('All your portfolios')).toBeHidden();
+  await page
+    .getByRole('link', { name: /^Savings/ })
+    .last()
+    .click();
+
   const tabs = page.getByRole('navigation', { name: 'Pages of Savings' });
   await tabs.getByRole('link', { name: 'Holdings' }).click();
   await expect(page).toHaveURL(/\/holdings$/);

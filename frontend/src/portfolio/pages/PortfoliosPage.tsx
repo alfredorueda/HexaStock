@@ -1,31 +1,50 @@
 import { Plus } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
-import { useCreatePortfolio, useHoldingsOfAll, usePortfolios } from '@/api/queries';
-import type { Holding, Portfolio } from '@/api/types';
-import { isOpen, summarise, toPosition, valuate } from '@/portfolio/model/valuation';
-import { date, money, percent } from '@/shared/format/format';
+import { useNavigate, useSearchParams } from 'react-router';
+import {
+  useCreatePortfolio,
+  useHoldingsOfAll,
+  usePortfolios,
+  useTransactionsOfAll,
+  useValueHistoryOfAll,
+} from '@/api/queries';
+import { HomeHero } from '@/portfolio/home/HomeHero';
+import { PortfolioCard } from '@/portfolio/home/PortfolioCard';
+import { StockMap } from '@/portfolio/home/StockMap';
+import home from '@/portfolio/home/home.module.css';
+import { historyOfAll, stocksOfAll } from '@/portfolio/model/together';
+import { summarise, toPosition, valuate } from '@/portfolio/model/valuation';
+import { valueOverTime } from '@/portfolio/model/valueHistory';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
-import { Delta } from '@/shared/ui/Delta';
 import { Field } from '@/shared/ui/Field';
 import { Sheet } from '@/shared/ui/Sheet';
 import { Empty, Failure, Loading, ProblemBanner, Skeleton } from '@/shared/ui/States';
 import { useToast } from '@/shared/ui/toast';
-import { Figure } from '@/portfolio/components/Figure';
 import styles from './pages.module.css';
 
 export function PortfoliosPage() {
   const portfolios = usePortfolios();
-  const holdings = useHoldingsOfAll(portfolios.data?.map((p) => p.id) ?? []);
+  const ids = portfolios.data?.map((p) => p.id) ?? [];
+  const holdings = useHoldingsOfAll(ids);
+  const transactions = useTransactionsOfAll(ids);
+  const histories = useValueHistoryOfAll(ids);
   const [params, setParams] = useSearchParams();
-  const valuations = portfolios.data?.map((p, i) => {
-    const loaded = holdings[i]?.data;
-    return loaded && valuate(p.balance, loaded.map(toPosition));
-  });
+  const [now] = useState(() => new Date());
+
   // A total that leaves a portfolio out would be wrong, so it waits until every one is loaded.
-  const together =
-    valuations && valuations.length > 1 && valuations.every((v) => v !== undefined) ? summarise(valuations) : null;
+  const positions = holdings.map((query) => query.data?.map(toPosition)).filter((loaded) => loaded !== undefined);
+  const complete = positions.length === ids.length;
+  const all = summarise(positions.map((loaded, i) => valuate(portfolios.data?.[i]?.balance ?? 0, loaded)));
+  const past = histories.map((query) => query.data).filter((loaded) => loaded !== undefined);
+  // The same for the past. If a part of it does not come, the page does without the line.
+  const points =
+    past.length === ids.length
+      ? valueOverTime(historyOfAll(past), now, all)
+      : histories.some((query) => query.isError)
+        ? []
+        : undefined;
+  const stocks = complete ? stocksOfAll(positions.flat()) : [];
   const newPortfolio = (
     <ButtonLink to="?do=create" look="primary">
       <Plus size={18} aria-hidden />
@@ -37,15 +56,11 @@ export function PortfoliosPage() {
     <>
       <header className={styles.portfolioHead}>
         <h1>Portfolios</h1>
-        {portfolios.data && portfolios.data.length > 0 && newPortfolio}
+        {ids.length > 0 && newPortfolio}
       </header>
       {portfolios.isPending && (
         <Loading>
-          <div className={styles.portfolioGrid}>
-            <Skeleton height={196} />
-            <Skeleton height={196} />
-            <Skeleton height={196} />
-          </div>
+          <Skeleton height={380} />
         </Loading>
       )}
       {portfolios.isError && !portfolios.data && (
@@ -60,71 +75,34 @@ export function PortfoliosPage() {
           </Empty>
         </Card>
       )}
-      {together && (
-        <dl className={`${styles.figures} ${styles.together}`}>
-          <Figure label="Total value" value={money(together.total)} note={`in ${portfolios.data?.length} portfolios`} />
-          <Figure label="Cash" value={money(together.cash)} note="ready to invest or withdraw" />
-          <Figure
-            label="Unrealised gain"
-            value={<Delta value={together.unrealised} />}
-            note="if you sold everything now"
-          />
-          <Figure label="Realised gain" value={<Delta value={together.realised} />} note="from past sales" />
-        </dl>
+      {portfolios.data && ids.length > 0 && (
+        <div className={styles.stack}>
+          {complete ? (
+            all.total > 0 && <HomeHero all={all} points={points} now={now} />
+          ) : holdings.some((query) => query.isError) ? null : (
+            <Loading>
+              <Skeleton height={380} />
+            </Loading>
+          )}
+          <ul className={home.cards}>
+            {portfolios.data.map((portfolio, i) => (
+              <li key={portfolio.id}>
+                <PortfolioCard
+                  portfolio={portfolio}
+                  holdings={holdings[i]?.data}
+                  failed={holdings[i]?.isError ?? false}
+                  transactions={transactions[i]?.data}
+                  history={histories[i]?.data}
+                  now={now}
+                />
+              </li>
+            ))}
+          </ul>
+          {stocks.length > 0 && <StockMap stocks={stocks} pastKnown={(points?.length ?? 0) > 1} now={now} />}
+        </div>
       )}
-      <ul className={styles.portfolioGrid}>
-        {portfolios.data?.map((portfolio, i) => (
-          <li key={portfolio.id}>
-            <PortfolioCard portfolio={portfolio} holdings={holdings[i]?.data} failed={holdings[i]?.isError ?? false} />
-          </li>
-        ))}
-      </ul>
       {params.get('do') === 'create' && <CreateSheet onClose={() => setParams({}, { replace: true })} />}
     </>
-  );
-}
-
-type CardProps = { portfolio: Portfolio; holdings: Holding[] | undefined; failed: boolean };
-
-function PortfolioCard({ portfolio, holdings, failed }: CardProps) {
-  const positions = holdings?.map(toPosition);
-  const valuation = positions && valuate(portfolio.balance, positions);
-  const count = positions?.filter(isOpen).length ?? 0;
-  const inShares = valuation?.total ? valuation.holdingsValue / valuation.total : 0;
-  return (
-    <Link to={`/portfolios/${portfolio.id}`} className={styles.portfolioCard}>
-      <h2>{portfolio.name}</h2>
-      {valuation ? (
-        <>
-          <p className={styles.cardValue}>{money(valuation.total)}</p>
-          <p>
-            {valuation.invested > 0 ? (
-              <Delta value={valuation.unrealised} ratio={valuation.unrealisedRatio} />
-            ) : (
-              'All in cash'
-            )}
-          </p>
-          <div className={styles.split} aria-hidden>
-            <span style={{ width: `${inShares * 100}%` }} />
-          </div>
-          <p className={styles.cardFoot}>
-            <span>
-              {count === 0 ? 'No shares' : `${percent(inShares)} in ${count} ${count === 1 ? 'stock' : 'stocks'}`}
-            </span>
-            <span>Since {date(portfolio.createdAt)}</span>
-          </p>
-        </>
-      ) : failed ? (
-        <>
-          <p className={styles.cardValue}>{money(portfolio.balance)}</p>
-          <p>in cash. Prices are not available, so shares are not counted.</p>
-        </>
-      ) : (
-        <Loading>
-          <Skeleton height={86} />
-        </Loading>
-      )}
-    </Link>
   );
 }
 

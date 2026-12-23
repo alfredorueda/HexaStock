@@ -71,9 +71,7 @@ export function valuate(cash: number, positions: Position[]): Valuation {
 /** Several portfolios seen as one. */
 export const summarise = (all: Valuation[]) => ({
   total: sum(all.map((v) => v.total)),
-  cash: sum(all.map((v) => v.cash)),
-  unrealised: sum(all.map((v) => v.unrealised)),
-  realised: sum(all.map((v) => v.realised)),
+  netDeposits: sum(all.map((v) => v.netDeposits)),
 });
 
 export const isOpen = (position: Position) => position.shares > 0;

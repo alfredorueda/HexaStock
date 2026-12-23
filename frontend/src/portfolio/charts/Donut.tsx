@@ -11,8 +11,8 @@ const INNER = 86;
 type Props = {
   slices: Slice[];
   active: string | null;
-  onActivate: (name: string | null) => void;
-  children: ReactNode;
+  onActivate?: (name: string | null) => void;
+  children?: ReactNode;
 };
 
 /**
@@ -37,8 +37,8 @@ export function Donut({ slices, active, onActivate, children }: Props) {
                 fill={slotColour(slice.slot)}
                 stroke={slotColour(slice.slot)}
                 data-dimmed={active !== null && active !== slice.name ? '' : undefined}
-                onPointerEnter={() => onActivate(slice.name)}
-                onPointerLeave={() => onActivate(null)}
+                onPointerEnter={() => onActivate?.(slice.name)}
+                onPointerLeave={() => onActivate?.(null)}
               />
             )
           );

@@ -1,5 +1,5 @@
 import { dateAxis, niceAxis } from './axis';
-import { ringPiece, spans } from './geometry';
+import { height, line, ringPiece, spans, tiles } from './geometry';
 
 describe('the axis', () => {
   it('uses round marks that cover the values and include zero', () => {
@@ -60,4 +60,34 @@ describe('the ring', () => {
     );
     expect(ringPiece(0, 0.75, 100, 90, 70)).toContain('A90 90 0 1 1 10.00 100.00');
   });
+});
+
+describe('the tree map', () => {
+  it.each([4, 0.8])('fills a box of proportion %s with areas like the values', (aspect) => {
+    const values = [50, 20, 15, 10, 4, 1];
+    const placed = tiles(values, aspect);
+    placed.forEach((tile, i) => {
+      expect((tile.width * tile.height) / 100).toBeCloseTo(values[i] ?? 0);
+      expect(tile.x + tile.width).toBeLessThan(100.001);
+      expect(tile.y + tile.height).toBeLessThan(100.001);
+    });
+    const apart = placed.every((a, i) =>
+      placed.slice(i + 1).every((b) => {
+        const wide = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+        const high = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+        return wide < 0.001 || high < 0.001;
+      }),
+    );
+    expect(apart).toBe(true);
+  });
+
+  it('has one tile for one stock, and none for none', () => {
+    expect(tiles([7], 4)).toEqual([{ x: 0, y: 0, width: 100, height: 100 }]);
+    expect(tiles([], 4)).toEqual([]);
+  });
+});
+
+it('draws a line from the left to the right, with the highest value at the top', () => {
+  expect(line([0, 10, 5], 0, 10)).toBe('M0.00 100.00L50.00 0.00L100.00 50.00');
+  expect(height(3, 3, 3)).toBe(100);
 });
