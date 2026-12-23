@@ -5,10 +5,12 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCase;
+import cat.gencat.agaur.hexastock.portfolio.application.port.in.ValueHistoryUseCase;
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.SellResult;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.ClosingValue;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.InvalidAmountException;
@@ -61,6 +63,7 @@ public class PortfolioRestController {
     private final ReportingUseCase reportingUseCase;
     private final PortfolioStockOperationsUseCase portfolioStockOperationsUseCase;
     private final TransactionUseCase transactionUseCase;
+    private final ValueHistoryUseCase valueHistoryUseCase;
 
     /**
      * Constructs a new PortfolioRestController with the required application ports.
@@ -74,12 +77,14 @@ public class PortfolioRestController {
     public PortfolioRestController(PortfolioLifecycleUseCase portfolioLifecycleUseCase,
                                    CashManagementUseCase cashManagementUseCase,
                                    PortfolioStockOperationsUseCase portfolioStockOperationsUseCase,
-                                   TransactionUseCase transactionUseCase, ReportingUseCase reportingUseCase) {
+                                   TransactionUseCase transactionUseCase, ReportingUseCase reportingUseCase,
+                                   ValueHistoryUseCase valueHistoryUseCase) {
         this.portfolioLifecycleUseCase = portfolioLifecycleUseCase;
         this.cashManagementUseCase = cashManagementUseCase;
         this.portfolioStockOperationsUseCase = portfolioStockOperationsUseCase;
         this.transactionUseCase = transactionUseCase;
         this.reportingUseCase = reportingUseCase;
+        this.valueHistoryUseCase = valueHistoryUseCase;
     }
     
     /**
@@ -265,6 +270,21 @@ public class PortfolioRestController {
                 .toList();
 
         return ResponseEntity.ok(lHoldings);
+    }
+
+    /**
+     * Retrieves the value of a portfolio at the end of every day, oldest first.
+     *
+     * <p>GET /api/portfolios/{id}/value-history</p>
+     *
+     * @param id The ID of the portfolio
+     * @return One value per day from the first transaction to yesterday, with HTTP 200 OK status
+     * @throws PortfolioNotFoundException if the user has no such portfolio
+     */
+    @GetMapping("/{id}/value-history")
+    public ResponseEntity<List<ClosingValueDTO>> getValueHistory(Principal principal, @PathVariable String id) {
+        List<ClosingValue> history = valueHistoryUseCase.getValueHistory(userOf(principal), PortfolioId.of(id));
+        return ResponseEntity.ok(history.stream().map(ClosingValueDTO::from).toList());
     }
 
     /**

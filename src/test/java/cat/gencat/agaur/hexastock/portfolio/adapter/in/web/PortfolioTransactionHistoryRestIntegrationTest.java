@@ -2,6 +2,7 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
+import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -46,5 +47,27 @@ class PortfolioTransactionHistoryRestIntegrationTest extends AbstractPortfolioRe
             getTransactions(portfolioId, "PURCHASE")
                     .body("size()", greaterThanOrEqualTo(1));
         }
+    }
+
+    @Test
+    @DisplayName("The value history starts tomorrow: today has not closed yet")
+    void valueHistory_isEmptyOnTheFirstDay() {
+        String portfolioId = createPortfolio("NewSaver");
+        deposit(portfolioId, 10_000);
+        buy(portfolioId, "AAPL", 5);
+
+        RestAssured.get("/api/portfolios/" + portfolioId + "/value-history")
+            .then()
+                .statusCode(200)
+                .body("size()", equalTo(0));
+    }
+
+    @Test
+    @DisplayName("A provider without past prices says so")
+    void closingPrices_areNotInvented() {
+        RestAssured.get("/api/stocks/AAPL/closing-prices?from=2026-01-02&to=2026-01-05")
+            .then()
+                .statusCode(501)
+                .body("title", equalTo("Price History Unavailable"));
     }
 }

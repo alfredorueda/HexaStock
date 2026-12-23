@@ -1,5 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetClosingPricesUseCase;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
@@ -7,6 +8,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceCalculator;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.ValueHistoryCalculator;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
@@ -18,6 +20,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import java.time.Clock;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,6 +49,7 @@ class PortfolioOwnershipTest {
     private PortfolioPort portfolioPort;
     private TransactionPort transactionPort;
     private GetStockPriceUseCase getStockPriceUseCase;
+    private GetClosingPricesUseCase getClosingPricesUseCase;
     private Portfolio alicesPortfolio;
 
     enum Attempt {
@@ -87,6 +91,12 @@ class PortfolioOwnershipTest {
                 new ReportingService(t.transactionPort, t.getStockPriceUseCase, t.portfolioPort,
                         new HoldingPerformanceCalculator()).getHoldingsPerformance(user, id.value());
             }
+        },
+        READ_VALUE_HISTORY {
+            void run(PortfolioOwnershipTest t, UserId user, PortfolioId id) {
+                new ValueHistoryService(t.portfolioPort, t.transactionPort, t.getClosingPricesUseCase,
+                        new ValueHistoryCalculator(), Clock.systemUTC()).getValueHistory(user, id);
+            }
         };
 
         abstract void run(PortfolioOwnershipTest t, UserId user, PortfolioId id);
@@ -97,6 +107,7 @@ class PortfolioOwnershipTest {
         portfolioPort = mock(PortfolioPort.class);
         transactionPort = mock(TransactionPort.class);
         getStockPriceUseCase = mock(GetStockPriceUseCase.class);
+        getClosingPricesUseCase = mock(GetClosingPricesUseCase.class);
         alicesPortfolio = Portfolio.create(ALICE, "Savings");
         alicesPortfolio.deposit(Money.of("1000.00"));
         alicesPortfolio.buy(AAPL, ShareQuantity.of(5), Price.of("100.00"));
@@ -112,7 +123,7 @@ class PortfolioOwnershipTest {
         assertThrows(PortfolioNotFoundException.class, () -> attempt.run(this, BOB, id));
 
         verify(portfolioPort, never()).savePortfolio(any());
-        verifyNoInteractions(transactionPort, getStockPriceUseCase);
+        verifyNoInteractions(transactionPort, getStockPriceUseCase, getClosingPricesUseCase);
         assertEquals(Money.of("500.00"), alicesPortfolio.getBalance());
         assertEquals(ShareQuantity.of(5), alicesPortfolio.getHolding(AAPL).getTotalShares());
     }

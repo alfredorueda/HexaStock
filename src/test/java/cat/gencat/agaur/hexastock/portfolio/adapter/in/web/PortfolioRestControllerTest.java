@@ -9,11 +9,13 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCase;
+import cat.gencat.agaur.hexastock.portfolio.application.port.in.ValueHistoryUseCase;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.ClosingValue;
 import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformance;
 import cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
@@ -37,6 +39,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -67,6 +70,8 @@ class PortfolioRestControllerTest {
     private TransactionUseCase transactionUseCase;
     @MockitoBean
     private ReportingUseCase reportingUseCase;
+    @MockitoBean
+    private ValueHistoryUseCase valueHistoryUseCase;
 
     private static final String PORTFOLIO_ID = "p-1";
     private static final UserId ALICE = UserId.of("user-alice");
@@ -467,5 +472,37 @@ class PortfolioRestControllerTest {
 
         verifyNoInteractions(portfolioLifecycleUseCase, cashManagementUseCase,
                 portfolioStockOperationsUseCase, transactionUseCase, reportingUseCase);
+    }
+
+    // ── Value history ────────────────────────────────────────────────
+
+    @Nested
+    @DisplayName("GET /api/portfolios/{id}/value-history")
+    class GetValueHistory {
+
+        @Test
+        @DisplayName("returns the value and the net deposits of each day")
+        void returnsEachDay() throws Exception {
+            when(valueHistoryUseCase.getValueHistory(ALICE, PortfolioId.of(PORTFOLIO_ID))).thenReturn(List.of(
+                    new ClosingValue(LocalDate.of(2026, 1, 2), Money.of("1000.00"), Money.of("1000.00")),
+                    new ClosingValue(LocalDate.of(2026, 1, 3), Money.of("1012.50"), Money.of("1000.00"))));
+
+            mockMvc.perform(get("/api/portfolios/{id}/value-history", PORTFOLIO_ID))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.length()").value(2))
+                    .andExpect(jsonPath("$[1].date").value("2026-01-03"))
+                    .andExpect(jsonPath("$[1].value").value(1012.50))
+                    .andExpect(jsonPath("$[1].netDeposits").value(1000.00));
+        }
+
+        @Test
+        @DisplayName("returns 404 when the user has no such portfolio")
+        void returns404() throws Exception {
+            when(valueHistoryUseCase.getValueHistory(any(), any()))
+                    .thenThrow(new PortfolioNotFoundException(PORTFOLIO_ID));
+
+            mockMvc.perform(get("/api/portfolios/{id}/value-history", PORTFOLIO_ID))
+                    .andExpect(status().isNotFound());
+        }
     }
 }

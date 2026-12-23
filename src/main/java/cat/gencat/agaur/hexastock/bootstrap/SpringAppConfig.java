@@ -20,6 +20,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCase;
+import cat.gencat.agaur.hexastock.portfolio.application.port.in.ValueHistoryUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.application.service.CashManagementService;
@@ -27,7 +28,9 @@ import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioStockOperationsService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.ReportingService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.TransactionService;
+import cat.gencat.agaur.hexastock.portfolio.application.service.ValueHistoryService;
 import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceCalculator;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.ValueHistoryCalculator;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -101,6 +104,13 @@ public class SpringAppConfig {
   @Bean
   TransactionUseCase getTransactionUseCase() {
     return new TransactionService(portfolioPort, transactionPort);
+  }
+
+  @Bean
+  ValueHistoryUseCase getValueHistoryUseCase(GetClosingPricesUseCase getClosingPricesUseCase) {
+    // Transactions carry the local date and time of the server, so its zone says when a day ends.
+    return new ValueHistoryService(portfolioPort, transactionPort, getClosingPricesUseCase,
+            new ValueHistoryCalculator(), Clock.systemDefaultZone());
   }
 
   @Bean
