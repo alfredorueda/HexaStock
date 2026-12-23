@@ -1,0 +1,76 @@
+# HexaStock front end
+
+A React application for the HexaStock API: portfolios, orders, history and statistics. It is an experiment
+that lives on its own branch; `main`, the book and the course labs do not depend on it.
+
+## Run it
+
+You need JDK 25, Docker and Node 22 or newer.
+
+```bash
+docker compose up -d mysql
+./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,demomarket
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>. Vite forwards `/api` to `http://localhost:8081`, so the browser sees one origin and the
+backend needs no CORS configuration. To use another address, set `HEXASTOCK_API`.
+
+### Prices for a demonstration
+
+`demomarket` is a price provider for showing the application. `mockfinhub` returns an unrelated random price on every
+call, so gains jump by hundreds of dollars between two refreshes. With `demomarket` a price depends only on the ticker
+and the clock: it moves smoothly and two requests at the same moment agree. The levels are invented, not real quotes.
+`finhub` and `alphaVantage` work too, with their keys.
+
+### Fill a demonstration portfolio
+
+```bash
+npm run seed
+```
+
+It creates two portfolios through the public API in about 50 seconds. The API dates every movement "now", so the
+monthly charts then show a single bar. To see a year of history, spread the dates over the last twelve months:
+
+```bash
+npm run seed:dates
+```
+
+This second step is a demonstration trick, not a feature: it rewrites the dates directly in the MySQL container.
+Amounts, prices and order do not change.
+
+## Check it
+
+| Command                | What it does                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `npm run lint`         | ESLint, with no warnings allowed                                              |
+| `npm test`             | Unit and component tests (Vitest, Testing Library)                            |
+| `npm run build`        | Type check and production build                                               |
+| `npm run generate:api` | Writes `src/api/schema.d.ts` again from the running application's `/api-docs` |
+
+## Find your way
+
+The folders follow the backend: business first, technology second.
+
+| Folder                                        | What lives there                                                                            |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `src/portfolio/model`                         | Valuation and statistics: plain functions over what the API returns, with most of the tests |
+| `src/portfolio/pages`, `components`, `charts` | The screens of a portfolio                                                                  |
+| `src/trade`                                   | Order and cash forms                                                                        |
+| `src/api`                                     | The generated types, the client, the queries and the translation of Problem Details         |
+| `src/shared/ui`                               | The design system: tokens, buttons, fields, sheets, states                                  |
+| `src/app`                                     | Routes and the frame around the pages                                                       |
+
+Two decisions worth knowing:
+
+- **The rules stay in the backend.** The forms warn when an order looks too large, but they still send it. The domain
+  decides, and its answer (Problem Details) is shown as it comes.
+- **There is no "value over time" chart**, because the API has no price history. "Invested capital" is drawn from the
+  recorded purchases and sales, and says so.

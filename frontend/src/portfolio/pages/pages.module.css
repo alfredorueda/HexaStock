@@ -1,0 +1,655 @@
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Heading and tabs */
+.portfolioHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 42px;
+  margin-bottom: 18px;
+}
+.portfolioHead h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.headActions {
+  display: flex;
+  gap: 10px;
+}
+.tabs {
+  display: flex;
+  gap: 26px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 0 12px;
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.tabs a:hover {
+  color: var(--ink);
+}
+.tabs a > svg {
+  display: none;
+}
+.tabs a[aria-current='page'] {
+  color: var(--ink);
+}
+.tabs a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--honey);
+}
+.tradeTab {
+  display: none !important;
+}
+
+/* Overview: the value and its allocation */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px minmax(210px, 260px);
+  align-items: center;
+  gap: 24px 36px;
+  padding: 30px 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+.heroLabel {
+  color: var(--ink-2);
+  font-weight: 550;
+}
+.heroNumber {
+  margin: 2px 0 14px;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.08;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+}
+.heroGain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--ink-2);
+}
+.priceStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.priceStatus button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: none;
+}
+.priceStatus button:hover {
+  background: var(--sunken);
+}
+.priceStatus [data-spinning] svg {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.heroRing {
+  display: grid;
+  justify-items: center;
+}
+.heroRing strong {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.ringName {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.heroLegend {
+  display: grid;
+  gap: 2px;
+}
+.heroLegend li {
+  display: grid;
+  grid-template-columns: 12px minmax(48px, 1fr) auto 52px;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.15s;
+}
+.heroLegend li[data-dimmed] {
+  opacity: 0.45;
+}
+.heroLegend strong {
+  text-align: right;
+  font-weight: 620;
+}
+.legendMoney {
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+/* A strip of figures */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.figures > div {
+  padding: 16px 20px 18px;
+  box-shadow: -1px -1px 0 var(--line);
+}
+.figures dt {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 550;
+}
+.figures dd {
+  display: grid;
+}
+.figures strong {
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.figures dd > span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 18px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* How the total adds up */
+.ledger > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+}
+.ledger dt {
+  color: var(--ink-2);
+}
+.ledger dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ledger .ledgerTotal {
+  margin-top: 6px;
+  padding-top: 13px;
+  border-top: 2px solid var(--ink);
+}
+.ledgerTotal dt {
+  color: var(--ink);
+  font-weight: 620;
+}
+.ledgerTotal dd {
+  font-size: 18px;
+}
+.ledgerNote {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Portfolio list */
+.together {
+  margin-bottom: 18px;
+}
+.portfolioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+.portfolioCard {
+  display: block;
+  height: 100%;
+  min-height: 196px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.2s var(--ease);
+}
+.portfolioCard:hover {
+  border-color: var(--control);
+  transform: translateY(-2px);
+}
+.portfolioCard h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.portfolioCard p {
+  color: var(--ink-2);
+}
+.portfolioCard .cardValue {
+  margin: 10px 0 2px;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+.split {
+  height: 6px;
+  margin: 18px 0 10px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.split span {
+  display: block;
+  height: 100%;
+  background: var(--honey);
+}
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+}
+
+/* Holdings and history tables */
+.holdings th,
+.holdings td,
+.history th,
+.history td {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.holdings tbody tr:last-child > *,
+.history tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.holdings th:first-child,
+.history th:first-child,
+.history thead th:nth-child(2),
+.history tbody th,
+.history .when {
+  text-align: left;
+}
+.holdings thead th,
+.history thead th {
+  padding-top: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 550;
+}
+.holdings thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+}
+.holdings thead th:not(:first-child) button {
+  flex-direction: row-reverse;
+}
+.holdings thead button:hover {
+  color: var(--ink);
+}
+.holdings strong {
+  font-weight: 620;
+}
+.stock {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 10px;
+  font-weight: 620;
+  text-align: left;
+  line-height: 1.3;
+}
+.stock small {
+  display: block;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--ink-2);
+}
+.rowActions {
+  padding-right: 0 !important;
+}
+.rowActions a {
+  min-height: 34px;
+  padding: 0 12px;
+  margin-left: 6px;
+  font-size: 14px;
+}
+.soldList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.soldList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.soldList li > :last-child {
+  margin-left: auto;
+}
+.when {
+  color: var(--ink-2);
+}
+.when small {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.history {
+  margin-bottom: 4px;
+}
+.history tr > :last-child {
+  padding-right: 0;
+}
+.cashCell {
+  font-weight: 600;
+}
+.phoneOnly {
+  display: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+@media (max-width: 1240px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+  .heroValue {
+    grid-column: 1 / -1;
+  }
+  .heroRing {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .heroLegend {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .priceStatus {
+    margin-top: 16px;
+  }
+  .holdings td:nth-child(4),
+  .holdings th:nth-child(4) {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .columns,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .holdings td:nth-child(7),
+  .holdings th:nth-child(7) {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .stack,
+  .portfolioGrid {
+    gap: 14px;
+  }
+  .portfolioHead {
+    margin-bottom: 14px;
+  }
+  .portfolioHead h1 {
+    font-size: 22px;
+  }
+  .headActions > :last-child {
+    display: none;
+  }
+  .headActions a {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  /* The tabs become a bar at the bottom, with the order button in the middle */
+  .tabs {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  .tabs a {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 0;
+    font-size: 12px;
+  }
+  .tabs a > svg {
+    display: block;
+  }
+  .tabs a[aria-current='page']::after {
+    display: none;
+  }
+  .tabs a[aria-current='page'] > svg {
+    color: var(--honey-text);
+  }
+  .tabs .tradeTab {
+    display: grid !important;
+    order: 2;
+    place-items: center;
+    padding: 0;
+  }
+  .tradeTab > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 66px;
+    margin-top: -24px;
+    background: var(--honey);
+    color: var(--on-honey);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 20px;
+  }
+  .hero > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  .heroNumber {
+    margin-bottom: 10px;
+  }
+  .heroRing > div {
+    max-width: 208px;
+  }
+  .figures > div {
+    padding: 13px 16px 14px;
+  }
+  .figures strong {
+    font-size: 18px;
+  }
+
+  /* Each holding becomes a small block: name and value first, details below */
+  .holdings thead {
+    display: none;
+  }
+  .holdings tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .holdings tbody tr:first-child {
+    padding-top: 0;
+  }
+  .holdings tbody tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .holdings tbody th,
+  .holdings tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .holdings tbody th {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .holdings td[data-label='Value'] {
+    grid-area: 1 / 2;
+  }
+  .holdings td[data-label='Unrealised gain'] {
+    grid-area: 2 / 2;
+    font-size: 14px;
+  }
+  .holdings td[data-label='Shares'],
+  .holdings td[data-label='Price'] {
+    grid-row: 3;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-2);
+    text-align: left;
+  }
+  .holdings td[data-label='Price'] {
+    text-align: right;
+  }
+  .holdings td[data-label='Shares']::before,
+  .holdings td[data-label='Price']::before {
+    content: attr(data-label) ' ';
+  }
+  .holdings .rowActions {
+    grid-area: 4 / 1 / 5 / 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .rowActions a {
+    margin: 0;
+    min-height: 40px;
+  }
+
+  .history thead {
+    display: none;
+  }
+  .history tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1px 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .history tbody tr:first-child {
+    padding-top: 0;
+  }
+  .history tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .history tbody th,
+  .history tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .history tbody th {
+    grid-area: 1 / 1;
+  }
+  .history .cashCell {
+    grid-area: 1 / 2;
+  }
+  .history .when {
+    grid-area: 2 / 1;
+    padding-left: 22px;
+    font-size: 13.5px;
+  }
+  .history .gainCell {
+    grid-area: 2 / 2;
+    font-size: 13.5px;
+  }
+  .history .sharesCell {
+    grid-area: 3 / 1;
+    padding-left: 22px;
+    text-align: left;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .history .sharesCell:empty,
+  .history .gainCell:empty,
+  .history .wideOnly {
+    display: none;
+  }
+  .phoneOnly {
+    display: inline;
+  }
+  .filters > :first-child {
+    width: 100%;
+  }
+}

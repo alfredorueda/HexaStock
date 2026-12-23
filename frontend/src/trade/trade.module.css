@@ -1,0 +1,121 @@
+.switch {
+  margin-bottom: 22px;
+}
+.form {
+  display: grid;
+  gap: 20px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.form > .chips {
+  margin-top: -8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.chip:hover {
+  border-color: var(--control);
+  background: var(--sunken);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--honey);
+  background: var(--honey-soft);
+}
+.company {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.quote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  background: var(--sunken);
+}
+.quote span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.quote strong {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+}
+.quote small {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.summary {
+  border-top: 1px solid var(--line);
+}
+.summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.summary dt {
+  color: var(--ink-2);
+}
+.summary dd {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  margin-top: -8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.warning {
+  color: var(--loss);
+  font-size: 14px;
+  font-weight: 550;
+}
+.receiptHead {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.receiptHead > strong {
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+.receiptHead > p {
+  color: var(--ink-2);
+}
+
+@media (max-width: 699px) {
+  /* One row that scrolls sideways leaves room for the button at the bottom of the panel */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .chip {
+    flex: none;
+  }
+}

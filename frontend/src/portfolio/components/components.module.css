@@ -1,0 +1,38 @@
+.transactions li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.transactions li:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.transactions strong {
+  font-weight: 600;
+}
+.what,
+.effect {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+  min-width: 0;
+}
+.what > span {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.effect {
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.effect small {
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  .priceNote {
+    display: none;
+  }
+}

@@ -1,0 +1,118 @@
+/*
+ * Design tokens. Components use roles (--ink, --gain, --series-3), never raw colours.
+ *
+ * Honey (the hexagon's colour) marks what can be acted on or is selected. Green and red mean
+ * gain and loss and nothing else. The series colours identify stocks: their order was checked
+ * for colour-blind separation on these surfaces, so keep it.
+ */
+:root {
+  color-scheme: light;
+  --page: #f2f4f6;
+  --surface: #ffffff;
+  --sunken: #f5f7f9;
+  --ink: #12161f;
+  --ink-2: #535c6b;
+  --ink-3: #667081;
+  --line: #e1e5ea;
+  --line-strong: #c4cbd5;
+  --control: #8a94a3;
+
+  --honey: #f4b428;
+  --honey-hover: #ffc443;
+  --honey-soft: #fdf1d2;
+  --honey-text: #8a5a00;
+  --on-honey: #1b1404;
+
+  --action: #12161f;
+  --action-hover: #2a3140;
+  --on-action: #ffffff;
+
+  --gain: #0b7a45;
+  --gain-fill: #17995b;
+  --gain-soft: #e2f4ea;
+  --loss: #c2302e;
+  --loss-fill: #dc4a46;
+  --loss-soft: #fce8e6;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-other: #98a2b0;
+  --series-cash: #c4cbd5;
+
+  --grid: #e8ebef;
+  --axis: #c4cbd5;
+
+  --shadow-card: 0 1px 2px rgb(18 22 31 / 5%);
+  --shadow-float: 0 12px 32px -8px rgb(18 22 31 / 24%), 0 2px 6px rgb(18 22 31 / 8%);
+  --scrim: rgb(18 22 31 / 46%);
+
+  --font: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* data-theme is set before the first paint (index.html) from the stored or the system theme. */
+:root[data-theme='dark'],
+.on-ink {
+  color-scheme: dark;
+  --page: #0b0e13;
+  --surface: #141921;
+  --sunken: #1b212b;
+  --ink: #eef1f5;
+  --ink-2: #a3acba;
+  --ink-3: #8690a0;
+  --line: #252d39;
+  --line-strong: #3a4453;
+  --control: #6b7688;
+
+  --honey: #f7be3f;
+  --honey-hover: #ffd069;
+  --honey-soft: #33290f;
+  --honey-text: #f7be3f;
+
+  --action: #f7be3f;
+  --action-hover: #ffd069;
+  --on-action: #1b1404;
+
+  --gain: #4cc98a;
+  --gain-fill: #2fae72;
+  --gain-soft: #12322a;
+  --loss: #ff7d76;
+  --loss-fill: #e8615c;
+  --loss-soft: #3a1c1f;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-other: #7d8797;
+  --series-cash: #4a5567;
+
+  --grid: #232a35;
+  --axis: #3a4453;
+
+  --shadow-card: none;
+  --shadow-float: 0 16px 40px -8px rgb(0 0 0 / 70%), 0 0 0 1px #2c3542;
+  --scrim: rgb(0 0 0 / 62%);
+}
+
+/* A panel that stays dark in both themes, such as the portfolio header. */
+.on-ink {
+  --surface: #12161f;
+  color: var(--ink);
+}
+:root[data-theme='dark'] .on-ink {
+  --surface: #141921;
+}

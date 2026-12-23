@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="HexaStock: your investment portfolios, cash and gains in one place." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0e13" />
+    <title>HexaStock</title>
+    <script>
+      // Applied before the first paint, so the page never flashes the other theme.
+      try {
+        const stored = localStorage.getItem('hexastock.theme');
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = stored || system;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
