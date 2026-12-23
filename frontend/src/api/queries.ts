@@ -33,10 +33,15 @@ const holdingsQuery = (id: string) => ({
   refetchInterval: PRICE_REFRESH_MS,
 });
 
+/** The API does not promise an order. Oldest first, a new one goes to the end and the others stay in their place. */
+const oldestFirst = (portfolios: Portfolio[]) =>
+  [...portfolios].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.name.localeCompare(b.name));
+
 export const usePortfolios = () =>
   useQuery({
     queryKey: keys.portfolios,
     queryFn: () => send(api.GET('/api/portfolios')) as Promise<Portfolio[]>,
+    select: oldestFirst,
   });
 
 export const usePortfolio = (id: string) =>

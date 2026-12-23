@@ -55,6 +55,22 @@ it('adds everything up, and tells the value of the day that is chosen', async ()
   expect(everything.getByText('gained so far')).toBeInTheDocument();
 });
 
+it('keeps the portfolios in one order, whatever the server sends', async () => {
+  const later = { ...portfolio('p3', 'A new one', 0), createdAt: '2026-02-01T10:00:00' };
+  const nothing = { body: [] };
+  fakeServer({
+    ...two,
+    'GET /api/portfolios': { body: [later, portfolio('p2', 'Trades', 900), portfolio('p1', 'Savings', 500)] },
+    'GET /api/portfolios/p3/holdings': nothing,
+    'GET /api/portfolios/p3/transactions': nothing,
+    'GET /api/portfolios/p3/value-history': nothing,
+  });
+  renderApp(<PortfoliosPage />);
+  await screen.findByRole('heading', { name: 'Savings' });
+  const names = screen.getAllByRole('heading', { level: 2 }).map(text);
+  expect(names.slice(0, 3)).toEqual(['Savings', 'Trades', 'A new one']);
+});
+
 it('joins the shares of the same stock', async () => {
   fakeServer(two);
   renderApp(<PortfoliosPage />);
