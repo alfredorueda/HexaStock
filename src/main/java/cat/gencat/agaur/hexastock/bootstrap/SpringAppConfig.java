@@ -9,8 +9,11 @@ import cat.gencat.agaur.hexastock.identity.application.port.out.SessionPort;
 import cat.gencat.agaur.hexastock.identity.application.port.out.UserPort;
 import cat.gencat.agaur.hexastock.identity.application.service.RegistrationService;
 import cat.gencat.agaur.hexastock.identity.application.service.SessionService;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetClosingPricesUseCase;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.application.port.out.ClosingPriceProviderPort;
 import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.service.GetClosingPricesService;
 import cat.gencat.agaur.hexastock.marketdata.application.service.GetStockPriceService;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
@@ -73,6 +76,11 @@ public class SpringAppConfig {
   @Bean
   GetStockPriceUseCase getStockPriceUseCase() {
     return new GetStockPriceService(stockPriceProviderPort);
+  }
+
+  @Bean
+  GetClosingPricesUseCase getClosingPricesUseCase(ClosingPriceProviderPort closingPriceProviderPort) {
+    return new GetClosingPricesService(closingPriceProviderPort);
   }
 
   @Bean
