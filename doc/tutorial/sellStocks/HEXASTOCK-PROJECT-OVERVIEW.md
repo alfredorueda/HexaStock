@@ -42,7 +42,7 @@ The code is one Maven module. Under `cat.gencat.agaur.hexastock`, the first-leve
 | `shared.domain` | Small values every feature uses | `Money`, `Price`, `ShareQuantity`, `Ticker` |
 | `bootstrap` | Wiring and cross-cutting configuration | `SpringAppConfig` |
 
-`HexaStockApplication`, the startup class, sits in the root package. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout. Coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan)? Read [From IAL to DSI](../../architecture/LAI-TO-DSI.md).
+`HexaStockApplication`, the startup class, sits in the root package. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout. Coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan)? Read [From IAL to ISD](../../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design).
 
 The domain packages use plain Java only (the JDK and other domain classes), not Spring or database APIs. Application services use Jakarta transaction annotations and application-owned ports. Bootstrap connects those interfaces to concrete adapters.
 

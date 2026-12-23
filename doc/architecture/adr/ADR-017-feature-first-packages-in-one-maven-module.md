@@ -42,7 +42,7 @@ We named the inbound adapter package `adapter.in.web` (not `rest`) so that it li
 
 * One feature lives in one folder. Students can read the sale from the controller to the database without switching modules.
 * Simple commands: `./mvnw test -Dgroups=fast` (no Docker), `./mvnw verify` (everything). No install step.
-* The IAL → DSI step is small and clear: same feature-first top level, hexagon instead of layers inside. See [From IAL to DSI](../LAI-TO-DSI.md).
+* The step from IAL to Information Systems Design (ISD in English, DSI in Catalan and Spanish) is small and clear: same feature-first top level, hexagon instead of layers inside. See [From IAL to ISD](../LAI-TO-DSI.md).
 
 **Negative:**
 

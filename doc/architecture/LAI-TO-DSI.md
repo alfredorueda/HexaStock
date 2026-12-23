@@ -1,10 +1,12 @@
-# From IAL to DSI: same features, a new shape inside
+# From IAL to ISD: same features, a new shape inside
 
 **Prerequisite:** you built a feature-first, layered Spring Boot app in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). **Outcome:** you can map each IAL layer to HexaStock and explain the one big change.
 
+HexaStock is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
+
 ## The two projects are different apps
 
-| | IAL project | DSI project (HexaStock) |
+| | IAL project | ISD project (HexaStock) |
 |---|---|---|
 | Business | Ticket sales (events, venues, holds, orders) | A personal stock portfolio |
 | First package level | Features | Features |
@@ -15,7 +17,7 @@ Only the **architecture style** carries over.
 
 ## The picture
 
-![IAL: the service imports the repository. DSI: the adapter implements a port the core owns](../../.gitbook/assets/lai-to-dsi.png)
+![IAL: the service imports the repository. ISD: the adapter implements a port the core owns](../../.gitbook/assets/lai-to-dsi.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/lai-to-dsi.svg)
 

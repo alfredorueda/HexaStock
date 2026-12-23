@@ -7,7 +7,7 @@
 
 # HexaStock
 
-Learn to separate business rules from databases and HTTP by building a stock portfolio application. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates.
+Learn to separate business rules from databases and HTTP by building a stock portfolio application. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
 You need basic Java and unit-testing knowledge to begin. You do not need prior experience with Domain-Driven Design (DDD) or hexagonal architecture.
 
@@ -88,7 +88,7 @@ The code is **one Maven module**, organized **by feature first** and **hexagonal
 
 Inside each feature: `domain` (business rules, plain Java), `application` (use cases and the ports they need) and `adapter` (web, persistence, providers). Tests sit in the same packages under `src/test/java`.
 
-ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. See [the architecture map](doc/architecture/ARCHITECTURE-MAP.md). Coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan)? Read [From IAL to DSI](doc/architecture/LAI-TO-DSI.md).
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. See [the architecture map](doc/architecture/ARCHITECTURE-MAP.md). Coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan)? Read [From IAL to ISD](doc/architecture/LAI-TO-DSI.md).
 
 ## Continue reading
 
