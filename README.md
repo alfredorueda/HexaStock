@@ -30,6 +30,8 @@ Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOU
 
 ## Run the HTTP application
 
+> **On this branch** the API needs a signed-in user. Follow [the front-end instructions](frontend/README.md) instead of this section.
+
 This step adds a database and a web server. Install and start Docker with Compose support first.
 
 ```bash

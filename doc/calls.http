@@ -1,11 +1,37 @@
 ### This file contains HTTP requests for testing the portfolio management API.
+### On this branch, register once, sign in, and the access token goes with every other request.
+### The token lasts 10 minutes: sign in again when a request answers 401.
 
 ###
-POST http://localhost:8081/api/portfolios
+POST http://localhost:8081/api/auth/register
 Content-Type: application/json
 
 {
-  "ownerName": "Rachel Green"
+  "email": "rachel@example.com",
+  "displayName": "Rachel Green",
+  "password": "central-perk-1994"
+}
+
+###
+POST http://localhost:8081/api/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "rachel@example.com",
+  "password": "central-perk-1994"
+}
+
+> {%
+    client.global.set("accessToken", response.body.accessToken);
+%}
+
+###
+POST http://localhost:8081/api/portfolios
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Savings"
 }
 
 > {%
@@ -14,9 +40,11 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8081/api/portfolios/{{portfolioId}}
+Authorization: Bearer {{accessToken}}
 
 ###
 POST http://localhost:8081/api/portfolios/{{portfolioId}}/deposits
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -25,6 +53,7 @@ Content-Type: application/json
 
 ###
 POST http://localhost:8081/api/portfolios/{{portfolioId}}/purchases
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -34,6 +63,7 @@ Content-Type: application/json
 
 ###
 POST http://localhost:8081/api/portfolios/{{portfolioId}}/purchases
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -43,6 +73,7 @@ Content-Type: application/json
 
 ###
 POST http://localhost:8081/api/portfolios/{{portfolioId}}/purchases
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -52,6 +83,7 @@ Content-Type: application/json
 
 ###
 POST http://localhost:8081/api/portfolios/{{portfolioId}}/sales
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -61,6 +93,7 @@ Content-Type: application/json
 
 ###
 POST http://localhost:8081/api/portfolios/{{portfolioId}}/withdrawals
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
@@ -70,7 +103,9 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8081/api/portfolios/{{portfolioId}}/transactions
+Authorization: Bearer {{accessToken}}
 
 ###
 GET http://localhost:8081/api/portfolios/{{portfolioId}}/holdings
+Authorization: Bearer {{accessToken}}
 
