@@ -107,4 +107,4 @@ Three things changed:
 
 ## The book describes `main`
 
-The book describes the hexagonal version on `main`. It is published from `main` on [GitBook](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs). Read it there or on `main`: the copy under `doc/` on this branch is not kept up to date. The chapter [From IAL to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) tells the same story from the hexagonal side.
+The book describes the hexagonal version on `main`. It is published from `main` on [GitBook](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs). Read it there or on `main`: the copy under `doc/` on this branch is not kept up to date. The chapter [From IAL to ISD](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) (ISD: Information Systems Design) tells the same story from the hexagonal side.
