@@ -4,7 +4,7 @@ description: Follow Alice's sale through the hexagonal version and the layered v
 
 # Trace a sale through both versions
 
-**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to DSI](../architecture/LAI-TO-DSI.md). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
+**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
 
 HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both have the same API, the same rules and the same API tests.
 

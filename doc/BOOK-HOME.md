@@ -1,6 +1,6 @@
 # Welcome to HexaStock
 
-Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them.
+Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
 ![Two features, portfolio and marketdata, each a hexagon between clients, databases and quote APIs](../.gitbook/assets/hexastock-at-a-glance.png)
 
@@ -25,7 +25,7 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 <td><a href="../.gitbook/assets/home-card-start-here.png">home-card-start-here.png</a></td>
 </tr>
 <tr>
-<td><strong>From IAL to DSI</strong></td>
+<td><strong>From IAL to ISD</strong></td>
 <td>Map the layers you know to ports and adapters.</td>
 <td><a href="architecture/LAI-TO-DSI.md">LAI-TO-DSI.md</a></td>
 <td><a href="../.gitbook/assets/home-card-lai-to-dsi.png">home-card-lai-to-dsi.png</a></td>
