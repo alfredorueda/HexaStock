@@ -569,7 +569,7 @@ Read next:
 
 - [Stage 4 of the sell tutorial: cross the HTTP boundary](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md), [Stage 6: save and reload the aggregate](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) and [Stage 8: trace failures](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-08-ERRORS.md)
 - [Testing: adapter contracts](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/testing/02-ADAPTER-CONTRACTS.md) and [the assembled system](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md)
-- [From IAL to DSI](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md)
+- [From IAL to ISD](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) (ISD: Information Systems Design)
 - [ADR-005: REST errors as Problem Details](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-005-rest-api-with-rfc7807-errors.md), [ADR-008: JPA with a separate persistence model](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-008-mysql-jpa-with-domain-persistence-mapping.md) and [ADR-015: wiring in a configuration class](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md)
 :::
 
