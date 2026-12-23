@@ -115,7 +115,7 @@ def card_lai_to_dsi():
     body.append(hexagon(1200, 450, 300, OUT[0], OUT[1], width=8, squash=0.78))
     body.append(hexagon(1200, 450, 205, APP[0], APP[1], width=8, squash=0.78))
     body.append(hexagon(1200, 450, 110, DOMAIN[0], DOMAIN[1], width=8, squash=0.78))
-    body.append(text(1200, 130, "DSI: a hexagon", 50, INK))
+    body.append(text(1200, 130, "ISD: a hexagon", 50, INK))
     return canvas(APP[0], APP[1], "".join(body))
 
 
