@@ -25,8 +25,9 @@ npm run dev
 Open <http://localhost:5173> and create an account. Vite forwards `/api` to `http://localhost:8081`, so the browser sees one origin and the
 backend needs no CORS configuration. To use another address, set `HEXASTOCK_API`.
 
-The signing key proves that an access token is genuine. Each run may have a new one: it only ends the open sessions.
-The second variable lets every browser keep the session cookie on `http://localhost`.
+The signing key proves that an access token is genuine, and each run may have a new one. The second variable lets every
+browser keep the session cookie on `http://localhost`. With MySQL, stopping the application deletes its tables, accounts
+included (`ddl-auto=create-drop`), so register again after a restart.
 
 ### Prices for a demonstration
 
