@@ -79,12 +79,22 @@ class AccessTokenTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", "not Base64!", "c2hvcnQ="})
-    @DisplayName("the application does not start with a missing, broken or short signing key")
+    @ValueSource(strings = {"not Base64!", "c2hvcnQ="})
+    @DisplayName("the application does not start with a broken or short signing key")
     void weakKeys(String value) {
         assertThatThrownBy(() -> config.signingKey(value))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("openssl rand -base64 48");
+    }
+
+    @Test
+    @DisplayName("without a signing key, each run makes a new one")
+    void noKey() {
+        SecretKey first = config.signingKey("");
+        SecretKey second = config.signingKey("");
+
+        assertThat(first.getEncoded()).hasSizeGreaterThanOrEqualTo(32).isNotEqualTo(second.getEncoded());
+        assertRejected(issue(first, "hexastock", Instant.now()));
     }
 
     private void assertRejected(String token) {

@@ -155,6 +155,7 @@ class AuthRestIntegrationTest {
     void whatIsOpen() {
         ApiUser.anonymous().get("/api-docs").then().statusCode(200);
         ApiUser.anonymous().get("/api/something-new").then().statusCode(401);
+        ApiUser.anonymous().post("/api/auth/something-new").then().statusCode(401);
         user.request().get("/api/something-new").then().statusCode(404);
     }
 

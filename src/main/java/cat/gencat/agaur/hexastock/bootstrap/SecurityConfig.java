@@ -7,6 +7,8 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import jakarta.servlet.DispatcherType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
@@ -16,6 +18,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.keygen.KeyGenerators;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
@@ -39,12 +42,15 @@ import java.util.Base64;
  * of the portfolio use cases, which know who the owner is.</p>
  */
 @Configuration
-@OpenAPIDefinition(info = @Info(title = "HexaStock", version = "experiment"),
+@OpenAPIDefinition(info = @Info(title = "HexaStock", version = "0.0.1-SNAPSHOT"),
         security = @SecurityRequirement(name = "accessToken"))
 @SecurityScheme(name = "accessToken", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
 public class SecurityConfig {
 
+    private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
+
     private static final int MIN_KEY_BYTES = 32;
+    private static final int NEW_KEY_BYTES = 48;
 
     /** The rules for HTTP requests. A test that starts the use cases without a web server has none. */
     @Bean
@@ -58,7 +64,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(requests -> requests
                         // The error page describes a request that has already passed these checks.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/*").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/sign-in",
+                                "/api/auth/refresh", "/api/auth/sign-out").permitAll()
                         .requestMatchers("/api-docs/**", "/api-docs.yaml", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(server -> server
@@ -77,9 +84,19 @@ public class SecurityConfig {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
-    /** The same application signs and checks the tokens, so one secret key is enough. */
+    /**
+     * The same application signs and checks the tokens, so one secret key is enough.
+     *
+     * <p>Without a configured key, each run makes a new one. It is just as hard to guess, but
+     * nobody else knows it: a restart, or a second copy of the application, rejects the access
+     * tokens that this one has signed.</p>
+     */
     @Bean
     SecretKey signingKey(@Value("${hexastock.security.signing-key}") String base64) {
+        if (base64.isBlank()) {
+            log.warn("HEXASTOCK_SIGNING_KEY is not set: this run signs access tokens with a new random key");
+            return new SecretKeySpec(KeyGenerators.secureRandom(NEW_KEY_BYTES).generateKey(), "HmacSHA256");
+        }
         return new SecretKeySpec(decode(base64), "HmacSHA256");
     }
 
