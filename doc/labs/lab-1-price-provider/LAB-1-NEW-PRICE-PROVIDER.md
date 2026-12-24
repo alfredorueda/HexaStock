@@ -4,7 +4,7 @@ description: Add an adapter for another stock price provider and prove that the 
 
 # Lab 1 · A new price provider
 
-**About 3 hours.** Read [stages 4 to 9](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) of the Sell Stock Deep Dive first: they show the ports and adapters this lab uses.
+**About 3 hours**, plus about an hour and a half of reading: [stages 4 to 9](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) of the Sell Stock Deep Dive show the ports and adapters this lab uses.
 
 {% hint style="info" %}
 
@@ -110,7 +110,7 @@ Make it possible to switch providers without touching the core code. Use one of 
 * `application-alphaVantage.properties` (match the existing `alphaVantage` profile)
 * `application-twelvedata.properties`
 
-Put them in `src/main/resources`. Today the Finnhub and Alpha Vantage settings live in `application.properties`, and each adapter class is switched on by its `@Component` and `@Profile`. Yours needs the same two annotations, with your own profile name.
+Put them in `src/main/resources`. Only the third file is required: the Finnhub and Alpha Vantage settings live in `application.properties` today, and they can stay there. Each adapter class is switched on by its `@Component` and `@Profile`. Yours needs the same two annotations, with your own profile name.
 
 Then activate via:
 
@@ -121,7 +121,7 @@ Then activate via:
 
 * `stock.price.provider=twelvedata`
 
-Then create conditional beans.
+Then create conditional beans. For this option you may also change the `@Profile` line of the two existing adapters, and nothing else in them.
 
 Your final result must allow:
 
@@ -132,7 +132,9 @@ Your final result must allow:
 ### 3) API key management (free-tier ready)
 
 * Store the API key in an environment variable or an untracked local configuration file. Committed properties should contain placeholders, not credentials.
-* If the key is missing, fail fast with a clear error message. The existing adapters do not check it, so there is no example to copy.
+* If the key is missing, fail fast with a clear error message. The existing adapters do not check it, so there is no example to copy. Do not copy their default value `your_key_here` either: with it, a missing key looks like a real one.
+
+To set the variable, write `export TWELVE_DATA_API_KEY=your_key` before you start the application. In Windows PowerShell: `$env:TWELVE_DATA_API_KEY = "your_key"`.
 
 ### 4) Error handling contract (keep behavior consistent)
 
@@ -142,9 +144,9 @@ Your adapter must handle, at minimum:
 * rate limit exceeded (HTTP 429 or provider-specific message),
 * provider downtime or network error.
 
-**Deliverable:** a short note describing how your adapter translates those cases into exceptions used by the application (or a consistent exception strategy already present in the codebase).
+**Deliverable:** a short note, in a file `LAB-1-NOTES.md` at the root of your copy, describing how your adapter translates those cases into exceptions used by the application (or a consistent exception strategy already present in the codebase).
 
-Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503.
+Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503. Some providers answer an unknown symbol with a price of 0. `Price.of` rejects it with another exception (HTTP 400), so check the price before you build it.
 
 ### 5) Tests (prove the adapter works without breaking the hexagon)
 
@@ -171,11 +173,11 @@ Write one of these:
 
 ## See your prices in the running application
 
-Start the application with your profile. Every request about prices or portfolios needs a [signed-in user](../../frontend/02-SIGNING-IN.md). Choose one way:
+Start the application with your profile. You need your key for this part, or a local HTTP stub such as WireMock with your adapter's base URL pointing at it. Every request about prices or portfolios needs a [signed-in user](../../frontend/02-SIGNING-IN.md). Choose one way:
 
 * **Swagger UI**, at `http://localhost:8081/swagger-ui.html`. Send `POST /api/auth/register` and then `POST /api/auth/sign-in` with [your e-mail and password](../../api/US-13-REGISTER-AND-SIGN-IN.md#request-example). Copy the `accessToken` of the answer, press **Authorize** and paste it. `GET /api/stocks/AAPL` now answers with the price from your adapter.
 * **[calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http)**, with the HTTP Client of IntelliJ IDEA. Run the requests from top to bottom: the first two register and sign in, and the others create a portfolio, buy and sell.
-* **The front end.** Start it as [its page](../../frontend/FRONTEND.md) says, but with your profile in place of `demomarket`. Create an account and a portfolio, press **Buy or sell** and choose a stock: *Price now* comes from your adapter.
+* **The front end.** Start it as [its page](../../frontend/FRONTEND.md) says, but with your profile in place of `demomarket`. Create an account and a portfolio, press **Buy or sell** and choose a stock: *Price now* comes from your adapter. Skip the step that brings a year of history, because it needs `demomarket`. The label *simulated data* under the logo is always there.
 
 The access token lasts 10 minutes. If a request answers 401, sign in again. If you have restarted the application, register again first, because MySQL starts with empty tables.
 
@@ -187,7 +189,7 @@ The access token lasts 10 minutes. If a request answers 401, sign in again. If y
 
 ## Proof of Hexagonal Architecture (mandatory explanation)
 
-Write a short explanation (8–12 lines) answering:
+Write a short explanation (8–12 lines) in `LAB-1-NOTES.md`, answering:
 
 1. What changed in the codebase?
 2. What did not change? (name concrete packages/classes)
@@ -205,7 +207,7 @@ You can sell stocks using your new provider by changing only configuration (prof
 
 ## Go further (optional)
 
-Add a small "provider comparison" markdown note:
+Add a small "provider comparison" to `LAB-1-NOTES.md`:
 
 * which endpoint you used,
 * whether the free tier provides real-time or delayed price,
