@@ -8,19 +8,19 @@ For a source `name.puml`, keep `Rendered/name.svg` and `Rendered/name.png` besid
 
 ## Visual language
 
-Every PlantUML diagram includes one shared style, [`style/hexastock-style.puml`](style/hexastock-style.puml), and tags each element with its role. The role sets the colour, so a port or an adapter looks the same on every page. The tag itself is not printed.
+Every PlantUML diagram includes one shared style, [`style/hexastock-style.puml`](style/hexastock-style.puml), and tags each element with its role. The role sets the color, so a port or an adapter looks the same on every page. The tag itself is not printed.
 
-![HexaStock diagram legend: one colour per role, and the arrow styles for calls, source dependencies, implementations, errors and key arrows](../../.gitbook/assets/hexastock-legend.png)
+![HexaStock diagram legend: one color per role, and the arrow styles for calls, source dependencies, implementations, errors and key arrows](../../.gitbook/assets/hexastock-legend.png)
 
 [Open the full-size legend (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/style/Rendered/hexastock-legend.svg)
 
-| Tag | Colour | Use it for |
+| Tag | Color | Use it for |
 | --- | --- | --- |
 | `<<domain>>` | green | aggregates, entities, value objects, domain rules |
 | `<<application>>` | blue | application services that run the use cases |
 | `<<port>>` | white, thick blue border, pill shape | inbound and outbound port interfaces |
 | `<<adapter_in>>` | orange | REST controllers, schedulers, exception handlers |
-| `<<adapter_out>>` | purple | persistence and quote-provider adapters |
+| `<<adapter_out>>` | purple | persistence, security and quote-provider adapters |
 | `<<external>>` | grey | databases, external APIs, the client |
 | `<<feature>>` | slate blue | another feature seen from outside (a `hexagon` works well) |
 | `<<bootstrap>>` | dark slate | the composition root |
@@ -28,7 +28,7 @@ Every PlantUML diagram includes one shared style, [`style/hexastock-style.puml`]
 | `<<warning>>` | red | errors, forbidden dependencies, defects |
 | `<<highlight>>` | yellow | the one result the figure is about |
 
-Arrows follow the same rule everywhere. A solid arrow (`-->`) is a call at run time. A dashed arrow (`..>`) is a source-code dependency, and `..|>` means "implements". Three tokens add colour: `$OK` (green), `$ERR` (red) and `$KEY` (teal, thicker). Sequence diagrams take a colour only, so use `$OK_COLOR`, `$ERR_COLOR` or `$KEY_COLOR` there. Put `$PROPOSED` after an element that is not built yet to give it a dashed border. `$title(kicker, text)` writes the small teal heading above the title.
+Arrows follow the same rule everywhere. A solid arrow (`-->`) is a call at run time. A dashed arrow (`..>`) is a source-code dependency, and `..|>` means "implements". Three tokens add color: `$OK` (green), `$ERR` (red) and `$KEY` (teal, thicker). Sequence diagrams take a color only, so use `$OK_COLOR`, `$ERR_COLOR` or `$KEY_COLOR` there. Put `$PROPOSED` after an element that is not built yet to give it a dashed border. `$title(kicker, text)` writes the small teal heading above the title.
 
 ```plantuml
 @startuml my-diagram
@@ -46,7 +46,7 @@ App -[$KEY]-> W : edits
 @enduml
 ```
 
-The `!include` path is relative to the source file. Activity diagrams colour a step with a fill variable, for example `$WARN_FILL:throw ConflictQuantityException;`. Text stays dark on light fills, so it passes WCAG AA contrast. Colour never carries meaning alone: keep the role in the label or the shape. `sell-style.puml` is kept so that older `!include` lines still work; it loads the shared style.
+The `!include` path is relative to the source file. Activity diagrams color a step with a fill variable, for example `$WARN_FILL:throw ConflictQuantityException;`. Text stays dark on light fills, so it passes WCAG AA contrast. Color never carries meaning alone: keep the role in the label or the shape. `sell-style.puml` is kept so that older `!include` lines still work; it loads the shared style.
 
 ## Render only the diagrams you changed
 

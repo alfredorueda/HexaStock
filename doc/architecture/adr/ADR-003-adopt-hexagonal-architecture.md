@@ -10,7 +10,7 @@ The project models a financial domain with multiple external dependencies (REST 
 
 ## Decision
 
-> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`), with a hexagon inside each feature (`domain`, `application`, `adapter`), plus the `shared` kernel and the `bootstrap` wiring package. All code shares one classpath, so a forbidden import now compiles. ArchUnit rules catch it when the tests run and fail the build. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
+> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature (`domain`, `application`, `adapter`), plus the `shared` kernel and the `bootstrap` wiring package. All code shares one classpath, so a forbidden import now compiles. ArchUnit rules catch it when the tests run and fail the build. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
 
 Adopt Hexagonal Architecture (Ports and Adapters) as the primary architectural style. Enforce the dependency rule at three levels:
 
@@ -44,8 +44,8 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 > **Update (issue #50):** The first four bullets describe the old modules. Today:
 >
 > - the root [`pom.xml`](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml) is the only module;
-> - the rules are defined once in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) and run by `HexagonalArchitectureTest` (rules 1–7, 6b and 13), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12);
-> - the ports keep their names and now live in `portfolio.application.port.in/out` and `marketdata.application.port.in/out`;
+> - the rules are defined once in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) and run by `HexagonalArchitectureTest` (rules 1–7, 6b, 13 and 14), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12);
+> - the ports keep their names and now live in `portfolio.application.port.in/out` and `marketdata.application.port.in/out`; `identity` follows the same pattern;
 > - the composition root is [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) in the `bootstrap` package.
 
 - Root `pom.xml`: 7 modules (`domain`, `application`, `adapters-inbound-rest`, `adapters-outbound-persistence-jpa`, `adapters-outbound-persistence-mongodb`, `adapters-outbound-market`, `bootstrap`)
@@ -62,6 +62,6 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 
 ## Relation to other specifications
 
-- **Gherkin:** Behavioural specifications are independent of architecture. However, the architectural separation enables domain-level tests and integration-level tests to verify the same Gherkin scenario at different layers.
+- **Gherkin:** Behavioral specifications are independent of architecture. However, the architectural separation enables domain-level tests and integration-level tests to verify the same Gherkin scenario at different layers.
 - **OpenAPI:** The API contract is implemented by the inbound REST adapter, which is explicitly separated from the domain by the port boundary.
 - **PlantUML:** Architecture diagrams under `doc/tutorial/sellStocks/diagrams/` (e.g. `hexastock-hexagonal-architecture.puml`) visualise the same port-and-adapter structure this ADR formalises. The ADR documents the decision and enforcement mechanism; PlantUML visualises the result.

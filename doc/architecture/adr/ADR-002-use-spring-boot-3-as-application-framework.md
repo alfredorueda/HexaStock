@@ -25,7 +25,7 @@ Use Spring Boot 3.5.0 (with Spring Framework 6.x) as the application framework. 
 - Spring profiles enable swappable adapters (`jpa` or `mongodb`, and `finhub`, `alphaVantage` or `mockfinhub`).
 - `@SpringBootTest` with Testcontainers provides comprehensive integration testing.
 - `spring-boot-starter-*` modules simplify dependency management.
-- The application layer has no compile-time coupling to Spring. Transactional demarcation uses the standard Jakarta `@Transactional` annotation; Spring's transaction infrastructure recognises it at runtime.
+- The application layer has no compile-time coupling to Spring. Transactional demarcation uses the standard Jakarta `@Transactional` annotation; Spring's transaction infrastructure recognizes it at runtime.
 
 **Negative:**
 - Contributors must understand Spring Boot conventions (profiles, auto-configuration, component scanning).
@@ -44,7 +44,7 @@ Use Spring Boot 3.5.0 (with Spring Framework 6.x) as the application framework. 
 
 ## Relation to other specifications
 
-- **Gherkin:** Framework choice is invisible to behavioural specifications. Gherkin scenarios describe system behaviour without referencing Spring.
+- **Gherkin:** Framework choice is invisible to behavioral specifications. Gherkin scenarios describe system behavior without referencing Spring.
 - **OpenAPI:** The API contract is framework-agnostic. Spring MVC implements the contract defined in `openapi.yaml`.
 - **PlantUML:** Architecture diagrams show adapters and ports; the framework is the mechanism that wires them, but the diagrams focus on logical boundaries.
 

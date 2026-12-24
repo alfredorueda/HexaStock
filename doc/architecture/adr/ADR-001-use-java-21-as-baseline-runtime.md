@@ -38,8 +38,8 @@ Use Java 21 as the baseline language level and runtime for all modules.
 
 ## Relation to other specifications
 
-- **Gherkin:** Not directly related. Gherkin specifies behaviour independently of language version.
+- **Gherkin:** Not directly related. Gherkin specifies behavior independently of language version.
 - **OpenAPI:** Not directly related. The API contract is language-agnostic.
 - **PlantUML:** Domain model diagrams reflect Java records as value objects, using records, a feature available before Java 21.
 
-This ADR documents a technology decision that enables implementation choices visible in the source code but not expressed by behavioural or API specifications.
+This ADR documents a technology decision that enables implementation choices visible in the source code but not expressed by behavioral or API specifications.

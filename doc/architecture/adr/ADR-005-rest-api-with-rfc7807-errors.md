@@ -11,12 +11,14 @@ The system needs an external interface for clients to manage portfolios, execute
 ## Decision
 
 > **Update (issue #50):** The single `ExceptionHandlingAdvice` was split into three handlers: one for `portfolio`, one for `marketdata` and one for `shared` (see Repository evidence). Titles and status codes did not change. Spring Framework 7 also stopped writing `"type": "about:blank"` in problem responses. RFC 9457, which replaced RFC 7807, says that a missing `type` means `about:blank`, so clients see the same meaning. See [ADR-018](ADR-018-java-25-and-spring-boot-4.md).
+>
+> **Update (ADR-019):** The feature `identity` adds a third controller, `AuthRestController` (`/api/auth`), and a fourth handler. `SecurityProblems`, in `bootstrap`, answers a request without a valid token with a 401 in the same format. See [ADR-019](ADR-019-users-in-their-own-feature.md).
 
-Expose all functionality via a REST API implemented as a primary (driving) adapter. Use Problem Detail (`ProblemDetail`, historically described here through RFC 7807) for the eight exceptions mapped by the three exception handlers. Maintain a separate DTO layer in the adapter to decouple HTTP representations from domain objects.
+Expose all functionality via a REST API implemented as a primary (driving) adapter. Use Problem Detail (`ProblemDetail`, historically described here through RFC 7807) for the exceptions mapped by the exception handlers. Maintain a separate DTO layer in the adapter to decouple HTTP representations from domain objects.
 
 Key design decisions within the API:
 
-- Two controllers: `PortfolioRestController` (`/api/portfolios`) and `StockRestController` (`/api/stocks`).
+- One controller per feature: `PortfolioRestController` (`/api/portfolios`), `StockRestController` (`/api/stocks`) and `AuthRestController` (`/api/auth`).
 - Controllers depend only on input port interfaces (`*UseCase`), not on service implementations.
 - Resource creation (portfolio) returns HTTP 201 with a `Location` header.
 - One `@ControllerAdvice` per feature, plus one for the shared kernel, maps exceptions to HTTP status codes. Each handler sits in the `adapter.in.web` package of the code that owns its exceptions.
@@ -44,9 +46,11 @@ Key design decisions within the API:
 
 - `PortfolioRestController.java`: `@RestController`, constructor injects `*UseCase` interfaces
 - `StockRestController.java`: `@RestController` for stock price lookup
-- Three `@ControllerAdvice` classes map 8 exception types to `ProblemDetail` responses:
-  - [`PortfolioExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java): 404 and 409
-  - [`MarketDataExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java): 503
+- `AuthRestController.java`: `@RestController` for accounts and sessions
+- Four `@ControllerAdvice` classes map 15 exception types to `ProblemDetail` responses:
+  - [`PortfolioExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java): 400, 404 and 409
+  - [`MarketDataExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java): 400, 501 and 503
+  - [`IdentityExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/identity/adapter/in/web/IdentityExceptionHandler.java): 400, 401 and 409
   - [`SharedExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java): 400
 - Root `pom.xml`: `spring-boot-starter-webmvc`, `springdoc-openapi-starter-webmvc-ui`
 - `application.properties`: `springdoc.api-docs.path=/api-docs`, `springdoc.swagger-ui.path=/swagger-ui.html`
@@ -57,6 +61,6 @@ Key design decisions within the API:
 
 ## Relation to other specifications
 
-- **Gherkin:** Gherkin scenarios reference HTTP status codes and response fields (e.g. "I receive 400 Bad Request with ProblemDetail"). The REST adapter implements these behaviours.
+- **Gherkin:** Gherkin scenarios reference HTTP status codes and response fields (e.g. "I receive 400 Bad Request with ProblemDetail"). The REST adapter implements these behaviors.
 - **OpenAPI:** `doc/openapi.yaml` is the formal API contract. This ADR documents the decision to use REST and RFC 7807; OpenAPI specifies the exact endpoints, schemas, and error responses.
 - **PlantUML:** Sequence diagrams (e.g. `sell-http-to-port.puml`) trace HTTP requests through the REST adapter to the application port.

@@ -1,8 +1,8 @@
 # Technical architecture: a guided reference
 
-HexaStock is an educational portfolio application. It demonstrates a rich domain model, ports and adapters, two persistence implementations and automated checks. It is not a complete brokerage platform: authentication, fees and production operations are outside the implemented baseline.
+HexaStock is an educational portfolio application. It demonstrates a rich domain model, ports and adapters, two persistence implementations and automated checks. It is not a complete brokerage platform: users are part of the baseline, but fees, orders to a real market and production operations are not.
 
-The code is one Maven module (Java 25, Spring Boot 4.2.1). Packages are organized by feature first (`portfolio`, `marketdata`), with a hexagon inside each feature. Next to the features sit the `shared` kernel and the `bootstrap` package, which wires everything together. See [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) and [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md).
+The code is one Maven module (Java 25, Spring Boot 4.2.1). Packages are organized by feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature. Next to the features sit the `shared` kernel and the `bootstrap` package, which wires everything together. See [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md), [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) and [ADR-019](adr/ADR-019-users-in-their-own-feature.md).
 
 This reference describes **`main`**. The labs, the extra exercises and the design proposals elsewhere in the book describe work to build, not additional runtime capabilities. For a first encounter, start with [one sale in nine stages](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 
@@ -55,15 +55,15 @@ Stop after each pass. No database setup is necessary to understand the first map
 
 ## Domain scope and limits
 
-The baseline creates portfolios, changes cash, buys and sells whole shares, records transactions, looks up quotes and reports holdings performance. FIFO consumes the oldest lots, deleting depleted lots while retaining an empty holding. Historical transactions are stored separately from the live portfolio graph.
+The baseline registers users and signs them in, creates portfolios, changes cash, buys and sells whole shares, records transactions, looks up prices, and reports holdings performance and value over time. Each portfolio belongs to one user, and only that user can see or change it: see [signing in, step by step](../frontend/02-SIGNING-IN.md). FIFO consumes the oldest lots, deleting depleted lots while retaining an empty holding. Historical transactions are stored separately from the live portfolio graph.
 
 Money is interpreted as USD; there is no currency-conversion model. Amounts use decimal arithmetic, with operation-specific validation and rounding. The build enforces the aggregate boundary: the business methods that change a `Holding` or a `Lot` are package-private, and ArchUnit rule 13 leaves the public rebuild methods to the persistence adapters. See [the consistency boundary](aggregates/01-CONSISTENCY-BOUNDARY.md).
 
-The API currently accepts a transaction `type` parameter without applying it. Reporting reads the full transaction history. Provider failures are not silently converted into successful zero-price reports. These are material behaviors, described in [the operation pages](../stock-portfolio-api-specification.md).
+The API currently accepts a transaction `type` parameter without applying it. Both reports read the full transaction history. Provider failures are not silently converted into successful zero-price reports. These are material behaviors, described in [the operation pages](../stock-portfolio-api-specification.md).
 
 ## Extension backlog
 
-Useful future decisions include authorization, API versioning, migration-managed schemas, request idempotency, explicit event delivery, bounded reporting queries and deployment operations. Watchlists are [Lab 3](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md), built by each team. A proposed change should identify its scenario, affected port, tests and operational consequences before being treated as part of the baseline.
+Useful future decisions include e-mail confirmation and password recovery, API versioning, migration-managed schemas, request idempotency, explicit event delivery, bounded reporting queries and deployment operations. Watchlists are [Lab 3](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md), built by each team. A proposed change should identify its scenario, affected port, tests and operational consequences before being treated as part of the baseline.
 
 A new feature, such as a watchlist, gets its own package (`watchlist/` with `domain`, `application` and `adapter` layers). Add it on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check new features automatically. See [the architecture map](ARCHITECTURE-MAP.md).
 

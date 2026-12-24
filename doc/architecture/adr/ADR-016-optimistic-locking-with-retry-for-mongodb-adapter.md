@@ -14,7 +14,7 @@ The MongoDB adapter implements the same portfolio and transaction ports as JPA. 
 
 `MongoTransactionManager` supplies the transaction across document writes and requires a replica set. This is not a MongoDB equivalent of the JPA `SELECT FOR UPDATE` protocol.
 
-Cash and trading operations carry the application-owned `@RetryOnWriteConflict`. The bootstrap aspect surrounds the transaction interceptor. For an ordinary call entering the proxied service without an existing transaction, a failed attempt rolls back before a fresh attempt begins. Existing outer transactions can change propagation behavior and must be analysed separately.
+Cash and trading operations, and most operations of `identity`, carry the application-owned `@RetryOnWriteConflict`. The bootstrap aspect surrounds the transaction interceptor. For an ordinary call entering the proxied service without an existing transaction, a failed attempt rolls back before a fresh attempt begins. Existing outer transactions can change propagation behavior and must be analyzed separately.
 
 Defaults are **three total attempts** and a fixed **50 ms delay**. The implemented retry policy also checks the causes of an exception and accepts Spring concurrency failures and `MongoException`; it is broader than optimistic-version failures alone. It is not profile-limited, so qualifying JPA failures can be retried too.
 
@@ -28,7 +28,7 @@ Defaults are **three total attempts** and a fixed **50 ms delay**. The implement
 
 The attempt re-reads state and re-evaluates business rules. It can fail again or now reject the operation for insufficient funds or quantity. Quote lookup is repeated and may return a different price. Internal retry is **not HTTP idempotency**: resending a successful request can execute another trade.
 
-When no original version is present in the transaction context, the adapter can fall back to the current stored version. That fallback does not prove that an arbitrary detached domain object was based on that version. `getAllPortfolios()` does not populate the same per-portfolio read-version context.
+When no original version is present in the transaction context, the adapter can fall back to the current stored version. That fallback does not prove that an arbitrary detached domain object was based on that version. `getPortfoliosOf(owner)` does not populate the same per-portfolio read-version context.
 
 The broad retry policy and any future non-transactional side effects deserve review before extending retried operations. The annotation alone cannot establish that repeating an operation is safe.
 

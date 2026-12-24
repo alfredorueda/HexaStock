@@ -12,11 +12,11 @@ For a hexagonal architecture project, keeping application services free of Sprin
 
 ## Decision
 
-> **Update (issue #50):** `SpringAppConfig` now lives in the `bootstrap` package of the single Maven module. It also wires the two features together: portfolio services receive market data's `GetStockPriceUseCase`, not `StockPriceProviderPort`. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md).
+> **Update (issue #50):** `SpringAppConfig` now lives in the `bootstrap` package of the single Maven module. It also wires the features together: portfolio services receive market data's use cases, such as `GetStockPriceUseCase`, not its outbound ports. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md).
 
 Wire all application services via explicit `@Bean` methods in `SpringAppConfig.java` (the composition root in the `bootstrap` package). Application service classes carry no Spring annotations (`@Service`, `@Component`, etc.).
 
-The configuration receives `PortfolioPort`, `TransactionPort` and `StockPriceProviderPort` through its constructor. One bean method illustrates the wiring:
+The configuration receives `PortfolioPort`, `TransactionPort` and `StockPriceProviderPort` through its constructor, and the other ports as parameters of the bean methods. One bean method illustrates the wiring:
 
 ```java
 @Bean
@@ -25,7 +25,7 @@ PortfolioStockOperationsUseCase getPortfolioStockOperationsUseCase() {
 }
 ```
 
-Six bean methods expose use cases; a seventh supplies `HoldingPerformanceCalculator`.
+Ten bean methods expose use cases; two more supply `HoldingPerformanceCalculator` and the `Clock`.
 
 ## Alternatives considered
 
@@ -37,7 +37,7 @@ Six bean methods expose use cases; a seventh supplies `HoldingPerformanceCalcula
 
 **Positive:**
 - Application services use Jakarta `@Transactional`; selected methods also carry the project’s `@RetryOnWriteConflict`. They do not carry Spring `@Service` or `@Component`.
-- The application packages use no Spring classes. ArchUnit rule 3 checks this: the only framework package allowed there is `jakarta.transaction`. Transactional demarcation uses the standard Jakarta annotation; Spring recognises it at runtime.
+- The application packages use no Spring classes. ArchUnit rule 3 checks this: the only framework package allowed there is `jakarta.transaction`. Transactional demarcation uses the standard Jakarta annotation; Spring recognizes it at runtime.
 - Wiring is visible in one place (`SpringAppConfig.java`), making the composition root explicit.
 - Application services can be unit-tested without a Spring context: just instantiate with mock ports.
 
@@ -47,7 +47,7 @@ Six bean methods expose use cases; a seventh supplies `HoldingPerformanceCalcula
 
 ## Repository evidence
 
-- [`src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java): 6 `@Bean` methods wiring use cases to service implementations (plus one for `HoldingPerformanceCalculator`)
+- [`src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java): 10 `@Bean` methods wiring use cases to service implementations (plus one for `HoldingPerformanceCalculator` and one for `Clock`)
 - `PortfolioLifecycleService.java`: annotated `@Transactional`, no `@Service` annotation
 - `CashManagementService.java`: annotated `@Transactional`, no `@Service` annotation
 - `PortfolioStockOperationsService.java`: annotated `@Transactional`, no `@Service` annotation
@@ -56,6 +56,6 @@ Six bean methods expose use cases; a seventh supplies `HoldingPerformanceCalcula
 
 ## Relation to other specifications
 
-- **Gherkin:** Not directly related. The wiring mechanism is invisible to behavioural specifications.
+- **Gherkin:** Not directly related. The wiring mechanism is invisible to behavioral specifications.
 - **OpenAPI:** Not directly related.
 - **PlantUML:** Architecture diagrams show ports wired to adapters. `SpringAppConfig.java` is the physical manifestation of this wiring. This ADR explains the mechanism behind the wiring shown in diagrams.

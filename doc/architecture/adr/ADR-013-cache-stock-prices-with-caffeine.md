@@ -45,13 +45,13 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 - Root `pom.xml`: `spring-boot-starter-cache`, `com.github.ben-manes.caffeine:caffeine`
 - `application.properties`: `spring.cache.type=caffeine`, `spring.cache.cache-names=stockPrices`, `spring.cache.caffeine.spec=expireAfterWrite=5m,maximumSize=1000`
 - `SpringAppConfig.java`: `@EnableCaching`
-- `FinhubStockPriceAdapter.java` and `AlphaVantageStockPriceAdapter.java` (package `marketdata.adapter.out.provider`): `@Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)`. The random mock adapter is not cached by these annotations.
+- `FinhubStockPriceAdapter.java` and `AlphaVantageStockPriceAdapter.java` (package `marketdata.adapter.out.provider`): `@Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)`. The two demonstration adapters (`mockfinhub` and `demomarket`) are not cached.
 - `GetStockPriceService.getPrices` calls the provider port once per ticker, so each lookup of the holdings report goes through the cache proxy. Until issue #50 a default method on the port called the adapter from the inside and the report skipped the cache.
 - `StockPriceCacheTest`: the Finnhub adapter behind Spring's cache, against WireMock; single and set-based lookups reach the provider once per ticker.
 - `README.md`: provider profile setup
 
 ## Relation to other specifications
 
-- **Gherkin:** Caching is transparent to behavioural specifications. A repeated request can receive a cached quote; tests must control the provider and cache state when asserting exact prices.
+- **Gherkin:** Caching is transparent to behavioral specifications. A repeated request can receive a cached quote; tests must control the provider and cache state when asserting exact prices.
 - **OpenAPI:** The `GET /api/stocks/{symbol}` endpoint returns stock prices. Caching affects latency and freshness and must be considered when interpreting the returned price and timestamp.
 - **PlantUML:** Not directly represented. Could be visualised in a deployment or component diagram showing the cache layer.

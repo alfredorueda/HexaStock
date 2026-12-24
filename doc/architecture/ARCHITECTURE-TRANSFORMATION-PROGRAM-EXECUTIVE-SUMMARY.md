@@ -21,9 +21,9 @@ The sequence starts with one domain rule, then crosses HTTP and persistence boun
 
 ## What the repository demonstrates
 
-The baseline is one Maven module on Java 25 and Spring Boot 4, organised by feature first (`portfolio`, `marketdata`) with a hexagon inside each feature, plus the `shared` kernel and the `bootstrap` wiring package. It includes FIFO trading, a rich domain model, JPA and MongoDB adapters, quote providers, behavioral specifications, OpenAPI documentation, unit and integration tests, and ArchUnit architecture rules. See the [architecture map](ARCHITECTURE-MAP.md) and [From IAL to ISD](LAI-TO-DSI.md) (ISD: Information Systems Design). OpenAPI is maintained alongside code; automatic contract-first generation is not configured.
+The baseline is one Maven module on Java 25 and Spring Boot 4, organized by feature first (`portfolio`, `marketdata`, `identity`) with a hexagon inside each feature, plus the `shared` kernel and the `bootstrap` wiring package. It includes FIFO trading, a rich domain model, user accounts, JPA and MongoDB adapters, quote providers, a [React front end](../frontend/FRONTEND.md), behavioral specifications, OpenAPI documentation, unit and integration tests, and ArchUnit architecture rules. See the [architecture map](ARCHITECTURE-MAP.md) and [From IAL to ISD](LAI-TO-DSI.md) (ISD: Information Systems Design). OpenAPI is maintained alongside code; automatic contract-first generation is not configured.
 
-This is an educational reference, not evidence of production certification or a guaranteed organizational return. Production adoption would need additional decisions about authorization, data migrations, idempotency, operations and deployment. Watchlists ([Lab 3](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md)) and a gRPC adapter are work for students to build; `main` does not contain them.
+This is an educational reference, not evidence of production certification or a guaranteed organizational return. Production adoption would need additional decisions about e-mail confirmation and password recovery, data migrations, idempotency, operations and deployment. Watchlists ([Lab 3](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md)) and a gRPC adapter are work for students to build; `main` does not contain them.
 
 ## Assessing learning
 

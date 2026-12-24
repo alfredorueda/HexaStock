@@ -9,24 +9,27 @@
 | Runtime | Java 25; Spring Boot 4.2.1 (Spring Framework 7.1). See [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) |
 | Packaging | One Maven module, executable JAR; run locally with `spring-boot:run` |
 | Persistence selection | Choose `jpa` or `mongodb` |
-| Quote selection | Choose `finhub`, `alphaVantage` or `mockfinhub` |
+| Quote selection | Choose `finhub`, `alphaVantage`, `mockfinhub` or `demomarket` |
+| Signing in | Access token: 10 minutes. Session: 7 days. `HEXASTOCK_SIGNING_KEY` is optional: without it, each run makes its own key |
 | Local HTTP port | 8081 |
 | MySQL | Compose and Testcontainers image 8.4.13 (8.4 LTS), host port 3307 |
 | MongoDB | Replica-set configuration for multi-document transactions; connection property `spring.mongodb.uri` |
 | Quote cache | Caffeine, 1,000 entries, expiration 300 seconds after insertion |
 | Test infrastructure | JUnit 6 (Jupiter API), REST Assured 6.3.0, Testcontainers 2.0.5, WireMock 3.13.3 and ArchUnit 1.5.1 |
 
-These are pinned project choices, not claims about the newest available versions. The `finhub` profile and class spelling has one `n`; the provider is named Finnhub. The random mock avoids a real API key but does not provide a repeatable price. Tests requiring exact prices use a fixed provider.
+These are pinned project choices, not claims about the newest available versions. The `finhub` profile and class spelling has one `n`; the provider is named Finnhub. The random mock avoids a real API key but does not provide a repeatable price. `demomarket` needs no key either: its price depends only on the ticker and the moment, and it is the only provider with past prices. Tests requiring exact prices use a fixed provider.
 
 The default JPA configuration uses `create-drop`. Treat that local database as disposable: the configuration does not preserve application data across normal schema creation/teardown. A runnable JAR does not, by itself, establish a production deployment strategy.
 
 ## Mapping is not transaction management
 
-Domain objects have no JPA annotations. `PortfolioMapper`, `HoldingMapper`, `LotMapper` and `TransactionMapper` translate with `toJpaEntity()` and `toModelEntity()`. MongoDB has its own document mappings.
+Domain objects have no JPA annotations. `PortfolioMapper`, `HoldingMapper`, `LotMapper` and `TransactionMapper` translate with `toJpaEntity()` and `toModelEntity()`. `UserMapper` and `SessionMapper` do the same in `identity`. MongoDB has its own document mappings.
 
 JPA cascades propagate persistence operations through the portfolio's holdings and lots; orphan removal deletes children removed from the entity graph. Collections are lazy and use `@BatchSize(30)`. In a simple cold load of one portfolio with H holdings, `2 + ceil(H / 30)` is a useful estimate, not an invariant query count. Actual queries depend on the persistence context, data and fetch plan. Joining a nested chain is not automatically a Cartesian product; fetching sibling collections can multiply rows.
 
 The application transaction coordinates portfolio changes and the separate transaction record. Cascading a portfolio graph does not save that independent history record automatically. See [save and reload](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md).
+
+When a use case fails, its transaction normally rolls back. `SessionService` needs the opposite in one case: if an old refresh token comes back, it deletes the session **and** rejects the request. `dontRollbackOn = SessionEndedException.class` keeps that deletion.
 
 ## Two concurrency mechanisms
 
@@ -36,21 +39,21 @@ The application transaction coordinates portfolio changes and the separate trans
 | Cooperating access serializes on the portfolio row | A competing update can invalidate an attempt |
 | Lock waits, deadlocks and timeouts remain possible | Failed attempts may need bounded retry |
 
-JPA's single-portfolio lookup is also used by reading/reporting services; there is no distinct unlocked adapter lookup. MongoDB uses a transaction-scoped version map for loaded portfolios, with a current-version fallback when no original version is recorded. That fallback is not a universal stale-object check.
+JPA's single-portfolio lookup is also used by reading/reporting services; there is no distinct unlocked adapter lookup. MongoDB uses a transaction-scoped version map for loaded portfolios, with a current-version fallback when no original version is recorded. That fallback is not a universal stale-object check. Sessions in `identity` are protected in the same way: a locking query with JPA, conflict detection and a retry with MongoDB.
 
 ![The retry aspect wraps the transactional use case: load, quote, decide, save; a write conflict rolls back and tries again](../../.gitbook/assets/arch-retry-around-transaction.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-retry-around-transaction.svg)
 
-The retry aspect in `bootstrap` recognises concurrency errors from either adapter. It uses Spring Framework's built-in retry support (`org.springframework.core.retry`), not the Spring Retry library. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first. A repeated attempt may get a different quote or reject the operation after re-reading state. Retry does not make repeated HTTP requests idempotent.
+The retry aspect in `bootstrap` recognizes concurrency errors from either adapter. It uses Spring Framework's built-in retry support (`org.springframework.core.retry`), not the Spring Retry library. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first. A repeated attempt may get a different quote or reject the operation after re-reading state. Retry does not make repeated HTTP requests idempotent.
 
 Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) before changing this behavior.
 
 ## Quote freshness and failures
 
-The real provider adapters cache by ticker. Buy, sell, `GET /api/stocks/{symbol}` and the holdings report all use that cache. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
+The Finnhub and Alpha Vantage adapters cache by ticker; the two demonstration adapters do not. Buy, sell, `GET /api/stocks/{symbol}` and the holdings report all use the selected adapter, and so its cache. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
 
-Three handlers map eight known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of `portfolio`, `marketdata` or `shared`. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
+Four handlers map 15 known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler`, `IdentityExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of its feature or of `shared`. `SecurityProblems`, in `bootstrap`, answers a request without a valid token with a 401 of the same shape, before any controller runs. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
 
 ## Verification and its limits
 

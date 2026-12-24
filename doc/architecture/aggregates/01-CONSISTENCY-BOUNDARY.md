@@ -8,7 +8,7 @@ Imagine code that sells 12 shares from a holding and forgets to increase portfol
 
 An aggregate groups the state needed to enforce such rules. Its root is the only entry point for business updates, and the build checks it, as shown below. In HexaStock:
 
-- `Portfolio` owns the cash balance and holdings.
+- `Portfolio` owns the cash balance and holdings. It knows its owner only by `UserId`.
 - `Holding` groups lots for one ticker.
 - `Lot` tracks a purchase price, purchase time and remaining shares.
 
@@ -24,7 +24,7 @@ A financial transaction records an operation that happened. The domain uses four
 
 A database transaction groups writes so that they commit or roll back together. The sale service coordinates these writes:
 
-1. Load the portfolio through `PortfolioPort`.
+1. Load the portfolio through `PortfolioPort`, and check that it belongs to the user.
 2. Fetch a quote from the market-data feature through `GetStockPriceUseCase`.
 3. Invoke `portfolio.sell(...)`.
 4. Save the portfolio.

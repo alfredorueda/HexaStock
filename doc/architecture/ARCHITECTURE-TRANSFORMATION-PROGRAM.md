@@ -8,7 +8,7 @@ Know Java methods, interfaces, collections and basic assertions. Start with [the
 
 Use `main` as the reference implementation. Carry out student changes in a personal fork or teaching copy, following the course's submission rules. Existing JPA and MongoDB adapters are examples to study, not unfinished features to introduce again.
 
-The code is one Maven module (Java 25, Spring Boot 4), organised by feature first (`portfolio`, `marketdata`) with a hexagon inside each feature. See the [architecture map](ARCHITECTURE-MAP.md); students coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan) can start with [From IAL to ISD](LAI-TO-DSI.md) (ISD: Information Systems Design).
+The code is one Maven module (Java 25, Spring Boot 4), organized by feature first (`portfolio`, `marketdata`, `identity`) with a hexagon inside each feature. See the [architecture map](ARCHITECTURE-MAP.md); students coming from the Internet Applications Laboratory course (IAL in English, LAI in Catalan) can start with [From IAL to ISD](LAI-TO-DSI.md) (ISD: Information Systems Design).
 
 ## Session sequence
 
@@ -19,7 +19,7 @@ The code is one Maven module (Java 25, Spring Boot 4), organised by feature firs
 | 3. Trace a use case | Follow [the HTTP and service stages](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | A dependency map distinguishing calls from source dependencies |
 | 4. Compare persistence | Inspect the two port implementations and shared contract tests | One shared behavior and one adapter-specific concurrency mechanism |
 | 5. Extend behavior | Pick one extension, A to E, below | Scenarios, a small implementation, relevant tests and a short ADR |
-| 6. Review a trade-off | Measure or analyse reporting behavior | An explicit assumption, observed evidence and a justified design choice |
+| 6. Review a trade-off | Measure or analyze reporting behavior | An explicit assumption, observed evidence and a justified design choice |
 
 The course has [three labs](../labs/LABS.md). Lab 1 is extension A and Lab 2 is extension C. Lab 3, [Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md), is the main team lab of the first part of the course: teams of 4 build it over two to three weeks. See extension E. The optional [extra exercises](../extra-exercises/EXTRA-EXERCISES.md) give students more practice between sessions.
 
@@ -53,13 +53,13 @@ This is [Lab 2 · Lot selection policies](../labs/lab-2-lot-selection/LAB-2-LOT-
 
 As an advanced optional task, design a gRPC or command-line adapter calling an existing input port, in a new package such as `portfolio/adapter/in/grpc`. No such adapter is implemented in the baseline. A new layer package must be added to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`.
 
-**Acceptance evidence:** transport mapping, error semantics and unchanged domain tests. A new transport must not copy FIFO into its handler.
+**Acceptance evidence:** transport mapping, error semantics, how the adapter learns the `UserId` that every portfolio use case asks for, and unchanged domain tests. A new transport must not copy FIFO into its handler.
 
 ### E. Build watchlists (Lab 3), or explore reporting projections
 
 [Lab 3 · Watchlists and Market Sentinel](../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) is the main software architecture team lab of the first part of the course: a required core (R1 to R8) plus optional parts (O1 to O4). `main` does not contain the feature; each team builds it. [Reporting lessons](../tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md) begin with current behavior and then explore query alternatives.
 
-**Acceptance evidence:** for watchlists, the required core and the hand-in described in the [team plan](../labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md). A watchlist is a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically. For reporting, distinguish implemented behavior from the proposal, state a measurable requirement, and analyse consistency and recovery before adding asynchronous processing.
+**Acceptance evidence:** for watchlists, the required core and the hand-in described in the [team plan](../labs/lab-3-watchlists/TEAM-PLAN-AND-HAND-IN.md). A watchlist is a new feature package (`watchlist/`), so add it to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`; rules 9 and 10 check it automatically. For reporting, distinguish implemented behavior from the proposal, state a measurable requirement, and analyze consistency and recovery before adding asynchronous processing.
 
 ## A repeatable engineering workflow
 

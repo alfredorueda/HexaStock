@@ -45,7 +45,7 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 - `sell-stocks.feature`: Two worked scenarios, US-07.FIFO-1 and US-07.FIFO-2, illustrate FIFO; they are not an exhaustive proof
 - `PortfolioTradingRestIntegrationTest.java`: `GherkinFifoScenarios` nested class with `@SpecificationRef` values `US-07.FIFO-1` and `US-07.FIFO-2`, using `FixedPriceStockPriceAdapter` for deterministic price control
 - `SellResult.java`: record containing `proceeds`, `costBasis`, `profit` returned from sell operations
-- `PortfolioTest.java`, `HoldingTest.java`: domain-level tests verifying FIFO behaviour
+- `PortfolioTest.java`, `HoldingTest.java`: domain-level tests verifying FIFO behavior
 
 ## Relation to other specifications
 

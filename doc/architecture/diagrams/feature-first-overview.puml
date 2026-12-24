@@ -1,24 +1,27 @@
 @startuml feature-first-overview
 !include ../../diagrams/style/hexastock-style.puml
-$title("FEATURE FIRST", "One application, two features, one shared kernel")
+$title("FEATURE FIRST", "One application, three features, one shared kernel")
 
 top to bottom direction
 skinparam defaultTextAlignment center
 rectangle "<b>bootstrap</b>\n<size:12>composition root</size>\nCreates the services\nand plugs in the adapters" as Boot <<bootstrap>>
-hexagon "<b>portfolio</b>\n<size:12>feature</size>\nPortfolios, cash, buy and sell,\nhistory, performance" as Portfolio <<feature>>
-hexagon "<b>marketdata</b>\n<size:12>feature</size>\nStock quotes from\nFinnhub or Alpha Vantage\n\n<size:12>public contract:</size>\n<size:12><b>GetStockPriceUseCase</b></size>" as Market <<feature>>
-rectangle "<b>shared</b>\n<size:12>shared kernel</size>\nMoney · Price · ShareQuantity · Ticker" as Shared <<domain>>
+hexagon "<b>identity</b>\n<size:12>feature</size>\nUsers, sessions\nand tokens" as Identity <<feature>>
+hexagon "<b>portfolio</b>\n<size:12>feature</size>\nPortfolios, cash,\nbuy and sell, history" as Portfolio <<feature>>
+hexagon "<b>marketdata</b>\n<size:12>feature</size>\nStock prices\n<size:12>public contract:</size>\n<size:12><b>GetStockPriceUseCase</b></size>\n<size:12><b>GetClosingPricesUseCase</b></size>" as Market <<feature>>
+rectangle "<b>shared</b>\n<size:12>shared kernel</size>\nMoney · Price · ShareQuantity\nTicker · UserId" as Shared <<domain>>
 
+Boot .down.> Identity
 Boot .down.> Portfolio
 Boot .down.> Market
+Identity -[hidden]right- Portfolio
 Portfolio .right.> Market
+Identity .down.> Shared
 Portfolio .down.> Shared
 Market .down.> Shared
 
-note right of Shared
-  Arrows are source-code dependencies.
-  marketdata never depends on portfolio.
-  shared depends on no feature.
-  Checked by ArchUnit rules 8 to 11b.
-end note
+legend bottom
+  Arrows are source-code dependencies. marketdata never depends on portfolio; shared depends on no feature.
+  identity and portfolio do not know each other: they share only the value UserId.
+  ArchUnit rules 8 to 11b watch these borders.
+endlegend
 @enduml

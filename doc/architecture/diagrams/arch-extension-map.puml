@@ -25,7 +25,7 @@ package "portfolio" as P <<feature>> {
 package "marketdata" as M <<feature>> {
   rectangle "<b>port.in</b>\nGetStockPriceUseCase" as MIn <<port>>
   rectangle "<b>port.out</b>\nStockPriceProviderPort" as MOut <<port>>
-  rectangle "<b>adapter.out.provider</b>\nFinnhub, Alpha Vantage, mock" as MProv <<adapter_out>>
+  rectangle "<b>adapter.out.provider</b>\nFinnhub, Alpha Vantage,\ntwo with demonstration prices" as MProv <<adapter_out>>
   rectangle "$A <b>your provider</b>\nor a local fixture" as MNew <<adapter_out>> $PROPOSED
 }
 hexagon "$E <b>watchlist</b>\nnew feature\n<i>proposed</i>" as W <<feature>> $PROPOSED
