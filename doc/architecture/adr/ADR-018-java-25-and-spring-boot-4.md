@@ -31,7 +31,7 @@ We do not add new Java features just to show them. Clarity for students comes fi
 ## Alternatives considered
 
 * **Stay on Java 21 / Boot 3.5.** Works today, but students would meet an older platform in ISD than in IAL.
-* **Spring Boot 4.2.** Released recently; 4.1 matches the IAL project and the requested target. A later minor upgrade is a small, separate step.
+* **Start with Spring Boot 4.2.** It was very new, and 4.1 matched the IAL project. We started with 4.1.3 and left 4.2 for a small, separate step (see Consequences).
 
 ## Consequences
 
@@ -44,7 +44,7 @@ We do not add new Java features just to show them. Clarity for students comes fi
 
 * `pom.xml`: `spring-boot-starter-parent` 4.2.1, `java.version` 25, springdoc-openapi 3.3.0.
 * `.github/workflows/build.yml`: `java-version: '25'`.
-* `src/main/resources/application.properties`: the three Jackson settings, with comments; `PortfolioRestControllerTest` checks the third.
+* `src/main/resources/application.properties`: the four Jackson settings, with comments. Three keep the behavior of Jackson 2; the fourth refuses a number of shares with decimals. `PortfolioRestControllerTest` checks the last three.
 * `RetryOnWriteConflictAspect`, `RetryOnWriteConflictAspectTest`, `AutoConfigurationExclusionsTest`, `PortfolioRestControllerTest#returns400WhenQuantityIsMissing`.
 
 ## Relation to other specifications

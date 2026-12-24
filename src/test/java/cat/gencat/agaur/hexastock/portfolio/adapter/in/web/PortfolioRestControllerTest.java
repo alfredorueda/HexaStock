@@ -252,7 +252,7 @@ class PortfolioRestControllerTest {
         }
 
         @Test
-        @SpecificationRef(value = "US-05.AC-6", level = TestLevel.INTEGRATION,
+        @SpecificationRef(value = "US-05.AC-4", level = TestLevel.INTEGRATION,
                 feature = "withdraw-funds.feature")
         @DisplayName("returns 409 when insufficient funds")
         void returns409WhenInsufficientFunds() throws Exception {
@@ -290,7 +290,7 @@ class PortfolioRestControllerTest {
         }
 
         @Test
-        @SpecificationRef(value = "US-06.AC-8", level = TestLevel.INTEGRATION,
+        @SpecificationRef(value = "US-06.AC-3", level = TestLevel.INTEGRATION,
                 feature = "buy-stocks.feature")
         @DisplayName("returns 409 when insufficient funds for purchase")
         void returns409WhenInsufficientFunds() throws Exception {
@@ -312,6 +312,17 @@ class PortfolioRestControllerTest {
                             .content("{\"ticker\":\"AAPL\"}"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.title").value("Invalid Quantity"));
+
+            verifyNoInteractions(portfolioStockOperationsUseCase);
+        }
+
+        @Test
+        @DisplayName("returns 400 when the quantity has decimals, and does not cut them")
+        void returns400WhenQuantityHasDecimals() throws Exception {
+            mockMvc.perform(post("/api/portfolios/{id}/purchases", PORTFOLIO_ID)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"ticker\":\"AAPL\",\"quantity\":1.9}"))
+                    .andExpect(status().isBadRequest());
 
             verifyNoInteractions(portfolioStockOperationsUseCase);
         }

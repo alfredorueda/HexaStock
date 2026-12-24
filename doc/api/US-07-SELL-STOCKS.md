@@ -52,7 +52,7 @@ The example response assumes two lots of 10 at 100.00 and 5 at 120.00, and a sal
 
 {% endhint %}
 
-Malformed ticker syntax returns **400**, title `Invalid Ticker`, during controller conversion. After a complete sale, depleted lots are removed but the empty holding remains. A subsequent positive sale from it fails for insufficient quantity if quote retrieval succeeds. These observed behaviors resolve ambiguities in the former specification; they do not imply every case already has a dedicated annotated test.
+Malformed ticker syntax returns **400**, title `Invalid Ticker`, during controller conversion. A quantity with decimals, such as 1.9, returns **400** without a `title`. After a complete sale, depleted lots are removed but the empty holding remains. A subsequent positive sale from it fails for insufficient quantity if quote retrieval succeeds. These observed behaviors resolve ambiguities in the former specification; they do not imply every case already has a dedicated annotated test.
 
 For the algorithm, diagrams and checkpoints, use [the staged sale tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 
