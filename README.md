@@ -1,6 +1,6 @@
 ## This is the layered teaching branch
 
-Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. The REST API, the business rules and the API tests are the same as on `main`.
+Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. The business rules are the same as on `main`. `main` has grown since: it also has users who sign in, past prices and a front end, so its requests carry an access token. This branch stops before them.
 
 The hexagonal version, and the book that explains it, live on **[`main`](https://github.com/alfredorueda/HexaStock)**. Open both and compare the same use case: [TEACHING-BRANCH.md](TEACHING-BRANCH.md) maps every class on `main` to its counterpart here.
 
