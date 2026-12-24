@@ -18,11 +18,11 @@ The [functional specification](../stock-portfolio-api-specification.md), feature
 
 The **Sell Stocks use case (US-07)** served as the **reference pilot** for this traceability architecture. It was chosen because it involves the most complex domain logic in the system — FIFO lot consumption with precise financial calculations — making it an ideal candidate for demonstrating the full traceability chain.
 
-The pilot established the patterns that were then extended to all 10 use cases:
+The pilot established the patterns that were then extended to the other use cases:
 
 1. **Gherkin specification** — [`doc/features/sell-stocks.feature`](../features/sell-stocks.feature) defines two detailed FIFO scenarios with exact numeric expectations.
 2. **Domain-level tests** — `HoldingTest` and `PortfolioTest` verify FIFO mechanics and financial calculations, annotated with `@SpecificationRef`.
-3. **Integration-level tests** — `PortfolioTradingRestIntegrationTest` and `PortfolioErrorHandlingRestIntegrationTest` verify REST endpoint behaviour end-to-end.
+3. **Integration-level tests** — `PortfolioTradingRestIntegrationTest` and `PortfolioErrorHandlingRestIntegrationTest` verify REST endpoint behavior end-to-end.
 4. **Operation reference** — The US-07 API page links to the canonical `.feature` file and explains its current request, response, and failure contract.
 
 The Sell Stocks tutorials provide a deeper walkthrough:
@@ -36,11 +36,11 @@ The Sell Stocks tutorials provide a deeper walkthrough:
 
 ### 1. Functional Specification → Gherkin
 
-The [API reference](../stock-portfolio-api-specification.md) provides a separate page for each use case (US-01 through US-10). Each page links to its canonical `.feature` file. Read the feature for the concrete scenarios and the operation page for HTTP shapes and implementation limits.
+The [API reference](../stock-portfolio-api-specification.md) provides a separate page for each use case (US-01 through US-13). Each page links to its canonical `.feature` file. Read the feature for the concrete scenarios and the operation page for HTTP shapes and implementation limits.
 
 ### 2. Gherkin Feature Files
 
-The [`doc/features/`](../features/) directory contains 15 `.feature` files. The following ten describe baseline use cases:
+The [`doc/features/`](../features/) directory contains one `.feature` file per use case:
 
 | Feature File | Use Case | Scenarios |
 |---|---|---|
@@ -54,8 +54,11 @@ The [`doc/features/`](../features/) directory contains 15 `.feature` files. The 
 | [`get-transaction-history.feature`](../features/get-transaction-history.feature) | US-08 | 2 |
 | [`get-holdings-performance.feature`](../features/get-holdings-performance.feature) | US-09 | 3 |
 | [`get-stock-price.feature`](../features/get-stock-price.feature) | US-10 | 2 |
+| [`get-value-history.feature`](../features/get-value-history.feature) | US-11 | 5 |
+| [`get-closing-prices.feature`](../features/get-closing-prices.feature) | US-12 | 5 |
+| [`register-and-sign-in.feature`](../features/register-and-sign-in.feature) | US-13 | 9 |
 
-The baseline files include:
+The files include:
 - A standard header comment explaining the traceability chain
 - A `Feature:` line with the use case identifier (e.g., `US-01`)
 - A user-story narrative (`As an... / I want to... / So that...`)
@@ -97,13 +100,13 @@ Tests annotated with `@SpecificationRef` exercise the production code through ei
 
 ## Identifier Convention
 
-Baseline acceptance-criterion identifiers use this scheme:
+Acceptance-criterion identifiers use this scheme:
 
 ```
 US-{NN}.AC-{N}
 ```
 
-- `US-{NN}` — the use case number (US-01 through US-10)
+- `US-{NN}` — the use case number (US-01 through US-13)
 - `AC-{N}` — the acceptance criterion number within that use case
 
 The sole exception is US-07, which uses `US-07.FIFO-1` and `US-07.FIFO-2` for its detailed FIFO lot consumption scenarios (the standard criteria `US-07.AC-1` to `US-07.AC-7` are on the US-07 API page, not in the feature file).

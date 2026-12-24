@@ -15,12 +15,12 @@ The sale uses these packages under `cat.gencat.agaur.hexastock` (full tree: [arc
 | Package | Responsibility in the sale |
 | --- | --- |
 | `portfolio.domain` | `Portfolio`, `Holding`, `Lot` and `SellResult`: business rules in plain Java |
-| `shared.domain` | `Money`, `Price`, `ShareQuantity` and `Ticker`: values any feature can use |
+| `shared.domain` | `Money`, `Price`, `ShareQuantity`, `Ticker` and `UserId`: values any feature can use |
 | `portfolio.application` | The use case (`port.in`), the service, and the ports it needs (`port.out`) |
 | `portfolio.adapter.in.web` | Controller, DTOs and portfolio error mapping |
 | `portfolio.adapter.out.persistence` | `jpa` (MySQL) and `mongodb` mapping and persistence |
 | `marketdata` | Stock prices: `GetStockPriceUseCase` and the providers in `adapter.out.provider` |
-| `bootstrap` | Wiring (`SpringAppConfig`) and the retry aspect |
+| `bootstrap` | Wiring (`SpringAppConfig`), security and the retry aspect |
 
 The dependency direction and runtime call direction are different. The service calls a persistence adapter at runtime, but the adapter's source code depends on the application's port interface.
 
@@ -30,7 +30,7 @@ The dependency direction and runtime call direction are different. The service c
 
 ## Translate one request
 
-Endpoint: **`POST /api/portfolios/{id}/sales`**. Assume the portfolio holds our two example lots and the price provider returns 150.00. The client sends the ticker and quantity, **not the price**.
+Endpoint: **`POST /api/portfolios/{id}/sales`**. Assume the portfolio holds our two example lots and the price provider returns 150.00. The client sends the ticker and quantity, **not the price**. To try it yourself, [sign in first](../../frontend/02-SIGNING-IN.md); [calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) does it for you.
 
 ```json
 {
@@ -43,9 +43,11 @@ The sell endpoint in [PortfolioRestController.java](https://github.com/alfredoru
 
 ```java
 @PostMapping("/{id}/sales")
-public ResponseEntity<SaleResponseDTO> sellStock(@PathVariable String id,
+public ResponseEntity<SaleResponseDTO> sellStock(Principal principal,
+                                                @PathVariable String id,
                                                 @RequestBody SaleRequestDTO request) {
     SellResult result = portfolioStockOperationsUseCase.sellStock(
+            userOf(principal),
             PortfolioId.of(id),
             Ticker.of(request.ticker()),
             ShareQuantity.positive(request.quantity()));
@@ -54,7 +56,7 @@ public ResponseEntity<SaleResponseDTO> sellStock(@PathVariable String id,
 }
 ```
 
-The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port**. Spring injects the service behind it.
+The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port**. Spring injects the service behind it. `Principal` is the signed-in user: Spring Security has already checked the token, and `userOf(principal)` turns it into a `UserId`.
 
 ![The controller builds value objects, calls the inbound port and maps SellResult to 200](../../../.gitbook/assets/sell-http-to-port.png)
 

@@ -6,7 +6,7 @@ participant "REST / Spring MVC" as C <<adapter_in>>
 participant "Application service" as S <<application>>
 participant "PortfolioPort" as P <<port>>
 participant "PortfolioExceptionHandler" as E <<adapter_in>>
-C -> S : sellStock(id, AAPL, 12)
+C -> S : sellStock(user, id, AAPL, 12)
 activate S
 S -> P : getPortfolioById(id)
 P --> S : Optional.empty()

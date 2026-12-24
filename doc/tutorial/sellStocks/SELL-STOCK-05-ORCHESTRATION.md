@@ -13,10 +13,10 @@ description: Separate application orchestration from domain decisions.
 The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/in/PortfolioStockOperationsUseCase.java) is:
 
 ```java
-SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
+SellResult sellStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
 ```
 
-The contract uses domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three collaborators:
+The contract uses domain types, and the user comes first, as in every use case of `portfolio` (ArchUnit rule 14). Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three collaborators:
 
 | Collaborator | Kind | What the use case needs |
 | --- | --- | --- |
@@ -33,9 +33,8 @@ Why not call `StockPriceProviderPort`? It belongs inside `marketdata`. Other fea
 ```java
 @Override
 @RetryOnWriteConflict
-public SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity) {
-    Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)
-            .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
+public SellResult sellStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity) {
+    Portfolio portfolio = ownedPortfolios.load(user, portfolioId);
 
     StockPrice stockPrice = getStockPriceUseCase.getPrice(ticker);
     Price price = stockPrice.price();
@@ -50,6 +49,8 @@ public SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantit
     return sellResult;
 }
 ```
+
+`ownedPortfolios.load` gets the portfolio from `PortfolioPort` and checks that it [belongs to the user](../../frontend/02-SIGNING-IN.md#two-questions-before-every-sale); if there is no such portfolio, or it is somebody else's, it throws `PortfolioNotFoundException`.
 
 The service coordinates the use case, including what to do when a portfolio is missing. It does not calculate FIFO cost basis, choose lots or change the balance; the domain does.
 

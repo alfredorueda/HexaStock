@@ -7,7 +7,7 @@
 | Concern | Current behavior | Investigation |
 |---|---|---|
 | Single portfolio lookup under JPA | `getPortfolioById` uses `findByIdForUpdate`, including reads/reporting | Measure lock duration and whether read requirements need it |
-| Portfolio listing | `findAll` maps complete aggregates, without that explicit locking lookup | Measure rows loaded versus fields returned |
+| Portfolio listing | `findByOwnerId` maps all the user's portfolios as complete aggregates, without that explicit locking lookup | Measure rows loaded versus fields returned |
 | Trading | Load, quote lookup, domain mutation, portfolio save, transaction save | Measure provider time while the transaction is open |
 | History | Full unpaged list; supplied type filter ignored | Define ordering/filter/page contracts before implementation |
 | Reporting | Full portfolio and history plus sequential quote lookups | Compare alternatives in the reporting lessons |

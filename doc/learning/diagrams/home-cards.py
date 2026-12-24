@@ -135,19 +135,23 @@ def card_sell_path():
 
 def card_architecture():
     body = [
-        hexagon(560, 400, 290, FEATURE[0], FEATURE[1], width=9, squash=0.8),
-        hexagon(560, 400, 140, DOMAIN[0], DOMAIN[1], width=8, squash=0.8),
-        hexagon(1250, 400, 190, FEATURE[0], FEATURE[1], width=9, squash=0.8),
-        hexagon(1250, 400, 92, DOMAIN[0], DOMAIN[1], width=8, squash=0.8),
-        rect(210, 365, 120, 70, PORT[0], PORT[1], rx=35, width=8),
-        rect(790, 365, 120, 70, PORT[0], PORT[1], rx=35, width=8),
-        arrow(920, 400, 1050, 400, BRAND, width=14, head=36),
-        text(560, 400, "core", 46, INK),
-        text(1250, 400, "core", 40, INK),
-        text(560, 680, "portfolio", 46, INK),
-        text(1250, 680, "marketdata", 46, INK),
-        rect(330, 750, 1140, 84, DOMAIN[0], DOMAIN[1], rx=24, width=7),
-        text(900, 792, "shared kernel", 44, INK),
+        hexagon(245, 400, 165, FEATURE[0], FEATURE[1], width=9, squash=0.8),
+        hexagon(245, 400, 88, DOMAIN[0], DOMAIN[1], width=8, squash=0.8),
+        hexagon(770, 400, 270, FEATURE[0], FEATURE[1], width=9, squash=0.8),
+        hexagon(770, 400, 135, DOMAIN[0], DOMAIN[1], width=8, squash=0.8),
+        hexagon(1355, 400, 165, FEATURE[0], FEATURE[1], width=9, squash=0.8),
+        hexagon(1355, 400, 88, DOMAIN[0], DOMAIN[1], width=8, squash=0.8),
+        rect(440, 365, 120, 70, PORT[0], PORT[1], rx=35, width=8),
+        rect(980, 365, 120, 70, PORT[0], PORT[1], rx=35, width=8),
+        arrow(1108, 400, 1182, 400, BRAND, width=14, head=34),
+        text(245, 400, "core", 38, INK),
+        text(770, 400, "core", 46, INK),
+        text(1355, 400, "core", 38, INK),
+        text(245, 680, "identity", 46, INK),
+        text(770, 680, "portfolio", 46, INK),
+        text(1355, 680, "marketdata", 46, INK),
+        rect(170, 750, 1260, 84, DOMAIN[0], DOMAIN[1], rx=24, width=7),
+        text(800, 792, "shared kernel", 44, INK),
     ]
     return canvas(FEATURE[0], FEATURE[1], "".join(body))
 

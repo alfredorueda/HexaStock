@@ -10,7 +10,7 @@ participant "JPA adapters\n+ mappers" as A <<adapter_out>>
 database "MySQL" as DB <<external>>
 
 [-> W : POST /api/portfolios/{id}/sales\n{ "ticker": "AAPL", "quantity": 12 }
-W -> S : sellStock(id, AAPL, 12)\n<size:12>through the use-case interface</size>
+W -> S : sellStock(user, id, AAPL, 12)\n<size:12>through the use-case interface</size>
 activate S
 
 group Transaction: jakarta @Transactional on the class

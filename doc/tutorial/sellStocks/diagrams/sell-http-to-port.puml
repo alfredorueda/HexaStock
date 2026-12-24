@@ -7,8 +7,8 @@ participant "REST controller" as C <<adapter_in>>
 participant "Use case\nvia inbound port" as U <<port>>
 Client -> C : POST /api/portfolios/{id}/sales\nAAPL · quantity 12
 activate C
-C -> C : PortfolioId.of(id)\nTicker.of("AAPL")\nShareQuantity.positive(12)
-C -> U : sellStock(id, ticker, quantity)
+C -> C : UserId of the signed-in user\nPortfolioId.of(id)\nTicker.of("AAPL")\nShareQuantity.positive(12)
+C -> U : sellStock(user, id, ticker, quantity)
 activate U
 U --> C : SellResult\n1800.00 / 1240.00 / 560.00
 deactivate U

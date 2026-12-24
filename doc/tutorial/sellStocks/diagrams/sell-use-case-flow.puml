@@ -8,7 +8,8 @@ $title("USE CASE FLOW", "Simplified Use Case Flow: Sell Stocks (Application Core
 
 |$APP_FILL| Application Service (Orchestrator) |
 start
-:Receive **Ticker**, **ShareQuantity**, **Price**
+:Receive **UserId**, **PortfolioId**,
+**Ticker**, **ShareQuantity**
 (all Value Objects);
 note right
   The service receives
@@ -17,12 +18,17 @@ note right
   is not our concern here.
 end note
 
-:Load **Portfolio** from outbound port;
+:Load the user's **Portfolio** from outbound port;
 note right
   ""portfolioPort.getPortfolioById(id)""
   The port is an abstraction —
   we don't care about the
   storage technology.
+end note
+
+:Ask market data for the **Price**;
+note right
+  ""getStockPriceUseCase.getPrice(ticker)""
 end note
 
 |$DOMAIN_FILL| Portfolio (Aggregate Root) |
@@ -52,20 +58,20 @@ else (no)
   stop
 endif
 
+:Calculate **proceeds** = price × quantity;
 :Iterate lots in **FIFO** order (oldest first);
 
 repeat
   |$DOMAIN_FILL| Lot (Entity) |
-  :lot.reduce(sharesToSell);
   :lot.calculateCostBasis(sharesToSell) → Money;
+  :lot.reduce(sharesToSell);
   |$DOMAIN_FILL| Holding (Entity) |
   :Accumulate costBasis;
   :Subtract sold shares from remainingToSell;
+  :Remove the lot if **isEmpty()**;
 repeat while (remainingToSell > 0?) is (yes)
 ->no;
 
-:Remove depleted lots (isEmpty());
-:Calculate **proceeds** = price × quantity;
 :Create **SellResult**(proceeds, costBasis);
 note right
   ""profit = proceeds − costBasis""
@@ -79,6 +85,7 @@ end note
 
 |$APP_FILL| Application Service (Orchestrator) |
 :Save Portfolio through outbound port;
+:Record the sale through outbound port;
 :Return **SellResult**;
 stop
 

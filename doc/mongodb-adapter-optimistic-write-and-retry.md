@@ -4,7 +4,7 @@
 
 ## Locate each responsibility
 
-The MongoDB classes live in `portfolio/adapter/out/persistence/mongodb`, split into `config`, `document`, `mapper`, `repository` and `springdatarepository` sub-packages.
+The portfolio's MongoDB classes live in `portfolio/adapter/out/persistence/mongodb`, split into `config`, `document`, `mapper`, `repository` and `springdatarepository` sub-packages.
 
 | Location | Responsibility |
 |---|---|
@@ -33,11 +33,11 @@ Keeping the version that was read is essential. Looking up the newest version im
 
 If no version is remembered, `resolveExpectedVersion` reads a version from storage. `rememberVersion` does nothing when transaction synchronization is unavailable. This fallback exists in the code, but it is not equivalent to preserving the original version across an arbitrary detached read-modify-write.
 
-The concurrency reasoning therefore relies on the normal transactional use-case path. `getAllPortfolios` maps documents without populating this version context; it should not be treated as a substitute for the intended update-loading path.
+The concurrency reasoning therefore relies on the normal transactional use-case path. `getPortfoliosOf` maps documents without populating this version context; it should not be treated as a substitute for the intended update-loading path.
 
 ## Retry policy and wiring
 
-`@RetryOnWriteConflict` is a custom annotation in `shared.application`. It has no framework imports; the use cases also use Jakarta `@Transactional`. `RetryOnWriteConflictAspect`, in the `bootstrap` package, implements the retry and orders it outside the transaction interceptor. It uses `RetryPolicy` and `RetryTemplate` from Spring Framework 7 (`org.springframework.core.retry`). The project no longer depends on Spring Retry.
+`@RetryOnWriteConflict` is a custom annotation in `shared.application`. It has no framework imports; the use cases also use Jakarta `@Transactional`. `RetryOnWriteConflictAspect`, in the `bootstrap` package, implements the retry and orders it outside the transaction interceptor. It uses `RetryPolicy` and `RetryTemplate` from Spring Framework 7 (`org.springframework.core.retry`). The project does not use the separate Spring Retry library.
 
 The default is **three total attempts**, with **50 ms fixed backoff**. The exception families include Spring concurrency failures and all `MongoException` instances, also when they are the cause of another exception. This is broader than retrying only transient write-conflict labels. When all attempts fail, the last exception is rethrown unchanged.
 
@@ -45,7 +45,7 @@ An annotation does not establish replay safety on its own. Review external effec
 
 ## Runtime configuration
 
-Activate `mongodb` with one price-provider profile, for example `mongodb,mockfinhub`. The profile disables relational auto-configuration. It sets `spring.mongodb.uri` (the Spring Boot 4 name; it was `spring.data.mongodb.uri`) to this default:
+Activate `mongodb` with one price-provider profile, for example `mongodb,mockfinhub`. The profile disables relational auto-configuration. It sets `spring.mongodb.uri` (older Spring Boot versions call it `spring.data.mongodb.uri`) to this default:
 
 ```text
 mongodb://localhost:27017/hexaStock?replicaSet=rs0
@@ -74,7 +74,7 @@ With JDK 25 and Docker running, from the repository root:
 ./mvnw test -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictMongoIntegrationTest,RetryOnWriteConflictJpaIntegrationTest
 ```
 
-The first command runs the three MongoDB tests whose names start with `Mongo`. It does not run the MongoDB `MapperTest`. That test and `RetryOnWriteConflictAspectTest` need no Docker; both run with `./mvnw test -Dgroups=fast`.
+The first command runs the three `Mongo` tests of the table and the one for the `identity` feature. It does not run the MongoDB `MapperTest`. That test and `RetryOnWriteConflictAspectTest` need no Docker; both run with `./mvnw test -Dgroups=fast`.
 
 ## Review or reproduce the design
 

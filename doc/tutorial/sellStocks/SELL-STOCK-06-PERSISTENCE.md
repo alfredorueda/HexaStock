@@ -32,6 +32,7 @@ The adapter maps the domain object into a separate JPA object graph. Domain clas
 | Domain | JPA representation |
 | --- | --- |
 | `PortfolioId` | `PortfolioJpaEntity.id`, a `String` |
+| `UserId` owner | `PortfolioJpaEntity.ownerId`, a `String` |
 | `Money` balance | `PortfolioJpaEntity.balance`, a `BigDecimal` |
 | Holdings indexed by `Ticker` | Collection of `HoldingJpaEntity` |
 | `LotId`, quantities and `Price` | `LotJpaEntity` identity and scalar fields |
@@ -42,7 +43,8 @@ Loading reverses this translation. [PortfolioMapper.java](https://github.com/alf
 public static Portfolio toModelEntity(PortfolioJpaEntity jpaEntity) {
     Portfolio portfolio = new Portfolio(
             PortfolioId.of(jpaEntity.getId()),
-            jpaEntity.getOwnerName(),
+            UserId.of(jpaEntity.getOwnerId()),
+            jpaEntity.getName(),
             Money.of(jpaEntity.getBalance()),
             jpaEntity.getCreatedAt()
     );

@@ -4,7 +4,7 @@
 
 ## Integration: cross the configured boundaries
 
-The REST integration tests start Spring Boot, send HTTP requests with RestAssured and use a database created by Testcontainers. The trading scenarios check sale amounts and remaining holdings after purchases and sales.
+The REST integration tests start Spring Boot, sign in a user, send HTTP requests with RestAssured and use a database created by Testcontainers. The trading scenarios check sale amounts and remaining holdings after purchases and sales.
 
 ![The trading integration test: real HTTP, Spring and MySQL, with a fixed-price test adapter](../../../.gitbook/assets/testing-integration-run.png)
 
@@ -20,8 +20,8 @@ The rules are written once in `ArchitectureRules`. Four test classes in the `arc
 
 | Test class | What it checks |
 |---|---|
-| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the persistence adapters rebuild a stored portfolio. |
-| `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (`GetStockPriceUseCase` and domain types such as `StockPrice`). |
+| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the persistence adapters rebuild a stored portfolio. Rule 14: every portfolio use case takes the signed-in user first. |
+| `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (use cases such as `GetStockPriceUseCase` and domain types such as `StockPrice`). |
 | `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
 | `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that the rules really fail. |
 
@@ -41,7 +41,7 @@ To watch a rule fail on purpose, follow [Lesson: let the build guard the boundar
 
 `@SpecificationRef` associates a test with a requirement identifier. It is metadata, not a runner or coverage guarantee. The Gherkin files are not executed by Cucumber.
 
-There are ten feature files, one per user story.
+There is one feature file per user story.
 
 A concrete gap illustrates why references need review: the transaction-history integration test supplies a `type` parameter and asserts that at least one record returns. It does not assert that all returned records have the requested type. `TransactionService` currently ignores that parameter. A passing annotated test therefore does not establish filtering support.
 

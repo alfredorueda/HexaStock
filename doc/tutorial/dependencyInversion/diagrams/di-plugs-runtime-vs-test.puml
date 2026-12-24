@@ -12,7 +12,7 @@ skinparam rectangle {
 
 package "<b>Running the application</b>\nSpringAppConfig (bootstrap) builds\nthe service; profiles choose each plug" as Run <<bootstrap>> {
   rectangle "<b>jpa</b> or <b>mongodb</b> profile\nJpaPortfolioRepository\nMongoPortfolioRepository" as A1 <<adapter_out>>
-  rectangle "<b>GetStockPriceService</b> with the\n<b>finhub</b>, <b>alphaVantage</b> or\n<b>mockfinhub</b> provider adapter" as B1 <<application>>
+  rectangle "<b>GetStockPriceService</b> with the\n<b>finhub</b>, <b>alphaVantage</b>,\n<b>mockfinhub</b> or <b>demomarket</b>\nprovider adapter" as B1 <<application>>
   rectangle "<b>jpa</b> or <b>mongodb</b> profile\nJpaTransactionRepository\nMongoTransactionRepository" as C1 <<adapter_out>>
 }
 
