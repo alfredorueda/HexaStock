@@ -67,7 +67,7 @@ public class PortfolioJpaEntity {
      * to its holdings.</p>
      */
     // @BatchSize: when multiple Portfolio proxies are in the persistence context,
-    // Hibernate initialises up to 30 holdings collections in a single
+    // Hibernate initializes up to 30 holdings collections in a single
     // IN-clause query instead of issuing one SELECT per portfolio (N+1 → ⌈N/30⌉).
     @OneToMany(cascade = ALL, orphanRemoval = true)
     @JoinColumn(name = "portfolio_id")
@@ -151,15 +151,6 @@ public class PortfolioJpaEntity {
         return holdings;
     }
     
-    /**
-     * Checks if the portfolio has any holdings.
-     * 
-     * @return true if the portfolio has no holdings, false otherwise
-     */
-    public boolean isEmpty() {
-        return holdings.isEmpty();
-    }
-
     /**
      * Sets the collection of holdings for this portfolio.
      * 

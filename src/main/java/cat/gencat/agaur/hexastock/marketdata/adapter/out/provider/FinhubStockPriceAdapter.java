@@ -86,7 +86,7 @@ public class FinhubStockPriceAdapter implements StockPriceProviderPort {
         } catch (ExternalApiException e) {
             throw e; // keep the precise message above
         } catch (Exception e) {
-            throw new ExternalApiException("Error communicating with Finnhub API. Please check the value for finhubApiKey in application.properties", e);
+            throw new ExternalApiException("Error communicating with Finnhub API. Check the environment variable FINNHUB_API_KEY", e);
         }
 
         double currentPrice = quoteJson.get("c").asDouble();

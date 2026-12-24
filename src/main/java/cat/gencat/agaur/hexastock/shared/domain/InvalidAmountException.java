@@ -3,10 +3,8 @@ package cat.gencat.agaur.hexastock.shared.domain;
 /**
  * InvalidAmountException indicates that a financial operation was attempted with an invalid monetary amount.
  * 
- * <p>In hexagonal architecture terms, this exception is thrown by application services when
- * a use case is invoked with an invalid monetary amount (e.g., zero, negative, or otherwise invalid).</p>
- * 
- * <p>This exception is typically thrown when:</p>
+ * <p>In DDD terms, this is a domain exception: the domain objects throw it, not the
+ * application services. This happens when:</p>
  * <ul>
  *   <li>A deposit or withdrawal is attempted with a non-positive amount</li>
  *   <li>A stock purchase or sale is attempted with a non-positive price</li>

@@ -17,7 +17,7 @@ public class HoldingJpaEntity {
     private String ticker;
 
     // @BatchSize: when multiple Holding proxies are in the persistence context,
-    // Hibernate initialises up to 30 lots collections in a single
+    // Hibernate initializes up to 30 lots collections in a single
     // IN-clause query instead of issuing one SELECT per holding (N+1 → ⌈N/30⌉).
     @OneToMany(cascade = ALL, orphanRemoval = true)
     @JoinColumn(name = "holding_id")

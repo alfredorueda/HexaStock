@@ -15,10 +15,11 @@
  *       changes afterwards. It points to its portfolio only by
  *       {@link PortfolioId}, never by object reference, so loading one
  *       aggregate never loads the other.</li>
- *   <li>{@code reporting} is a domain service.
+ *   <li>{@code reporting} has two domain services, which change nothing.
  *       {@code HoldingPerformanceCalculator} reads both aggregates, a portfolio
  *       and its transactions, and returns one {@code HoldingPerformance} per
- *       ticker. It changes neither of them.</li>
+ *       ticker. {@code ValueHistoryCalculator} reads the transactions and
+ *       returns one {@code ClosingValue} per day.</li>
  * </ul>
  *
  * <p>All three packages are plain Java. ArchUnit rule 1 checks every

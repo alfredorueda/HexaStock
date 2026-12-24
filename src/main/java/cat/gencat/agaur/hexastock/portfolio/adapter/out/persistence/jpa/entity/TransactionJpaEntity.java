@@ -25,8 +25,8 @@ import java.time.LocalDateTime;
  * audit trail of portfolio operations.</p>
  *
  * <p><strong>Naming note:</strong> the table is named {@code portfolio_transaction}
- * rather than {@code transaction} because {@code TRANSACTION} is a reserved SQL
- * keyword in MySQL, PostgreSQL, Oracle, and the SQL standard.</p>
+ * rather than {@code transaction} because {@code TRANSACTION} is also an SQL
+ * keyword. MySQL accepts it as a table name, but queries would be confusing to read.</p>
  */
 @Entity
 @Table(name = "portfolio_transaction")

@@ -22,7 +22,8 @@ public record PortfolioId(String value) {
      * Constructs a PortfolioId with validation.
      *
      * @param value The string representation of the portfolio identifier
-     * @throws IllegalArgumentException if the value is null or blank
+     * @throws NullPointerException if the value is null
+     * @throws IllegalArgumentException if the value is blank
      */
     public PortfolioId {
         Objects.requireNonNull(value, "PortfolioId value must not be null");

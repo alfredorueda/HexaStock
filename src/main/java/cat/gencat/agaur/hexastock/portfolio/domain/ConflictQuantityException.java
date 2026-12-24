@@ -6,11 +6,8 @@ import cat.gencat.agaur.hexastock.shared.domain.DomainException;
  * ConflictQuantityException indicates that a stock operation was attempted with a quantity
  * that conflicts with available shares.
  * 
- * <p>In hexagonal architecture terms, this exception is thrown by application services when
- * a use case is invoked with a quantity that cannot be satisfied given the current state
- * of the system.</p>
- * 
- * <p>This exception is typically thrown when:</p>
+ * <p>In DDD terms, this is a domain exception: {@link Holding} and {@link Lot} throw it,
+ * not the application services. This happens when:</p>
  * <ul>
  *   <li>A stock sale is attempted for more shares than are owned</li>
  *   <li>A lot reduction is attempted for more shares than remain in the lot</li>

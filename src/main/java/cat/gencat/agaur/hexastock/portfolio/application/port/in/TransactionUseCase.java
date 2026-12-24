@@ -12,8 +12,8 @@ import java.util.Optional;
  * 
  * <p>In hexagonal architecture terms, this is a <strong>primary port</strong> (input port)
  * that defines how the outside world can interact with the application core for accessing
- * the financial transaction history. It encapsulates the use case of retrieving transaction
- * records for a portfolio, with optional filtering.</p>
+ * the financial transaction history. It encapsulates the use case of retrieving the
+ * transaction records of a portfolio.</p>
  * 
  * <p>This interface is implemented by application services in the application layer and
  * used by driving adapters (like REST controllers) in the infrastructure layer.</p>
@@ -29,15 +29,14 @@ import java.util.Optional;
 public interface TransactionUseCase {
 
     /**
-     * Retrieves transactions for a specified portfolio, optionally filtered by transaction type.
+     * Retrieves transactions for a specified portfolio.
      * 
      * <p>This method returns the transaction history for a portfolio, which can include
-     * deposits, withdrawals, stock purchases, and stock sales. The results can be
-     * optionally filtered by transaction type.</p>
+     * deposits, withdrawals, stock purchases, and stock sales.</p>
      * 
      * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to retrieve transactions for
-     * @param type Optional transaction type to filter by (e.g., "DEPOSIT", "WITHDRAWAL", "PURCHASE", "SALE")
+     * @param type Accepted but not used yet: transactions of every type are returned
      * @return A list of domain transactions representing the transaction history
      * @throws PortfolioNotFoundException if the user has no such portfolio
      */

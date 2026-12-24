@@ -44,20 +44,19 @@ import java.lang.annotation.Target;
  * simply be raised again on each iteration. The retry would therefore have no
  * chance of succeeding and would only delay the eventual failure.</p>
  *
- * <p>Example of correct usage in an application service. Note that the use case
- * itself stays free of framework-specific imports beyond the transactional
- * annotation, which can be either {@code jakarta.transaction.Transactional} or
- * {@code org.springframework.transaction.annotation.Transactional} — the retry
- * aspect is agnostic to the chosen transaction manager:</p>
+ * <p>Example of correct usage in an application service. The use case imports
+ * nothing from Spring: {@code @Transactional} is the standard
+ * {@code jakarta.transaction.Transactional}, the only technical annotation that
+ * ArchUnit rule 3 allows in this layer:</p>
  * <pre>{@code
- * public class WithdrawCashUseCase {
+ * public class WithdrawCashService implements WithdrawCashUseCase {
  *
  *     @RetryOnWriteConflict(maxAttempts = 5)
  *     @Transactional
- *     public void withdraw(PortfolioId id, Money amount) {
- *         Portfolio portfolio = portfolios.getById(id);   // read
- *         portfolio.withdraw(amount);                     // domain logic
- *         portfolios.save(portfolio);                     // write — may raise a conflict
+ *     public void withdraw(UserId user, PortfolioId portfolioId, Money amount) {
+ *         Portfolio portfolio = ownedPortfolios.load(user, portfolioId); // read
+ *         portfolio.withdraw(amount);                                    // domain logic
+ *         portfolioPort.savePortfolio(portfolio);                        // write — may raise a conflict
  *     }
  * }
  * }</pre>

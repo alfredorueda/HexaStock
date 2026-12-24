@@ -7,7 +7,7 @@ services:
       - "3307:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=rootpwd
-      - MYSQL_DATABASE=review-db
+      - MYSQL_DATABASE=hexaStock
       - MYSQL_USER=user
       - MYSQL_PASSWORD=pwd
     healthcheck:
