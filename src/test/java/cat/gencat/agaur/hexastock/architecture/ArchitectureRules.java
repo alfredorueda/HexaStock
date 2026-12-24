@@ -18,6 +18,7 @@ import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.CompositeArchRule;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 
@@ -37,7 +38,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * The architecture rules of HexaStock, written as executable checks.
  *
  * <p>HexaStock is organised <strong>by feature first</strong> ({@code portfolio},
- * {@code marketdata}) and <strong>hexagonal inside each feature</strong>
+ * {@code marketdata}, {@code identity}) and <strong>hexagonal inside each feature</strong>
  * ({@code domain}, {@code application}, {@code adapter}). {@code shared} holds the
  * small shared kernel and {@code bootstrap} wires everything together.</p>
  *
@@ -50,7 +51,8 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * <p>Rules 1&ndash;7 and 6b protect the layers inside a feature, rules 8&ndash;11b protect
  * the borders between features and rule 12 makes sure no class escapes the checks
  * by living in an unexpected package. Rule 13 protects the Portfolio aggregate: only
- * the persistence adapters may rebuild a stored portfolio. Rules 9 and 10 find features by their layers,
+ * the persistence adapters may rebuild a stored portfolio. Rule 14 makes every portfolio
+ * use case take the signed-in user first. Rules 9 and 10 find features by their layers,
  * so a new feature is checked without editing them.</p>
  *
  * <p>Important: all features share one Maven module and one classpath, so a
@@ -120,8 +122,8 @@ final class ArchitectureRules {
                     .because("data flows from the core to the outside through port.out interfaces");
 
     static final ArchRule RULE_06B_OUTBOUND_ADAPTERS_ARE_INDEPENDENT =
-            slices().matching(ROOT + "..(*).adapter.out.(*).(*)..")
-                    .should().notDependOnEachOther()
+            CompositeArchRule.of(slices().matching(ROOT + "..(*).adapter.out.(*)..").should().notDependOnEachOther())
+                    .and(slices().matching(ROOT + "..(*).adapter.out.(*).(*)..").should().notDependOnEachOther())
                     .as("Rule 6b: outbound adapters (for example JPA and MongoDB) do not depend on each other")
                     .because("each one is a separate technology behind the same port; "
                             + "either can be switched off or replaced without touching the other");

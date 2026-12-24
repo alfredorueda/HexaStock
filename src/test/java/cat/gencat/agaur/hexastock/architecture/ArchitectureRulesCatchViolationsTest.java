@@ -67,6 +67,12 @@ class ArchitectureRulesCatchViolationsTest {
     }
 
     @Test
+    @DisplayName("Rule 6b rejects a persistence adapter that uses a security adapter")
+    void rule06bRejectsPersistenceUsingSecurity() {
+        assertViolation(ArchitectureRules.RULE_06B_OUTBOUND_ADAPTERS_ARE_INDEPENDENT, "UserTableThatHashesPasswords");
+    }
+
+    @Test
     @DisplayName("Rule 8 rejects market data code that knows portfolios")
     void rule08RejectsMarketDataDependingOnPortfolio() {
         assertViolation(ArchitectureRules.RULE_08_MARKETDATA_DOES_NOT_KNOW_PORTFOLIO, "QuoteServiceThatKnowsPortfolios");
