@@ -20,7 +20,7 @@ Put these types in the new `watchlist/domain` package ([where the code goes](LAB
 | `Watchlist` | Aggregate: ID, owner name, list name, active flag and its alerts |
 | `AlertEntry` | Immutable ticker and positive threshold price |
 
-Reuse `Ticker` and `Money` from `shared/domain`. `Money` accepts negative values in other contexts, so the alert itself must reject a threshold that is zero or negative. `Money` keeps two decimals, so 150 and 150.00 are the same threshold. The lab uses a single currency. The owner name is a label, not a login.
+Reuse `Ticker` and `Money` from `shared/domain`. `Money` accepts negative values in other contexts, so the alert itself must reject a threshold that is zero or negative. `Money` keeps two decimals, so 150 and 150.00 are the same threshold. The lab uses a single currency. The owner name is a label that the client sends: it is not the signed-in user, and this lab does not check whose watchlist it is.
 
 Choose a collection that allows several alerts per ticker. A map from ticker to one alert would allow only one. An **exact duplicate** is the same ticker with the same threshold: reject it. Decide whether the aggregate returns a copy of its alerts or a read-only view, and say which in a comment.
 
@@ -73,11 +73,22 @@ Errors use `ProblemDetail`, like the rest of HexaStock (see [API errors](../../a
 | Blank owner or list name | 400 | Invalid Watchlist |
 | Exact duplicate alert | 409 | Duplicate Alert |
 
+### Call your routes
+
+Every request needs an access token, and you have nothing to build for that: HexaStock already answers 401 `Sign In Required` to a request without one. In Swagger UI, register, sign in, copy the `accessToken`, press **Authorize** and paste it, [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application). In an `.http` file, copy the first two requests of [calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http), and give each request of yours the same `Authorization` line that the others have there.
+
 ### REST tests
 
 > **Required** · R6
 
-Test every route and every error row; grouped scenarios are fine. Follow the portfolio REST tests and check the status, the `title` and the body.
+Test every route and every error row; grouped scenarios are fine. Follow the portfolio REST tests and check the status, the `title` and the body. Two helpers in `src/test` give your tests a signed-in user:
+
+| Test | Model | Signed-in user |
+|---|---|---|
+| Controller alone, `@WebMvcTest` | `PortfolioRestControllerTest` | Put `@WithApiSecurity` and `@WithMockUser` on the class |
+| Whole application, `@SpringBootTest` | `AbstractPortfolioRestIntegrationTest` | Call `ApiUser.signUp().useForEveryRequest()` before each test and `ApiUser.stopUsingAnyUser()` after it |
+
+`AbstractPortfolioRestIntegrationTest` is package-private, so copy its set-up instead of extending it. If your controller exists only under the `jpa` profile, add `@ActiveProfiles("jpa")` to its `@WebMvcTest`; without it, every route answers 404.
 
 **Checkpoint:** adding AAPL at 150 twice fails with 409; adding it at 140 succeeds. Explain why using the ticker alone as the uniqueness key would break that rule.
 

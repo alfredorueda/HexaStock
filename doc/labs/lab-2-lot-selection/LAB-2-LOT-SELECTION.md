@@ -16,7 +16,7 @@ Mandatory requirements:
 
 1. A portfolio receives its policy when created.
 2. The policy is persisted as aggregate state and cannot be changed after creation.
-3. Omitted policy means FIFO, preserving existing clients' behavior.
+3. Omitted policy means FIFO, preserving existing clients' behavior. The front end, for example, sends only a name.
 4. Every sale uses that portfolio's policy.
 5. Support FIFO, LIFO and HIFO; keep the existing FIFO behavior covered by tests.
 
@@ -50,7 +50,7 @@ Use three chronologically ordered lots and sell 12 shares at $150:
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-2-lot-selection/diagrams/Rendered/lot-selection-policies.svg)
 
-All three leave 11 shares and credit $1,800. Their remaining lots and cost basis differ. Verify the calculations manually before implementing a strategy.
+All three leave 11 shares and credit $1,800. Their remaining lots and cost basis differ. Check the calculations before implementing a strategy.
 
 Add tests for a single lot, partial consumption, a sale spanning lots, exact depletion, ordering ties, an unknown policy at the input boundary, a missing holding, and an excessive quantity. A rejected sale must leave cash and lots unchanged. Do not remove a partially consumed lot or mutate the stored list's canonical order accidentally while selecting candidates.
 
@@ -64,13 +64,15 @@ Put new domain tests in `src/test/java/.../portfolio/domain` and tag the class `
 
 ## 3. Implement and connect the policy
 
+Today a portfolio is created with `POST /api/portfolios` and `{"name": "Savings"}`. The controller takes the owner from the [signed-in user](../../frontend/02-SIGNING-IN.md), calls `PortfolioLifecycleUseCase.createPortfolio(user, name)`, and the domain runs `Portfolio.create(owner, name)`. The persistence adapters rebuild a stored portfolio with the constructor `Portfolio(id, owner, name, balance, createdAt)`. Your policy follows the same two paths.
+
 The domain chooses and consumes lots (the note below the table says where each part can live). You may use a strategy interface, enum behavior or another cohesive design; justify the abstraction with the policies it supports. Avoid repeating policy switches in controllers, services and mappers.
 
 | Layer | Package | Expected change |
 |---|---|---|
 | Domain | `portfolio/domain` | Policy state, selection behavior and invariants |
-| Application | `portfolio/application` | Carry the creation choice and coordinate existing use cases |
-| REST | `portfolio/adapter/in/web` | Translate the new creation field and define invalid-value responses |
+| Application | `portfolio/application` | Carry the creation choice and coordinate existing use cases; `UserId` stays the first parameter (rule 14) |
+| REST | `portfolio/adapter/in/web` | Translate the new optional creation field and define invalid-value responses |
 | Persistence adapters | `portfolio/adapter/out/persistence/jpa` and `.../mongodb` | Map and restore the policy without choosing the business algorithm |
 | Bootstrap | `bootstrap` (`SpringAppConfig`) | Wiring changes only if the chosen design needs them |
 
@@ -79,6 +81,8 @@ A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: 
 A business change can legitimately affect DTOs and persistence mappings when it adds state. “Rules belong in the domain” does not mean that every other file must remain unchanged. Define how old persisted portfolios receive FIFO and how new data remains readable; the local `create-drop` setup is not a data migration strategy.
 
 The domain must not acquire Spring, JPA or MongoDB dependencies. Such an import would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
+
+REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application).
 
 **Checkpoint:** save a non-FIFO portfolio, reload it and show that the next sale still uses its original policy.
 

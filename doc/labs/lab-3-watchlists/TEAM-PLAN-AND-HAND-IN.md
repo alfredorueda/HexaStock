@@ -51,7 +51,7 @@ Grading looks at the **git history of each member**. Make that history honest an
 
 ### Check the build
 
-`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile.
+`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`).
 
 {% endstep %}
 {% step %}

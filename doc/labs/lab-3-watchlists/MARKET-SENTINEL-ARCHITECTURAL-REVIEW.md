@@ -50,7 +50,7 @@ Compare alternatives only against a measured bottleneck:
 
 No fixed number of users or tickers proves an alternative necessary. Test representative alert distributions, slow providers, bursts where every alert fires, and concurrent edits.
 
-The lab leaves out authentication to focus on architecture. An owner name is a label, not access control; a real multi-user product needs its own identity and authorization model.
+HexaStock checks who is calling, but this lab does not check whose watchlist it is: any signed-in user can read or change any list, and the owner name is only a label. A real product would give each watchlist an owner and pass the signed-in user to every use case, as `portfolio` does ([how it works](../../frontend/02-SIGNING-IN.md#two-questions-before-every-sale)).
 
 **Discussion:** which guarantee would you add first for your use case, and what evidence makes it more important than another optimization?
 

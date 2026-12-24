@@ -40,7 +40,7 @@ Efforts are rough person-hours for the whole team. The required core is about 65
 
 ## Learning objectives
 
-The lab practises the two ideas of the first part of the course on a feature your team builds from scratch, and meets a case they do not cover alone:
+The lab practices the two ideas of the first part of the course on a feature your team builds from scratch, and meets a case they do not cover alone:
 
 * **Domain-driven design.** A `Watchlist` aggregate guards its rules every time a user changes it.
 * **Hexagonal architecture.** The watchlist is a new feature with its own hexagon: REST, the scheduler, MySQL and the notification channels reach its core only through ports.
@@ -50,7 +50,7 @@ This read side follows the design Alfredo Rueda wrote for the first version of t
 
 ## Where the code goes
 
-A watchlist is a new **feature**, next to `portfolio` and `marketdata`, with a hexagon inside (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
+A watchlist is a new **feature**, next to `portfolio`, `marketdata` and `identity`, with a hexagon inside (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
 
 ![The proposed watchlist feature uses marketdata only through GetStockPriceUseCase](../../../.gitbook/assets/watchlist-feature-map.png)
 
@@ -77,8 +77,9 @@ Before you start:
 
 1. Get prices only through `marketdata`'s public contract, `GetStockPriceUseCase`. Rule 9 fails if you use `StockPriceProviderPort` or a provider adapter.
 2. Wire the new services with `@Bean` methods in `SpringAppConfig` (`bootstrap`).
-3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 check the new feature automatically.
+3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 check the new feature automatically. Rule 14 is only about `portfolio`, so your use cases do not need a `UserId`.
 4. Run `./mvnw test -Dgroups=architecture` often. A wrong import still compiles; these tests catch it.
+5. Leave `SecurityConfig` as it is. It closes every new route to anyone who has not signed in; page 1 shows how to [call and test your routes](01-WATCHLIST-COMMANDS.md#call-your-routes).
 
 ## Attribution
 
@@ -92,6 +93,6 @@ Lluna worked on this project with seriousness and dedication, completing the ass
 
 Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. That recommendation proved directly valuable: it provided the conceptual foundation for the alert-design practices in this lab, from several alerts per ticker to percentage drops and cooldowns. Without her initiative, that dimension of the lab would not exist in its current form.
 
-Proactive contributions of this kind — where a student brings external knowledge into the learning process and improves the shared resource for everyone — are precisely what make a course richer. They deserve to be recognised explicitly.
+Proactive contributions of this kind — where a student brings external knowledge into the learning process and improves the shared resource for everyone — are precisely what make a course richer. They deserve to be recognized explicitly.
 
 [The three labs](../LABS.md) · Previous: [Lab 2 · Lot selection policies](../lab-2-lot-selection/LAB-2-LOT-SELECTION.md) · Next: [plan the team work and the hand-in](TEAM-PLAN-AND-HAND-IN.md)

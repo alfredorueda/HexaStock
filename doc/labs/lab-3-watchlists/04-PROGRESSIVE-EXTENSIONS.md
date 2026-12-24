@@ -34,7 +34,7 @@ The alerts-that-fire query must now also return percentage alerts that fire at t
 In the core, an alert fires again in every cycle while the price stays low. A **cooldown** stops that: once an alert has fired, it is not sent again until its cooldown has passed.
 
 * Each alert may carry its own cooldown, chosen by the user. Without one, a global default from configuration applies, for example `watchlist.alert.default-cooldown`.
-* At exactly the end of the cooldown the alert is eligible again. Inject a clock so tests control time.
+* At exactly the end of the cooldown the alert is eligible again. Inject the `Clock` bean that `SpringAppConfig` already has, so tests control time.
 * The alerts-that-fire query also **leaves out alerts that are still cooling down**, so only alerts that will really be sent come back.
 * Give each alert a stable ID, so its delivery can be tracked.
 

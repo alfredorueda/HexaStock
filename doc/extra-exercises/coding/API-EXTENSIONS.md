@@ -12,9 +12,9 @@ These optional coding exercises are part of the [extra exercises](../EXTRA-EXERC
 
 Choose one exercise at a time:
 
-1. **Filtering and pagination:** define allowed filters, stable ordering, page size and behavior for an unknown portfolio; then update the port (`TransactionPort`), both adapters in `portfolio.adapter.out.persistence` and the tests.
+1. **Filtering and pagination:** define allowed filters, stable ordering and page size, and keep the 404 for an unknown portfolio; then update the port (`TransactionPort`), both adapters in `portfolio.adapter.out.persistence` and the tests.
 2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed.
-3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation.
+3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation. The portfolio name already has such a contract ([US-01](../../api/US-01-CREATE-PORTFOLIO.md#details-and-limits)); a missing amount does not.
 4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage.
 5. **Alternative business rules:** define fees, or the API contract for choosing a portfolio's lot selection policy, in a separate extension contract. [Lab 2](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) builds the policies themselves in the domain.
 
@@ -24,7 +24,7 @@ Choose one exercise at a time:
 
 {% endhint %}
 
-If you build one as a new feature, give it its own package, for example `fee/` with `domain`, `application.port.in`, `application.port.out`, `application.service`, `adapter.in.web` and `adapter.out.persistence`. Add the new feature on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features. See [the architecture map](../../architecture/ARCHITECTURE-MAP.md).
+If you build one as a new feature, give it its own package, for example `fee/` with `domain`, `application.port.in`, `application.port.out`, `application.service`, `adapter.in.web` and `adapter.out.persistence`. Add the new feature on purpose to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features. If you change a portfolio use case instead, keep `UserId` as its first parameter (rule 14). See [the architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
 ## Turn former ambiguities into a review exercise
 
