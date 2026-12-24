@@ -203,12 +203,13 @@ class PortfolioTest {
         @DisplayName("Should reject a purchase that gives more shares than can be counted, and move no cash")
         void shouldRejectMoreSharesThanCanBeCounted() {
             ShareQuantity most = ShareQuantity.of(Integer.MAX_VALUE);
+            ShareQuantity one = ShareQuantity.of(1);
             Price price = Price.of("0.01");
             portfolio.deposit(Money.of("50000000.00"));
             portfolio.buy(APPLE, most, price);
             Money balance = portfolio.getBalance();
 
-            assertThrows(InvalidQuantityException.class, () -> portfolio.buy(APPLE, ShareQuantity.of(1), price));
+            assertThrows(InvalidQuantityException.class, () -> portfolio.buy(APPLE, one, price));
 
             assertEquals(balance, portfolio.getBalance());
             assertEquals(most, portfolio.getHolding(APPLE).getTotalShares());
