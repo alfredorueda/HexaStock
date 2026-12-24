@@ -56,7 +56,11 @@
   --shadow-float: 0 12px 32px -8px rgb(11 31 75 / 24%), 0 2px 6px rgb(11 31 75 / 8%);
   --scrim: rgb(11 31 75 / 46%);
 
-  --font: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headings and the figures of a page: heavy and close together. */
+  --bold: 700;
+  --tight: -0.025em;
+  --tight-figure: -0.045em;
   --radius-s: 8px;
   --radius-m: 10px;
   --radius-l: 14px;

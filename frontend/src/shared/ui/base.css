@@ -32,17 +32,17 @@ ol {
   list-style: none;
 }
 h1 {
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
   text-wrap: balance;
 }
 h2 {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.3;
-  font-weight: 620;
-  letter-spacing: -0.005em;
+  font-weight: var(--bold);
+  letter-spacing: -0.015em;
 }
 a {
   color: inherit;

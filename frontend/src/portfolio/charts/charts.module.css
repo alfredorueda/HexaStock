@@ -146,7 +146,7 @@
   border-radius: 2px;
 }
 .tooltip dd {
-  font-weight: 620;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
@@ -181,10 +181,17 @@
 }
 .dayRow dd {
   font-size: 17px;
-  font-weight: 640;
+  font-weight: var(--bold);
   font-variant-numeric: tabular-nums;
 }
+.dayRow dd > span {
+  font-weight: inherit;
+}
 @media (max-width: 699px) {
+  .gainBars li {
+    grid-template-columns: 68px minmax(48px, 1fr) minmax(84px, auto);
+    gap: 10px;
+  }
   .dayRow dl {
     justify-content: space-between;
     gap: 2px 8px;
@@ -208,7 +215,7 @@
   background: var(--surface);
   color: var(--ink-2);
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 500;
   text-align: left;
   white-space: nowrap;
 }

@@ -185,7 +185,7 @@
 .fieldError {
   font-size: 13.5px;
   color: var(--loss);
-  font-weight: 550;
+  font-weight: 500;
 }
 
 /* Problem banner */
@@ -204,7 +204,7 @@
   color: var(--loss);
 }
 .problem strong {
-  font-weight: 620;
+  font-weight: 650;
 }
 .problem p {
   font-size: 14px;
@@ -411,7 +411,7 @@
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-float);
-  font-weight: 550;
+  font-weight: 500;
   animation: fromBottom 0.25s var(--ease);
 }
 .toast svg {

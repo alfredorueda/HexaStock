@@ -72,20 +72,20 @@
 }
 .greeting {
   margin-bottom: 16px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 20px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
 }
 .heroLabel {
   color: var(--ink-2);
-  font-weight: 550;
+  font-weight: 500;
 }
 .heroNumber {
   margin: 2px 0 14px;
   font-size: clamp(38px, 4.6vw, 60px);
   line-height: 1.08;
-  font-weight: 640;
-  letter-spacing: -0.035em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight-figure);
 }
 .heroGain {
   display: flex;
@@ -139,8 +139,8 @@
 .heroRing strong {
   font-size: 30px;
   line-height: 1.15;
-  font-weight: 640;
-  letter-spacing: -0.02em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
 }
 .ringName {
   color: var(--ink-2);
@@ -164,7 +164,7 @@
 }
 .heroLegend strong {
   text-align: right;
-  font-weight: 620;
+  font-weight: 650;
 }
 .legendMoney {
   color: var(--ink-2);
@@ -188,7 +188,7 @@
 .figures dt {
   color: var(--ink-2);
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .figures dd {
   display: grid;
@@ -196,9 +196,13 @@
 .figures strong {
   font-size: 22px;
   line-height: 1.4;
-  font-weight: 640;
-  letter-spacing: -0.015em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
   white-space: nowrap;
+}
+.figures strong > span {
+  font-weight: inherit;
+  font-variant-numeric: inherit;
 }
 .figures dd > span {
   font-size: 13px;
@@ -237,10 +241,12 @@
 }
 .ledgerTotal dt {
   color: var(--ink);
-  font-weight: 620;
+  font-weight: 650;
 }
 .ledgerTotal dd {
-  font-size: 18px;
+  font-size: 19px;
+  font-weight: var(--bold);
+  letter-spacing: -0.015em;
 }
 .ledgerNote {
   margin-top: 10px;
@@ -275,7 +281,7 @@
   padding-top: 0;
   color: var(--ink-2);
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .holdings thead button {
   display: inline-flex;
@@ -293,14 +299,14 @@
   color: var(--ink);
 }
 .holdings strong {
-  font-weight: 620;
+  font-weight: 650;
 }
 .stock {
   display: inline-flex;
   vertical-align: middle;
   align-items: center;
   gap: 10px;
-  font-weight: 620;
+  font-weight: 650;
   text-align: left;
   line-height: 1.3;
 }

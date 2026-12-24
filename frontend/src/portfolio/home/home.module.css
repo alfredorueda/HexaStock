@@ -1,5 +1,6 @@
 .cents {
   font-size: 0.6em;
+  letter-spacing: var(--tight);
   opacity: 0.72;
 }
 
@@ -19,21 +20,20 @@
 }
 .greeting {
   margin-bottom: 14px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 20px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
 }
 .heroLabel {
   color: var(--ink-2);
-  font-weight: 550;
+  font-weight: 500;
 }
 .heroNumber {
   margin: 2px 0 12px;
   font-size: clamp(42px, 4.6vw, 64px);
   line-height: 1.06;
-  font-weight: 640;
-  letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight-figure);
 }
 .heroGain {
   display: flex;
@@ -174,8 +174,8 @@
   color: var(--ink);
   font-size: 34px;
   line-height: 1.15;
-  font-weight: 640;
-  letter-spacing: -0.03em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight-figure);
 }
 .cardRing {
   width: 112px;
@@ -189,9 +189,9 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px 12px;
   font-size: 13.5px;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--ink-2);
 }
 .names li {
@@ -268,9 +268,10 @@
 }
 .map strong {
   display: block;
-  font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  /* Five letters fit in the narrowest tile. */
+  font-size: clamp(11px, 28cqi, 18px);
+  font-weight: var(--bold);
+  letter-spacing: -0.015em;
 }
 .company {
   display: grid;
@@ -294,7 +295,7 @@
   display: flex;
   align-items: center;
   gap: 3px;
-  font-weight: 620;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .tileGain svg {
@@ -349,6 +350,9 @@
   .card {
     padding: 18px 18px 0;
   }
+  .cardText .cardValue {
+    font-size: clamp(28px, 8.7vw, 34px);
+  }
   .gainLine {
     width: calc(100% + 36px);
     margin-inline: -18px;
@@ -364,6 +368,12 @@
     top: var(--narrow-y);
     width: var(--narrow-width);
     height: var(--narrow-height);
+  }
+}
+
+@media (max-width: 359px) {
+  .map li > div {
+    padding-inline: 7px;
   }
 }
 

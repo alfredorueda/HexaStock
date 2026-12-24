@@ -1,4 +1,4 @@
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/figtree';
 import '@/shared/ui/tokens.css';
 import '@/shared/ui/base.css';
 import { StrictMode } from 'react';

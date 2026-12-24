@@ -58,8 +58,8 @@
 .quote strong {
   font-size: 22px;
   line-height: 1.3;
-  font-weight: 640;
-  letter-spacing: -0.015em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
 }
 .quote small {
   color: var(--ink-2);
@@ -79,7 +79,7 @@
   color: var(--ink-2);
 }
 .summary dd {
-  font-weight: 620;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .note {
@@ -91,7 +91,7 @@
 .warning {
   color: var(--loss);
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .receiptHead {
   display: grid;
@@ -101,8 +101,8 @@
 .receiptHead > strong {
   font-size: 38px;
   line-height: 1.15;
-  font-weight: 640;
-  letter-spacing: -0.03em;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight-figure);
 }
 .receiptHead > p {
   color: var(--ink-2);
