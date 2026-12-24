@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Collate;
 
 import java.time.Instant;
 
@@ -15,6 +16,8 @@ public class UserJpaEntity {
     @Id
     private String id;
 
+    /** Compared letter by letter. By default MySQL would take "jose" and "josé" for the same address. */
+    @Collate("utf8mb4_bin")
     @Column(nullable = false, unique = true, length = 254)
     private String email;
 

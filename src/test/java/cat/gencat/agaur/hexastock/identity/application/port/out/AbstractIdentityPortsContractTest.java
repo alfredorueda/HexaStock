@@ -64,6 +64,17 @@ public abstract class AbstractIdentityPortsContractTest {
     }
 
     @Test
+    @DisplayName("two addresses that differ only in an accent are two people")
+    protected void user_accentsCount() {
+        EmailAddress accented = EmailAddress.of("\u00e1lice@example.com");
+        userPort().createUser(user("user-alice", EMAIL));
+        assertThat(userPort().findByEmail(accented)).isEmpty();
+
+        userPort().createUser(user("user-other", accented));
+        assertThat(userPort().findByEmail(accented)).get().extracting(User::getId).isEqualTo(UserId.of("user-other"));
+    }
+
+    @Test
     @DisplayName("a session keeps every field, before and after its token is replaced")
     protected void session_roundTrip() {
         Session session = Session.start(UserId.of("user-alice"), TokenFingerprint.of("first"), NOW, Duration.ofDays(7));

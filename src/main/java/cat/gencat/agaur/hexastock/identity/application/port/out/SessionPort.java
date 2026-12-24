@@ -5,7 +5,12 @@ import cat.gencat.agaur.hexastock.identity.domain.SessionId;
 
 import java.util.Optional;
 
-/** Secondary port: storing the open sessions. */
+/**
+ * Secondary port: storing the sessions.
+ *
+ * <p>Signing out deletes a session. One that simply expires stays stored, where nobody can
+ * use it; an application with real users would delete those from time to time.</p>
+ */
 public interface SessionPort {
 
     /** Loads a session to change it: two requests cannot both replace the same token. */

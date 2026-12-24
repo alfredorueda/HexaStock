@@ -53,7 +53,7 @@ abstract class AbstractSessionIntegrationTest {
     }
 
     @Test
-    @DisplayName("two requests that send the same token at once both stay signed in")
+    @DisplayName("two requests that send the same token at once are both answered, in the same session")
     void twoRefreshesAtOnce() throws Exception {
         SignedIn start = signUp();
 

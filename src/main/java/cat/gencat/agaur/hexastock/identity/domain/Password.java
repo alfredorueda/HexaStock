@@ -22,7 +22,8 @@ public record Password(String value) {
             throw new InvalidUserDataException("Use a password of at least " + MIN_CHARACTERS + " characters");
         }
         if (value.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
-            throw new InvalidUserDataException("Use a password of at most " + MAX_BYTES + " characters");
+            throw new InvalidUserDataException("Use a shorter password: at most " + MAX_BYTES
+                    + " letters or digits, and fewer with accents or emoji");
         }
     }
 

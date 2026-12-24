@@ -59,6 +59,7 @@ class JpaIdentityRepositoriesContractTest extends AbstractIdentityPortsContractT
     @Override @Test protected void user_roundTrip()       { super.user_roundTrip(); }
     @Override @Test protected void user_unknown()         { super.user_unknown(); }
     @Override @Test protected void user_emailIsUnique()   { super.user_emailIsUnique(); }
+    @Override @Test protected void user_accentsCount()    { super.user_accentsCount(); }
     @Override @Test protected void session_roundTrip()    { super.session_roundTrip(); }
     @Override @Test protected void session_delete()       { super.session_delete(); }
 }
