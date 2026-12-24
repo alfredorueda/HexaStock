@@ -48,7 +48,7 @@ Gherkin scenario identifiers follow the convention `US-XX.AC-N` or `US-XX.FIFO-N
 
 **Negative:**
 - Annotation compliance is voluntary - there is no automated check that all Gherkin scenarios have corresponding `@SpecificationRef` tests.
-- Scenario identifiers must be manually synchronised between Gherkin files and test annotations.
+- Scenario identifiers must be manually synchronized between Gherkin files and test annotations.
 
 ## Repository evidence
 

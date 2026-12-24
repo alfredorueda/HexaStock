@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The financial portfolio domain has non-trivial business rules: FIFO lot accounting, insufficient funds validation, positive quantity enforcement, cost basis calculation, and aggregate consistency between portfolios, holdings, and lots. These rules must be protected from scattering across services and adapters. A modelling approach is needed that keeps business logic co-located with the data it governs.
+The financial portfolio domain has non-trivial business rules: FIFO lot accounting, insufficient funds validation, positive quantity enforcement, cost basis calculation, and aggregate consistency between portfolios, holdings, and lots. These rules must be protected from scattering across services and adapters. A modeling approach is needed that keeps business logic co-located with the data it governs.
 
 ## Decision
 
@@ -56,4 +56,4 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 - **Gherkin:** Behavioral scenarios (e.g. `sell-stocks.feature`) describe the business rules that the rich domain model enforces. The domain model is the *how*; Gherkin is the *what*.
 - **OpenAPI:** The API contract operates at the HTTP boundary. The domain model sits behind the port interface. DTOs translate between API representations and domain objects.
-- **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualise the same aggregate/entity/value-object structure this ADR formalises.
+- **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualize the same aggregate/entity/value-object structure this ADR formalises.

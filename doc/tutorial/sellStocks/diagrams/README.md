@@ -2,7 +2,7 @@
 
 The [learning path](../SELL-STOCK-TUTORIAL.md) and its companion pages use the diagrams and charts listed below.
 
-The editable PlantUML sources load the shared HexaStock style, directly or through `sell-style.puml`. Each block is coloured by its role: green domain, blue application services, white ports with a thick blue border, orange inbound adapters, purple outbound adapters, grey external systems, slate features and teal tests. Red arrows mark exceptions and yellow marks the key result. Labels also describe each role, so colour is not the only distinction. See the [visual language](../../../diagrams/README.md#visual-language).
+The editable PlantUML sources load the shared HexaStock style, directly or through `sell-style.puml`. Each block is colored by its role: green domain, blue application services, white ports with a thick blue border, orange inbound adapters, purple outbound adapters, gray external systems, slate features and teal tests. Red arrows mark exceptions and yellow marks the key result. Labels also describe each role, so color is not the only distinction. See the [visual language](../../../diagrams/README.md#visual-language).
 
 | Page | Figure | Source |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The book embeds PNGs from `.gitbook/assets` using relative paths and descriptive
 
 ## Charts that show quantities
 
-Figures that count shares, lots, money or test scope come from `sell-charts.py`. It uses the Python standard library only: it writes SVG with the HexaStock colours, then converts each SVG to PNG with `rsvg-convert -z 2`. From the repository root, run:
+Figures that count shares, lots, money or test scope come from `sell-charts.py`. It uses the Python standard library only: it writes SVG with the HexaStock colors, then converts each SVG to PNG with `rsvg-convert -z 2`. From the repository root, run:
 
 ```bash
 python3 doc/tutorial/sellStocks/diagrams/sell-charts.py

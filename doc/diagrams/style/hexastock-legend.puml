@@ -1,6 +1,6 @@
 @startuml hexastock-legend
 !include hexastock-style.puml
-$title("VISUAL LANGUAGE", "One colour, one meaning")
+$title("VISUAL LANGUAGE", "One color, one meaning")
 skinparam nodesep 55
 skinparam ranksep 28
 

@@ -41,7 +41,7 @@ This reference describes **`main`**. The labs, the extra exercises and the desig
 
 Stop after each pass. No database setup is necessary to understand the first map or run domain tests.
 
-## Different artefacts answer different questions
+## Different artifacts answer different questions
 
 | Artefact | Role | Limit |
 |---|---|---|

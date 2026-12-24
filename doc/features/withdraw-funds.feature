@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Withdraw Funds (US-05)
+# BEHAVIORAL SPECIFICATION — Withdraw Funds (US-05)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of the Withdraw Funds use case
 # in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-05. The Gherkin
+# It serves as the CANONICAL BEHAVIORAL SPECIFICATION for US-05. The Gherkin
 # scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #

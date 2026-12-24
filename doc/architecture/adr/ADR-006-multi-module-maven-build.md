@@ -43,7 +43,7 @@ Additionally, the `domain` module publishes a `test-jar` containing shared test 
 **Negative:**
 - More POM files to maintain (8 total: parent plus seven children).
 - Inter-module dependency management requires the `dependencyManagement` section in the root POM.
-- Running a module outside the reactor may require `mvnw install` for sibling artefacts first (documented in README).
+- Running a module outside the reactor may require `mvnw install` for sibling artifacts first (documented in README).
 
 ## Repository evidence
 

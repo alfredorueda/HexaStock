@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Buy Stocks (US-06)
+# BEHAVIORAL SPECIFICATION — Buy Stocks (US-06)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of the Buy Stocks use case
 # in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-06. The Gherkin
+# It serves as the CANONICAL BEHAVIORAL SPECIFICATION for US-06. The Gherkin
 # scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #

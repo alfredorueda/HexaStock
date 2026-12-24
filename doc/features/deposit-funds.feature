@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Deposit Funds (US-04)
+# BEHAVIORAL SPECIFICATION — Deposit Funds (US-04)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of the Deposit Funds use case
 # in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-04. The Gherkin
+# It serves as the CANONICAL BEHAVIORAL SPECIFICATION for US-04. The Gherkin
 # scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #

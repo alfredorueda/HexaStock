@@ -48,6 +48,8 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 
 ## Every Markdown file
 
+The front end chapter, US-11 to US-13, ADR-019, the page that traces a sale in both versions and `frontend/README.md` were added after issue #50 and are not in these tables.
+
 ### Repository root
 
 | File | Audience | Disposition |
@@ -157,7 +159,7 @@ The path is 5% shorter in words and has +3 pictures, although it now has two mor
 
 ### doc/extra-exercises
 
-The optional extra exercises got their own folder after issue #50. The old sell stock page was split three ways: Lab 1, the comprehension exercises and the maximum sale percentage exercise. The extension part of the old API behaviour page became the API extensions exercise. The kata moved here from the repository root; its files follow in the next table.
+The optional extra exercises got their own folder after issue #50. The old sell stock page was split three ways: Lab 1, the comprehension exercises and the maximum sale percentage exercise. The extension part of the old API behavior page became the API extensions exercise. The kata moved here from the repository root; its files follow in the next table.
 
 | File | Audience | Disposition |
 |---|---|---|

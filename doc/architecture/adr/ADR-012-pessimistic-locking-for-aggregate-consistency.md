@@ -20,7 +20,7 @@ The parent-row lock coordinates code that follows this protocol. It does not aut
 
 - Optimistic version checks: detect competing updates and require failure handling or retry; implemented for MongoDB in [ADR-016](ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md).
 - A process-local lock: cannot coordinate multiple application instances.
-- Different transaction isolation: requires analysing the actual database and query semantics; it is not interchangeable with this explicit protocol.
+- Different transaction isolation: requires analyzing the actual database and query semantics; it is not interchangeable with this explicit protocol.
 
 ## Consequences
 

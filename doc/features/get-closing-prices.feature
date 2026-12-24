@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Get Closing Prices (US-12)
+# BEHAVIORAL SPECIFICATION — Get Closing Prices (US-12)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of the Get Closing Prices use
 # case in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-12. The Gherkin
+# It serves as the CANONICAL BEHAVIORAL SPECIFICATION for US-12. The Gherkin
 # scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #
