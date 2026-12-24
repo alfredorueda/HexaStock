@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The project follows a specification-first workflow where Gherkin scenarios define expected behaviour before implementation. Tests verify these scenarios. Without an explicit link between scenarios and tests, it is difficult to determine which tests verify which specification, whether all scenarios have test coverage, or which scenario a failing test represents.
+The project follows a specification-first workflow where Gherkin scenarios define expected behavior before implementation. Tests verify these scenarios. Without an explicit link between scenarios and tests, it is difficult to determine which tests verify which specification, whether all scenarios have test coverage, or which scenario a failing test represents.
 
 ## Decision
 

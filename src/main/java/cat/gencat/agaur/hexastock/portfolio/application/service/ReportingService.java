@@ -1,7 +1,6 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
 import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformance;
-import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
@@ -11,6 +10,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceC
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import jakarta.transaction.Transactional;
 
 import java.util.HashMap;
@@ -35,7 +35,7 @@ public class ReportingService implements ReportingUseCase {
 
     private final TransactionPort transactionPort;
     private final GetStockPriceUseCase getStockPriceUseCase;
-    private final PortfolioPort portfolioPort;
+    private final OwnedPortfolios ownedPortfolios;
     private final HoldingPerformanceCalculator holdingPerformanceCalculator;
 
     public ReportingService(TransactionPort transactionPort,
@@ -44,7 +44,7 @@ public class ReportingService implements ReportingUseCase {
                             HoldingPerformanceCalculator holdingPerformanceCalculator) {
         this.transactionPort = transactionPort;
         this.getStockPriceUseCase = getStockPriceUseCase;
-        this.portfolioPort = portfolioPort;
+        this.ownedPortfolios = new OwnedPortfolios(portfolioPort);
         this.holdingPerformanceCalculator = holdingPerformanceCalculator;
     }
 
@@ -53,7 +53,7 @@ public class ReportingService implements ReportingUseCase {
      *
      * <p>Orchestration steps:</p>
      * <ol>
-     *   <li>Load the portfolio aggregate (or throw if not found).</li>
+     *   <li>Load the portfolio aggregate (or throw if the user has no such portfolio).</li>
      *   <li>Load the full transaction list for this portfolio.</li>
      *   <li>Collect the distinct tickers from the portfolio's holdings.</li>
      *   <li>Fetch live prices for those tickers (sequentially — see class-level doc).</li>
@@ -61,11 +61,10 @@ public class ReportingService implements ReportingUseCase {
      * </ol>
      */
     @Override
-    public List<HoldingPerformance> getHoldingsPerformance(String portfolioId) {
+    public List<HoldingPerformance> getHoldingsPerformance(UserId user, String portfolioId) {
         var id = PortfolioId.of(portfolioId);
 
-        var portfolio = portfolioPort.getPortfolioById(id)
-                .orElseThrow(() -> new PortfolioNotFoundException(portfolioId));
+        var portfolio = ownedPortfolios.load(user, id);
 
         var transactions = transactionPort.getTransactionsByPortfolioId(id);
 

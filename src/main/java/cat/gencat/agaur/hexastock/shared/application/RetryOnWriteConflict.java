@@ -30,7 +30,7 @@ import java.lang.annotation.Target;
  * has observed a conflict it is already doomed to roll back, and any subsequent
  * read inside it would still see stale data.</p>
  *
- * <p>To guarantee this behaviour, the retry interceptor must sit <em>outside</em>
+ * <p>To guarantee this behavior, the retry interceptor must sit <em>outside</em>
  * the transactional interceptor in the AOP proxy chain. In other words, the call
  * order at runtime must be:
  * {@code retry → begin transaction → use case → commit/rollback → (on conflict) retry → begin new transaction → ...}.

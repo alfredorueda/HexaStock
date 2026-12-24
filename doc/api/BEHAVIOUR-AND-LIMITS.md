@@ -8,7 +8,7 @@ Creation returns `cashBalance` and `currency`; portfolio lookup returns `balance
 
 Amounts use decimal arithmetic in the domain and serialize as JSON numbers. Clients should use appropriate decimal representations when exact accounting values matter. `Money` rounds to scale two with `HALF_UP`; this is not the same rounding mode as `HALF_EVEN`.
 
-Portfolio and financial-transaction timestamps use `LocalDateTime` without a timezone. Quote timestamps use `Instant`. Creation and quote responses hardcode `USD`; there is no multi-currency domain or conversion service.
+Portfolio and financial-transaction timestamps use `LocalDateTime` without a timezone. Quote timestamps and the expiry times of [US-13](US-13-REGISTER-AND-SIGN-IN.md) use `Instant`. Closing prices and the value history use dates without a time. Creation and quote responses hardcode `USD`; there is no multi-currency domain or conversion service.
 
 ## Current limitations
 
@@ -21,7 +21,9 @@ Portfolio and financial-transaction timestamps use `LocalDateTime` without a tim
 | Historical allocations | Sale records do not preserve each consumed lot ID and allocation. |
 | HTTP replay | No idempotency-key mechanism prevents duplicate submitted operations. |
 | Quote freshness | External adapters can return cached quotes. |
-| Input errors | The three exception handlers cover the [listed application exceptions](ERRORS.md), not every malformed request. |
+| Past prices | Only the `demomarket` provider has them. With the others, [US-12](US-12-GET-CLOSING-PRICES.md) returns 501, and so does [US-11](US-11-GET-VALUE-HISTORY.md) once shares were bought on an earlier day. |
+| Accounts | E-mail addresses are not confirmed, passwords cannot be recovered and sign-in attempts are not limited. |
+| Input errors | The four exception handlers cover the [listed application exceptions](ERRORS.md), not every malformed request. |
 
 One area is already guarded by the build. Business changes to holdings and lots go through `Portfolio`, because the methods that make them are package-private. The public reconstruction hooks serve the persistence mappers, and ArchUnit rule 13 fails the build if other production code calls them. Study [the aggregate boundary](../architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) before extending it.
 

@@ -1,10 +1,10 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
-import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import jakarta.transaction.Transactional;
 import java.util.List;
 
@@ -27,26 +27,27 @@ import java.util.List;
 public class PortfolioLifecycleService implements PortfolioLifecycleUseCase {
 
     private final PortfolioPort portfolioPort;
+    private final OwnedPortfolios ownedPortfolios;
 
     public PortfolioLifecycleService(PortfolioPort portfolioPort) {
         this.portfolioPort = portfolioPort;
+        this.ownedPortfolios = new OwnedPortfolios(portfolioPort);
     }
 
     @Override
-    public Portfolio createPortfolio(String ownerName) {
-        Portfolio portfolio = Portfolio.create(ownerName);
+    public Portfolio createPortfolio(UserId user, String name) {
+        Portfolio portfolio = Portfolio.create(user, name);
         portfolioPort.createPortfolio(portfolio);
         return portfolio;
     }
 
     @Override
-    public Portfolio getPortfolio(PortfolioId portfolioId) {
-        return portfolioPort.getPortfolioById(portfolioId)
-                .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
+    public Portfolio getPortfolio(UserId user, PortfolioId portfolioId) {
+        return ownedPortfolios.load(user, portfolioId);
     }
 
     @Override
-    public List<Portfolio> getAllPortfolios() {
-        return portfolioPort.getAllPortfolios();
+    public List<Portfolio> getPortfolios(UserId user) {
+        return portfolioPort.getPortfoliosOf(user);
     }
 }

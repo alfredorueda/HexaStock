@@ -1,8 +1,10 @@
 package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
+import cat.gencat.agaur.hexastock.ApiUser;
 import cat.gencat.agaur.hexastock.SpecificationRef;
 import cat.gencat.agaur.hexastock.TestLevel;
 import io.restassured.RestAssured;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -34,6 +36,23 @@ class StockPriceRestIntegrationTest {
     void setUp() {
         RestAssured.port = port;
         RestAssured.baseURI = "http://localhost";
+        ApiUser.signUp().useForEveryRequest();
+    }
+
+    @AfterEach
+    void signOutOfRestAssured() {
+        ApiUser.stopUsingAnyUser();
+    }
+
+    @Test
+    @DisplayName("GET /api/stocks/{symbol} without a token returns 401")
+    @SpecificationRef(value = "US-13.AC-9", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
+    void getStockPrice_withoutToken_returns401() {
+        ApiUser.anonymous()
+                .get("/api/stocks/AAPL")
+            .then()
+                .statusCode(401)
+                .body("title", equalTo("Sign In Required"));
     }
 
     @Test

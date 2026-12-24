@@ -1,40 +1,53 @@
 @startuml hexastock-at-a-glance
 !include ../../diagrams/style/hexastock-style.puml
-$title("HEXASTOCK AT A GLANCE", "Two features, a hexagon inside each, technology at the edges")
+$title("HEXASTOCK AT A GLANCE", "Three features, a hexagon inside each, technology at the edges")
 
 top to bottom direction
 skinparam defaultTextAlignment center
-skinparam nodesep 100
+skinparam nodesep 82
 skinparam ranksep 46
 
-actor "<b>You</b>\n<size:12>browser, curl, calls.http</size>" as Client <<external>>
+rectangle "<b>You</b>\n<size:12>       React front end · Swagger UI · calls.http       </size>\n<size:12>HTTP + JSON</size>" as Client <<external>>
 
-package "portfolio" <<feature>> {
+' No-break spaces widen the first box, so its side arrows fall between the features.
+' After a name they move it to the left, away from the arrow that enters the feature.
+package "identity                    " <<feature>> {
+  rectangle "<b>REST adapter</b>\n<size:12>AuthRestController</size>" as IRest <<adapter_in>>
+  hexagon "<b>core</b>\nUser\nSession" as ICore <<domain>>
+  rectangle "<b>persistence adapter</b>\n<size:12>JPA or MongoDB</size>" as IPer <<adapter_out>>
+}
+
+package "portfolio                    " <<feature>> {
   rectangle "<b>REST adapter</b>\n<size:12>PortfolioRestController</size>" as PRest <<adapter_in>>
-  hexagon "<b>core</b>\nPortfolio · Holding · Lot\n<size:12>use cases and ports</size>" as PCore <<domain>>
+  hexagon "<b>core</b>\nPortfolio\nHolding · Lot" as PCore <<domain>>
   rectangle "<b>persistence adapter</b>\n<size:12>JPA or MongoDB</size>" as PPer <<adapter_out>>
 }
 
-package "marketdata" <<feature>> {
+package "marketdata                    " <<feature>> {
   rectangle "<b>REST adapter</b>\n<size:12>StockRestController</size>" as MRest <<adapter_in>>
-  hexagon "<b>core</b>\nStockPrice\n<size:12>GetStockPriceUseCase</size>" as MCore <<domain>>
-  rectangle "<b>quote adapter</b>\n<size:12>Finnhub, Alpha Vantage or mock</size>" as MProv <<adapter_out>>
+  hexagon "<b>core</b>\nStockPrice" as MCore <<domain>>
+  rectangle "<b>price adapter</b>\n<size:12>Finnhub, Alpha Vantage</size>\n<size:12>or demonstration prices</size>" as MProv <<adapter_out>>
 }
 
 database "<b>MySQL</b> or\n<b>MongoDB</b>" as DB <<external>>
-cloud "<b>Quote APIs</b>" as Quotes <<external>>
+cloud "<b>Price APIs</b>" as Quotes <<external>>
 
-Client --> PRest : HTTP + JSON
+Client --> IRest
+Client --> PRest
 Client --> MRest
+IRest --> ICore
+ICore --> IPer
+IPer --> DB
 PRest --> PCore
 PCore --> PPer
 PPer --> DB
 MRest --> MCore
 MCore --> MProv
 MProv --> Quotes
-PCore -[$KEY]right-> MCore : prices
+PCore -[$KEY]right-> MCore : prices   
 
 legend bottom
-  <b>shared</b> Money · Price · ShareQuantity · Ticker, used by both features      <b>bootstrap</b> picks the adapters by Spring profile
+  <b>core</b> domain, use cases and ports      <b>bootstrap</b> picks the adapters by Spring profile
+  <b>shared</b> Money · Price · ShareQuantity · Ticker · UserId, used by the features
 endlegend
 @enduml

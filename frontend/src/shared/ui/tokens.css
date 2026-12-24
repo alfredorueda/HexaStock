@@ -1,0 +1,134 @@
+/*
+ * Design tokens. Components use roles (--ink, --gain, --series-3), never raw colors.
+ *
+ * Blue marks what can be acted on or is selected, and orange asks for attention. Green and red
+ * mean gain and loss and nothing else. The series colors identify stocks: their order was
+ * checked for color-blind separation on these surfaces, so keep it.
+ */
+:root {
+  color-scheme: light;
+  --page: #f1f5f9;
+  --surface: #ffffff;
+  --sunken: #f4f7fa;
+  --ink: #1f2a37;
+  --ink-2: #566473;
+  --ink-3: #5f6d7c;
+  --line: #dce4ec;
+  --line-strong: #bccadb;
+  --control: #8494a6;
+
+  --brand: #0f62a8;
+  --brand-hover: #0b4f8a;
+  --brand-soft: #dcebf6;
+  --brand-text: #0f62a8;
+  --on-brand: #ffffff;
+  --brand-2: #5fa3d3;
+
+  --accent: #e07a12;
+  --accent-soft: #fdf0e0;
+
+  --action: #0b1f4b;
+  --action-hover: #1b3a72;
+  --on-action: #ffffff;
+
+  --gain: #17713f;
+  --gain-fill: #239258;
+  --gain-soft: #e0f1e7;
+  --loss: #b3382b;
+  --loss-fill: #d2503f;
+  --loss-soft: #fae7e4;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-other: #93a1b3;
+  --series-cash: #bccadb;
+
+  --grid: #e4eaf1;
+  --axis: #bccadb;
+
+  --shadow-card: 0 1px 2px rgb(11 31 75 / 5%);
+  --shadow-float: 0 12px 32px -8px rgb(11 31 75 / 24%), 0 2px 6px rgb(11 31 75 / 8%);
+  --scrim: rgb(11 31 75 / 46%);
+
+  --font: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headings and the figures of a page: heavy and close together. */
+  --bold: 700;
+  --tight: -0.025em;
+  --tight-figure: -0.045em;
+  --radius-s: 8px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* data-theme is set before the first paint (index.html) from the stored or the system theme. */
+:root[data-theme='dark'],
+.on-ink {
+  color-scheme: dark;
+  --page: #0a1424;
+  --surface: #12203a;
+  --sunken: #1a2b49;
+  --ink: #e8eef6;
+  --ink-2: #9fb0c5;
+  --ink-3: #8fa1b8;
+  --line: #24364f;
+  --line-strong: #3b5070;
+  --control: #6e83a1;
+
+  --brand: #2674ba;
+  --brand-hover: #1f65a5;
+  --brand-soft: #1b3558;
+  --brand-text: #8cc0e8;
+
+  --accent: #f0a04b;
+  --accent-soft: #3a2c1c;
+
+  --action: #2674ba;
+  --action-hover: #1f65a5;
+  --on-action: #ffffff;
+
+  --gain: #4cc38a;
+  --gain-fill: #2fa56c;
+  --gain-soft: color-mix(in srgb, var(--gain) 14%, var(--page));
+  --loss: #ff8a7a;
+  --loss-fill: #e2685c;
+  --loss-soft: color-mix(in srgb, var(--loss) 14%, var(--page));
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-other: #a9b6c9;
+  --series-cash: #7186a8;
+
+  --grid: #22344d;
+  --axis: #3b5070;
+
+  --shadow-card: none;
+  --shadow-float: 0 16px 40px -8px rgb(0 0 0 / 70%), 0 0 0 1px #2a3a5a;
+  --scrim: rgb(0 0 0 / 62%);
+}
+
+/* A panel that stays dark in both themes, such as the portfolio header. */
+.on-ink {
+  --surface: #0b1f4b;
+  --sunken: #17305a;
+  --line: #22396b;
+  --line-strong: #45608f;
+  color: var(--ink);
+}
+:root[data-theme='dark'] .on-ink {
+  --surface: #17305a;
+  --sunken: #21406f;
+  --line: #2a4671;
+}

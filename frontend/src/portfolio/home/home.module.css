@@ -1,0 +1,416 @@
+.cents {
+  font-size: 0.6em;
+  letter-spacing: var(--tight);
+  opacity: 0.72;
+}
+
+/* Everything together */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(330px, 2fr) 3fr;
+  min-height: 268px;
+  overflow: hidden;
+  background: radial-gradient(120% 140% at 85% 0%, var(--sunken) 0%, var(--surface) 62%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+.heroText {
+  align-self: center;
+  padding: 28px 0 28px 34px;
+}
+.greeting {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+}
+.heroLabel {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.heroNumber {
+  margin: 2px 0 12px;
+  font-size: clamp(42px, 4.6vw, 64px);
+  line-height: 1.06;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight-figure);
+}
+.heroGain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--ink-2);
+}
+.wave {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: 26px;
+}
+.plot {
+  position: relative;
+  min-height: 132px;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* It comes out of the panel little by little, on the side of the figure. */
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+  animation: draw 1s var(--ease) both;
+}
+.waveLine,
+.line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.waveLine {
+  stroke: var(--series-1);
+}
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--ink);
+  border: 3px solid var(--series-1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 200px;
+  border-left: 1px dashed var(--line-strong);
+}
+/* Today is at the very end, so the dot steps in to be seen whole, and calls once. */
+.dot[data-today] {
+  margin-left: -14px;
+  animation: appear 0.3s 0.8s both;
+}
+.dot[data-today]::before {
+  display: none;
+}
+.dot[data-today]::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--series-1);
+  animation: call 1.1s 1s 2 both;
+}
+.plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.plot:has(input:focus-visible) {
+  outline: 2px solid var(--series-1);
+  outline-offset: -4px;
+  border-radius: var(--radius-m);
+}
+.waveEnds {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* One card for each portfolio */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: 18px;
+}
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px 16px;
+  height: 100%;
+  min-height: 170px;
+  padding: 20px 22px 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.2s,
+    transform 0.2s var(--ease);
+}
+.card:hover {
+  border-color: var(--brand-2);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-3px);
+}
+.cardText p {
+  color: var(--ink-2);
+}
+.cardText h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+}
+.cardText .cardValue {
+  margin: 6px 0 4px;
+  color: var(--ink);
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight-figure);
+}
+.cardRing {
+  width: 112px;
+  animation: appear 0.5s var(--ease) both;
+  transition: rotate 0.6s var(--ease);
+}
+.card:hover .cardRing {
+  rotate: 20deg;
+}
+.names {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.names li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gainLine {
+  grid-column: 1 / -1;
+  align-self: end;
+  width: calc(100% + 44px);
+  height: 92px;
+  margin: 4px -22px 0;
+  overflow: visible;
+  animation: draw 0.9s 0.15s var(--ease) both;
+}
+.zero {
+  stroke: var(--axis);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Every stock as a tile */
+.map {
+  --map-flat: #56687c;
+  --map-gain: #0a7f42;
+  --map-loss: #c2321f;
+  position: relative;
+  aspect-ratio: 4;
+  margin: -2px;
+}
+.map li {
+  position: absolute;
+  left: var(--wide-x);
+  top: var(--wide-y);
+  width: var(--wide-width);
+  height: var(--wide-height);
+  padding: 2px;
+  animation: appear 0.4s calc(var(--i) * 35ms) var(--ease) both;
+}
+.map li > div {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  padding: 11px 14px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--map-gain) var(--strength), var(--map-flat));
+  color: #fff;
+  border-radius: var(--radius-s);
+  line-height: 1.3;
+  transition: filter 0.15s;
+}
+.map li > div[data-loss] {
+  background: color-mix(in oklab, var(--map-loss) var(--strength), var(--map-flat));
+}
+.map li > div:hover {
+  filter: brightness(1.08);
+}
+.priceLine {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: min(100% - 82px, 46%);
+  padding-bottom: 12px;
+  overflow: visible;
+}
+.priceLine path {
+  fill: none;
+  stroke: rgb(255 255 255 / 78%);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map strong {
+  display: block;
+  /* Five letters fit in the narrowest tile. */
+  font-size: clamp(11px, 28cqi, 18px);
+  font-weight: var(--bold);
+  letter-spacing: -0.015em;
+}
+.company {
+  display: grid;
+  font-size: 13px;
+}
+.company > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.company > :last-child,
+.map li > div:hover .company > :first-child {
+  opacity: 0;
+}
+.map li > div:hover .company > :last-child {
+  opacity: 1;
+}
+.tileGain {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.tileGain svg {
+  flex: none;
+}
+@container (max-height: 116px) {
+  .priceLine {
+    display: none;
+  }
+}
+/* What does not fit is hidden from the eye only. */
+@container (max-height: 84px) or (max-width: 74px) {
+  .company {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+@container (max-height: 54px) or (max-width: 56px) {
+  .tileGain {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heroText {
+    padding: 26px 28px 0;
+  }
+  .wave {
+    padding-top: 14px;
+  }
+  .plot svg {
+    mask-image: none;
+  }
+  .waveEnds {
+    padding-left: 28px;
+  }
+}
+@media (max-width: 699px) {
+  .heroText {
+    padding: 22px 20px 0;
+  }
+  .waveEnds {
+    padding-left: 20px;
+  }
+  .cards {
+    gap: 14px;
+  }
+  .card {
+    padding: 18px 18px 0;
+  }
+  .cardText .cardValue {
+    font-size: clamp(28px, 8.7vw, 34px);
+  }
+  .gainLine {
+    width: calc(100% + 36px);
+    margin-inline: -18px;
+  }
+  .map {
+    aspect-ratio: 0.8;
+  }
+  .map li > div {
+    padding: 8px 11px;
+  }
+  .map li {
+    left: var(--narrow-x);
+    top: var(--narrow-y);
+    width: var(--narrow-width);
+    height: var(--narrow-height);
+  }
+}
+
+@media (max-width: 359px) {
+  .map li > div {
+    padding-inline: 7px;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+  to {
+    clip-path: inset(-10px 0 -10px 0);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+@keyframes call {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::after,
+  .cards *,
+  .map li {
+    animation-delay: 0s !important;
+  }
+  .card:hover,
+  .card:hover .cardRing {
+    transform: none;
+    rotate: none;
+  }
+}

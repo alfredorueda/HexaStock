@@ -2,11 +2,11 @@
 # BEHAVIOURAL SPECIFICATION — Get Portfolio (US-02)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
-# This file describes the functional behaviour of the Get Portfolio use case
+# This file describes the functional behavior of the Get Portfolio use case
 # in a human-readable format using Gherkin syntax.
 #
 # It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-02. The Gherkin
-# scenarios here define the expected system behaviour independently of any
+# scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #
 # WHY a .feature file?
@@ -18,7 +18,7 @@
 #       Requirement  →  Scenario (.feature)  →  Test (JUnit)  →  Code
 #
 #   - When a test is annotated with @SpecificationRef(value = "US-02.AC-1"),
-#     a reader can look up this file to understand the business behaviour
+#     a reader can look up this file to understand the business behavior
 #     the test is verifying.
 #
 # This file is NOT executed by Cucumber or any BDD framework.
@@ -38,18 +38,18 @@ Feature: Get Portfolio (US-02)
   So that I can see my current balance and account information
 
   Scenario: Retrieving an existing portfolio
-    Given a portfolio exists for owner "Alice"
+    Given Alice is signed in and has a portfolio named "Savings"
     When I GET /api/portfolios/{id}
     Then I receive 200 OK
     And the response body contains:
       | Field     | Value              |
       | id        | (the portfolio ID) |
-      | ownerName | Alice              |
+      | name      | Savings            |
       | balance   | (current balance)  |
       | createdAt | (timestamp)        |
 
   Scenario: Retrieving a non-existent portfolio
-    Given no portfolio exists with the given ID
+    Given Alice is signed in and has no portfolio with the given ID
     When I GET /api/portfolios/{id}
     Then I receive 404 Not Found with ProblemDetail:
       | Field  | Value               |

@@ -65,7 +65,7 @@ Input Ports define the functionality that the domain exposes to external actors.
 
 Example:
 
-- `sellStocks(...)`
+- `sellStock(...)`
 
 ##### Output Ports
 

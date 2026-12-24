@@ -5,6 +5,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,6 +28,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("RetryOnWriteConflict integration with JPA")
 class RetryOnWriteConflictJpaIntegrationTest {
 
+    private static final UserId ALICE = UserId.of("user-alice");
+
     @Autowired
     private PortfolioLifecycleUseCase portfolioLifecycleUseCase;
 
@@ -44,13 +47,13 @@ class RetryOnWriteConflictJpaIntegrationTest {
     @Test
     @DisplayName("concurrent deposits are serialized by pessimistic lock without retry attempts")
     void concurrentDeposits_doNotTriggerRetry() throws Exception {
-        Portfolio created = portfolioLifecycleUseCase.createPortfolio("retry-jpa");
+        Portfolio created = portfolioLifecycleUseCase.createPortfolio(ALICE, "retry-jpa");
         PortfolioId portfolioId = created.getId();
 
         runConcurrentDeposits(portfolioId, Money.of(100), Money.of(100));
 
         assertThat(retryAttemptCounter.get()).isEqualTo(2);
-        assertThat(portfolioLifecycleUseCase.getPortfolio(portfolioId).getBalance())
+        assertThat(portfolioLifecycleUseCase.getPortfolio(ALICE, portfolioId).getBalance())
                 .isEqualTo(Money.of(200));
     }
 
@@ -72,7 +75,7 @@ class RetryOnWriteConflictJpaIntegrationTest {
 
     private void executeDepositWhenReleased(CountDownLatch startLatch, PortfolioId portfolioId, Money amount) {
         awaitLatch(startLatch);
-        cashManagementUseCase.deposit(portfolioId, amount);
+        cashManagementUseCase.deposit(ALICE, portfolioId, amount);
     }
 
     private static void awaitLatch(CountDownLatch latch) {

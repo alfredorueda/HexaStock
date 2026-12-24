@@ -59,7 +59,7 @@ Allow about 10 minutes per session, plus time to run the examples. The sessions 
 | Market-data adapters | WireMock | Requests and parsing against controlled HTTP responses. | Yes |
 | Persistence adapters | Mapper tests, Testcontainers | Representation round trips and selected database behavior. | Mappers yes, database tests no |
 | Assembled application | `@SpringBootTest`, RestAssured | Wiring and complete request flows in a configured environment. | No |
-| Architecture | ArchUnit | Rules 1–13: layers inside each feature, borders between features, no class outside a known layer, only the persistence adapters rebuild a stored portfolio. | Yes |
+| Architecture | ArchUnit | Rules 1–14: layers inside each feature, borders between features, no class outside a known layer, only the persistence adapters rebuild a stored portfolio, every portfolio use case takes the user first. | Yes |
 
 Test classes live in the same feature package as the code they test. For example, `PortfolioTest` is in `src/test/java/.../portfolio/domain/`.
 
@@ -71,12 +71,12 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 
 | Command | What runs | Docker? |
 |---|---|---|
-| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (about 230 tests, about 15 s). | No |
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (about 340 tests, about 15 s). | No |
 | `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (a few seconds). | No |
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
 | `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
-![Tests per boundary, as counted by Surefire: 234 of 319 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
+![Tests per boundary, as counted by Surefire: 342 of 492 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-test-counts.svg)
 
@@ -126,8 +126,8 @@ Start with [session 1: test rules and orchestration](testing/01-RULES-AND-ORCHES
 
 - [Sell Stock Tutorial](sellStocks/SELL-STOCK-TUTORIAL.md) — end-to-end use case traced through every code layer
 - [Tutorial README — Traceability Chain](README.md) — `@SpecificationRef` architecture and identifier conventions
-- [Stock Portfolio API Specification](../stock-portfolio-api-specification.md) — all 10 use cases with acceptance criteria
-- [Gherkin Feature Files](../features/) — 15 `.feature` files describing behavior; they are not executed, and JUnit tests point to their scenario IDs with `@SpecificationRef`
+- [Stock Portfolio API Specification](../stock-portfolio-api-specification.md) — every use case with its acceptance criteria
+- [Gherkin Feature Files](../features/) — one `.feature` file per use case, describing its behavior; they are not executed, and JUnit tests point to their scenario IDs with `@SpecificationRef`
 - [Concurrency Control: Pessimistic Locking and Optimistic Concurrency](CONCURRENCY-PESSIMISTIC-LOCKING.md) — race-condition demonstrations with real tests
 - [Architecture map](../architecture/ARCHITECTURE-MAP.md) — the feature packages and the architecture rules the ArchUnit tests check
 

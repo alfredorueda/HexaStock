@@ -6,16 +6,17 @@
 
 Open `src/main/java/cat/gencat/agaur/hexastock`. The folders are business capabilities, not technologies.
 
-![Top-level packages: bootstrap wires portfolio and marketdata; portfolio uses marketdata only through GetStockPriceUseCase; both use shared](../../.gitbook/assets/feature-first-overview.png)
+![Top-level packages: bootstrap wires identity, portfolio and marketdata; portfolio uses marketdata only through GetStockPriceUseCase and GetClosingPricesUseCase; the three features use shared](../../.gitbook/assets/feature-first-overview.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/feature-first-overview.svg)
 
 | Package | What lives there |
 |---|---|
-| `portfolio` | Portfolios, cash, buying and selling, transaction history, holdings performance |
-| `marketdata` | Stock quotes from Finnhub, Alpha Vantage or a mock |
-| `shared` | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker` |
-| `bootstrap` | The composition root: creates services and plugs in adapters |
+| `portfolio` | Portfolios, cash, buying and selling, transaction history, reports of holdings and of value over time |
+| `marketdata` | Stock prices from Finnhub, Alpha Vantage or a demonstration provider |
+| `identity` | User accounts, sessions, and the tokens that prove who is calling |
+| `shared` | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`, `UserId` |
+| `bootstrap` | The composition root: creates services, plugs in adapters and configures security |
 
 Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains why.
 
@@ -29,7 +30,7 @@ Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](a
 portfolio/
 ├── domain/                     Portfolio aggregate: Portfolio, Holding, Lot ...   (plain Java)
 │   ├── transaction/            Transaction aggregate: the sealed Transaction and its records
-│   └── reporting/              domain service: HoldingPerformanceCalculator
+│   └── reporting/              domain services: HoldingPerformanceCalculator, ValueHistoryCalculator
 ├── application/
 │   ├── port/in/                use cases the outside world can call
 │   ├── port/out/               what the core needs: PortfolioPort, TransactionPort
@@ -40,15 +41,17 @@ portfolio/
     └── out/persistence/        jpa/ (MySQL)  and  mongodb/
 ```
 
-`marketdata` has the same shape: `domain`, `application.port.in` (`GetStockPriceUseCase`), `application.port.out` (`StockPriceProviderPort`), `application.service`, `adapter.in.web` and `adapter.out.provider`.
+`marketdata` has the same shape: `domain`, `application.port.in` (`GetStockPriceUseCase`, `GetClosingPricesUseCase`), `application.port.out` (`StockPriceProviderPort`, `ClosingPriceProviderPort`), `application.service`, `adapter.in.web` and `adapter.out.provider`.
+
+`identity` too: `domain` (`User`, `Session`), use cases `RegistrationUseCase` and `SessionUseCase`, and outbound adapters for persistence and for security (password hashes and tokens). [ADR-019](adr/ADR-019-users-in-their-own-feature.md) explains why users are a feature of their own.
 
 Tests mirror these folders under `src/test/java`, so `PortfolioTest` sits in `portfolio/domain`.
 
 ## 3. Follow one sale
 
-1. `PortfolioRestController` (adapter.in.web) receives `POST /api/portfolios/{id}/sales`.
+1. `PortfolioRestController` (adapter.in.web) receives `POST /api/portfolios/{id}/sales` from a [signed-in user](../frontend/02-SIGNING-IN.md).
 2. It calls `PortfolioStockOperationsUseCase` (port.in).
-3. `PortfolioStockOperationsService` (service) loads the portfolio (`PortfolioPort`), asks market data for the price (`GetStockPriceUseCase`) and calls `Portfolio.sell(...)`.
+3. `PortfolioStockOperationsService` (service) loads the user's portfolio (`PortfolioPort`), asks market data for the price (`GetStockPriceUseCase`) and calls `Portfolio.sell(...)`.
 4. `Holding.sell(...)` applies FIFO in the domain.
 5. The service saves the portfolio and a `SaleTransaction` through `PortfolioPort` and `TransactionPort`.
 6. At startup, `bootstrap` plugged in the JPA or MongoDB adapter for the active profile.
@@ -74,7 +77,7 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 3. The application layer uses only Java, domain and application code, plus `jakarta.transaction` for `@Transactional`.
 4. The application layer does not know adapters or bootstrap.
 5. Inbound adapters call use cases (`port.in`), never services, `port.out` or outbound adapters.
-6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. 6b: outbound adapters never use each other.
+6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. 6b: outbound adapters never use each other. For example, JPA never uses MongoDB, and persistence never uses security.
 7. Nothing depends on bootstrap.
 
 **Between features** (`FeatureBoundariesTest`):
@@ -86,7 +89,7 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 8. `marketdata` does not depend on `portfolio`.
 9. A feature uses another feature only through its public contract: `application.port.in` and `domain`.
 10. Inside a feature, only the application layer uses other features; domain and adapters never do.
-11. `shared` depends on no feature and not on `bootstrap`. 11b: no cycles between `portfolio`, `marketdata`, `shared` and `bootstrap`.
+11. `shared` depends on no feature and not on `bootstrap`. 11b: no cycles between the features, `shared` and `bootstrap`.
 
 A new feature such as `watchlist` is checked automatically: rules 9 and 10 spot features by their layers. Rules only look under `cat.gencat.agaur.hexastock`, so Spring Data's `org.springframework.data.domain` is not a HexaStock `domain`.
 
@@ -100,11 +103,15 @@ A new feature such as `watchlist` is checked automatically: rules 9 and 10 spot 
 
 The compiler guards buying and selling. `Holding.create`, `buy` and `sell`, and `Lot.create` and `reduce`, are package-private, so only classes in the `portfolio.domain` package itself can call them. `AggregateRootOnlyTest` fails the build if one becomes public. So every business change goes through `Portfolio`.
 
-`ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10, 11 and 13 against deliberately broken classes in `architecture/forbidden`, proving they fail.
+**Private portfolios** (`HexagonalArchitectureTest`):
+
+14. Every method of a portfolio use case takes the signed-in user, a `UserId`, as its first parameter. A use case that does not know who is asking could show a portfolio to anyone.
+
+`ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10, 11, 13 and 14 against deliberately broken classes in `architecture/forbidden`, proving they fail.
 
 ## Checkpoint
 
-A classmate adds a new quote provider. In which package does the class go, and which interface does it implement? Then: why may `PortfolioStockOperationsService` call `GetStockPriceUseCase` but not `FinhubStockPriceAdapter`? Which rule fails if it tries?
+A classmate adds another price provider. In which package does the class go, and which interface does it implement? Then: why may `PortfolioStockOperationsService` call `GetStockPriceUseCase` but not `FinhubStockPriceAdapter`? Which rule fails if it tries?
 
 <details>
 

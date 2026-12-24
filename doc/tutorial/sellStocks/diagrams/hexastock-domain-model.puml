@@ -1,9 +1,9 @@
 @startuml "HexaStock Domain Model"
 !include ../../../diagrams/style/hexastock-style.puml
 ' Large reference diagram: a lower resolution keeps the PNG within PlantUML's size limit.
-skinparam dpi 84
+skinparam dpi 74
 skinparam LineType polyline
-$title("REFERENCE / DOMAIN MODEL", "Every domain class, by package")
+$title("REFERENCE / DOMAIN MODEL", "The portfolio, market data and shared domains, class by class")
 
 ' Style: every class is domain code except the application exception.
 skinparam class {
@@ -17,11 +17,13 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
   ' Core Entities
   class Portfolio {
     -id: PortfolioId
-    -ownerName: String
+    -owner: UserId
+    -name: String
     -balance: Money
     -createdAt: LocalDateTime
     -holdings: Map<Ticker, Holding>
-    +{static} create(ownerName: String): Portfolio
+    +{static} create(owner: UserId, name: String): Portfolio
+    +belongsTo(user: UserId): boolean
     +deposit(money: Money): void
     +withdraw(money: Money): void
     +buy(ticker: Ticker, quantity: ShareQuantity, price: Price): void
@@ -30,7 +32,8 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     +getHolding(ticker: Ticker): Holding
     +addHolding(holding: Holding): void  {rebuild}
     +getId(): PortfolioId
-    +getOwnerName(): String
+    +getOwner(): UserId
+    +getName(): String
     +getBalance(): Money
     +getCreatedAt(): LocalDateTime
   }
@@ -110,6 +113,9 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
   class EntityExistsException {
   }
 
+  class InvalidPortfolioNameException {
+  }
+
   ' Second aggregate: refers to a portfolio only by PortfolioId
   package "transaction" as transactionPkg <<domain>> {
     interface Transaction <<sealed>> {
@@ -177,7 +183,7 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
     }
   }
 
-  ' Domain service: reads both aggregates, changes neither
+  ' Domain services: read the aggregates, change neither
   package "reporting" as reportingPkg <<domain>> {
     class HoldingPerformanceCalculator {
       +getHoldingsPerformance(portfolio: Portfolio, transactions: List<? extends Transaction>, currentPrices: Map<Ticker, Price>): List<HoldingPerformance>
@@ -191,6 +197,16 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain <<domai
       -currentPrice: BigDecimal
       -unrealizedGain: BigDecimal
       -realizedGain: BigDecimal
+    }
+
+    class ValueHistoryCalculator {
+      +closingValues(transactions, closingPrices, lastDay): List<ClosingValue>
+    }
+
+    class ClosingValue <<record>> {
+      -day: LocalDate
+      -value: Money
+      -netDeposits: Money
     }
   }
 }
@@ -236,12 +252,19 @@ package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain <<domain>> {
     +isZero(): boolean
     +isPositive(): boolean
     +isGreaterThanOrEqual(other: ShareQuantity): boolean
+    +isLessThan(other: ShareQuantity): boolean
     +isLessThanOrEqual(other: ShareQuantity): boolean
   }
 
   class Ticker <<record>> {
     -value: String
     +{static} of(value: String): Ticker
+  }
+
+  class UserId <<record>> {
+    -value: String
+    +{static} of(value: String): UserId
+    +{static} generate(): UserId
   }
 
   class DomainException {
@@ -265,6 +288,15 @@ package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain <<domain>
     -time: Instant
     +{static} of(ticker: Ticker, price: Price, time: Instant): StockPrice
   }
+
+  class InvalidPeriodException {
+  }
+
+  class ExternalApiException {
+  }
+
+  class PriceHistoryUnavailableException {
+  }
 }
 
 ' Application-layer exception (not part of the domain model)
@@ -279,6 +311,7 @@ Holding "1" *--> "0..*" Lot : contains
 
 ' Relationships — Value Object usage by Entities
 Portfolio --> PortfolioId : identified by
+Portfolio --> UserId : owner
 Portfolio --> Money : balance
 Portfolio --> Ticker : keys holdings
 Portfolio ..> SellResult : returns
@@ -323,6 +356,8 @@ Portfolio <.. HoldingPerformanceCalculator : uses
 Transaction <.. HoldingPerformanceCalculator : uses
 Price <.. HoldingPerformanceCalculator : current prices
 HoldingPerformanceCalculator ..> HoldingPerformance : returns
+Transaction <.. ValueHistoryCalculator : uses
+ValueHistoryCalculator ..> ClosingValue : returns
 TransactionType -[hidden]-> HoldingPerformanceCalculator
 
 ' Portfolio exceptions extend the shared DomainException
@@ -330,6 +365,17 @@ DomainException <|-- InsufficientFundsException
 DomainException <|-- ConflictQuantityException
 DomainException <|-- HoldingNotFoundException
 DomainException <|-- EntityExistsException
+DomainException <|-- InvalidPortfolioNameException
+
+' Market data: only InvalidPeriodException is a DomainException; the other two describe the provider
+DomainException <|-- InvalidPeriodException
+
+' Stack the exceptions, so that the picture does not grow too wide
+InsufficientFundsException -[hidden]-> ConflictQuantityException
+ConflictQuantityException -[hidden]-> HoldingNotFoundException
+EntityExistsException -[hidden]-> InvalidPortfolioNameException
+StockPrice -[hidden]-> ExternalApiException
+InvalidPeriodException -[hidden]-> PriceHistoryUnavailableException
 
 legend bottom right
   **+** public

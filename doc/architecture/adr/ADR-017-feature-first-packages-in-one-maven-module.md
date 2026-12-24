@@ -27,6 +27,8 @@ The build was also heavier than needed: sibling modules had to be installed befo
 4. **Features meet through public contracts.** A feature may use another feature only through its `application.port.in` and `domain` packages, and only from its application layer. Today this means `portfolio` asks for prices through `marketdata.application.port.in.GetStockPriceUseCase`. It never touches market-data services, ports or adapters. `marketdata` never depends on `portfolio`.
 5. **ArchUnit is the guard.** Thirteen numbered rules (plus 6b and 11b) check the layers inside each feature, the borders between features, cycles, package coverage, and who may rebuild a stored portfolio (rule 13). Rule 6b keeps the outbound adapters apart (JPA never uses MongoDB), as the old Maven modules did. They run in CI as their own step. See [the architecture map](../ARCHITECTURE-MAP.md).
 
+> **Update (ADR-019):** There is a third feature, `identity` (users and sessions), and `shared` also holds `UserId`. `portfolio` also uses `GetClosingPricesUseCase`. Rule 14 checks that every portfolio use case takes the user first, so there are fourteen numbered rules. See [ADR-019](ADR-019-users-in-their-own-feature.md).
+
 We named the inbound adapter package `adapter.in.web` (not `rest`) so that it lines up with the `web` layer students know from IAL.
 
 ## Alternatives considered
@@ -48,16 +50,16 @@ We named the inbound adapter package `adapter.in.web` (not `rest`) so that it li
 
 * All code shares one classpath. A forbidden import (for example, Spring in the domain) **still compiles**. ArchUnit detects it when the tests run and fails the build; it is not a compiler error.
 * ArchUnit checks compiled dependencies only. It cannot see reflection, class names written in strings, or compile-time constants (`static final` primitives and strings, which javac copies into the caller).
-* Rules 9 and 10 recognise features by their layers, so a new feature is checked automatically. Rule 12 and `ArchitectureCoverageTest` list the known layers: a new feature must be added there on purpose. They fail if a class lives in an unknown package or an expected layer becomes empty, so a rename cannot silently switch a rule off.
+* Rules 9 and 10 recognize features by their layers, so a new feature is checked automatically. Rule 12 and `ArchitectureCoverageTest` list the known layers: a new feature must be added there on purpose. They fail if a class lives in an unknown package or an expected layer becomes empty, so a rename cannot silently switch a rule off.
 
 ## Repository evidence
 
 * `pom.xml`: single module, `<artifactId>hexastock</artifactId>`, jar packaging.
-* `src/main/java/cat/gencat/agaur/hexastock/{portfolio,marketdata,shared,bootstrap}`.
+* `src/main/java/cat/gencat/agaur/hexastock/{portfolio,marketdata,identity,shared,bootstrap}`.
 * `src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java`: the rules.
 * `ArchitectureRulesCatchViolationsTest` and `architecture/forbidden/`: deliberately broken classes (test tree only) that prove the rules fail.
 * `.github/workflows/build.yml`: "Architecture rules" step.
 
 ## Relation to other specifications
 
-Behaviour (Gherkin features, OpenAPI) does not change. Only the location of the code changes. Diagrams: [feature-first overview](../diagrams/feature-first-overview.puml) and [hexagon inside a feature](../diagrams/hexagon-inside-a-feature.puml).
+Behavior (Gherkin features, OpenAPI) does not change. Only the location of the code changes. Diagrams: [feature-first overview](../diagrams/feature-first-overview.puml) and [hexagon inside a feature](../diagrams/hexagon-inside-a-feature.puml).

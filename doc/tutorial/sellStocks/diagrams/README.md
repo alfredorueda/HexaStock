@@ -8,7 +8,7 @@ The editable PlantUML sources load the shared HexaStock style, directly or throu
 | --- | --- | --- |
 | Learning path (hub) | Nine stages on the hexagon | `sell-journey-map.puml` |
 | Stages 1–9 | “You are here” strip | `sell-path-1.puml` … `sell-path-9.puml`, sharing `sell-path-template.iuml` |
-| 1 — Behaviour; Ubiquitous Language | Alice’s sale, lot by lot and in money | `sell-charts.py` → `sell-alice-sale` |
+| 1 — Behavior; Ubiquitous Language | Alice’s sale, lot by lot and in money | `sell-charts.py` → `sell-alice-sale` |
 | 2 — Domain model; Ubiquitous Language; domain-only path | Domain model | `sell-domain-model.puml` |
 | 3 — FIFO | The loop, one iteration per lot | `sell-charts.py` → `sell-fifo-lot-by-lot` |
 | Domain-only path; US-07 | One sale, two FIFO steps | `sell-domain-fifo.puml` |
@@ -45,7 +45,7 @@ Then inspect the PNGs in `Rendered/` and copy them to `.gitbook/assets/`. The nu
 
 The successful sale uses 10 shares bought at 100.00, then 5 at 120.00, selling 12 at 150.00. Proceeds are 1800.00, cost basis 1240.00 and profit 560.00; 3 shares remain. The overselling diagram explicitly uses a separate error fixture: 10 available, 100 requested.
 
-The architecture diagram shows source dependencies; the sequence diagrams show runtime interactions. The two-sellers chart shows the order of steps, not timing. The maximum-sale chart shows the rule proposed by the maximum sale percentage exercise, not current behaviour. A port and its implementation are not separate network calls. The persistence diagram distinguishes `save` from later flush/commit, and the error diagrams preserve the order of validation in `main`.
+The architecture diagram shows source dependencies; the sequence diagrams show runtime interactions. The two-sellers chart shows the order of steps, not timing. The maximum-sale chart shows the rule proposed by the maximum sale percentage exercise, not current behavior. A port and its implementation are not separate network calls. The persistence diagram distinguishes `save` from later flush/commit, and the error diagrams preserve the order of validation in `main`.
 
 Other files in this directory support older companion chapters. They are not part of the staged path; update their consumers deliberately rather than assuming every diagram describes the same scenario.
 

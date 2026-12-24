@@ -8,6 +8,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -22,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Portfolio Domain Tests")
 class PortfolioTest {
 
+    private static final UserId ALICE = UserId.of("user-alice");
+
     private static final Ticker APPLE = new Ticker("AAPL");
     private static final Ticker MICROSOFT = new Ticker("MSFT");
     private static final Money INITIAL_BALANCE = Money.of("1000.00");
@@ -32,7 +35,8 @@ class PortfolioTest {
     void setUp() {
         portfolio = new Portfolio(
                 PortfolioId.generate(),
-                "John Doe",
+                ALICE,
+                "Savings",
                 INITIAL_BALANCE,
                 LocalDateTime.now()
         );
@@ -46,13 +50,29 @@ class PortfolioTest {
         @DisplayName("Should create a portfolio with a factory method")
         @SpecificationRef(value = "US-01.AC-1", level = TestLevel.DOMAIN, feature = "create-portfolio.feature")
         void shouldCreatePortfolioWithFactoryMethod() {
-            Portfolio newPortfolio = Portfolio.create("Jane Doe");
+            Portfolio newPortfolio = Portfolio.create(ALICE, " Retirement ");
 
             assertNotNull(newPortfolio.getId());
-            assertEquals("Jane Doe", newPortfolio.getOwnerName());
+            assertEquals(ALICE, newPortfolio.getOwner());
+            assertEquals("Retirement", newPortfolio.getName());
             assertEquals(Money.ZERO, newPortfolio.getBalance());
             assertNotNull(newPortfolio.getCreatedAt());
             assertTrue(newPortfolio.getHoldings().isEmpty());
+        }
+
+        @Test
+        @DisplayName("Should reject a missing, blank or very long name")
+        void shouldRejectAnInvalidName() {
+            for (String name : new String[] {null, "", "   ", "x".repeat(61)}) {
+                assertThrows(InvalidPortfolioNameException.class, () -> Portfolio.create(ALICE, name));
+            }
+        }
+
+        @Test
+        @DisplayName("Should belong to its owner and to nobody else")
+        void shouldBelongToItsOwner() {
+            assertTrue(portfolio.belongsTo(UserId.of("user-alice")));
+            assertFalse(portfolio.belongsTo(UserId.of("user-bob")));
         }
     }
 
@@ -237,7 +257,7 @@ class PortfolioTest {
             Price marketSellPrice = Price.of("150.00");
 
             Portfolio fundedPortfolio = new Portfolio(
-                    PortfolioId.generate(), "Alice", Money.of("10000.00"), LocalDateTime.now());
+                    PortfolioId.generate(), ALICE, "Savings", Money.of("10000.00"), LocalDateTime.now());
 
             // Background: buy 10 shares of AAPL @ 100, then 5 shares @ 120
             fundedPortfolio.buy(APPLE, ShareQuantity.of(10), purchasePrice1);

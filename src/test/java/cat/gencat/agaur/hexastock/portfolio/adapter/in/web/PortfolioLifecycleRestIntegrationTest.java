@@ -23,9 +23,20 @@ class PortfolioLifecycleRestIntegrationTest extends AbstractPortfolioRestIntegra
         @SpecificationRef(value = "US-01.AC-1", level = TestLevel.INTEGRATION, feature = "create-portfolio.feature")
         void createPortfolio_returns201WithExpectedFields() {
             // The createPortfolio() helper already asserts 201, Location header,
-            // and body fields (id, ownerName, cashBalance, currency)
+            // and body fields (id, name, cashBalance, currency)
             String id = createPortfolio("Alice");
             org.junit.jupiter.api.Assertions.assertNotNull(id);
+        }
+
+        @Test
+        void createPortfolioWithoutAName_returns400() {
+            RestAssured.given()
+                    .contentType(ContentType.JSON)
+                    .body("{}")
+                    .post("/api/portfolios")
+                .then()
+                    .statusCode(400)
+                    .body("title", equalTo("Invalid Portfolio Name"));
         }
     }
 
@@ -44,7 +55,7 @@ class PortfolioLifecycleRestIntegrationTest extends AbstractPortfolioRestIntegra
         void getPortfolio_returnsDtoWithBasicFields() {
             getPortfolio(portfolioId)
                     .body("id", equalTo(portfolioId))
-                    .body("ownerName", equalTo("IntegrationUser"))
+                    .body("name", equalTo("IntegrationUser"))
                     .body("balance", notNullValue())
                     .body("createdAt", notNullValue());
         }
@@ -193,14 +204,11 @@ class PortfolioLifecycleRestIntegrationTest extends AbstractPortfolioRestIntegra
                     .body("find { it.id == '" + id3 + "' }.balance", equalTo(0.0f));
         }
 
-        // US-03.AC-2: "Listing portfolios when none exist → 200 OK with empty array []"
-        // This scenario cannot be reliably tested in the current shared-database integration
-        // environment because other tests may create portfolios that persist across test
-        // methods within the same Spring context. Proper isolation would require either
-        // a @DirtiesContext strategy (expensive) or transactional rollback at the HTTP level
-        // (not supported by RestAssured black-box tests). The behaviour IS verified indirectly:
-        // the endpoint returns 200 with a JSON array in all tests, and the empty-list case
-        // is a trivial serialization of an empty collection. See list-portfolios.feature for
-        // the Gherkin specification of this scenario.
+        @Test
+        @SpecificationRef(value = "US-03.AC-2", level = TestLevel.INTEGRATION, feature = "list-portfolios.feature")
+        void returnsAnEmptyListToANewUser() {
+            getAllPortfolios()
+                    .body("size()", equalTo(0));
+        }
     }
 }

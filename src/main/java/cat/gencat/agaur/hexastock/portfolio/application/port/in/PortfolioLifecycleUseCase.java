@@ -3,6 +3,7 @@ package cat.gencat.agaur.hexastock.portfolio.application.port.in;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import java.util.List;
 
 /**
@@ -21,26 +22,29 @@ import java.util.List;
 public interface PortfolioLifecycleUseCase {
 
     /**
-     * Creates a new portfolio for the specified owner.
+     * Creates a new portfolio.
      *
-     * @param ownerName The name of the portfolio owner
+     * @param user The signed-in user, who becomes the owner
+     * @param name The name the user gives it
      * @return The newly created Portfolio domain object
      */
-    Portfolio createPortfolio(String ownerName);
+    Portfolio createPortfolio(UserId user, String name);
 
     /**
-     * Retrieves a portfolio by its unique identifier.
+     * Retrieves one of the user's portfolios.
      *
+     * @param user The signed-in user
      * @param id The unique identifier of the portfolio to retrieve
      * @return The requested Portfolio domain object
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      */
-    Portfolio getPortfolio(PortfolioId id);
+    Portfolio getPortfolio(UserId user, PortfolioId id);
 
     /**
-     * Retrieves all portfolios in the system.
+     * Retrieves the user's portfolios, and nobody else's.
      *
-     * @return List of all Portfolio domain objects
+     * @param user The signed-in user
+     * @return List of the Portfolio domain objects that belong to the user
      */
-    List<Portfolio> getAllPortfolios();
+    List<Portfolio> getPortfolios(UserId user);
 }

@@ -12,7 +12,7 @@ Two operations can read the same portfolio balance and both decide that funds ar
 
 `JpaPortfolioRepository.getPortfolioById()` calls the Spring Data method `findByIdForUpdate()`, annotated with `@Lock(PESSIMISTIC_WRITE)`. Under MySQL this uses a locking read of the portfolio row. The application transaction holds the lock while it loads the aggregate, applies the operation and persists changes.
 
-This is the only single-portfolio lookup path in that adapter: it is also used by lookup/reporting use cases. There is no separate unlocked `findById()` adapter method for read-only operations. `getAllPortfolios()` uses `findAll()` without this explicit lock.
+This is the only single-portfolio lookup path in that adapter: it is also used by lookup/reporting use cases. There is no separate unlocked `findById()` adapter method for read-only operations. `getPortfoliosOf(owner)` uses `findByOwnerId()` without this explicit lock.
 
 The parent-row lock coordinates code that follows this protocol. It does not automatically lock every child row or protect writers that bypass it. A lock on an existing row found by a unique key should not be described as necessarily a next-key range lock.
 

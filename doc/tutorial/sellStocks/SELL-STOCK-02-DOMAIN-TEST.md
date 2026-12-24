@@ -1,5 +1,5 @@
 ---
-description: Express the sale as an observable domain behaviour.
+description: Express the sale as an observable domain behavior.
 ---
 
 # 2. Model and test the aggregate
@@ -48,6 +48,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -56,7 +57,7 @@ class SellStockTutorialTest {
     @Test
     void sellsOldestLotsAndCreditsProceeds() {
         Ticker aapl = Ticker.of("AAPL");
-        Portfolio portfolio = Portfolio.create("Alice");
+        Portfolio portfolio = Portfolio.create(UserId.generate(), "Savings");
         portfolio.deposit(Money.of("10000.00"));
         portfolio.buy(aapl, ShareQuantity.of(10), Price.of("100.00"));
         portfolio.buy(aapl, ShareQuantity.of(5), Price.of("120.00"));
@@ -79,7 +80,7 @@ class SellStockTutorialTest {
 }
 ```
 
-The class sits in the same package as `Portfolio`, so `Holding`, `Lot` and `SellResult` need no import; the shared value types do. The deposit is test setup, not part of the sale. After buying both lots the balance is 8400.00; after the sale it is 10200.00.
+The class sits in the same package as `Portfolio`, so `Holding`, `Lot` and `SellResult` need no import; the shared value types do. Every portfolio has an owner and a name; here any user will do, because `sell` never asks [who is selling](../../frontend/02-SIGNING-IN.md). The deposit is test setup, not part of the sale. After buying both lots the balance is 8400.00; after the sale it is 10200.00.
 
 ## Run the existing tests
 

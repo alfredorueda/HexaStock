@@ -2,11 +2,11 @@
 # BEHAVIOURAL SPECIFICATION — Deposit Funds (US-04)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
-# This file describes the functional behaviour of the Deposit Funds use case
+# This file describes the functional behavior of the Deposit Funds use case
 # in a human-readable format using Gherkin syntax.
 #
 # It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-04. The Gherkin
-# scenarios here define the expected system behaviour independently of any
+# scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #
 # WHY a .feature file?
@@ -18,7 +18,7 @@
 #       Requirement  →  Scenario (.feature)  →  Test (JUnit)  →  Code
 #
 #   - When a test is annotated with @SpecificationRef(value = "US-04.AC-1"),
-#     a reader can look up this file to understand the business behaviour
+#     a reader can look up this file to understand the business behavior
 #     the test is verifying.
 #
 # This file is NOT executed by Cucumber or any BDD framework.

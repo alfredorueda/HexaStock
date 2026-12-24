@@ -66,6 +66,8 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 - [ ] Note one key difference between buy and sell operations, for example why buying adds one lot while a sale may consume several
 - [ ] Pay attention to how `ShareQuantity`, `Price`, `Money`, and `Ticker` flow through the layers
 
+**Tip:** `buyStock` receives the signed-in user first, to check that the portfolio is theirs. One sentence about it is enough; [Signing in, step by step](../../frontend/02-SIGNING-IN.md#two-questions-before-every-sale) explains the check.
+
 ---
 
 ## Exercise 4: Explain the Role of @Transactional
@@ -91,7 +93,7 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 - [ ] A table mapping each domain exception to its appropriate HTTP status code
 - [ ] For each mapping, explain WHY that status code is correct (not just "because that's what the code does")
 
-**Tip:** after you write your table, compare it with the code. Three handlers do the mapping, one per package: `PortfolioExceptionHandler` (`portfolio.adapter.in.web`), `MarketDataExceptionHandler` (`marketdata.adapter.in.web`) and `SharedExceptionHandler` (`shared.adapter.in.web`).
+**Tip:** after you write your table, compare it with the code. Three handlers do the mapping for portfolios and prices, one per package: `PortfolioExceptionHandler` (`portfolio.adapter.in.web`), `MarketDataExceptionHandler` (`marketdata.adapter.in.web`) and `SharedExceptionHandler` (`shared.adapter.in.web`). A fourth, `IdentityExceptionHandler`, answers for user accounts; leave it out of your table.
 
 ---
 

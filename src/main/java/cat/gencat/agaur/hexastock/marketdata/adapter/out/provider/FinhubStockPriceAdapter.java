@@ -13,8 +13,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.Instant;
 
 /**
  * FinhubStockPriceAdapter implements the stock price provider port by connecting to the Finnhub API using Spring Boot's RestClient.
@@ -94,7 +93,7 @@ public class FinhubStockPriceAdapter implements StockPriceProviderPort {
         return new StockPrice(
                 ticker,
                 Price.of(currentPrice),
-                LocalDateTime.now().atZone(ZoneId.of("Europe/Madrid")).toInstant()
+                Instant.now()
         );
     }
 }

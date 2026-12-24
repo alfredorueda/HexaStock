@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Rules 1&ndash;7 (and 6b): inside every feature, dependencies point inwards.
  * Rule 13: inside the Portfolio aggregate, only the persistence adapters rebuild a stored portfolio.
+ * Rule 14: every portfolio use case takes the signed-in user first.
  *
  * <pre>
  *   adapter.in ──► application.port.in ◄── application.service ──► application.port.out ◄── adapter.out
@@ -85,5 +86,11 @@ class HexagonalArchitectureTest {
     @DisplayName("Rule 13: only the persistence adapters rebuild a stored portfolio")
     void rule13OnlyPersistenceRebuildsAPortfolio() {
         ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO.check(production);
+    }
+
+    @Test
+    @DisplayName("Rule 14: every portfolio use case takes the signed-in user first")
+    void rule14PortfolioUseCasesAskWhoIsCalling() {
+        ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING.check(production);
     }
 }

@@ -1,6 +1,6 @@
 # Stock Portfolio API Specification
 
-**Goal:** find any endpoint, its user story and its acceptance criteria. This reference describes the REST behavior implemented on `main`: start with portfolio creation and cash, then purchases and sales. Each operation has its own short page; use-case and acceptance-criterion identifiers are unchanged.
+**Goal:** find any endpoint, its user story and its acceptance criteria. This reference describes the REST behavior implemented on `main`: start with an account, a portfolio and cash, then purchases and sales. Each operation has its own short page; use-case and acceptance-criterion identifiers are unchanged.
 
 {% hint style="info" %}
 
@@ -8,7 +8,13 @@
 
 {% endhint %}
 
-![Ten endpoints: nine on PortfolioRestController, one on StockRestController](../.gitbook/assets/api-endpoint-map.png)
+{% hint style="warning" %}
+
+**Sign in first.** Every request needs an access token, except the four of [US-13](api/US-13-REGISTER-AND-SIGN-IN.md) and the API documentation. `doc/calls.http` gets the token by itself. In [Swagger UI](http://localhost:8081/swagger-ui.html), register, sign in, copy `accessToken`, press **Authorize** and paste it.
+
+{% endhint %}
+
+![Sixteen endpoints: four on AuthRestController, ten on PortfolioRestController, two on StockRestController](../.gitbook/assets/api-endpoint-map.png)
 
 [Open the full-size API map (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-endpoint-map.svg)
 
@@ -16,7 +22,7 @@ The local base URL is `http://localhost:8081`. [OpenAPI](https://github.com/alfr
 
 ## 1. Global Error Contract
 
-Read [API errors and validation order](api/ERRORS.md) for the handled exception/status mappings. Three Problem Detail handlers (`PortfolioExceptionHandler`, `MarketDataExceptionHandler` and `SharedExceptionHandler`) cover specific application exceptions, not every framework or malformed-input failure.
+Read [API errors and validation order](api/ERRORS.md) for the handled exception/status mappings. Four Problem Detail handlers (`PortfolioExceptionHandler`, `MarketDataExceptionHandler`, `IdentityExceptionHandler` and `SharedExceptionHandler`) cover specific application exceptions, not every framework or malformed-input failure.
 
 ## 2. User Stories
 
@@ -60,6 +66,18 @@ Read [API errors and validation order](api/ERRORS.md) for the handled exception/
 
 `GET /api/stocks/{symbol}` → [read the contract](api/US-10-GET-STOCK-PRICE.md)
 
+### 2.11 US-11 — Get Value History
+
+`GET /api/portfolios/{id}/value-history` → [read the contract](api/US-11-GET-VALUE-HISTORY.md)
+
+### 2.12 US-12 — Get Closing Prices
+
+`GET /api/stocks/{symbol}/closing-prices` → [read the contract](api/US-12-GET-CLOSING-PRICES.md)
+
+### 2.13 US-13 — Register and Sign In
+
+`POST /api/auth/register`, `/sign-in`, `/refresh` and `/sign-out` → [read the contract](api/US-13-REGISTER-AND-SIGN-IN.md)
+
 ## 3. Domain Model
 
 `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. Financial transaction records are separate and refer to the portfolio by ID. The [shared vocabulary](tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) defines the terms, and [aggregate boundaries](architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) explains their responsibilities and limits.
@@ -72,9 +90,9 @@ Read [API errors and validation order](api/ERRORS.md) for the handled exception/
 
 ## 4. Try It with the HTTP Request File
 
-Use [doc/calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http). It captures the created portfolio ID and reuses it in subsequent requests.
+Use [doc/calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http). It registers Alice, signs in, creates a portfolio, and reuses the access token and the portfolio ID in the requests that follow.
 
-![One calls.http run: create, deposit, buy, sell, withdraw, then inspect](../.gitbook/assets/api-request-walk.png)
+![One calls.http run: register, sign in, create, deposit, buy, sell, withdraw, then inspect](../.gitbook/assets/api-request-walk.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-request-walk.svg)
 

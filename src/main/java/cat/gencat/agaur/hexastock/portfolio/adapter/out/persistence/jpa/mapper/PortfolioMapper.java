@@ -4,6 +4,7 @@ import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.entity.P
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 import java.util.stream.Collectors;
 
@@ -46,7 +47,8 @@ public final class PortfolioMapper {
     public static Portfolio toModelEntity(PortfolioJpaEntity jpaEntity) {
         Portfolio portfolio = new Portfolio(
                 PortfolioId.of(jpaEntity.getId()),
-                jpaEntity.getOwnerName(),
+                UserId.of(jpaEntity.getOwnerId()),
+                jpaEntity.getName(),
                 Money.of(jpaEntity.getBalance()),
                 jpaEntity.getCreatedAt()
         );
@@ -72,7 +74,8 @@ public final class PortfolioMapper {
     public static PortfolioJpaEntity toJpaEntity(Portfolio entity) {
         PortfolioJpaEntity portfolioJpaEntity = new PortfolioJpaEntity(
                 entity.getId().value(),
-                entity.getOwnerName(),
+                entity.getOwner().value(),
+                entity.getName(),
                 entity.getBalance().amount(),
                 entity.getCreatedAt()
         );

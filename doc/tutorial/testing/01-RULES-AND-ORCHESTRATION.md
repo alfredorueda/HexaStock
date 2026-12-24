@@ -30,7 +30,7 @@ Directly instantiating the service does not exercise Spring transaction or retry
 
 ## REST: check the translation
 
-`PortfolioRestControllerTest` uses a web slice and mocked use cases. It can check how a request becomes domain value objects and how the result becomes JSON. It can also exercise the exception handlers for a failure returned by the mocked use case. Each feature translates its own errors: for example, `PortfolioExceptionHandler` turns a missing portfolio into 404. The shared kernel's `SharedExceptionHandler` turns an invalid amount, quantity or ticker into 400.
+`PortfolioRestControllerTest` uses a web slice, mocked use cases and a signed-in test user (`@WithMockUser`). It can check how a request becomes domain value objects and how the result becomes JSON. It can also exercise the exception handlers for a failure returned by the mocked use case. Each feature translates its own errors: for example, `PortfolioExceptionHandler` turns a missing portfolio into 404. The shared kernel's `SharedExceptionHandler` turns an invalid amount, quantity or ticker into 400.
 
 The sale endpoint is `POST /api/portfolios/{id}/sales`; the quote endpoint is `GET /api/stocks/{symbol}`. The latter has no `/price` suffix.
 

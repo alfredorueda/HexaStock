@@ -6,6 +6,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFo
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 
 import java.util.List;
@@ -24,6 +25,8 @@ import static org.mockito.Mockito.*;
 @Tag("fast")
 @DisplayName("PortfolioLifecycleService")
 class PortfolioLifecycleServiceTest {
+
+    private static final UserId ALICE = UserId.of("user-alice");
 
     private PortfolioPort portfolioPort;
     private PortfolioLifecycleService service;
@@ -45,12 +48,13 @@ class PortfolioLifecycleServiceTest {
         @SpecificationRef(value = "US-01.AC-1", level = TestLevel.DOMAIN,
                 feature = "create-portfolio.feature")
         void createsAndPersists() {
-            Portfolio result = service.createPortfolio("Alice");
+            Portfolio result = service.createPortfolio(ALICE, "Savings");
 
             assertAll(
                     () -> assertNotNull(result),
                     () -> assertNotNull(result.getId()),
-                    () -> assertEquals("Alice", result.getOwnerName())
+                    () -> assertEquals(ALICE, result.getOwner()),
+                    () -> assertEquals("Savings", result.getName())
             );
             verify(portfolioPort).createPortfolio(result);
         }
@@ -67,12 +71,12 @@ class PortfolioLifecycleServiceTest {
         @SpecificationRef(value = "US-02.AC-1", level = TestLevel.DOMAIN,
                 feature = "get-portfolio.feature")
         void returnsExistingPortfolio() {
-            Portfolio portfolio = Portfolio.create("Bob");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             PortfolioId id = portfolio.getId();
 
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
 
-            Portfolio result = service.getPortfolio(id);
+            Portfolio result = service.getPortfolio(ALICE, id);
 
             assertSame(portfolio, result);
             verify(portfolioPort).getPortfolioById(id);
@@ -87,39 +91,39 @@ class PortfolioLifecycleServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.empty());
 
             assertThrows(PortfolioNotFoundException.class,
-                    () -> service.getPortfolio(id));
+                    () -> service.getPortfolio(ALICE, id));
         }
     }
 
-    // ── getAllPortfolios ─────────────────────────────────────────────────
+    // ── getPortfolios ─────────────────────────────────────────────────
 
     @Nested
-    @DisplayName("getAllPortfolios")
-    class GetAllPortfolios {
+    @DisplayName("getPortfolios")
+    class GetPortfolios {
 
         @Test
-        @DisplayName("should return all portfolios from port")
+        @DisplayName("should return every portfolio of the user")
         @SpecificationRef(value = "US-03.AC-1", level = TestLevel.DOMAIN,
                 feature = "list-portfolios.feature")
-        void returnsAllPortfolios() {
-            var p1 = Portfolio.create("Alice");
-            var p2 = Portfolio.create("Bob");
-            when(portfolioPort.getAllPortfolios()).thenReturn(List.of(p1, p2));
+        void returnsEveryPortfolioOfTheUser() {
+            var p1 = Portfolio.create(ALICE, "Savings");
+            var p2 = Portfolio.create(ALICE, "Savings");
+            when(portfolioPort.getPortfoliosOf(ALICE)).thenReturn(List.of(p1, p2));
 
-            List<Portfolio> result = service.getAllPortfolios();
+            List<Portfolio> result = service.getPortfolios(ALICE);
 
             assertEquals(2, result.size());
-            verify(portfolioPort).getAllPortfolios();
+            verify(portfolioPort).getPortfoliosOf(ALICE);
         }
 
         @Test
-        @DisplayName("should return empty list when no portfolios exist")
+        @DisplayName("should return empty list when the user has no portfolios")
         @SpecificationRef(value = "US-03.AC-2", level = TestLevel.DOMAIN,
                 feature = "list-portfolios.feature")
         void returnsEmptyList() {
-            when(portfolioPort.getAllPortfolios()).thenReturn(List.of());
+            when(portfolioPort.getPortfoliosOf(ALICE)).thenReturn(List.of());
 
-            List<Portfolio> result = service.getAllPortfolios();
+            List<Portfolio> result = service.getPortfolios(ALICE);
 
             assertTrue(result.isEmpty());
         }

@@ -15,11 +15,13 @@ package "Domain Model (pure Java — no infrastructure)" <<domain>> {
 
   class Portfolio <<aggregate root>> {
     - id: PortfolioId
-    - ownerName: String
+    - owner: UserId
+    - name: String
     - balance: Money
     - holdings: Map<Ticker, Holding>
     - createdAt: LocalDateTime
     __
+    + {static} create(owner: UserId, name: String): Portfolio
     + sell(ticker: Ticker, quantity: ShareQuantity, price: Price): SellResult
     + buy(ticker: Ticker, quantity: ShareQuantity, price: Price): void
     + getHolding(ticker: Ticker): Holding
@@ -51,7 +53,7 @@ package "Domain Model (pure Java — no infrastructure)" <<domain>> {
   }
 
   Portfolio "1" *-- "0..*" Holding : contains  >
-  Holding "1" *-- "0..*" Lot : contains\n{ordered FIFO}  >
+  Holding "1" *-- "0..*" Lot : contains, oldest first  >
 
   note right of Portfolio
     **Aggregate Root**
@@ -98,8 +100,12 @@ package "Value Objects (immutable, validated at construction)" <<domain>> {
     - value: String
   }
 
+  class UserId <<value object>> {
+    - {field} value: String (UUID)
+  }
+
   class PortfolioId <<value object>> {
-    - value: String (UUID)
+    - {field} value: String (UUID)
   }
 
   class HoldingId <<value object>> {
@@ -121,6 +127,7 @@ package "Value Objects (immutable, validated at construction)" <<domain>> {
 
 ' Relationships from entities to value objects
 Portfolio ..> PortfolioId : uses
+Portfolio ..> UserId : owner
 Portfolio ..> Money : balance
 Portfolio ..> Ticker : keys holdings
 Holding ..> HoldingId : uses

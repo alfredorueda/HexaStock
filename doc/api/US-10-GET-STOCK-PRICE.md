@@ -28,7 +28,7 @@ Valid syntax is 1–5 uppercase ASCII letters. The endpoint is `/api/stocks/AAPL
 
 `time` is an `Instant` serialized with an offset, unlike portfolio and transaction `createdAt` values, which are local date-times. The adapters stamp the quote when constructing it; this is not necessarily an exchange-supplied trade timestamp.
 
-External adapters cache quotes under the configured policy. The `mockfinhub` profile generates random demonstration prices. The response hardcodes `USD`; the domain does not perform currency conversion or validate every provider's instrument currency.
+External adapters cache quotes under the configured policy. The `mockfinhub` profile generates random demonstration prices; those of `demomarket` move smoothly. The response hardcodes `USD`; the domain does not perform currency conversion or validate every provider's instrument currency.
 
 ## Trace to the code
 
@@ -36,4 +36,4 @@ External adapters cache quotes under the configured policy. The `mockfinhub` pro
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/get-stock-price.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 
-Next: [API behavior and limits](BEHAVIOUR-AND-LIMITS.md) · [Back to the API reference](../stock-portfolio-api-specification.md)
+Next: [US-11: Get Value History](US-11-GET-VALUE-HISTORY.md) · [Back to the API reference](../stock-portfolio-api-specification.md)

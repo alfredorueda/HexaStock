@@ -46,7 +46,7 @@ Run the JPA adapter tests with Docker running (the quotes stop your shell from e
 ./mvnw test -Dtest='Jpa*Test'
 ```
 
-This runs `JpaPessimisticLockingTest` and the two JPA repository contract tests against MySQL in Testcontainers.
+This runs `JpaPessimisticLockingTest` and the JPA repository contract tests against MySQL in Testcontainers.
 
 Use the [source repository](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) to inspect the active query rather than disabling it in the learning application.
 

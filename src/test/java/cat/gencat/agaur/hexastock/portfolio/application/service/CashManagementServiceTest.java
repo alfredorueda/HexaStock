@@ -9,6 +9,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 import org.mockito.ArgumentCaptor;
 
@@ -28,6 +29,8 @@ import static org.mockito.Mockito.*;
 @Tag("fast")
 @DisplayName("CashManagementService")
 class CashManagementServiceTest {
+
+    private static final UserId ALICE = UserId.of("user-alice");
 
     private PortfolioPort portfolioPort;
     private TransactionPort transactionPort;
@@ -51,12 +54,12 @@ class CashManagementServiceTest {
         @SpecificationRef(value = "US-04.AC-1", level = TestLevel.DOMAIN,
                 feature = "deposit-funds.feature")
         void depositsAndRecordsTransaction() {
-            Portfolio portfolio = Portfolio.create("Alice");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             PortfolioId id = portfolio.getId();
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
 
             Money amount = Money.of("500.00");
-            service.deposit(id, amount);
+            service.deposit(ALICE, id, amount);
 
             // Balance updated in domain
             assertEquals(new BigDecimal("500.00"), portfolio.getBalance().amount());
@@ -81,7 +84,7 @@ class CashManagementServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.empty());
 
             assertThrows(PortfolioNotFoundException.class,
-                    () -> service.deposit(id, amount));
+                    () -> service.deposit(ALICE, id, amount));
 
             verifyNoInteractions(transactionPort);
         }
@@ -89,11 +92,11 @@ class CashManagementServiceTest {
         @Test
         @DisplayName("should verify correct port call sequence")
         void portCallSequence() {
-            Portfolio portfolio = Portfolio.create("Alice");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             PortfolioId id = portfolio.getId();
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
 
-            service.deposit(id, Money.of("100.00"));
+            service.deposit(ALICE, id, Money.of("100.00"));
 
             var inOrder = inOrder(portfolioPort, transactionPort);
             inOrder.verify(portfolioPort).getPortfolioById(id);
@@ -113,13 +116,13 @@ class CashManagementServiceTest {
         @SpecificationRef(value = "US-05.AC-1", level = TestLevel.DOMAIN,
                 feature = "withdraw-funds.feature")
         void withdrawsAndRecordsTransaction() {
-            Portfolio portfolio = Portfolio.create("Bob");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("1000.00"));
             PortfolioId id = portfolio.getId();
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
 
             Money amount = Money.of("300.00");
-            service.withdraw(id, amount);
+            service.withdraw(ALICE, id, amount);
 
             // Balance reduced
             assertEquals(new BigDecimal("700.00"), portfolio.getBalance().amount());
@@ -139,7 +142,7 @@ class CashManagementServiceTest {
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.empty());
 
             assertThrows(PortfolioNotFoundException.class,
-                    () -> service.withdraw(id, amount));
+                    () -> service.withdraw(ALICE, id, amount));
 
             verifyNoInteractions(transactionPort);
         }
@@ -147,12 +150,12 @@ class CashManagementServiceTest {
         @Test
         @DisplayName("should verify correct port call sequence")
         void portCallSequence() {
-            Portfolio portfolio = Portfolio.create("Bob");
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("500.00"));
             PortfolioId id = portfolio.getId();
             when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
 
-            service.withdraw(id, Money.of("200.00"));
+            service.withdraw(ALICE, id, Money.of("200.00"));
 
             var inOrder = inOrder(portfolioPort, transactionPort);
             inOrder.verify(portfolioPort).getPortfolioById(id);

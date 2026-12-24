@@ -2,13 +2,13 @@ package cat.gencat.agaur.hexastock.portfolio.application.service;
 
 import cat.gencat.agaur.hexastock.shared.application.RetryOnWriteConflict;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
-import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import jakarta.transaction.Transactional;
 
 /**
@@ -31,16 +31,18 @@ public class CashManagementService implements CashManagementUseCase {
 
     private final PortfolioPort portfolioPort;
     private final TransactionPort transactionPort;
+    private final OwnedPortfolios ownedPortfolios;
 
     public CashManagementService(PortfolioPort portfolioPort, TransactionPort transactionPort) {
         this.portfolioPort = portfolioPort;
         this.transactionPort = transactionPort;
+        this.ownedPortfolios = new OwnedPortfolios(portfolioPort);
     }
 
     @Override
     @RetryOnWriteConflict
-    public void deposit(PortfolioId portfolioId, Money amount) {
-        Portfolio portfolio = getPortfolio(portfolioId);
+    public void deposit(UserId user, PortfolioId portfolioId, Money amount) {
+        Portfolio portfolio = ownedPortfolios.load(user, portfolioId);
         portfolio.deposit(amount);
         portfolioPort.savePortfolio(portfolio);
 
@@ -50,17 +52,12 @@ public class CashManagementService implements CashManagementUseCase {
 
     @Override
     @RetryOnWriteConflict
-    public void withdraw(PortfolioId portfolioId, Money amount) {
-        Portfolio portfolio = getPortfolio(portfolioId);
+    public void withdraw(UserId user, PortfolioId portfolioId, Money amount) {
+        Portfolio portfolio = ownedPortfolios.load(user, portfolioId);
         portfolio.withdraw(amount);
         portfolioPort.savePortfolio(portfolio);
 
         Transaction transaction = Transaction.createWithdrawal(portfolioId, amount);
         transactionPort.save(transaction);
-    }
-
-    private Portfolio getPortfolio(PortfolioId portfolioId) {
-        return portfolioPort.getPortfolioById(portfolioId)
-                .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
     }
 }

@@ -9,6 +9,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -34,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <p>This project aligns Gherkin scenarios, domain unit tests and integration
  * tests through {@link SpecificationRef}.  Gherkin scenarios describe
- * <em>user-visible behaviour exposed by the REST API</em> (see
+ * <em>user-visible behavior exposed by the REST API</em> (see
  * {@code doc/features/get-holdings-performance.feature}, US-09).  Only the
  * tests that directly validate those scenarios are annotated:</p>
  * <ul>
@@ -50,7 +51,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *   <li>Weighted-average price rounding (HALF_UP edge cases)</li>
  *   <li>FIFO lot consumption across multiple purchase lots</li>
  *   <li>Graceful handling of missing live prices</li>
- *   <li>Defensive behaviour when a holding is absent from the portfolio</li>
+ *   <li>Defensive behavior when a holding is absent from the portfolio</li>
  *   <li>Immutability of returned collections</li>
  *   <li>Correctness over large deterministic datasets</li>
  *   <li>Filtering of deposit/withdrawal transactions (null ticker)</li>
@@ -64,6 +65,8 @@ import static org.junit.jupiter.api.Assertions.*;
 @Tag("fast")
 @DisplayName("HoldingPerformanceCalculator")
 class HoldingPerformanceCalculatorTest {
+
+    private static final UserId ALICE = UserId.of("user-alice");
 
     private HoldingPerformanceCalculator calculator;
 
@@ -83,7 +86,7 @@ class HoldingPerformanceCalculatorTest {
 
     /** Shorthand for creating a portfolio with enough cash for any test. */
     private static Portfolio portfolioWithCash(String cash) {
-        var p = Portfolio.create("Test Owner");
+        var p = Portfolio.create(ALICE, "Savings");
         p.deposit(Money.of(cash));
         return p;
     }
@@ -120,7 +123,7 @@ class HoldingPerformanceCalculatorTest {
         @DisplayName("should return empty list for empty portfolio with no transactions")
         @SpecificationRef(value = "US-09.AC-2", level = TestLevel.DOMAIN, feature = "get-holdings-performance.feature")
         void emptyPortfolioNoTransactions() {
-            var portfolio = Portfolio.create("Empty");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             var result = calculator.getHoldingsPerformance(
                     portfolio, List.of(), Map.of());
 
@@ -481,7 +484,7 @@ class HoldingPerformanceCalculatorTest {
         @Test
         @DisplayName("should throw HoldingNotFoundException")
         void shouldThrowWhenHoldingMissing() {
-            var portfolio = Portfolio.create("Empty");
+            var portfolio = Portfolio.create(ALICE, "Savings");
             // Transaction references AAPL but portfolio has no such holding
             var txs = List.of(
                     Transaction.createPurchase(portfolio.getId(), AAPL,

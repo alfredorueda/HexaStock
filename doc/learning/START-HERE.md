@@ -38,7 +38,7 @@ You will meet *aggregate*, *value object*, *transaction* and *dependency inversi
 
 | Inside the sell tutorial | Read or do | You are ready when you can… |
 | --- | --- | --- |
-| Understand the behaviour | [Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) | calculate the example on paper |
+| Understand the behavior | [Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) | calculate the example on paper |
 | Test a Java object | [Stage 2](../tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md) | identify setup, action and assertions |
 | Follow the rule | [Stage 3](../tutorial/sellStocks/SELL-STOCK-03-FIFO.md) | trace which lots are consumed |
 | Connect the application | [Stages 4–6](../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) | distinguish HTTP, orchestration and storage |
@@ -77,7 +77,9 @@ This runs the fast tests (business rules, use cases and architecture rules) with
 
 {% endhint %}
 
-For HTTP and databases, see the repository [setup instructions](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application).
+For HTTP and databases, see the repository [setup instructions](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application). Before you send requests, [sign in](../frontend/02-SIGNING-IN.md); [calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) does it for you.
+
+To see the use cases in a browser, start the [front end](../frontend/FRONTEND.md).
 
 ## Find your way in the code
 
@@ -85,16 +87,17 @@ The code is organized **by feature first**. Open `src/main/java/cat/gencat/agaur
 
 ```text
 portfolio/    portfolios, cash, buy and sell, history, reports
-marketdata/   stock quotes
-shared/       Money, Price, ShareQuantity, Ticker
-bootstrap/    wiring
+marketdata/   stock quotes and closing prices
+identity/     users: register, sign in, sessions
+shared/       Money, Price, ShareQuantity, Ticker, UserId
+bootstrap/    wiring and security
 ```
 
-Each feature has `domain` (rules), `application` (use cases) and `adapter` (web, database, providers) parts; the sale lives in `portfolio`. The [architecture map](../architecture/ARCHITECTURE-MAP.md) shows the whole picture.
+Each feature has `domain` (rules), `application` (use cases) and `adapter` (web, database, providers) parts; the sale lives in `portfolio`. Every portfolio belongs to one user, who must sign in to use it. The [architecture map](../architecture/ARCHITECTURE-MAP.md) shows the whole picture.
 
 ## Understand the scope of each reading
 
-* **Current code:** behaviour in `src/main/java`, with linked tests.
+* **Current code:** behavior in `src/main/java`, with linked tests.
 * **Lab:** one of the three course labs. You design and build a new requirement, so its classes are not in `main`.
 * **Extra exercise:** optional practice, either questions about the current code or a small new requirement to build.
 * **Proposal:** a possible change to the design; its classes may not exist in the code.

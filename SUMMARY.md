@@ -39,6 +39,9 @@
   * [1. Rules and orchestration](doc/tutorial/testing/01-RULES-AND-ORCHESTRATION.md)
   * [2. Adapter contracts](doc/tutorial/testing/02-ADAPTER-CONTRACTS.md)
   * [3. Integration and architecture](doc/tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md)
+* [The front end](doc/frontend/FRONTEND.md)
+  * [1. Screens and use cases](doc/frontend/01-SCREENS-AND-USE-CASES.md)
+  * [2. Signing in, step by step](doc/frontend/02-SIGNING-IN.md)
 
 ## Labs
 
@@ -75,6 +78,9 @@
   * [US-08: Get Transaction History](doc/api/US-08-GET-TRANSACTION-HISTORY.md)
   * [US-09: Get Holdings Performance](doc/api/US-09-GET-HOLDINGS-PERFORMANCE.md)
   * [US-10: Get Stock Price](doc/api/US-10-GET-STOCK-PRICE.md)
+  * [US-11: Get Value History](doc/api/US-11-GET-VALUE-HISTORY.md)
+  * [US-12: Get Closing Prices](doc/api/US-12-GET-CLOSING-PRICES.md)
+  * [US-13: Register and Sign In](doc/api/US-13-REGISTER-AND-SIGN-IN.md)
   * [API behavior and limits](doc/api/BEHAVIOUR-AND-LIMITS.md)
 * [Architecture decisions](doc/architecture/adr/README.md)
   * [ADR-001 (superseded): Use Java 21 as the baseline language and runtime](doc/architecture/adr/ADR-001-use-java-21-as-baseline-runtime.md)
@@ -95,6 +101,7 @@
   * [ADR-016: Detect MongoDB conflicts and retry the use case](doc/architecture/adr/ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md)
   * [ADR-017: Feature first, hexagonal inside, one Maven module](doc/architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md)
   * [ADR-018: Use Java 25 and Spring Boot 4](doc/architecture/adr/ADR-018-java-25-and-spring-boot-4.md)
+  * [ADR-019: Keep users in their own feature, with short access tokens and a rotating refresh cookie](doc/architecture/adr/ADR-019-users-in-their-own-feature.md)
 * [HexaStock Project Overview](doc/tutorial/sellStocks/HEXASTOCK-PROJECT-OVERVIEW.md)
 * [References and Further Reading](doc/tutorial/sellStocks/SELL-STOCK-REFERENCE.md)
 * [Requirement traceability](doc/tutorial/README.md)

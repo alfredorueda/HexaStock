@@ -8,13 +8,13 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
  * 
  * <p>This DTO captures the essential information needed to create a new portfolio:</p>
  * <ul>
- *   <li>The name of the portfolio owner</li>
+ *   <li>The name the user gives it</li>
  * </ul>
  * 
  * <p>When a create portfolio request is received, the application will:</p>
  * <ol>
  *   <li>Generate a unique identifier for the new portfolio</li>
- *   <li>Create a new Portfolio domain object with the owner name</li>
+ *   <li>Create a new Portfolio domain object for the signed-in user</li>
  *   <li>Initialize it with a zero cash balance</li>
  *   <li>Persist the new portfolio</li>
  *   <li>Return the created portfolio to the client</li>
@@ -24,8 +24,10 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.in.web;
  * financial activities in the system, as all deposits, withdrawals, and stock
  * transactions are associated with a specific portfolio.</p>
  * 
+ * <p>The owner is not part of the request. It is always the user who sends it.</p>
+ * 
  * <p>As a record, this class is immutable and provides built-in value semantics,
  * making it ideal for request DTOs that should not be modified after creation.</p>
  */
-public record CreatePortfolioDTO(String ownerName) {
+public record CreatePortfolioDTO(String name) {
 }

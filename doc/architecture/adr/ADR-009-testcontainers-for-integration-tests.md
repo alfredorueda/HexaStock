@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Integration tests must verify that the full application stack works correctly, including database interactions. Using an in-memory database (H2) for tests diverges from the production database (MySQL) in SQL dialect, type system, locking behaviour, and constraint handling. This can lead to tests that pass with H2 but fail against MySQL - or worse, tests that miss bugs that only manifest with MySQL.
+Integration tests must verify that the full application stack works correctly, including database interactions. Using an in-memory database (H2) for tests diverges from the production database (MySQL) in SQL dialect, type system, locking behavior, and constraint handling. This can lead to tests that pass with H2 but fail against MySQL - or worse, tests that miss bugs that only manifest with MySQL.
 
 ## Decision
 
@@ -22,7 +22,7 @@ Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in 
 
 ## Alternatives considered
 
-- **H2 in MySQL compatibility mode:** Cheaper to run (no Docker required) but imperfect MySQL compatibility. Differences in stored procedure support, character sets, locking, and edge-case SQL behaviour reduce test fidelity. Standard alternative.
+- **H2 in MySQL compatibility mode:** Cheaper to run (no Docker required) but imperfect MySQL compatibility. Differences in stored procedure support, character sets, locking, and edge-case SQL behavior reduce test fidelity. Standard alternative.
 - **Embedded MySQL (e.g. MariaDB4j):** Provides closer compatibility than H2 but is not identical to MySQL 8.4. Testcontainers offers the exact target version. Standard alternative.
 - **Shared MySQL test server:** Would provide the correct database but introduces external dependency, mutable state, and test isolation issues. Avoided.
 
@@ -30,7 +30,7 @@ Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in 
 
 **Positive:**
 - Tests run against the MySQL version pinned in the local Compose configuration.
-- SQL dialect, type coercion, locking behaviour, and constraint enforcement are tested faithfully.
+- SQL dialect, type coercion, locking behavior, and constraint enforcement are tested faithfully.
 - No need for H2-specific workarounds or compatibility mode configuration.
 - Container lifecycle is automatic and transparent to test code.
 

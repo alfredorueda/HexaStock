@@ -17,6 +17,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransactio
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.SaleTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Tag;
@@ -41,13 +42,14 @@ class MapperTest {
         @Test
         @DisplayName("toModelEntity maps all scalar fields from Mongo document to domain")
         void toModelEntity_mapsScalarFields() {
-            PortfolioDocument doc = new PortfolioDocument("p-1", "Alice",
+            PortfolioDocument doc = new PortfolioDocument("p-1", "user-alice", "Savings",
                     new BigDecimal("1000.00"), NOW, List.of(), 7L);
 
             Portfolio domain = PortfolioDocumentMapper.toModelEntity(doc);
 
             assertThat(domain.getId()).isEqualTo(PortfolioId.of("p-1"));
-            assertThat(domain.getOwnerName()).isEqualTo("Alice");
+            assertThat(domain.getOwner()).isEqualTo(UserId.of("user-alice"));
+            assertThat(domain.getName()).isEqualTo("Savings");
             assertThat(domain.getBalance()).isEqualTo(Money.of(1000));
             assertThat(domain.getCreatedAt()).isEqualTo(NOW);
         }
@@ -55,12 +57,13 @@ class MapperTest {
         @Test
         @DisplayName("toDocument maps scalar fields and uses null version by default")
         void toDocument_mapsScalarFieldsWithNullVersionByDefault() {
-            Portfolio domain = new Portfolio(PortfolioId.of("p-2"), "Bob", Money.of(500), NOW);
+            Portfolio domain = new Portfolio(PortfolioId.of("p-2"), UserId.of("user-bob"), "Retirement", Money.of(500), NOW);
 
             PortfolioDocument doc = PortfolioDocumentMapper.toDocument(domain);
 
             assertThat(doc.getId()).isEqualTo("p-2");
-            assertThat(doc.getOwnerName()).isEqualTo("Bob");
+            assertThat(doc.getOwnerId()).isEqualTo("user-bob");
+            assertThat(doc.getName()).isEqualTo("Retirement");
             assertThat(doc.getBalance()).isEqualByComparingTo(new BigDecimal("500.00"));
             assertThat(doc.getCreatedAt()).isEqualTo(NOW);
             assertThat(doc.getVersion()).isNull();
@@ -69,7 +72,7 @@ class MapperTest {
         @Test
         @DisplayName("toDocument maps provided optimistic version")
         void toDocument_mapsProvidedVersion() {
-            Portfolio domain = new Portfolio(PortfolioId.of("p-3"), "Carol", Money.of(750), NOW);
+            Portfolio domain = new Portfolio(PortfolioId.of("p-3"), UserId.of("user-carol"), "Retirement", Money.of(750), NOW);
 
             PortfolioDocument doc = PortfolioDocumentMapper.toDocument(domain, 3L);
 
@@ -81,7 +84,7 @@ class MapperTest {
         void toModelEntity_reconstructsHoldingsAndLots() {
             LotDocument lotDoc = new LotDocument("lot-1", 10, 8, new BigDecimal("150.00"), NOW);
             HoldingDocument holdingDoc = new HoldingDocument("h-1", "AAPL", List.of(lotDoc));
-            PortfolioDocument doc = new PortfolioDocument("p-4", "Dani",
+            PortfolioDocument doc = new PortfolioDocument("p-4", "user-dani", "Savings",
                     new BigDecimal("900.00"), NOW, List.of(holdingDoc), 0L);
 
             Portfolio domain = PortfolioDocumentMapper.toModelEntity(doc);
@@ -96,7 +99,7 @@ class MapperTest {
         @Test
         @DisplayName("toModelEntity treats null holdings as empty")
         void toModelEntity_nullHoldings_returnsEmptyList() {
-            PortfolioDocument doc = new PortfolioDocument("p-5", "Eva",
+            PortfolioDocument doc = new PortfolioDocument("p-5", "user-eva", "Savings",
                     new BigDecimal("100.00"), NOW, null, 0L);
 
             Portfolio domain = PortfolioDocumentMapper.toModelEntity(doc);

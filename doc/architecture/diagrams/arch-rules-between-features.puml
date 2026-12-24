@@ -17,9 +17,9 @@ package "portfolio" as P <<feature>> {
 }
 package "marketdata" as M <<feature>> {
   rectangle "<b>internals</b>\nport.out: StockPriceProviderPort\nservice, provider adapters" as MInt <<external>>
-  rectangle "<b>public contract</b>\nport.in: GetStockPriceUseCase\ndomain: StockPrice" as MPub <<port>>
+  rectangle "<b>public contract</b>\nport.in: GetStockPriceUseCase,\nGetClosingPricesUseCase\ndomain: StockPrice" as MPub <<port>>
 }
-rectangle "<b>shared</b>\nMoney · Price\nShareQuantity · Ticker\n<size:12>every feature may use it</size>" as Shared <<domain>>
+rectangle "<b>shared</b>\nMoney · Price\nShareQuantity\nTicker · UserId\n<size:12>every feature may use it</size>" as Shared <<domain>>
 
 PDom -[$ERR]-> MPub : <color:$ERR_COLOR>10 ✗</color>
 PApp -[$ERR]-> MInt : <color:$ERR_COLOR>9 ✗</color>
@@ -31,6 +31,6 @@ MPub -[$OK,dashed]-> Shared
 Shared -[$ERR]-> M : <color:$ERR_COLOR>11 ✗</color>
 M -[$ERR]-> P : <color:$ERR_COLOR>8 ✗</color>
 legend bottom
-  <b>11</b> also forbids shared → bootstrap.  <b>11b</b>: no cycles between portfolio, marketdata, shared and bootstrap.
+  <b>11</b> also forbids shared → bootstrap.  <b>11b</b>: no cycles between features, shared and bootstrap.  Rules <b>9</b> and <b>10</b> also check identity.
 endlegend
 @enduml

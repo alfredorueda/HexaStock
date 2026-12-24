@@ -4,7 +4,7 @@ description: Deeper readings, a source map and the bibliography for the Sell Sto
 
 # References and Further Reading
 
-This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to continue the staged tutorial. The bibliography below preserves the original tutorial's sources; the stages link directly to current implementation evidence where behaviour matters.
+This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to continue the staged tutorial. The bibliography below preserves the original tutorial's sources; the stages link directly to current implementation evidence where behavior matters.
 
 ## Choose a deeper topic
 
@@ -21,16 +21,16 @@ This page is optional. Return to the [learning path](SELL-STOCK-TUTORIAL.md) to 
 | Alternative lot policies | [Lab 2 · Lot selection policies](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) |
 | Architecture origins | [Reference sources and diagrams](HEXAGONAL-ARCHITECTURE-REFERENCE-DIAGRAMS.md) |
 
-Some companion studies introduce extensions or alternative implementations. Use the code under `src/main/java` to distinguish implemented behaviour from a lab, an exercise or a proposal.
+Some companion studies introduce extensions or alternative implementations. Use the code under `src/main/java` to distinguish implemented behavior from a lab, an exercise or a proposal.
 
 ## Source map
 
-All links below target `main`. The code is one Maven module, organised by feature first (`portfolio`, `marketdata`), plus the `shared` kernel and the `bootstrap` wiring package. Package names are relative to `cat.gencat.agaur.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
+All links below target `main`. The code is one Maven module, organized by feature first (`portfolio`, `marketdata`, `identity`), plus the `shared` kernel and the `bootstrap` wiring package. Package names are relative to `cat.gencat.agaur.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
 
 | Concern | Package |
 | --- | --- |
 | Aggregate, holding, lot and sale result | `portfolio.domain` |
-| Money, price, quantity and ticker | `shared.domain` |
+| Money, price, quantity, ticker and user id | `shared.domain` |
 | Market quote (`StockPrice`) | `marketdata.domain` |
 | Transaction history | `portfolio.domain.transaction` |
 | Use cases and ports | `portfolio.application.service`, `portfolio.application.port.in`, `portfolio.application.port.out` |
@@ -39,7 +39,8 @@ All links below target `main`. The code is one Maven module, organised by featur
 | Relational storage | `portfolio.adapter.out.persistence.jpa` |
 | Document storage | `portfolio.adapter.out.persistence.mongodb` |
 | Quote providers | `marketdata.adapter.out.provider` |
-| Application wiring and retry aspect | `bootstrap` |
+| Users and sessions | `identity` |
+| Application wiring, security and retry aspect | `bootstrap` |
 
 * [Domain scenario tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java)
 * [Holding algorithm tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/HoldingTest.java)
@@ -55,7 +56,7 @@ All links below target `main`. The code is one Maven module, organised by featur
 | --- | --- |
 | Java 25, Maven wrapper | Compile the single-module application and run checks |
 | Spring Boot 4.2 | Compose adapters and services; host HTTP and transaction infrastructure |
-| JUnit 6, REST Assured | Check domain behaviour and HTTP contracts |
+| JUnit 6, REST Assured | Check domain behavior and HTTP contracts |
 | Testcontainers | Supply real databases for integration and adapter tests |
 | ArchUnit | Check the architecture rules listed in the [architecture map](../../architecture/ARCHITECTURE-MAP.md) |
 | Hibernate / MySQL, Spring Data MongoDB | Alternative persistence implementations |
@@ -66,7 +67,7 @@ All links below target `main`. The code is one Maven module, organised by featur
 
 Diagram source files, rendering commands and asset maintenance are documented in the [diagram guide](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/diagrams/README.md).
 
-The API behaviour is specified in project documents; SpringDoc generates the runtime OpenAPI description. This tutorial does not claim that controllers are generated from an OpenAPI contract. Inspect the build and workflow files for exact versions and reporting configuration.
+The API behavior is specified in project documents; SpringDoc generates the runtime OpenAPI description. This tutorial does not claim that controllers are generated from an OpenAPI contract. Inspect the build and workflow files for exact versions and reporting configuration.
 
 ## Bibliography
 

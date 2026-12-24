@@ -39,7 +39,7 @@ For a prose-only change, check links, examples and rendering. For changes to beh
 
 ## Preserve the design's responsibilities
 
-Code is grouped by feature first (`portfolio`, `marketdata`), with a hexagon inside each feature. `shared` holds common values and `bootstrap` wires everything. See the [architecture map](doc/architecture/ARCHITECTURE-MAP.md).
+Code is grouped by feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature. `shared` holds common values and `bootstrap` wires everything. See the [architecture map](doc/architecture/ARCHITECTURE-MAP.md).
 
 | Concern | Where it belongs | Example |
 |---|---|---|
@@ -54,9 +54,11 @@ A feature uses another feature only through its public contract: `application/po
 
 Use existing value objects such as `Money`, `Price` and `ShareQuantity` when their semantics fit. Keep business updates behind `Portfolio`, the aggregate root. The business methods of `Holding` and `Lot` (create, buy, sell, reduce) are package-private, so only code in `portfolio.domain` can call them; `AggregateRootOnlyTest` fails the build if one becomes public. `addHolding`, `addLotFromPersistence` and the constructors that take an id are public for the persistence mappers only, and ArchUnit rule 13 checks this.
 
-The ArchUnit rules, listed in the [architecture map](doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions, where classes live and who rebuilds a stored portfolio. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
+The ArchUnit rules, listed in the [architecture map](doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions, where classes live, who rebuilds a stored portfolio, and that every portfolio use case takes the signed-in `UserId` first. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
 
-Adding a new feature or layer? Add its packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features automatically. Adding a business operation to the portfolio? Put the new method on `Portfolio`, keep the `Holding` and `Lot` methods it calls package-private, and add each new one to `AggregateRootOnlyTest`, which checks the methods by name.
+Adding a new feature or layer? Add its packages to rule 12's list in `ArchitectureRules` and to `ArchitectureCoverageTest`. Rules 9 and 10 already check new features automatically. Adding a business operation to the portfolio? Put the new method on `Portfolio`, keep the `Holding` and `Lot` methods it calls package-private, and add each new one to `AggregateRootOnlyTest`, which checks the methods by name. Its use case takes the `UserId` as its first parameter; rule 14 checks this.
+
+For a change in the React application, follow the [front end's README](https://github.com/alfredorueda/HexaStock/blob/main/frontend/README.md).
 
 ## Keep requirements and implementation connected
 

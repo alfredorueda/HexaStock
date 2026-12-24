@@ -41,7 +41,7 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 ## Repository evidence
 
-- Where the classes live (since issue #50, see [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md)): `portfolio.domain` holds the Portfolio aggregate: `Portfolio`, `Holding`, `Lot`, their ids, `SellResult` and exceptions such as `InsufficientFundsException`; `portfolio.domain.transaction` holds the Transaction aggregate: the sealed `Transaction`, its four records, `TransactionId` and `TransactionType`; `portfolio.domain.reporting` holds the domain service `HoldingPerformanceCalculator` and its result `HoldingPerformance`; `shared.domain` holds `Money`, `Price`, `ShareQuantity`, `Ticker` and their exceptions; `marketdata.domain` holds `StockPrice`.
+- Where the classes live (since issue #50, see [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md)): `portfolio.domain` holds the Portfolio aggregate: `Portfolio`, `Holding`, `Lot`, their ids, `SellResult` and exceptions such as `InsufficientFundsException`; `portfolio.domain.transaction` holds the Transaction aggregate: the sealed `Transaction`, its four records, `TransactionId` and `TransactionType`; `portfolio.domain.reporting` holds the domain services `HoldingPerformanceCalculator` and `ValueHistoryCalculator` and their results; `shared.domain` holds `Money`, `Price`, `ShareQuantity`, `Ticker` and their exceptions, and `UserId`; `marketdata.domain` holds `StockPrice`; `identity.domain` holds `User` and `Session` ([ADR-019](ADR-019-users-in-their-own-feature.md)).
 - `Portfolio.java`: Javadoc explicitly states "In DDD terms, this is an Aggregate Root"; methods `buy()`, `sell()`, `deposit()`, `withdraw()` enforce invariants
 - `Holding.java`: Javadoc states "In DDD terms, this is an Entity"; `sell()` implements FIFO lot consumption and, like `buy()`, is package-private
 - `Lot.java`: Javadoc states "In DDD terms, this is an Entity"
@@ -54,6 +54,6 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 ## Relation to other specifications
 
-- **Gherkin:** Behavioural scenarios (e.g. `sell-stocks.feature`) describe the business rules that the rich domain model enforces. The domain model is the *how*; Gherkin is the *what*.
+- **Gherkin:** Behavioral scenarios (e.g. `sell-stocks.feature`) describe the business rules that the rich domain model enforces. The domain model is the *how*; Gherkin is the *what*.
 - **OpenAPI:** The API contract operates at the HTTP boundary. The domain model sits behind the port interface. DTOs translate between API representations and domain objects.
 - **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualise the same aggregate/entity/value-object structure this ADR formalises.

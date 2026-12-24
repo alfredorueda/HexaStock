@@ -5,11 +5,15 @@ top to bottom direction
 skinparam nodesep 22
 skinparam ranksep 34
 
+rectangle "<b>Every request except /api/auth</b>\nAuthorization: Bearer <access token>" as RQ <<external>>
+rectangle "<b>1 · Who are you?</b>\nSecurityConfig, before any controller" as WHO <<bootstrap>>
+rectangle "<b>401</b> Sign In Required\n<size:12>SecurityProblems</size>" as WE <<warning>>
+
 rectangle "<b>Trade</b>\nPOST …/purchases · …/sales" as TR <<external>>
-rectangle "<b>1 · Convert input</b>\nTicker · <b>positive</b> ShareQuantity" as T1 <<adapter_in>>
-rectangle "<b>2 · Load portfolio</b>\nPortfolioPort" as T2 <<application>>
-rectangle "<b>3 · Get a quote</b>\nGetStockPriceUseCase" as T3 <<feature>>
-rectangle "<b>4 · Apply the rule</b>\nPortfolio.buy · Portfolio.sell" as T4 <<domain>>
+rectangle "<b>2 · Convert input</b>\nTicker · <b>positive</b> ShareQuantity" as T1 <<adapter_in>>
+rectangle "<b>3 · Load your portfolio</b>\nOwnedPortfolios" as T2 <<application>>
+rectangle "<b>4 · Get a quote</b>\nGetStockPriceUseCase" as T3 <<feature>>
+rectangle "<b>5 · Apply the rule</b>\nPortfolio.buy · Portfolio.sell" as T4 <<domain>>
 rectangle "<b>200 OK</b>" as TOK <<highlight>>
 
 rectangle "<b>400</b> Invalid Ticker\n<b>400</b> Invalid Quantity\n<size:12>SharedExceptionHandler</size>" as TE1 <<warning>>
@@ -18,14 +22,18 @@ rectangle "<b>503</b> External API Error\n<size:12>MarketDataExceptionHandler</s
 rectangle "buy: <b>409</b> Insufficient Funds\nsell: <b>404</b> Holding Not Found\nsell: <b>409</b> Conflict Quantity\n<size:12>PortfolioExceptionHandler</size>" as TE4 <<warning>>
 
 rectangle "<b>Cash</b>\nPOST …/deposits · …/withdrawals" as CR <<external>>
-rectangle "<b>1 · Convert input</b>\nMoney, sign not checked yet" as C1 <<adapter_in>>
-rectangle "<b>2 · Load portfolio</b>\nPortfolioPort" as C2 <<application>>
-rectangle "<b>3 · Apply the rule</b>\nPortfolio.deposit / withdraw" as C3 <<domain>>
+rectangle "<b>2 · Convert input</b>\nMoney, sign not checked yet" as C1 <<adapter_in>>
+rectangle "<b>3 · Load your portfolio</b>\nOwnedPortfolios" as C2 <<application>>
+rectangle "<b>4 · Apply the rule</b>\nPortfolio.deposit / withdraw" as C3 <<domain>>
 rectangle "<b>200 OK</b>" as COK <<highlight>>
 
 rectangle "<b>404</b> Portfolio Not Found\n<size:12>PortfolioExceptionHandler</size>" as CE2 <<warning>>
 rectangle "<b>400</b> Invalid Amount\n<size:12>SharedExceptionHandler</size>\nwithdraw: <b>409</b> Insufficient Funds\n<size:12>PortfolioExceptionHandler</size>" as CE3 <<warning>>
 
+RQ -down-> WHO
+WHO -[$ERR]right-> WE
+WHO -[$OK]down-> TR
+WHO -[$OK]down-> CR
 TR -down-> T1
 T1 -[$OK]down-> T2
 T2 -[$OK]down-> T3

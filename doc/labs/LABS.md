@@ -4,7 +4,7 @@ description: Three labs, in this order, in the first part of the term.
 
 # The three labs
 
-The course runs three labs in the first part of the term, in this order. They practise the first part of the course: Domain-Driven Design and hexagonal architecture.
+The course runs three labs in the first part of the term, in this order. They practice the first part of the course: Domain-Driven Design and hexagonal architecture.
 
 | Lab | What you build | Effort | Read first |
 |---|---|---|---|

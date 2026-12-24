@@ -10,7 +10,7 @@ A FIFO rule should be testable without a web server or database. Importing JPA o
 
 ## Decision
 
-> **Update (issue #50):** There is no separate `domain` Maven module any more. Domain code lives in `portfolio.domain`, `marketdata.domain` and `shared.domain`, inside one module whose classpath also holds Spring and JPA. So a Spring import in the domain still compiles. ArchUnit rule 1 ("the domain is plain Java") fails the build when the tests run. It checks every `..domain..` package. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
+> **Update (issue #50):** There is no separate `domain` Maven module any more. Domain code lives in `portfolio.domain`, `marketdata.domain`, `identity.domain` and `shared.domain`, inside one module whose classpath also holds Spring and JPA. So a Spring import in the domain still compiles. ArchUnit rule 1 ("the domain is plain Java") fails the build when the tests run. It checks every `..domain..` package. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
 
 Domain **production code** uses JDK types and domain types, with no Spring, JPA or validation-framework dependency. Constructor and operation checks express domain constraints. Transaction demarcation belongs to application services, using Jakarta Transactions.
 

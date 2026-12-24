@@ -21,7 +21,7 @@ An architectural review should distinguish observed behavior, a possible weaknes
 
 ## Baseline and evidence
 
-HexaStock is one Maven module, organised by feature first (`portfolio`, `marketdata`), plus the `shared` kernel and the `bootstrap` wiring package. Both JPA and MongoDB persistence adapters live in `portfolio/adapter/out/persistence`. The domain packages use no framework APIs; application code uses Jakarta transactions and no Spring imports. The `bootstrap` package supplies runtime wiring. Test dependencies are a separate concern from production dependencies.
+HexaStock is one Maven module, organized by feature first (`portfolio`, `marketdata`, `identity`), plus the `shared` kernel and the `bootstrap` wiring package. The portfolio's JPA and MongoDB persistence adapters live in `portfolio/adapter/out/persistence`. The domain packages use no framework APIs; application code uses Jakarta transactions and no Spring imports. The `bootstrap` package supplies runtime wiring. Test dependencies are a separate concern from production dependencies.
 
 Start from the [architecture map](../architecture/ARCHITECTURE-MAP.md), [runtime guarantees](../architecture/RUNTIME-AND-VERIFICATION.md), and [ADRs](../architecture/adr/README.md). ArchUnit rules check selected package dependencies, where classes live and who may rebuild a stored portfolio. Because everything shares one classpath, a forbidden import still compiles; these rules fail the build when the tests run. They do not prove every property of DDD, data consistency, security, or operational readiness.
 

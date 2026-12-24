@@ -37,7 +37,7 @@ Average historical purchase price is **not** the cost basis per remaining share.
 
 `GetStockPriceUseCase` is market data's public contract, so the portfolio feature never sees a provider adapter. Inside market data, `getPrices` calls the provider port once per ticker, in sequence. Sequential execution alone does not enforce a requests-per-minute quota.
 
-The real provider adapters cache each ticker's quote for five minutes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy, and `getPrices` makes one such call per ticker, so a repeated report reuses recent quotes, just like a sale. The random mock has no cache.
+The real provider adapters cache each ticker's quote for five minutes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy, and `getPrices` makes one such call per ticker, so a repeated report reuses recent quotes, just like a sale. The demonstration adapters have no cache.
 
 {% hint style="warning" %}
 

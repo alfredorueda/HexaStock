@@ -58,6 +58,6 @@ Additionally, the `domain` module publishes a `test-jar` containing shared test 
 
 ## Relation to other specifications
 
-- **Gherkin:** Module structure is transparent to behavioural specifications.
+- **Gherkin:** Module structure is transparent to behavioral specifications.
 - **OpenAPI:** The REST adapter module is the one that implements the OpenAPI contract.
 - **PlantUML:** Architecture diagrams show logical layers. Maven modules are the physical enforcement of those layers. This ADR bridges the conceptual (PlantUML) and physical (Maven) views.

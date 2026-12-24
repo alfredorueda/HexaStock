@@ -33,7 +33,7 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 The REST controller maps domain records through `TransactionDTO.from`; the service does not return DTOs or expose nested value objects. Cash transactions have null `ticker` and `unitPrice`, quantity zero and profit zero. Purchases also have profit zero; sales carry their realized profit.
 
-There is no pagination, date/ticker filtering or guaranteed ordering contract. The `type` string is not validated against an enum by the controller. For an unknown non-blank portfolio ID, the service queries transactions without checking portfolio existence, producing an empty list when none exist.
+There is no pagination, date/ticker filtering or guaranteed ordering contract. The `type` string is not validated against an enum by the controller. The service loads the portfolio first, so an unknown non-blank portfolio ID returns **404**, title `Portfolio Not Found`.
 
 {% hint style="warning" %}
 
@@ -43,7 +43,7 @@ There is no pagination, date/ticker filtering or guaranteed ordering contract. T
 
 ## Trace to the code
 
-`PortfolioRestController.getTransactions` → `TransactionService.getTransactions` → `TransactionPort.getTransactionsByPortfolioId`; DTO mapping occurs in the controller.
+`PortfolioRestController.getTransactions` → `TransactionService.getTransactions` → `OwnedPortfolios.load`, then `TransactionPort.getTransactionsByPortfolioId`; DTO mapping occurs in the controller.
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/get-transaction-history.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 

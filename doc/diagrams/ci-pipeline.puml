@@ -1,6 +1,6 @@
 @startuml ci-pipeline
 !include style/hexastock-style.puml
-$title("CI / build.yml", "Three test steps, cheapest first")
+$title("CI / build.yml", "Two jobs; in the first, three test steps, cheapest first")
 top to bottom direction
 skinparam nodesep 30
 skinparam ranksep 40
@@ -16,12 +16,15 @@ package "job build-and-test · 20-minute timeout" as Job {
   rectangle "<b>Always: upload</b>\n<b>test-results</b>\n<b>jacoco-reports</b>" as U <<highlight>>
 }
 
+rectangle "<b>job frontend</b> · 10-minute timeout\nReact front end: npm ci\nlint · test · build\n<size:12>no Java, no Docker</size>" as Front <<test>>
+
 package "Hosted services, not in build.yml" as Hosted {
   rectangle "<b>Ruleset on main</b>\nneeds a pull request\nand this check green" as R <<bootstrap>>
   rectangle "<b>SonarCloud</b>\nautomatic analysis\n<color:$WARN_TEXT>no coverage import</color>" as Z <<external>>
 }
 
 T --> S0
+T --> Front
 S0 -right-> S1
 S1 -[$OK]right-> S2
 S2 -[$OK]right-> S3

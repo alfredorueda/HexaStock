@@ -102,13 +102,13 @@ class Svg:
 NAME = "testing-test-counts"
 COUNTED_ON = "December 2026"
 ROWS = [  # label, tool, tests (as counted by Surefire), in the fast group?, note on what it starts
-    ("Domain", "JUnit", 118, True, ""),
-    ("Services and bootstrap", "Mockito", 34, True, ""),
-    ("Mappers, market-data adapters", "JUnit, WireMock", 35, True, ""),
-    ("Architecture rules", "ArchUnit", 47, True, ""),
-    ("REST web slices", "@WebMvcTest", 22, False, "starts Spring MVC, no Docker"),
-    ("Database adapters", "Testcontainers", 22, False, "needs Docker"),
-    ("Assembled application", "@SpringBootTest", 41, False, "needs Docker"),
+    ("Domain", "JUnit", 153, True, ""),
+    ("Services and bootstrap", "Mockito", 76, True, ""),
+    ("Mappers, market-data adapters", "JUnit, WireMock", 54, True, ""),
+    ("Architecture rules", "ArchUnit", 59, True, ""),
+    ("REST web slices", "@WebMvcTest", 37, False, "starts Spring MVC, no Docker"),
+    ("Database adapters", "Testcontainers", 35, False, "needs Docker"),
+    ("Assembled application", "@SpringBootTest", 78, False, "needs Docker"),
 ]
 
 
@@ -122,7 +122,7 @@ def main():
 
     fast_fill, fast_border = "#7CC4C8", ROLE["test"][1]
     slow_fill, slow_border = "#F2B98A", ROLE["adapter_in"][1]
-    x0, scale, y = 290, 3.3, 128
+    x0, scale, y = 290, 3.2, 128
     for label, tool, n, is_fast, needs in ROWS:
         if not is_fast and label == "REST web slices":
             y += 16
@@ -134,7 +134,7 @@ def main():
                  fast_border if is_fast else slow_border, 1.4, rx=4)
         svg.text(x0 + bw + 10, y + 27, str(n), 17, TITLE, "bold")
         if needs:
-            svg.text(510, y + 27, needs, 14.5, ROLE["adapter_in"][2])
+            svg.text(600, y + 27, needs, 14.5, ROLE["adapter_in"][2])
         y += 50
 
     ly = y + 26

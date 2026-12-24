@@ -1,0 +1,142 @@
+.frame {
+  min-height: 100dvh;
+}
+.skip {
+  position: fixed;
+  z-index: 60;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--action);
+  color: var(--on-action);
+  transform: translateY(-80px);
+}
+.skip:focus {
+  transform: none;
+}
+.home {
+  text-decoration: none;
+  border-radius: 8px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+}
+.name {
+  display: grid;
+  line-height: 1.2;
+}
+.name small {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.sidebar {
+  display: none;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 20px;
+}
+.main {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4px 20px 48px;
+}
+
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-inline: -10px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav a:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.nav a[aria-current='page'] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.nav ul {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+.navDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline: 4px;
+  background: var(--line-strong);
+  border-radius: 50%;
+}
+.nav a[aria-current='page'] .navDot {
+  background: var(--brand);
+}
+.navName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 1100px) {
+  .frame {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    height: 100dvh;
+    padding: 26px 22px 16px;
+    border-right: 1px solid var(--line);
+  }
+  .topbar {
+    display: none;
+  }
+  .main {
+    padding: 28px 36px 56px;
+  }
+}
+@media (max-width: 699px) {
+  .topbar {
+    height: 54px;
+    padding: 0 16px;
+  }
+  .main {
+    padding: 2px 16px 116px;
+  }
+}

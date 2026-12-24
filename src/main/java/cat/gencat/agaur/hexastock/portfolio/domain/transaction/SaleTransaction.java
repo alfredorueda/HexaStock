@@ -13,7 +13,7 @@ import java.util.Objects;
  * A stock sale — shares sold at a given unit price, with recorded profit.
  *
  * <p>Contains the ticker, quantity, unit price, total proceeds, and the
- * realised profit (proceeds minus cost basis). This is the only transaction
+ * realized profit (proceeds minus cost basis). This is the only transaction
  * subtype that carries a profit field.</p>
  */
 public record SaleTransaction(

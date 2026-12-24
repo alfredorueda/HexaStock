@@ -1,10 +1,10 @@
 @startuml arch-history-two-reads
 !include ../../diagrams/style/hexastock-style.puml
-$title("AGGREGATES / HISTORY", "A sale loads current state; the history screen queries records")
+$title("AGGREGATES / HISTORY", "A sale changes current state; the history screen reads records")
 
 top to bottom direction
 skinparam defaultTextAlignment center
-skinparam nodesep 70
+skinparam nodesep 90
 skinparam ranksep 40
 
 rectangle "<b>A sale</b>\nPOST …/sales" as Sale <<adapter_in>>
@@ -29,10 +29,12 @@ package "<b>Transaction records</b>\npast operations, outside the aggregate" as 
 
 Sale -[$KEY]down-> PP : load
 PP -[$KEY]down-> Agg
-Screen -[$KEY]down-> TP : query
+Screen -[$KEY]down-> TP : <b>2</b> query
+Screen ..> PP : <b>1</b> yours?
 TP -[$KEY]down-> Hist
 
 legend bottom
-  The history query never builds the aggregate. Keeping history outside it does not cap how many lots the aggregate holds.
+  The history screen loads the aggregate only to check its owner; the records come from a separate query.
+  Keeping history outside the aggregate does not cap how many lots it holds.
 endlegend
 @enduml

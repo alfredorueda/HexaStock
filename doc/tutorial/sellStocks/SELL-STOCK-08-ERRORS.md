@@ -10,19 +10,19 @@ description: Locate each failure and explain its HTTP response.
 
 ## Follow the first failing boundary
 
-Error order matters. The controller builds value objects first; then the service loads the portfolio, fetches a price and calls the aggregate. The first failure stops the path.
+Error order matters. Without a valid access token the request never reaches the controller: Spring Security answers 401 `Sign In Required` ([signing in](../../frontend/02-SIGNING-IN.md)). After that, the controller builds value objects first; then the service loads the portfolio, fetches a price and calls the aggregate. The first failure stops the path.
 
 ![Five checks in order; the first one that fails picks the HTTP error](../../../.gitbook/assets/sell-error-gates.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-gates.svg)
 
-Three `@ControllerAdvice` classes, one in each owner's web adapter, return `ProblemDetail` responses (RFC 9457, which replaced RFC 7807): [SharedExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java), [PortfolioExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java) and [MarketDataExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java). Every `@ControllerAdvice` applies to all controllers, so a quote failure during a sale gets 503 from the market data handler.
+Three `@ControllerAdvice` classes answer a failed sale, each in the web adapter of its owner. They return `ProblemDetail` responses (RFC 9457, which replaced RFC 7807): [SharedExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java), [PortfolioExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java) and [MarketDataExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java). Every `@ControllerAdvice` applies to all controllers, so a quote failure during a sale gets 503 from the market data handler.
 
 | Condition | Origin | Exception | HTTP / title | Handler |
 | --- | --- | --- | --- | --- |
 | Zero or negative quantity | `ShareQuantity.positive(...)` in controller | `InvalidQuantityException` | 400 / Invalid Quantity | Shared |
 | Invalid ticker format | `Ticker.of(...)` in controller | `InvalidTickerException` | 400 / Invalid Ticker | Shared |
-| Missing portfolio | Application service lookup | `PortfolioNotFoundException` | 404 / Portfolio Not Found | Portfolio |
+| Missing portfolio, or somebody else's | Application service lookup | `PortfolioNotFoundException` | 404 / Portfolio Not Found | Portfolio |
 | Ticker not held | `Portfolio.sell(...)` | `HoldingNotFoundException` | 404 / Holding Not Found | Portfolio |
 | Not enough shares | `Holding.sell(...)` | `ConflictQuantityException` | 409 / Conflict Quantity | Portfolio |
 | Quote provider failure | Market data provider adapter | `ExternalApiException` | 503 / External API Error | Market data |
@@ -47,7 +47,7 @@ The lookup is empty, so the service throws `PortfolioNotFoundException` with det
 
 ## Overselling: stop before mutation
 
-Assume the portfolio owns **10 AAPL shares** and the request sells **100**. After the quote arrives, `Holding.sell(...)` rejects it before touching any lot. The response is **409 Conflict** with these fields, plus the `instance` path that Spring adds:
+Assume the portfolio owns **10 AAPL shares** and the request sells **100**. After the quote arrives, `Holding.sell(...)` rejects it before touching any lot. The response is **409 Conflict** with this body:
 
 ```json
 {

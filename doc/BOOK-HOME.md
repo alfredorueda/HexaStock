@@ -2,7 +2,7 @@
 
 Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
-![Two features, portfolio and marketdata, each a hexagon between clients, databases and quote APIs](../.gitbook/assets/hexastock-at-a-glance.png)
+![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../.gitbook/assets/hexastock-at-a-glance.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexastock-at-a-glance.svg)
 
@@ -72,6 +72,12 @@ Step 7: [aggregates](DDD%20Portfolio%20and%20Transactions.md) and [concurrency](
 **Know what you are reading.** A page describes the current code, a lab, an extra exercise, a proposal or a review of alternatives. [Start Here](learning/START-HERE.md#understand-the-scope-of-each-reading) shows how to tell them apart. On a small screen, open a diagram's full-size link.
 
 {% endhint %}
+
+## See it in your browser
+
+![HexaStock on a computer and on a phone](../.gitbook/assets/frontend-hero.png)
+
+HexaStock also has a front end, made with React. Create an account, buy and sell shares, and see the use cases at work: [start the front end](frontend/FRONTEND.md).
 
 ## Labs
 

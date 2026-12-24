@@ -1,0 +1,27 @@
+@startuml frontend-two-questions
+!include ../../diagrams/style/hexastock-style.puml
+$title("SIGNING IN / WHO MAY SELL", "Two questions before the domain sees the sale")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 60
+skinparam ranksep 46
+
+rectangle "<b>POST …/sales</b>\nwith an access token" as Req <<external>>
+rectangle "<b>1 · Who are you?</b>\nIs the token genuine and still valid?\n<size:12>SecurityConfig, before any controller</size>" as Q1 <<bootstrap>>
+rectangle "<b>2 · Is this portfolio yours?</b>\nportfolio.belongsTo(user)\n<size:12>OwnedPortfolios, in the application layer</size>" as Q2 <<application>>
+rectangle "<b>Portfolio.sell(...)</b>\nthe business rules" as Dom <<domain>>
+rectangle "<b>200 OK</b>" as OK <<highlight>>
+
+rectangle "<b>401</b> Sign In Required" as E1 <<warning>>
+rectangle "<b>404</b> Portfolio Not Found\n<size:12>the same answer as for an id that does not exist</size>" as E2 <<warning>>
+rectangle "<b>409</b> Conflict Quantity\n<size:12>and the other business errors</size>" as E3 <<warning>>
+
+Req --> Q1
+Q1 -[$OK]-> Q2 : "\nthe user id  "
+Q2 -[$OK]-> Dom
+Dom -[$OK]-> OK
+Q1 -[$ERR]right-> E1
+Q2 -[$ERR]right-> E2
+Dom -[$ERR]right-> E3
+@enduml

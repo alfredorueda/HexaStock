@@ -55,6 +55,6 @@ Key implementation decisions:
 
 ## Relation to other specifications
 
-- **Gherkin:** Gherkin scenarios describe behaviour in persistence-agnostic terms. Integration tests exercise the full persistence path, verifying that Gherkin-specified behaviour survives round-trip persistence.
+- **Gherkin:** Gherkin scenarios describe behavior in persistence-agnostic terms. Integration tests exercise the full persistence path, verifying that Gherkin-specified behavior survives round-trip persistence.
 - **OpenAPI:** No direct relation. The API contract is persistence-agnostic.
 - **PlantUML:** Persistence class diagrams (if present under `doc/tutorial/`) show the JPA entity model. This ADR explains why a separate entity model exists.

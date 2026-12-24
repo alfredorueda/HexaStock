@@ -1,13 +1,26 @@
 package cat.gencat.agaur.hexastock.bootstrap;
 
+import cat.gencat.agaur.hexastock.identity.application.port.in.RegistrationUseCase;
+import cat.gencat.agaur.hexastock.identity.application.port.in.SessionUseCase;
+import cat.gencat.agaur.hexastock.identity.application.port.out.AccessTokenPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.PasswordHasherPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.RefreshSecretPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.SessionPort;
+import cat.gencat.agaur.hexastock.identity.application.port.out.UserPort;
+import cat.gencat.agaur.hexastock.identity.application.service.RegistrationService;
+import cat.gencat.agaur.hexastock.identity.application.service.SessionService;
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetClosingPricesUseCase;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
+import cat.gencat.agaur.hexastock.marketdata.application.port.out.ClosingPriceProviderPort;
 import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import cat.gencat.agaur.hexastock.marketdata.application.service.GetClosingPricesService;
 import cat.gencat.agaur.hexastock.marketdata.application.service.GetStockPriceService;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ReportingUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCase;
+import cat.gencat.agaur.hexastock.portfolio.application.port.in.ValueHistoryUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
 import cat.gencat.agaur.hexastock.portfolio.application.service.CashManagementService;
@@ -15,10 +28,16 @@ import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioLifecyc
 import cat.gencat.agaur.hexastock.portfolio.application.service.PortfolioStockOperationsService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.ReportingService;
 import cat.gencat.agaur.hexastock.portfolio.application.service.TransactionService;
+import cat.gencat.agaur.hexastock.portfolio.application.service.ValueHistoryService;
 import cat.gencat.agaur.hexastock.portfolio.domain.reporting.HoldingPerformanceCalculator;
+import cat.gencat.agaur.hexastock.portfolio.domain.reporting.ValueHistoryCalculator;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.time.Clock;
+import java.time.Duration;
 
 /**
  * Composition root of HexaStock.
@@ -63,6 +82,11 @@ public class SpringAppConfig {
   }
 
   @Bean
+  GetClosingPricesUseCase getClosingPricesUseCase(ClosingPriceProviderPort closingPriceProviderPort) {
+    return new GetClosingPricesService(closingPriceProviderPort);
+  }
+
+  @Bean
   PortfolioLifecycleUseCase getPortfolioLifecycleUseCase() {
     return new PortfolioLifecycleService(portfolioPort);
   }
@@ -79,6 +103,33 @@ public class SpringAppConfig {
 
   @Bean
   TransactionUseCase getTransactionUseCase() {
-    return new TransactionService(transactionPort);
+    return new TransactionService(portfolioPort, transactionPort);
+  }
+
+  @Bean
+  ValueHistoryUseCase getValueHistoryUseCase(GetClosingPricesUseCase getClosingPricesUseCase) {
+    // Transactions carry the local date and time of the server, so its zone says when a day ends.
+    // The demonstration market closes at 21:00 UTC. In a zone ahead of UTC+3, "yesterday" is worth
+    // what it was one close earlier until that hour has passed.
+    return new ValueHistoryService(portfolioPort, transactionPort, getClosingPricesUseCase,
+            new ValueHistoryCalculator(), Clock.systemDefaultZone());
+  }
+
+  @Bean
+  Clock clock() {
+    return Clock.systemUTC();
+  }
+
+  @Bean
+  RegistrationUseCase getRegistrationUseCase(UserPort userPort, PasswordHasherPort passwordHasherPort, Clock clock) {
+    return new RegistrationService(userPort, passwordHasherPort, clock);
+  }
+
+  @Bean
+  SessionUseCase getSessionUseCase(UserPort userPort, SessionPort sessionPort, PasswordHasherPort passwordHasherPort,
+                                   AccessTokenPort accessTokenPort, RefreshSecretPort refreshSecretPort, Clock clock,
+                                   @Value("${hexastock.security.session-lifetime}") Duration sessionLifetime) {
+    return new SessionService(userPort, sessionPort, passwordHasherPort, accessTokenPort, refreshSecretPort,
+            clock, sessionLifetime);
   }
 }

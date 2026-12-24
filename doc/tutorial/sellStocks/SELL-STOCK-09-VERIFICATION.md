@@ -89,7 +89,7 @@ Testcontainers starts MySQL and MongoDB in Docker. The trading HTTP tests use My
 US-07 acceptance criteria
   → sell-stocks.feature / US-07.FIFO-2
   → @SpecificationRef on a JUnit method
-  → assertions against production behaviour
+  → assertions against production behavior
 ```
 
 {% hint style="warning" %}
@@ -110,7 +110,7 @@ What would a passing 1240.00 cost-basis assertion miss if it were the only asser
 
 <summary>Check your answer</summary>
 
-It could miss an incorrect cash update or incorrectly retained lots. Assert cash and surviving lot state through the aggregate; use persistence/HTTP tests for save-and-reload behaviour and dedicated transactional/concurrency tests for rollback and competing writes.
+It could miss an incorrect cash update or incorrectly retained lots. Assert cash and surviving lot state through the aggregate; use persistence/HTTP tests for save-and-reload behavior and dedicated transactional/concurrency tests for rollback and competing writes.
 
 </details>
 

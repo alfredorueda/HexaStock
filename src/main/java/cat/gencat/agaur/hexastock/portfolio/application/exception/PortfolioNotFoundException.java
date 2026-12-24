@@ -1,17 +1,16 @@
 package cat.gencat.agaur.hexastock.portfolio.application.exception;
 
 /**
- * PortfolioNotFoundException indicates that a requested portfolio could not be found.
+ * PortfolioNotFoundException indicates that the user has no portfolio with the requested ID.
  *
  * <p>This is an <strong>application-layer</strong> exception: it is thrown by application
- * services when a use case is invoked with a portfolio identifier that does not exist
- * in the system.  The check occurs <em>before</em> the domain model is invoked, so it
- * guards an application-level precondition rather than a domain invariant.</p>
+ * services while they load the portfolio, so it guards a precondition of the use case
+ * rather than a domain invariant.</p>
  *
- * <p>This exception is typically thrown when:</p>
+ * <p>There are two reasons, and both give the same answer on purpose:</p>
  * <ul>
- *   <li>A portfolio operation is attempted using an invalid or non-existent portfolio ID</li>
- *   <li>A portfolio lookup fails because the requested portfolio has been deleted or never existed</li>
+ *   <li>No portfolio has that ID</li>
+ *   <li>The portfolio exists but belongs to somebody else, who should not be revealed</li>
  * </ul>
  */
 public class PortfolioNotFoundException extends RuntimeException {

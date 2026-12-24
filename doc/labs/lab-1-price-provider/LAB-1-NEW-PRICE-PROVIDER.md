@@ -20,7 +20,7 @@ description: Add an adapter for another stock price provider and prove that the 
 
 ## Context (what already exists in HexaStock)
 
-HexaStock already has **two** implementations of the same outbound port (`StockPriceProviderPort`) that call external providers (plus `MockFinhubStockPriceAdapter`, which makes up random demonstration prices):
+HexaStock already has **two** implementations of the same outbound port (`StockPriceProviderPort`) that call external providers (plus `MockFinhubStockPriceAdapter` and `DemoMarketStockPriceAdapter`, which make up prices for demonstrations):
 
 * **Finnhub adapter**
 * **AlphaVantage adapter**
@@ -34,6 +34,8 @@ They are both **driven adapters** (outbound): the application calls them through
 Your task is to add **another real-provider adapter**, using a different provider, with the same contract and behavior.
 
 Note that `StockPriceProviderPort.fetchStockPrice(Ticker)` returns a `StockPrice` record containing a `Ticker`, a `Price` value object, and an `Instant`. Your adapter must construct this return value using the proper Value Objects.
+
+**One port is enough.** Past prices have a port of their own, `ClosingPriceProviderPort`. `NoClosingPricesAdapter` already answers it for every profile except `demomarket`, so the application starts with your profile and you write nothing for it. Requests for past prices then answer 501, as they do with Finnhub.
 
 ## Provider options (examples)
 
@@ -108,11 +110,11 @@ Make it possible to switch providers without touching the core code. Use one of 
 * `application-alphaVantage.properties` (match the existing `alphaVantage` profile)
 * `application-twelvedata.properties`
 
-Put them in `src/main/resources`. Today the Finnhub and Alpha Vantage settings live in `application.properties`, and each adapter class is switched on by its `@Profile`.
+Put them in `src/main/resources`. Today the Finnhub and Alpha Vantage settings live in `application.properties`, and each adapter class is switched on by its `@Component` and `@Profile`. Yours needs the same two annotations, with your own profile name.
 
 Then activate via:
 
-* `./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,twelvedata` from the repository root, after `docker compose up -d` (keep a persistence profile active)
+* `./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,twelvedata` from the repository root, after `docker compose up -d --wait mysql` (keep a persistence profile active). In Windows PowerShell: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,twelvedata"`
 * or `--spring.profiles.active=jpa,twelvedata` when launching the packaged application
 
 **Option B: Property-based selection**
@@ -130,7 +132,7 @@ Your final result must allow:
 ### 3) API key management (free-tier ready)
 
 * Store the API key in an environment variable or an untracked local configuration file. Committed properties should contain placeholders, not credentials.
-* If the key is missing, fail fast with a clear error message.
+* If the key is missing, fail fast with a clear error message. The existing adapters do not check it, so there is no example to copy.
 
 ### 4) Error handling contract (keep behavior consistent)
 
@@ -163,7 +165,25 @@ Write one of these:
 * Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so Docker must be running; `./mvnw verify` runs it.
 * Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. Then point your adapter at a local HTTP stub with deterministic quotes.
 * Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
+* The base class registers a user and signs in before each test, so its helper methods already send an access token.
+* If you copied `@Cacheable` from the other adapters, clear the cache `stockPrices` before you quote the same ticker at a new price. Otherwise the second quote returns the first price.
 * Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
+
+## See your prices in the running application
+
+Start the application with your profile. Every request about prices or portfolios needs a [signed-in user](../../frontend/02-SIGNING-IN.md). Choose one way:
+
+* **Swagger UI**, at `http://localhost:8081/swagger-ui.html`. Send `POST /api/auth/register` and then `POST /api/auth/sign-in` with [your e-mail and password](../../api/US-13-REGISTER-AND-SIGN-IN.md#request-example). Copy the `accessToken` of the answer, press **Authorize** and paste it. `GET /api/stocks/AAPL` now answers with the price from your adapter.
+* **[calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http)**, with the HTTP Client of IntelliJ IDEA. Run the requests from top to bottom: the first two register and sign in, and the others create a portfolio, buy and sell.
+* **The front end.** Start it as [its page](../../frontend/FRONTEND.md) says, but with your profile in place of `demomarket`. Create an account and a portfolio, press **Buy or sell** and choose a stock: *Price now* comes from your adapter.
+
+The access token lasts 10 minutes. If a request answers 401, sign in again. If you have restarted the application, register again first, because MySQL starts with empty tables.
+
+{% hint style="info" %}
+
+**Few calls in your free plan?** The front end asks for the prices again every 15 seconds. The Finnhub and Alpha Vantage adapters have an `@Cacheable` line that keeps each price for five minutes; you can copy it.
+
+{% endhint %}
 
 ## Proof of Hexagonal Architecture (mandatory explanation)
 

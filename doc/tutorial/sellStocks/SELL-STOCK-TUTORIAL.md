@@ -24,7 +24,7 @@ Each stage takes 10–20 minutes.
 | Stage | What you will be able to do |
 | --- | --- |
 | [1. Specify the sale](SELL-STOCK-01-BEHAVIOUR.md) | Calculate the result before reading implementation code. |
-| [2. Model and test the aggregate](SELL-STOCK-02-DOMAIN-TEST.md) | Express the sale as an observable domain behaviour. |
+| [2. Model and test the aggregate](SELL-STOCK-02-DOMAIN-TEST.md) | Express the sale as an observable domain behavior. |
 | [3. Follow the FIFO algorithm](SELL-STOCK-03-FIFO.md) | Trace every lot mutation and explain the invariants. |
 | [4. Cross the HTTP boundary](SELL-STOCK-04-HTTP-AND-PORTS.md) | Map a request onto the ports and feature packages. |
 | [5. Coordinate the use case](SELL-STOCK-05-ORCHESTRATION.md) | Separate application orchestration from domain decisions. |

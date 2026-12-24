@@ -67,6 +67,12 @@ class ArchitectureRulesCatchViolationsTest {
     }
 
     @Test
+    @DisplayName("Rule 6b rejects a persistence adapter that uses a security adapter")
+    void rule06bRejectsPersistenceUsingSecurity() {
+        assertViolation(ArchitectureRules.RULE_06B_OUTBOUND_ADAPTERS_ARE_INDEPENDENT, "UserTableThatHashesPasswords");
+    }
+
+    @Test
     @DisplayName("Rule 8 rejects market data code that knows portfolios")
     void rule08RejectsMarketDataDependingOnPortfolio() {
         assertViolation(ArchitectureRules.RULE_08_MARKETDATA_DOES_NOT_KNOW_PORTFOLIO, "QuoteServiceThatKnowsPortfolios");
@@ -147,6 +153,21 @@ class ArchitectureRulesCatchViolationsTest {
         String report = report(ArchitectureRules.RULE_13_ONLY_PERSISTENCE_REBUILDS_A_PORTFOLIO);
         assertFalse(report.contains("MapperThatRebuildsAPortfolio"),
                 "A persistence adapter may rebuild a portfolio, but the report was:\n" + report);
+    }
+
+    @Test
+    @DisplayName("Rule 14 rejects a portfolio use case that does not ask who is calling")
+    void rule14RejectsAUseCaseWithoutAUser() {
+        assertViolation(ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING,
+                "UseCaseThatForgetsTheUser.close(");
+    }
+
+    @Test
+    @DisplayName("Rule 14 accepts a portfolio use case that takes the user first")
+    void rule14AcceptsAUseCaseWithAUser() {
+        String report = report(ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING);
+        assertFalse(report.contains("UseCaseThatForgetsTheUser.open("),
+                "A use case that takes the user first is right, but the report was:\n" + report);
     }
 
     private static void assertViolation(ArchRule rule, String offendingClass) {

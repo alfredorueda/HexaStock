@@ -1,0 +1,452 @@
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.button svg {
+  flex: none;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.primary {
+  background: var(--action);
+  color: var(--on-action);
+}
+.primary:hover:not(:disabled) {
+  background: var(--action-hover);
+}
+.accent {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.accent:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.quiet {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+.quiet:hover:not(:disabled) {
+  background: var(--sunken);
+  border-color: var(--control);
+}
+.icon {
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-2);
+}
+.icon:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+.wide {
+  width: 100%;
+  min-height: 48px;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  min-width: 0;
+}
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.cardHead p {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  margin-top: 2px;
+  text-wrap: pretty;
+}
+.link {
+  flex: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+}
+.link:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* Gain or loss: arrow + sign + color, never color alone */
+.delta {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.delta svg {
+  flex: none;
+}
+.up {
+  color: var(--gain);
+}
+.down {
+  color: var(--loss);
+}
+.flat {
+  color: var(--ink-2);
+}
+.pill {
+  padding: 3px 9px 3px 7px;
+  border-radius: 7px;
+  font-size: 13.5px;
+}
+.pill.up {
+  background: var(--gain-soft);
+}
+.pill.down {
+  background: var(--loss-soft);
+}
+.pill.flat {
+  background: var(--sunken);
+}
+
+/* Fields */
+.field {
+  display: grid;
+  gap: 6px;
+}
+.label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 10px;
+}
+.control:focus-within {
+  border-color: var(--series-1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--series-1) 22%, transparent);
+}
+.control[data-invalid] {
+  border-color: var(--loss);
+}
+.control input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  padding: 0;
+  background: none;
+  outline: none;
+  font-size: 17px;
+}
+.control input::placeholder {
+  color: var(--ink-3);
+}
+.affix {
+  color: var(--ink-2);
+}
+.hint {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.fieldError {
+  font-size: 13.5px;
+  color: var(--loss);
+  font-weight: 500;
+}
+
+/* Problem banner */
+.problem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  background: var(--loss-soft);
+  color: var(--ink);
+}
+.problem svg {
+  grid-row: span 2;
+  margin-top: 2px;
+  color: var(--loss);
+}
+.problem strong {
+  font-weight: 650;
+}
+.problem p {
+  font-size: 14px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* Segmented control */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.segmented label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 0 auto;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.segmented label:hover {
+  color: var(--ink);
+}
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.segmented label:has(input:checked) {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.segmented label:has(input:focus-visible) {
+  outline: 2px solid var(--series-1);
+  outline-offset: 1px;
+}
+.stretch {
+  display: flex;
+}
+.stretch label {
+  min-height: 42px;
+}
+
+/* Empty and loading states */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 36px 20px;
+  text-align: center;
+}
+.empty p {
+  max-width: 42ch;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.empty svg {
+  color: var(--line-strong);
+  margin-bottom: 6px;
+}
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: var(--line);
+  opacity: 0.7;
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Stock mark: a dot in the color of the stock */
+.mark {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Sheet */
+.sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fromRight 0.28s var(--ease);
+}
+.sheet:focus {
+  outline: none;
+}
+.sheet::backdrop {
+  background: var(--scrim);
+  animation: fade 0.2s;
+}
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 12px 8px 24px;
+}
+.sheetHead h2 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.sheetBody {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 24px max(24px, env(safe-area-inset-bottom));
+}
+@keyframes fromRight {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+}
+@keyframes fromBottom {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 699px) {
+  .sheet {
+    inset: auto 0 0;
+    width: 100vw;
+    height: auto;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+  }
+  .sheet[open] {
+    animation-name: fromBottom;
+  }
+  .sheetHead {
+    padding-left: 20px;
+  }
+  .sheetBody {
+    padding-inline: 20px;
+  }
+}
+
+/* Toasts */
+.toasts {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  font-weight: 500;
+  animation: fromBottom 0.25s var(--ease);
+}
+.toast svg {
+  flex: none;
+  color: var(--gain);
+}
+@media (max-width: 699px) {
+  .toasts {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Select */
+.select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.select select {
+  appearance: none;
+  min-height: 42px;
+  padding: 0 36px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.select select:hover {
+  border-color: var(--control);
+}
+.select svg {
+  position: absolute;
+  right: 12px;
+  color: var(--ink-2);
+  pointer-events: none;
+}

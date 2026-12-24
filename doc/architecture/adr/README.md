@@ -8,7 +8,7 @@ Each ADR records one significant HexaStock decision: its context, rationale, alt
 
 {% endhint %}
 
-![The eighteen ADRs grouped into architecture, domain and API, platform, data and runtime, and testing; ADR-017 and ADR-018 replace older records](../../../.gitbook/assets/arch-adr-map.png)
+![The nineteen ADRs grouped into architecture, domain and API, platform, data and runtime, and testing; ADR-017 and ADR-018 replace older records](../../../.gitbook/assets/arch-adr-map.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-adr-map.svg)
 
@@ -20,17 +20,17 @@ A short document about one architectural decision: the context, the decision, th
 
 ## How ADRs relate to other specifications
 
-The HexaStock project uses multiple specification artefacts that complement each other:
+The HexaStock project uses multiple specification artifacts that complement each other:
 
 | Specification | What it defines | Example |
 |--------------|----------------|---------|
-| **Gherkin features** (`doc/features/`) | *What* the system does (behaviour) | "Shares are consumed from lots in FIFO order" |
+| **Gherkin features** (`doc/features/`) | *What* the system does (behavior) | "Shares are consumed from lots in FIFO order" |
 | **OpenAPI contract** (`doc/openapi.yaml`) | *What* the API looks like (contract) | `POST /api/portfolios/{id}/sales` request/response schema |
-| **PlantUML diagrams** (`doc/tutorial/*/diagrams/`) | *How* the structure looks (visualisation) | Domain model class diagram, hexagonal architecture layers |
+| **PlantUML diagrams** (`doc/tutorial/*/diagrams/`) | *How* the structure looks (visualization) | Domain model class diagram, hexagonal architecture layers |
 | **ADRs** (this directory) | *Why* a decision was made (rationale) | Why FIFO over LIFO? Why pessimistic locking over optimistic? |
-| **Technical architecture reference** (`doc/architecture/TECHNICAL-ARCHITECTURE-SPECIFICATION.md`) | *How* everything fits together (guided reference) | Reading route, role of each artefact, domain scope, extension backlog |
+| **Technical architecture reference** (`doc/architecture/TECHNICAL-ARCHITECTURE-SPECIFICATION.md`) | *How* everything fits together (guided reference) | Reading route, role of each artifact, domain scope, extension backlog |
 
-ADRs do not duplicate content from Gherkin, OpenAPI, or PlantUML. Instead, each ADR includes a "Relation to other specifications" section explaining how it connects to these artefacts.
+ADRs do not duplicate content from Gherkin, OpenAPI, or PlantUML. Instead, each ADR includes a "Relation to other specifications" section explaining how it connects to these artifacts.
 
 ## ADR index
 
@@ -52,8 +52,9 @@ ADRs do not duplicate content from Gherkin, OpenAPI, or PlantUML. Instead, each 
 | [ADR-014](ADR-014-specification-ref-traceability-annotation.md) | @SpecificationRef traceability annotation | Accepted | Custom repeatable annotation linking JUnit tests to Gherkin scenario identifiers at DOMAIN and INTEGRATION levels |
 | [ADR-015](ADR-015-explicit-bean-wiring-via-configuration.md) | Explicit bean wiring via @Configuration | Accepted | Application services wired via @Bean methods in SpringAppConfig, keeping services free of @Service annotations |
 | [ADR-016](ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md) | Detect MongoDB conflicts and retry the use case | Accepted | `@Version` optimistic locking on Mongo documents combined with `@RetryOnWriteConflict` application annotation and bootstrap aspect; complements the JPA locking in ADR-012 |
-| [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) | Feature first, hexagonal inside, one Maven module | Accepted | `portfolio`, `marketdata`, `shared` and `bootstrap` packages in one module; portfolio uses market data only through `GetStockPriceUseCase`; ArchUnit rules guard it |
+| [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) | Feature first, hexagonal inside, one Maven module | Accepted | `portfolio`, `marketdata`, `shared` and `bootstrap` packages in one module; portfolio uses market data only through its use cases, such as `GetStockPriceUseCase`; ArchUnit rules guard it |
 | [ADR-018](ADR-018-java-25-and-spring-boot-4.md) | Java 25 and Spring Boot 4 | Accepted | Java 25, Spring Boot 4.2.1, Maven 3.9.16; what changed in retries, JSON, MongoDB and tests |
+| [ADR-019](ADR-019-users-in-their-own-feature.md) | Users in their own feature | Accepted | `identity` holds accounts and sessions; a 10-minute access token, a refresh cookie that rotates, and only `UserId` shared with the other features |
 
 ## ADR lifecycle
 
@@ -68,11 +69,10 @@ ADR-001, ADR-002 and ADR-006 are **Superseded**; ADR-003 and ADR-010 are partly 
 
 The following areas are identified as implicit decisions that could benefit from formal ADRs (see the [extension backlog](../TECHNICAL-ARCHITECTURE-SPECIFICATION.md#extension-backlog) of the technical architecture reference):
 
-- Authentication and authorisation strategy
 - API versioning strategy
 - Database schema migration approach (Flyway/Liquibase)
 - Resilience patterns for external API calls (circuit breaker, retry)
-- Deployment strategy (containerisation, orchestration)
+- Deployment strategy (containerization, orchestration)
 - Domain events and event-driven decoupling
 
 ## Contributing

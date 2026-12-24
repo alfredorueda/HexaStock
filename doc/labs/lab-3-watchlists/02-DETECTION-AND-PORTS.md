@@ -46,7 +46,7 @@ The core sends each signal through `NotificationPort` and never knows where it g
 1. A **log adapter** in `notification/log` that writes one line per signal.
 2. A **second channel of your choice** in `notification/<channel>`: for example email, a webhook or a chat bot.
 
-Configuration selects one channel or both, for example `watchlist.notification.channels=log,email`. Switching channels must not change a single line of the domain, the application services or the service test. With both channels on, give the service a list of `NotificationPort`, or a small composite that knows only the port: rule 6b forbids one adapter package from using another.
+Configuration selects one channel or both, for example `watchlist.notification.channels=log,email`. Switching channels must not change a single line of the domain, the application services or the service test. With both channels on, give the service a list of `NotificationPort`, or a small composite that knows only the port: rule 6b forbids one adapter package from using another. Put that composite in `notification` itself, next to the packages of the channels.
 
 Read passwords and tokens from environment variables; never commit them. Test the second adapter against a local stub, such as a fake mail server or a local HTTP server (see [adapter contract tests](../../tutorial/testing/02-ADAPTER-CONTRACTS.md)), never a real account. Decide what happens when one channel fails, and test it.
 

@@ -2,11 +2,11 @@
 # BEHAVIOURAL SPECIFICATION — Sell Stocks (US-07)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
-# This file describes the functional behaviour of the Sell Stocks use case
+# This file describes the functional behavior of the Sell Stocks use case
 # in a human-readable format using Gherkin syntax.
 #
 # It is the canonical Gherkin for the FIFO sale scenarios of US-07. The Gherkin
-# scenarios here define the expected system behaviour independently of any
+# scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #
 # Only the FIFO scenarios are written here. The acceptance criteria
@@ -22,7 +22,7 @@
 #       Requirement  →  Scenario (.feature)  →  Test (JUnit)  →  Code
 #
 #   - When a test is annotated with @SpecificationRef(value = "US-07.FIFO-1"),
-#     a reader can look up this file to understand the business behaviour
+#     a reader can look up this file to understand the business behavior
 #     the test is verifying.
 #
 # This file is NOT executed by Cucumber or any BDD framework.
@@ -38,7 +38,7 @@
 Feature: Sell Stocks with FIFO Lot Consumption
 
   Background:
-    Given a portfolio exists for owner "Alice"
+    Given Alice is signed in and has a portfolio
     And the portfolio holds AAPL with the following lots (in purchase order):
       | Lot # | Shares | Purchase Price |
       |     1 |     10 |        100.00  |

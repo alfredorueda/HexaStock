@@ -6,16 +6,19 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Lot;
 import cat.gencat.agaur.hexastock.portfolio.domain.LotId;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.AccessTarget;
 import com.tngtech.archunit.core.domain.JavaAccess;
 import com.tngtech.archunit.core.domain.Dependency;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.CompositeArchRule;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 
@@ -27,14 +30,15 @@ import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAnyPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 /**
  * The architecture rules of HexaStock, written as executable checks.
  *
- * <p>HexaStock is organised <strong>by feature first</strong> ({@code portfolio},
- * {@code marketdata}) and <strong>hexagonal inside each feature</strong>
+ * <p>HexaStock is organized <strong>by feature first</strong> ({@code portfolio},
+ * {@code marketdata}, {@code identity}) and <strong>hexagonal inside each feature</strong>
  * ({@code domain}, {@code application}, {@code adapter}). {@code shared} holds the
  * small shared kernel and {@code bootstrap} wires everything together.</p>
  *
@@ -47,7 +51,8 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * <p>Rules 1&ndash;7 and 6b protect the layers inside a feature, rules 8&ndash;11b protect
  * the borders between features and rule 12 makes sure no class escapes the checks
  * by living in an unexpected package. Rule 13 protects the Portfolio aggregate: only
- * the persistence adapters may rebuild a stored portfolio. Rules 9 and 10 find features by their layers,
+ * the persistence adapters may rebuild a stored portfolio. Rule 14 makes every portfolio
+ * use case take the signed-in user first. Rules 9 and 10 find features by their layers,
  * so a new feature is checked without editing them.</p>
  *
  * <p>Important: all features share one Maven module and one classpath, so a
@@ -117,8 +122,8 @@ final class ArchitectureRules {
                     .because("data flows from the core to the outside through port.out interfaces");
 
     static final ArchRule RULE_06B_OUTBOUND_ADAPTERS_ARE_INDEPENDENT =
-            slices().matching(ROOT + "..(*).adapter.out.(*).(*)..")
-                    .should().notDependOnEachOther()
+            CompositeArchRule.of(slices().matching(ROOT + "..(*).adapter.out.(*)..").should().notDependOnEachOther())
+                    .and(slices().matching(ROOT + "..(*).adapter.out.(*).(*)..").should().notDependOnEachOther())
                     .as("Rule 6b: outbound adapters (for example JPA and MongoDB) do not depend on each other")
                     .because("each one is a separate technology behind the same port; "
                             + "either can be switched off or replaced without touching the other");
@@ -182,6 +187,15 @@ final class ArchitectureRules {
                             + "without taking any cash, so everywhere else a portfolio changes only "
                             + "through its business methods");
 
+    // ── Portfolios are private ───────────────────────────────────────────────
+
+    static final ArchRule RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING =
+            methods().that().areDeclaredInClassesThat().resideInAPackage(ROOT + "..portfolio.application.port.in..")
+                    .should(takeTheUserFirst())
+                    .as("Rule 14: every portfolio use case takes the signed-in user first")
+                    .because("a portfolio is private to its owner; a use case that is not told who is "
+                            + "asking cannot check it, and forgetting is easy when a new one is added");
+
     // ── Coverage: no class hides from the rules ──────────────────────────────
 
     static final ArchRule RULE_12_EVERY_CLASS_HAS_A_KNOWN_PLACE =
@@ -198,6 +212,15 @@ final class ArchitectureRules {
                             ROOT + ".portfolio.adapter.in.web..",
                             ROOT + ".portfolio.adapter.out.persistence.jpa..",
                             ROOT + ".portfolio.adapter.out.persistence.mongodb..",
+                            ROOT + ".identity.domain..",
+                            ROOT + ".identity.application.port.in..",
+                            ROOT + ".identity.application.port.out..",
+                            ROOT + ".identity.application.service..",
+                            ROOT + ".identity.application.exception..",
+                            ROOT + ".identity.adapter.in.web..",
+                            ROOT + ".identity.adapter.out.security..",
+                            ROOT + ".identity.adapter.out.persistence.jpa..",
+                            ROOT + ".identity.adapter.out.persistence.mongodb..",
                             ROOT + ".marketdata.domain..",
                             ROOT + ".marketdata.application.port.in..",
                             ROOT + ".marketdata.application.port.out..",
@@ -265,6 +288,19 @@ final class ArchitectureRules {
         String pkg = target.getPackageName();
         return pkg.equals(feature + ".domain") || pkg.startsWith(feature + ".domain.")
                 || pkg.equals(feature + ".application.port.in") || pkg.startsWith(feature + ".application.port.in.");
+    }
+
+    private static ArchCondition<JavaMethod> takeTheUserFirst() {
+        return new ArchCondition<>("take a UserId as the first parameter") {
+            @Override
+            public void check(JavaMethod method, ConditionEvents events) {
+                var parameters = method.getRawParameterTypes();
+                if (parameters.isEmpty() || !parameters.get(0).isEquivalentTo(UserId.class)) {
+                    events.add(SimpleConditionEvent.violated(method,
+                            method.getFullName() + " does not say which user is asking"));
+                }
+            }
+        };
     }
 
     private static DescribedPredicate<JavaClass> belongToAFeature() {

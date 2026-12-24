@@ -16,13 +16,13 @@ import java.math.BigDecimal;
  * {@code cashBalance} and {@code currency} fields for simpler JSON representation.</p>
  *
  * @param id          The unique identifier of the created portfolio
- * @param ownerName   The name of the portfolio owner
+ * @param name        The name the owner gave it
  * @param cashBalance The current cash balance available in the portfolio
  * @param currency    The ISO 4217 currency code (e.g., "USD")
  */
 public record CreatePortfolioResponseDTO(
     String id,
-    String ownerName,
+    String name,
     BigDecimal cashBalance,
     String currency
 ) {
@@ -35,7 +35,7 @@ public record CreatePortfolioResponseDTO(
     public static CreatePortfolioResponseDTO from(Portfolio portfolio) {
         return new CreatePortfolioResponseDTO(
             portfolio.getId().value(),
-            portfolio.getOwnerName(),
+            portfolio.getName(),
             portfolio.getBalance().amount(),
             "USD" // Fixed currency for the single-currency teaching model
         );

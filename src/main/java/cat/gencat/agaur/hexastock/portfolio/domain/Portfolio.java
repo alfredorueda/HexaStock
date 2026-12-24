@@ -6,6 +6,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -40,6 +41,7 @@ import java.util.*;
  * connecting users to their financial assets and activities.</p>
  */
 public class Portfolio {
+    private static final int MAX_NAME_LENGTH = 60;
 
     /**
      * Unique identifier for the portfolio.
@@ -47,9 +49,14 @@ public class Portfolio {
     private PortfolioId id;
     
     /**
-     * Name of the portfolio owner.
+     * The user this portfolio belongs to. It never changes.
      */
-    private String ownerName;
+    private UserId owner;
+
+    /**
+     * The name the owner gave it, to tell their portfolios apart.
+     */
+    private String name;
     
     /**
      * Current cash balance available for investment or withdrawal.
@@ -73,18 +80,21 @@ public class Portfolio {
      * Constructs a Portfolio with the specified attributes.
      *
      * @param id The unique identifier for the portfolio
-     * @param ownerName The name of the portfolio owner
+     * @param owner The user it belongs to
+     * @param name The name the owner gave it
      * @param balance The initial cash balance
      * @param createdAt The creation timestamp
      */
-    public Portfolio(PortfolioId id, String ownerName, Money balance, LocalDateTime createdAt) {
+    public Portfolio(PortfolioId id, UserId owner, String name, Money balance, LocalDateTime createdAt) {
         Objects.requireNonNull(id, "Portfolio id must not be null");
-        Objects.requireNonNull(ownerName, "Owner name must not be null");
+        Objects.requireNonNull(owner, "Owner must not be null");
+        Objects.requireNonNull(name, "Name must not be null");
         Objects.requireNonNull(balance, "Balance must not be null");
         Objects.requireNonNull(createdAt, "Created at must not be null");
 
         this.id = id;
-        this.ownerName = ownerName;
+        this.owner = owner;
+        this.name = name;
         this.balance = balance;
         this.createdAt = createdAt;
     }
@@ -92,11 +102,24 @@ public class Portfolio {
     /**
      * Factory method to create a new Portfolio instance with a generated ID.
      * 
-     * @param ownerName The name of the portfolio owner
+     * @param owner The user it belongs to
+     * @param name The name the owner gives it
      * @return A new Portfolio instance with zero balance and current timestamp
+     * @throws InvalidPortfolioNameException if the name is empty or too long
      */
-    public static Portfolio create(String ownerName) {
-        return new Portfolio(PortfolioId.generate(), ownerName, Money.ZERO, LocalDateTime.now());
+    public static Portfolio create(UserId owner, String name) {
+        String given = name == null ? "" : name.strip();
+        if (given.isEmpty() || given.length() > MAX_NAME_LENGTH) {
+            throw new InvalidPortfolioNameException("Enter a name of 1 to " + MAX_NAME_LENGTH + " characters");
+        }
+        return new Portfolio(PortfolioId.generate(), owner, given, Money.ZERO, LocalDateTime.now());
+    }
+
+    /**
+     * Whether this user is the owner. Nobody else may read or change the portfolio.
+     */
+    public boolean belongsTo(UserId user) {
+        return owner.equals(user);
     }
 
     /**
@@ -185,7 +208,8 @@ public class Portfolio {
      * @param price The price per share
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws DomainException if the ticker is not found in holdings
+     * @throws HoldingNotFoundException if the ticker is not found in holdings
+     * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
         // ShareQuantity allows zero for domain state (e.g. depleted lots, arithmetic results).
@@ -226,12 +250,21 @@ public class Portfolio {
     }
     
     /**
-     * Gets the name of the portfolio owner.
-     * 
-     * @return The owner's name
+     * Gets the user this portfolio belongs to.
+     *
+     * @return The owner's user id
      */
-    public String getOwnerName() {
-        return ownerName;
+    public UserId getOwner() {
+        return owner;
+    }
+
+    /**
+     * Gets the name the owner gave this portfolio.
+     *
+     * @return The portfolio's name
+     */
+    public String getName() {
+        return name;
     }
     
     /**

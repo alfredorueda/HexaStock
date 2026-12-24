@@ -6,7 +6,7 @@ description: Follow Alice's sale through the hexagonal version and the layered v
 
 **Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
 
-HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both have the same API, the same rules and the same API tests.
+HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both sell with the same business rules. Only `main` has [users who sign in](../frontend/02-SIGNING-IN.md).
 
 We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds lot 1 (10 at 100.00) and lot 2 (5 at 120.00).
 
@@ -53,10 +53,9 @@ Both also retry the sale after a write conflict. See [Stage 7: protect consisten
 
 ```java
 // main, shortened
-Portfolio portfolio = portfolioPort.getPortfolioById(portfolioId)   // port -> adapter -> mapper
-        .orElseThrow(() -> new PortfolioNotFoundException(portfolioId.value()));
+Portfolio portfolio = ownedPortfolios.load(user, portfolioId);   // port -> adapter -> mapper
 SellResult sellResult = portfolio.sell(ticker, quantity, price);
-portfolioPort.savePortfolio(portfolio);                              // mapper -> entity -> save
+portfolioPort.savePortfolio(portfolio);                          // mapper -> entity -> save
 ```
 
 ```java
@@ -67,7 +66,7 @@ SellResult result = portfolio.sell(ticker, quantity, price);
 // no save: JPA writes the changes at commit
 ```
 
-On `main`, the service only knows [`PortfolioPort`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/out/PortfolioPort.java), an interface the core owns. [`JpaPortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it. It locks the row, then [`PortfolioMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) copies the JPA entity into a new domain `Portfolio`. JPA does not track that copy. So the service must call `savePortfolio`, which maps it back and calls Spring Data `save`.
+On `main`, `load` gets the portfolio from [`PortfolioPort`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/out/PortfolioPort.java), an interface the core owns, and checks that it belongs to the user. [`JpaPortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it. It locks the row, then [`PortfolioMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) copies the JPA entity into a new domain `Portfolio`. JPA does not track that copy. So the service must call `savePortfolio`, which maps it back and calls Spring Data `save`.
 
 On the teaching branch, [`PortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/persistence/PortfolioRepository.java) is a Spring Data interface on the `Portfolio` entity itself, with the same row lock. JPA tracks the entity it returned. At commit, Hibernate sees what changed (dirty checking): it updates the balance and lot 2, and deletes the empty lot 1.
 

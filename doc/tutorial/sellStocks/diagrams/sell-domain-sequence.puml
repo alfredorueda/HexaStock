@@ -23,6 +23,8 @@ activate Holding
 
 Holding -> Holding: check getTotalShares() ≥ 12\n(10 + 5 = 15 ≥ 12) ✓
 
+Holding -> Holding: proceeds = Price(150.00) × ShareQuantity(12)\n<U+003D> Money(1800.00)
+
 note over Holding
   **FIFO Algorithm starts**
   remainingToSell = ShareQuantity(12)
@@ -47,6 +49,8 @@ deactivate Lot1
 
 Holding -> Holding: costBasis = Money(0) + Money(1000.00)\n<U+003D> Money(1000.00)\nremainingToSell = ShareQuantity(12) − ShareQuantity(10)\n<U+003D> ShareQuantity(2)
 
+Holding -> Holding: Lot #1 isEmpty() → iterator.remove()
+
 == FIFO Step 2: Lot #2 (next oldest) ==
 
 Holding -> Holding: sharesSoldFromLot =\nmin(ShareQuantity(5), ShareQuantity(2))\n<U+003D> ShareQuantity(2)
@@ -66,10 +70,6 @@ deactivate Lot2
 Holding -> Holding: costBasis = Money(1000.00) + Money(240.00)\n<U+003D> Money(1240.00)\nremainingToSell = ShareQuantity(2) − ShareQuantity(2)\n<U+003D> ShareQuantity(0) ✓
 
 == Finalize ==
-
-Holding -> Holding: iterator.remove() for each empty lot\n→ Lot #1 removed (0 remaining)
-
-Holding -> Holding: proceeds = Price(150.00) × ShareQuantity(12)\n<U+003D> Money(1800.00)
 
 Holding -> Holding: SellResult.of(\n  proceeds = Money(1800.00),\n  costBasis = Money(1240.00))\nprofit = Money(1800.00) − Money(1240.00)\n<U+003D> Money(560.00)
 

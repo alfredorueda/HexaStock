@@ -29,7 +29,7 @@ import static jakarta.persistence.CascadeType.ALL;
  * collection of stock holdings in a portfolio.</p>
  */
 @Entity
-@Table(name = "portfolio")
+@Table(name = "portfolio", indexes = @Index(name = "portfolio_owner", columnList = "ownerId"))
 public class PortfolioJpaEntity {
     /**
      * The unique identifier of the portfolio.
@@ -38,9 +38,15 @@ public class PortfolioJpaEntity {
     private String id;
 
     /**
-     * The name of the portfolio owner.
+     * The id of the user who owns the portfolio.
      */
-    private String ownerName;
+    @Column(nullable = false)
+    private String ownerId;
+
+    /**
+     * The name the owner gave it.
+     */
+    private String name;
     
     /**
      * The current cash balance of the portfolio.
@@ -77,13 +83,15 @@ public class PortfolioJpaEntity {
      * Constructs a new PortfolioJpaEntity with the specified properties.
      * 
      * @param id The unique identifier of the portfolio
-     * @param ownerName The name of the portfolio owner
+     * @param ownerId The id of the user who owns it
+     * @param name The name the owner gave it
      * @param balance The initial cash balance
      * @param createdAt The timestamp when the portfolio was created
      */
-    public PortfolioJpaEntity(String id, String ownerName, BigDecimal balance, LocalDateTime createdAt) {
+    public PortfolioJpaEntity(String id, String ownerId, String name, BigDecimal balance, LocalDateTime createdAt) {
         this.id = id;
-        this.ownerName = ownerName;
+        this.ownerId = ownerId;
+        this.name = name;
         this.balance = balance;
         this.createdAt = createdAt;
     }
@@ -99,12 +107,21 @@ public class PortfolioJpaEntity {
     }
     
     /**
-     * Returns the name of the portfolio owner.
+     * Returns the id of the user who owns the portfolio.
      * 
-     * @return The owner name
+     * @return The owner's user id
      */
-    public String getOwnerName() {
-        return ownerName;
+    public String getOwnerId() {
+        return ownerId;
+    }
+
+    /**
+     * Returns the name that the owner gave the portfolio.
+     * 
+     * @return The name of the portfolio
+     */
+    public String getName() {
+        return name;
     }
     
     /**

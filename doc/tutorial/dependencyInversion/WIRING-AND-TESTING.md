@@ -30,17 +30,20 @@ This signature is an excerpt, not a complete class. The full implementation is i
 | `finhub` | `FinhubStockPriceAdapter` calls Finnhub. |
 | `alphaVantage` | `AlphaVantageStockPriceAdapter` calls Alpha Vantage. |
 | `mockfinhub` | `MockFinhubStockPriceAdapter` generates random prices. |
+| `demomarket` | `DemoMarketStockPriceAdapter` invents prices that move smoothly and have a past. |
 
-The repository's spelling is `finhub` for the profile and Java class, while the provider's name is Finnhub. The random adapter is useful for a demonstration, but fixed expected calculations need a controlled quote.
+Only `DemoMarketStockPriceAdapter` also implements the second provider port, `ClosingPriceProviderPort`, which gives the price of each past day. With the other profiles, `NoClosingPricesAdapter` takes its place, and a request for [closing prices](../../api/US-12-GET-CLOSING-PRICES.md) answers 501.
+
+The repository's spelling is `finhub` for the profile and Java class, while the provider's name is Finnhub. The random and invented prices are useful for a demonstration, but fixed expected calculations need a controlled quote.
 
 For a local application without credentials, follow the [README setup](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application) and run, from the repository root:
 
 ```bash
-docker compose up -d mysql
+docker compose up -d --wait mysql
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,mockfinhub
 ```
 
-Wait until MySQL is ready before starting the application. Changing only the quote profile changes provider selection; it does not make provider latency, quote freshness or failures identical.
+The first command waits until MySQL is ready. When the application is running, [sign in](../../frontend/02-SIGNING-IN.md) before you send requests; [calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) does it for you. Changing only the quote profile changes provider selection; it does not make provider latency, quote freshness or failures identical.
 
 ## Test the orchestration through the ports
 
@@ -60,7 +63,7 @@ A new provider may fit the existing port if it can satisfy the same semantic con
 
 If the new requirement introduces quote currencies, exchange timestamps or freshness constraints not represented by the port, the contract may need to evolve too. An interface reduces coupling to protocol details; it does not eliminate the need to coordinate semantic changes.
 
-The current external adapters use Spring caching with a configured five-minute expiry and a maximum of 1,000 entries. The demonstration adapter does not have the same caching behavior. A cached quote may be reused rather than fetched again.
+The current external adapters use Spring caching with a configured five-minute expiry and a maximum of 1,000 entries. The two demonstration adapters have no cache. A cached quote may be reused rather than fetched again.
 
 Decorators for fallback, additional caching or audit metadata are possible extensions. They are not automatically configured by declaring another implementation of the same port: wiring must distinguish the delegate from the wrapper. Recording a provider name in a log also does not, by itself, satisfy a complete audit requirement.
 

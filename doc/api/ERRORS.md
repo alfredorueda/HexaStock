@@ -2,26 +2,44 @@
 
 **Goal:** distinguish an expected business rejection from an infrastructure failure.
 
-![Each request stops at the first gate that fails](../../.gitbook/assets/api-validation-gates.png)
+![Each request stops at the first gate that fails: first the access token, then the input, the portfolio, the quote and the domain rule](../../.gitbook/assets/api-validation-gates.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-validation-gates.svg)
 
+## Without a valid access token
+
+Every request needs an access token, except the four of [US-13](US-13-REGISTER-AND-SIGN-IN.md) and the API documentation. Spring Security checks it before any controller runs, and `SecurityProblems` in `bootstrap` writes the answer:
+
+| Status | Title | When |
+|---|---|---|
+| 401 | Sign In Required | The token is missing, wrong or expired. |
+| 403 | Not Allowed | The user is known but may not do this. No operation uses it today. |
+
 ## Handled application exceptions
 
-Three exception handlers, one each in `portfolio`, `marketdata` and `shared`, map these exception types to `application/problem+json` responses using Spring `ProblemDetail`:
+Four exception handlers, one each in `portfolio`, `marketdata`, `identity` and `shared`, map these exception types to `application/problem+json` responses using Spring `ProblemDetail`:
 
 | Exception | Status | Title | Handler |
 |---|---|---|---|
 | `PortfolioNotFoundException` | 404 | Portfolio Not Found | `PortfolioExceptionHandler` |
 | `HoldingNotFoundException` | 404 | Holding Not Found | `PortfolioExceptionHandler` |
+| `InvalidPortfolioNameException` | 400 | Invalid Portfolio Name | `PortfolioExceptionHandler` |
 | `InvalidAmountException` | 400 | Invalid Amount | `SharedExceptionHandler` |
 | `InvalidQuantityException` | 400 | Invalid Quantity | `SharedExceptionHandler` |
 | `InvalidTickerException` | 400 | Invalid Ticker | `SharedExceptionHandler` |
 | `ConflictQuantityException` | 409 | Conflict Quantity | `PortfolioExceptionHandler` |
 | `InsufficientFundsException` | 409 | Insufficient Funds | `PortfolioExceptionHandler` |
 | `ExternalApiException` | 503 | External API Error | `MarketDataExceptionHandler` |
+| `InvalidPeriodException` | 400 | Invalid Period | `MarketDataExceptionHandler` |
+| `PriceHistoryUnavailableException` | 501 | Price History Unavailable | `MarketDataExceptionHandler` |
+| `InvalidUserDataException` | 400 | Invalid User Data | `IdentityExceptionHandler` |
+| `InvalidCredentialsException` | 401 | Invalid Credentials | `IdentityExceptionHandler` |
+| `SessionEndedException` | 401 | Session Ended | `IdentityExceptionHandler` |
+| `EmailAlreadyRegisteredException` | 409 | Email Already Registered | `IdentityExceptionHandler` |
 
-The handlers live in `portfolio.adapter.in.web`, `shared.adapter.in.web` and `marketdata.adapter.in.web`. Spring applies each handler to every controller, so a purchase that cannot get a quote still returns 503 from `MarketDataExceptionHandler`.
+`Portfolio Not Found` is also the answer when the portfolio belongs to somebody else. [Signing in, step by step](../frontend/02-SIGNING-IN.md#two-questions-before-every-sale) explains why.
+
+Each handler lives in the `adapter.in.web` package of its feature, or of `shared`. Spring applies each handler to every controller, so a purchase that cannot get a quote still returns 503 from `MarketDataExceptionHandler`.
 
 For example, a zero-quantity sale produces:
 
@@ -29,22 +47,23 @@ For example, a zero-quantity sale produces:
 {
   "title": "Invalid Quantity",
   "status": 400,
-  "detail": "Quantity must be positive: 0",
-  "instance": "/api/portfolios/example/sales"
+  "detail": "Quantity must be positive: 0"
 }
 ```
 
 There is no `type` member: Spring Framework 7 leaves out the default value, and RFC 9457 says a missing `type` means `about:blank` (see [ADR-018](../architecture/adr/ADR-018-java-25-and-spring-boot-4.md)).
 
-The example path is illustrative. `detail` comes from the exception; provider-specific messages vary. Parse the status and documented structure rather than treating every message as a permanent machine identifier.
+`detail` comes from the exception; provider-specific messages vary. Parse the status and documented structure rather than treating every message as a permanent machine identifier.
 
 The handlers do not handle every possible exception. Malformed JSON, missing fields, null values and unexpected infrastructure failures may follow framework handling or an unhandled-error path. Do not extend the table into a claim that all conceivable failures have this exact format.
 
 ## Why validation order matters
 
-For a purchase or sale, the controller constructs `PortfolioId`, `Ticker` and a positive `ShareQuantity` before invoking the service. Ticker and quantity conversion failures therefore happen before the portfolio lookup.
+Who you are comes first: without a valid access token the answer is **401**, whatever else is wrong with the request.
 
-The service then loads the portfolio and obtains a quote before invoking the domain trade operation.
+For a purchase or sale, the controller then constructs `PortfolioId`, `Ticker` and a positive `ShareQuantity` before invoking the service. Ticker and quantity conversion failures therefore happen before the portfolio lookup.
+
+The service then loads the portfolio, which must belong to the user, and obtains a quote before invoking the domain trade operation.
 
 {% hint style="warning" %}
 
@@ -52,7 +71,7 @@ The service then loads the portfolio and obtains a quote before invoking the dom
 
 {% endhint %}
 
-For cash operations, `Money` is constructed before service entry; the service looks up the portfolio before invoking the positive-amount business check. A valid zero amount and a malformed null amount are not the same path.
+For cash operations, `Money` is constructed before service entry; the service looks up the portfolio before invoking the positive-amount business check. A zero amount returns **400**, title `Invalid Amount`. A missing amount is not handled and ends in **500**.
 
 ## Read errors as teaching evidence
 

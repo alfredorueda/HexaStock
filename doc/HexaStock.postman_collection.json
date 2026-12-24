@@ -1,8 +1,18 @@
 {
   "info": {
     "name": "HexaStock",
-    "description": "HexaStock teaching API. Run Create Portfolio first to set portfolioId, then the requests in order against disposable data. Prices depend on the configured provider; the runtime mock is random. Request shapes follow doc/openapi.yaml. The transaction type filter is currently ignored.",
+    "description": "HexaStock teaching API. Run Register, Sign In and Create Portfolio first: they set accessToken and portfolioId for the other requests. Then run the requests in order against disposable data. The second time, Register answers 409 because Alice already has an account; go on with Sign In. The token lasts 10 minutes: sign in again when a request answers 401. Prices depend on the configured provider; the runtime mock is random. Request shapes follow doc/openapi.yaml. The transaction type filter is currently ignored.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
   },
   "variable": [
     {
@@ -10,11 +20,87 @@
       "value": "http://localhost:8081"
     },
     {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
       "key": "portfolioId",
       "value": ""
     }
   ],
   "item": [
+    {
+      "name": "Register",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alice@example.com\",\n  \"displayName\": \"Alice\",\n  \"password\": \"correct horse battery\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sign In",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"correct horse battery\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/sign-in",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "sign-in"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var json = pm.response.json();",
+              "pm.collectionVariables.set('accessToken', json.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
     {
       "name": "Create Portfolio",
       "request": {
@@ -27,7 +113,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"ownerName\": \"Rachel Green\"\n}"
+          "raw": "{\n  \"name\": \"Savings\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/portfolios",

@@ -92,4 +92,10 @@ class TickerTest {
         // Then
         assertNotEquals(appleTicker, microsoftTicker);
     }
+
+    @Test
+    @DisplayName("Should read as its symbol inside a message")
+    void shouldReadAsItsSymbol() {
+        assertEquals("AAPL", Ticker.of("AAPL").toString());
+    }
 }

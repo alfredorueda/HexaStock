@@ -1,6 +1,8 @@
 package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
+import cat.gencat.agaur.hexastock.marketdata.domain.InvalidPeriodException;
+import cat.gencat.agaur.hexastock.marketdata.domain.PriceHistoryUnavailableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -24,6 +26,27 @@ public class MarketDataExceptionHandler {
     public ProblemDetail externalApiExceptionHandler(ExternalApiException ex) {
         ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
         pd.setTitle("External API Error");
+        pd.setDetail(ex.getMessage());
+        return pd;
+    }
+
+    /** 501 and not 503: this will not work until the application runs with another provider. */
+    @ExceptionHandler(PriceHistoryUnavailableException.class)
+    @ResponseStatus(HttpStatus.NOT_IMPLEMENTED)
+    @ResponseBody
+    public ProblemDetail priceHistoryUnavailableExceptionHandler(PriceHistoryUnavailableException ex) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.NOT_IMPLEMENTED);
+        pd.setTitle("Price History Unavailable");
+        pd.setDetail(ex.getMessage());
+        return pd;
+    }
+
+    @ExceptionHandler(InvalidPeriodException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    public ProblemDetail invalidPeriodExceptionHandler(InvalidPeriodException ex) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+        pd.setTitle("Invalid Period");
         pd.setDetail(ex.getMessage());
         return pd;
     }

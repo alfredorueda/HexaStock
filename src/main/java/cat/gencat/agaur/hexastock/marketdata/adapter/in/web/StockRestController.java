@@ -1,9 +1,13 @@
 package cat.gencat.agaur.hexastock.marketdata.adapter.in.web;
 
+import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetClosingPricesUseCase;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+import java.util.List;
 
 /**
  * StockRestController exposes stock price retrieval operations as REST endpoints.
@@ -14,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
  * 
  * <p>This controller demonstrates the separation of concerns in hexagonal architecture by:</p>
  * <ul>
- *   <li>Depending only on the GetStockPriceUseCase port, not on its implementation</li>
+ *   <li>Depending only on use case ports, not on their implementations</li>
  *   <li>Converting between domain models and DTOs for the API response</li>
  *   <li>Handling HTTP-specific concerns</li>
  * </ul>
@@ -29,12 +33,20 @@ public class StockRestController {
     private final GetStockPriceUseCase getStockPriceUseCase;
 
     /**
-     * Constructs a new StockRestController with the required application port.
+     * Port for retrieving the prices of past days.
+     */
+    private final GetClosingPricesUseCase getClosingPricesUseCase;
+
+    /**
+     * Constructs a new StockRestController with the required application ports.
      * 
      * @param getStockPriceUseCase The port for retrieving stock prices
+     * @param getClosingPricesUseCase The port for retrieving the prices of past days
      */
-    public StockRestController(GetStockPriceUseCase getStockPriceUseCase) {
+    public StockRestController(GetStockPriceUseCase getStockPriceUseCase,
+                               GetClosingPricesUseCase getClosingPricesUseCase) {
         this.getStockPriceUseCase = getStockPriceUseCase;
+        this.getClosingPricesUseCase = getClosingPricesUseCase;
     }
 
     /**
@@ -52,12 +64,33 @@ public class StockRestController {
      * 
      * @param symbol The ticker symbol of the stock (e.g., "AAPL", "MSFT")
      * @return A DTO containing the current price information
-     * @throws IllegalArgumentException if the ticker symbol is invalid
-     * @throws RuntimeException if the price cannot be retrieved
+     * @throws cat.gencat.agaur.hexastock.shared.domain.InvalidTickerException if the ticker symbol is invalid
+     * @throws cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException if the price cannot be retrieved
      */
     @GetMapping("/{symbol}")
     public StockPriceDTO getStockPrice(@PathVariable String symbol) {
         StockPrice sp = getStockPriceUseCase.getPrice(Ticker.of(symbol));
         return StockPriceDTO.fromDomainModel(sp);
+    }
+
+    /**
+     * Retrieves the closing prices of a stock, oldest first.
+     *
+     * <p>GET /api/stocks/{symbol}/closing-prices?from=2026-01-01&amp;to=2026-03-31</p>
+     *
+     * <p>Days without trading are missing. The first price is the last one on or before
+     * {@code from}, so there is a price for every day of the period.</p>
+     *
+     * @param symbol The ticker symbol of the stock
+     * @param from First day, included
+     * @param to Last day, included
+     */
+    @GetMapping("/{symbol}/closing-prices")
+    public List<ClosingPriceDTO> getClosingPrices(@PathVariable String symbol,
+                                                  @RequestParam LocalDate from,
+                                                  @RequestParam LocalDate to) {
+        return getClosingPricesUseCase.getClosingPrices(Ticker.of(symbol), from, to).entrySet().stream()
+                .map(close -> new ClosingPriceDTO(close.getKey(), close.getValue().value()))
+                .toList();
     }
 }

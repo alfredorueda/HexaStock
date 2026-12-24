@@ -4,6 +4,7 @@ import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.mongodb.docu
 import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +17,8 @@ public final class PortfolioDocumentMapper {
     public static Portfolio toModelEntity(PortfolioDocument doc) {
         Portfolio portfolio = new Portfolio(
                 PortfolioId.of(doc.getId()),
-                doc.getOwnerName(),
+                UserId.of(doc.getOwnerId()),
+                doc.getName(),
                 Money.of(doc.getBalance()),
                 doc.getCreatedAt()
         );
@@ -37,7 +39,8 @@ public final class PortfolioDocumentMapper {
     public static PortfolioDocument toDocument(Portfolio entity, Long version) {
         return new PortfolioDocument(
                 entity.getId().value(),
-                entity.getOwnerName(),
+                entity.getOwner().value(),
+                entity.getName(),
                 entity.getBalance().amount(),
                 entity.getCreatedAt(),
                 entity.getHoldings().stream().map(HoldingDocumentMapper::toDocument).toList(),

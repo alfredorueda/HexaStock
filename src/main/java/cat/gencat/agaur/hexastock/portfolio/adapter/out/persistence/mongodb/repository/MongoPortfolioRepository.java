@@ -6,6 +6,7 @@ import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.mongodb.spri
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -59,8 +60,8 @@ public class MongoPortfolioRepository implements PortfolioPort {
     }
 
     @Override
-    public List<Portfolio> getAllPortfolios() {
-        return mongoSpringDataRepository.findAll().stream()
+    public List<Portfolio> getPortfoliosOf(UserId owner) {
+        return mongoSpringDataRepository.findByOwnerId(owner.value()).stream()
                 .map(PortfolioDocumentMapper::toModelEntity)
                 .toList();
     }

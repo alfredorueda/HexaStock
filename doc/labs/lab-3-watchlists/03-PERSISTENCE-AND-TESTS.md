@@ -21,7 +21,7 @@ Declare indexes in the JPA mapping, because Hibernate creates the schema here. L
 
 {% hint style="warning" %}
 
-**The `mongodb` profile must keep working.** HexaStock also runs with MongoDB. If your team skips the optional MongoDB adapters (O3), switch the whole watchlist feature off under that profile: no watchlist beans, no scheduler, no routes. The application must still start, and every existing test must still pass. One simple way is to register the watchlist beans only under the `jpa` profile.
+**The `mongodb` profile must keep working.** HexaStock also runs with MongoDB. If your team skips the optional MongoDB adapters (O3), switch the whole watchlist feature off under that profile: no watchlist beans, no scheduler, no routes (a signed-in user gets 404). The application must still start, and every existing test must still pass. One simple way is to register the watchlist beans only under the `jpa` profile.
 
 {% endhint %}
 

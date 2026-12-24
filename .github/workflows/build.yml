@@ -12,6 +12,37 @@ permissions:
   checks: write
 
 jobs:
+  # The React front end: no Java, no Docker, no running backend.
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install the dependencies
+        run: npm ci
+
+      - name: Code style
+        run: npm run lint
+
+      - name: Unit and component tests
+        run: npm test
+
+      - name: Type check and production build
+        run: npm run build
+
   build-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20

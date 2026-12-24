@@ -29,8 +29,8 @@ Only the **architecture style** carries over.
 | `application` | `application/port/in` (interfaces) + `application/service` (classes) | `PortfolioStockOperationsUseCase` + `PortfolioStockOperationsService` |
 | `domain` | `domain` | `Portfolio`, `Holding`, `Lot` |
 | `persistence` | `application/port/out` (interface owned by the core) + `adapter/out/persistence` (implementation) | `PortfolioPort` + `JpaPortfolioRepository` |
-| `configuration` | `bootstrap` | `SpringAppConfig` |
-| `shared` | `shared` | `Money`, `Ticker` |
+| `configuration` | `bootstrap` | `SpringAppConfig`, `SecurityConfig` |
+| `shared` | `shared` | `Money`, `Ticker`, `UserId` |
 
 ## The one big change: the persistence arrow turns around
 
@@ -51,7 +51,7 @@ Why it matters:
 ## Two smaller changes
 
 1. **Use cases are interfaces.** The controller depends on `PortfolioStockOperationsUseCase`, not on the service class (ArchUnit [rule 5](ARCHITECTURE-MAP.md)).
-2. **Features talk through a contract.** `portfolio` gets prices from `marketdata` only through `GetStockPriceUseCase` ([rule 9](ARCHITECTURE-MAP.md)). In IAL you may have called another feature's service directly.
+2. **Features talk through a contract.** `portfolio` gets prices from `marketdata` only through use cases such as `GetStockPriceUseCase` ([rule 9](ARCHITECTURE-MAP.md)). In IAL you may have called another feature's service directly.
 
 ## Try it
 

@@ -45,7 +45,7 @@ An **invariant** is a condition that must hold after a successful operation. For
 
 A **use case** is an action the application offers, such as selling shares. A **port** is an interface describing an interaction with the application or a capability it needs. An **adapter** connects such an interface to HTTP, a database or another external technology.
 
-Where to find these terms in the code: `Money`, `Price`, `ShareQuantity` and `Ticker` live in the **shared kernel** (`shared.domain`), a small set of types that every feature may use. `Portfolio`, `Holding`, `Lot` and `SellResult` live in `portfolio.domain`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout.
+Where to find these terms in the code: `Money`, `Price`, `ShareQuantity`, `Ticker` and `UserId` live in the **shared kernel** (`shared.domain`), a small set of types that every feature may use. `Portfolio`, `Holding`, `Lot` and `SellResult` live in `portfolio.domain`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout.
 
 ## Why call this a ubiquitous language?
 

@@ -1,6 +1,6 @@
 @startuml arch-adr-map
 !include ../../diagrams/style/hexastock-style.puml
-$title("ARCHITECTURE DECISIONS", "Eighteen decisions, grouped by topic")
+$title("ARCHITECTURE DECISIONS", "Nineteen decisions, grouped by topic")
 
 top to bottom direction
 skinparam defaultTextAlignment center
@@ -25,6 +25,7 @@ package "Architecture" as Arch <<bootstrap>> {
   rectangle "<b>003</b>\nHexagonal\narchitecture" as A03 <<highlight>>
   rectangle "<b>010</b>\nArchUnit\nfitness tests" as A10 <<application>>
   rectangle "<b>015</b>\nExplicit bean\nwiring" as A15 <<application>>
+  rectangle "<b>019</b>\nUsers in their\nown feature" as A19 <<application>>
   rectangle "<b>006</b>\nMulti-module\nMaven build\n<i>superseded</i>" as A06 <<external>> $PROPOSED
 }
 package "Domain and API" as Dom <<bootstrap>> {
@@ -50,6 +51,7 @@ A17 -[$SUP]-> A06 : replaces
 A17 -[$SUP,dashed]-> A03 : in part
 A17 -[$SUP,dashed]-> A10 : in part
 A17 -[hidden]right- A15
+A15 -[hidden]right- A19
 A04 -[hidden]right- A07
 A04 -[hidden]down- A11
 A07 -[hidden]down- A05
@@ -59,7 +61,7 @@ A08 -[hidden]down- A16
 A12 -[hidden]down- A13
 A16 -[hidden]right- A13
 A09 -[hidden]down- A14
-A15 -[hidden]right- A04
+A19 -[hidden]right- A04
 A03 -[hidden]down- A18
 A18 -[hidden]right- A08
 A12 -[hidden]right- A09

@@ -1,6 +1,6 @@
 @startuml watchlist-feature-map
 !include ../../../diagrams/style/hexastock-style.puml
-$title("WATCHLISTS / PROPOSED", "A third feature joins the application")
+$title("WATCHLISTS / PROPOSED", "A new feature joins the application")
 
 top to bottom direction
 skinparam nodesep 50
@@ -20,8 +20,8 @@ rectangle "<b>shared</b>\nTicker · Money" as Shared <<domain>>
 Boot ..> Watch : wires
 Portfolio -[hidden]right- Watch
 Portfolio ..> Get
-Watch -[$OK,dashed]-> Get : <color:$OK_COLOR><b>allowed</b></color>
-Watch -[$ERR,dashed]-> Internal : <color:$ERR_COLOR><b>rule 9 fails</b></color>
+Watch -[$OK,dashed]-> Get : <color:$OK_COLOR><b>allowed</b></color><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>
+Watch -[$ERR,dashed]-> Internal : <color:$ERR_COLOR><b>rule 9 fails</b></color>\n<size:10><U+00A0></size>
 Watch ..> Shared
 Get -[hidden]right- Internal
 Internal -[hidden]right- Shared

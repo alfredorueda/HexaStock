@@ -12,7 +12,7 @@ This optional coding exercise adds a new invariant to the sale: a sale of more t
 
 {% hint style="warning" %}
 
-**This exercise changes the specification.** Work in a separate practice copy. The new rule rejects the FIFO-2 acceptance example (selling 12 of 15 shares), so revise that example in your copy and keep the original in the baseline.
+**This exercise changes the specification.** Work in a separate practice copy. The new rule rejects the FIFO-2 acceptance example (selling 12 of 15 shares), so revise that example in your copy and keep the original in the baseline. A few existing tests also sell more than half of a holding (look in `HoldingTest`, `PortfolioTest`, `HoldingPerformanceCalculatorTest` and, with Docker, `PortfolioTradingRestIntegrationTest`): revise the ones that fail.
 
 {% endhint %}
 

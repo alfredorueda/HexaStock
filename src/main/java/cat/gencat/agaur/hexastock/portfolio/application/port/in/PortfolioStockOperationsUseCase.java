@@ -7,6 +7,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 /**
  * PortfolioStockOperationsUseCase defines the primary port for stock trading operations.
@@ -45,14 +46,15 @@ public interface PortfolioStockOperationsUseCase {
      *   <li>Records the purchase transaction</li>
      * </ol>
      * 
+     * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to buy stock for
      * @param ticker The ticker symbol of the stock to buy
      * @param quantity The number of shares to buy
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
      * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if there are insufficient funds for the purchase
      */
-    void buyStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
+    void buyStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
     
     /**
      * Sells shares of a stock from a portfolio.
@@ -67,14 +69,15 @@ public interface PortfolioStockOperationsUseCase {
      *   <li>Records the sale transaction</li>
      * </ol>
      * 
+     * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to sell stock from
      * @param ticker The ticker symbol of the stock to sell
      * @param quantity The number of shares to sell
      * @return A SellResult containing proceeds, cost basis, and profit information
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
+     * @throws cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
-    SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
+    SellResult sellStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
 }

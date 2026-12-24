@@ -21,9 +21,9 @@
 
 {% endhint %}
 
-For an optional adapter comparison, explain the `finhub`, `alphaVantage`, and `mockfinhub` profiles. Real providers need their own configuration and can fail or return cached observations. Keep credentials outside the demonstration material.
+For an optional adapter comparison, explain the `finhub`, `alphaVantage`, `mockfinhub`, and `demomarket` profiles. Real providers need their own configuration and can fail or return cached observations. Keep credentials outside the demonstration material.
 
-Use the current [API reference](../stock-portfolio-api-specification.md) and [`doc/calls.http`](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) for request examples. Run destructive database initialization only in a disposable teaching environment; the default JPA `create-drop` setting recreates the schema.
+Use the current [API reference](../stock-portfolio-api-specification.md) and [`doc/calls.http`](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) for request examples; `calls.http` [signs in](../frontend/02-SIGNING-IN.md) for you. To show the use cases in a browser, start the [front end](../frontend/FRONTEND.md). Run destructive database initialization only in a disposable teaching environment; the default JPA `create-drop` setting recreates the schema.
 
 Show the coverage report from the run being demonstrated. Do not quote a fixed percentage or claim that coverage guarantees correct behavior. CI runs on its configured triggers; see [CI setup](../../CI_SETUP.md).
 

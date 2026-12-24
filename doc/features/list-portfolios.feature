@@ -2,11 +2,11 @@
 # BEHAVIOURAL SPECIFICATION — List All Portfolios (US-03)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
-# This file describes the functional behaviour of the List All Portfolios use
+# This file describes the functional behavior of the List All Portfolios use
 # case in a human-readable format using Gherkin syntax.
 #
 # It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-03. The Gherkin
-# scenarios here define the expected system behaviour independently of any
+# scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #
 # WHY a .feature file?
@@ -18,7 +18,7 @@
 #       Requirement  →  Scenario (.feature)  →  Test (JUnit)  →  Code
 #
 #   - When a test is annotated with @SpecificationRef(value = "US-03.AC-1"),
-#     a reader can look up this file to understand the business behaviour
+#     a reader can look up this file to understand the business behavior
 #     the test is verifying.
 #
 # This file is NOT executed by Cucumber or any BDD framework.
@@ -33,24 +33,25 @@
 
 Feature: List All Portfolios (US-03)
 
-  As an administrator or investor
-  I want to list all portfolios in the system
-  So that I can get an overview of all accounts
+  As an investor
+  I want to list all my portfolios
+  So that I can get an overview of my investments
 
   Scenario: Listing all portfolios when several exist
-    Given portfolios exist for owners "Alice", "Bob", and "Charlie"
-    And Alice has deposited $1000 and Bob has deposited $2500
-    And Charlie has made no deposit
+    Given Alice is signed in and has the portfolios "Savings", "Trading" and "Travel"
+    And she has deposited $1000 in "Savings" and $2500 in "Trading"
+    And she has made no deposit in "Travel"
     When I GET /api/portfolios
     Then I receive 200 OK with a JSON array containing all three portfolios
-    And each entry contains id, ownerName, balance, createdAt
+    And each entry contains id, name, balance, createdAt
     And the balances match:
-      | Owner   | Balance |
-      | Alice   | 1000.00 |
-      | Bob     | 2500.00 |
-      | Charlie |    0.00 |
+      | Name    | Balance |
+      | Savings | 1000.00 |
+      | Trading | 2500.00 |
+      | Travel  |    0.00 |
+    And no portfolio of another user appears
 
   Scenario: Listing portfolios when none exist
-    Given no portfolios exist in the system
+    Given Alice is signed in and has no portfolios
     When I GET /api/portfolios
     Then I receive 200 OK with an empty array []

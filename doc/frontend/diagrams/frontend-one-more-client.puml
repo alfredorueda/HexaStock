@@ -1,0 +1,27 @@
+@startuml frontend-one-more-client
+!include ../../diagrams/style/hexastock-style.puml
+$title("THE FRONT END / ARCHITECTURE", "One more client, outside the hexagon")
+
+top to bottom direction
+skinparam defaultTextAlignment center
+skinparam nodesep 34
+skinparam ranksep 54
+
+rectangle "<b>React front end</b>\n<size:12>the screens of this chapter</size>" as React <<highlight>>
+rectangle "<b>calls.http, Swagger UI</b>\n<size:12>requests you send yourself</size>" as Manual <<external>>
+rectangle "<b>REST tests</b>\n<size:12>run by the build</size>" as Tests <<test>>
+
+rectangle "<b>REST adapters</b>\n<size:12>AuthRestController · PortfolioRestController · StockRestController</size>" as Rest <<adapter_in>>
+rectangle "<b>use cases</b>\n<size:12>sign in · deposit · buy · sell · history · reports</size>" as Ports <<port>>
+hexagon "<b>domain</b>\n<size:12>the rules: FIFO, no overselling, cash never below zero</size>" as Dom <<domain>>
+
+React -[$KEY]-> Rest : "/api + JSON   "
+Manual --> Rest
+Tests --> Rest
+Rest --> Ports
+Ports --> Dom
+
+legend bottom
+  The backend does not know which client is calling. Nothing in it mentions React.
+endlegend
+@enduml
