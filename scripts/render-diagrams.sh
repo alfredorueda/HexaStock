@@ -7,8 +7,9 @@
 # For each *.puml / *.plantuml file found under the repository:
 #   • Creates a sibling  Rendered/  directory (if missing).
 #   • Renders SVG and PNG with the same base name into that directory.
-#   • Overwrites any existing outputs.
+#   • Overwrites the existing outputs, unless the diagram has an error.
 #
+# Files without a line @startuml, such as the shared styles, are not diagrams: skipped.
 # Exits non-zero if any diagram fails to render.
 # ---------------------------------------------------------------------------
 set -euo pipefail
@@ -34,7 +35,8 @@ while IFS= read -r src; do
 
   mkdir -p "$rendered_dir"
 
-  # Paths relative to REPO_ROOT (for display)
+  # Paths relative to REPO_ROOT, which the container sees as /repo. The whole repository
+  # is mounted because the diagrams include the shared style from doc/diagrams/style.
   rel_src="${src#"$REPO_ROOT"/}"
   rel_dir="${rendered_dir#"$REPO_ROOT"/}"
 
@@ -45,11 +47,12 @@ while IFS= read -r src; do
   # ── SVG ──────────────────────────────────────────────────────────────
   echo "           → ${rel_dir}/${base_name}.svg"
   if docker run --rm \
-       -v "${src_dir}:/data" \
+       -v "${REPO_ROOT}:/repo" \
        "$PLANTUML_IMAGE" \
+       -failfast2 \
        -tsvg \
-       -o "/data/Rendered" \
-       "/data/${src_name}" \
+       -o "/repo/${rel_dir}" \
+       "/repo/${rel_src}" \
     ; then
     SVG_OK=$((SVG_OK + 1))
     echo "    ✅  SVG OK"
@@ -61,11 +64,12 @@ while IFS= read -r src; do
   # ── PNG ──────────────────────────────────────────────────────────────
   echo "           → ${rel_dir}/${base_name}.png"
   if docker run --rm \
-       -v "${src_dir}:/data" \
+       -v "${REPO_ROOT}:/repo" \
        "$PLANTUML_IMAGE" \
+       -failfast2 \
        -tpng \
-       -o "/data/Rendered" \
-       "/data/${src_name}" \
+       -o "/repo/${rel_dir}" \
+       "/repo/${rel_src}" \
     ; then
     PNG_OK=$((PNG_OK + 1))
     echo "    ✅  PNG OK"
@@ -79,7 +83,8 @@ while IFS= read -r src; do
     FAILED_FILES="${FAILED_FILES}    • ${rel_src}"$'\n'
   fi
   echo ""
-done < <(find "$REPO_ROOT" -type f \( -name '*.puml' -o -name '*.plantuml' \) | sort)
+done < <(find "$REPO_ROOT" -type f \( -name '*.puml' -o -name '*.plantuml' \) \
+           -exec grep -l '^@startuml' {} + | sort)
 
 if [ "$TOTAL" -eq 0 ]; then
   echo "⚠  No PlantUML files found — nothing to render."
