@@ -21,7 +21,7 @@ The sentinel **never loads a `Watchlist`**. It reads small rows shaped for detec
 2. Get the prices of those tickers with **one** call to `GetStockPriceUseCase.getPrices`.
 3. For each ticker, ask the query port for the **alerts that fire at the observed price**: alerts of active watchlists whose threshold is at or above that price. Turn each row into a signal and send it.
 
-A signal carries the watchlist ID, owner and list names, ticker, threshold, observed price and observation time. Make it a validated signal: its constructor rejects missing values and a ticker that does not match the quote. Rule 10 forbids watchlist adapters from using `marketdata` types, so copy the price and the time into the signal.
+A signal carries the watchlist ID, owner and list names, ticker, threshold, observed price and observation time. Make it a validated signal: build it from a query row and a quote, and reject missing values or two different tickers. Rule 10 forbids watchlist adapters from using `marketdata` types, so copy the price and the time into the signal.
 
 The two query methods only read. The sentinel use case as a whole has an effect: it sends notifications.
 
@@ -69,5 +69,15 @@ Also test a price equal to the threshold, no active alerts (no price call at all
 ![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/watchlist-missed-between-polls.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
+
+## See a signal arrive
+
+> **Required** · R3, R4
+
+The tests switch the scheduler off, so look at it once in the running application:
+
+1. Start with `jpa,mockfinhub`, both channels on and a short interval, for example five seconds.
+2. Create a watchlist and add an alert for AAPL at 1001. The prices of `mockfinhub` stay between 10 and 1000, so this alert fires in every cycle.
+3. Find the signal in the log and in your second channel. Deactivate the watchlist and see the signals stop.
 
 [Previous: commands and API](01-WATCHLIST-COMMANDS.md) · Next: [persist, query and verify](03-PERSISTENCE-AND-TESTS.md).
