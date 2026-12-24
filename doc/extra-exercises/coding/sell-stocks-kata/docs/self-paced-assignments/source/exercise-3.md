@@ -140,6 +140,8 @@ spring.jpa.hibernate.ddl-auto=create-drop
 spring.jpa.open-in-view=false
 # Spring's own errors (broken JSON, wrong method) are Problem Details too
 spring.mvc.problemdetails.enabled=true
+# 1.5 shares is a 400, not 1 share
+spring.jackson.deserialization.accept-float-as-int=false
 # A missing JSON field is a 400, not a NullPointerException
 spring.jackson.deserialization.fail-on-null-creator-properties=true
 ```
@@ -184,7 +186,7 @@ For example, selling 16 of Alice's 15 shares answers `409` with this body:
 Write these classes in `portfolio.adapter.in.web`:
 
 - `PortfolioRestController`: `@RestController` and `@RequestMapping("/api/portfolios")`. Its constructor takes the five use cases.
-- The request and response records below: copy them, one public record per file. Give each response a static `from(...)` that builds it from the domain object. Never send a domain object as JSON: renaming a field in `Portfolio` would silently change your API.
+- The request and response records below: copy them, one public record per file. Give each response a static `from(...)` that builds it from the domain object. Never send a domain object as JSON: renaming a field in `Portfolio` would silently change your API. If the domain does not have the getters you need yet, such as `getHoldings()` and `getTicker()`, add them.
 - `PortfolioExceptionHandler`: a `@RestControllerAdvice` with one `@ExceptionHandler` per exception.
 
 ```{.long label="adapter/in/web: the request and response records"}
@@ -260,7 +262,7 @@ Then add these tests, about 15 runs in all:
 - **Create:** `201`, the `Location` header and an empty portfolio. **Read:** the lots come oldest first.
 - **Deposit and purchase:** `verify` that the use case received value objects, such as `Money.of("1600.00")`.
 - **The error contract:** one `@ParameterizedTest` with a `@MethodSource` that gives each exception, its status and its title. The stub throws the exception; the test checks `status`, `title`, `detail` and the content type.
-- **Bad input:** a ticker `"aapl"` answers `400`, and `verifyNoInteractions(sellStock)` passes. A body `{}` sent to `/deposits` answers `400`; without the last line of `application.properties` it would be a `NullPointerException` and a `500`. Broken JSON answers `400`.
+- **Bad input:** a ticker `"aapl"` answers `400`, and `verifyNoInteractions(sellStock)` passes. A body `{}` sent to `/deposits` answers `400`; without the last line of `application.properties` it would be a `NullPointerException` and a `500`. A quantity of `1.5` and broken JSON also answer `400`.
 
 ### Step 3 — The JPA adapter
 
@@ -290,7 +292,7 @@ public static Lot reconstitute(LotId id, ShareQuantity initialShares,
 
 `reconstitute` checks only that the object is whole: one holding per ticker, never more shares left than bought. It skips the business rules, so only outbound adapters may call it (Rule 12).
 
-The mapper also reads the state it copies. Add the getters you do not have yet, for example `getId()` on `Holding` and `Lot`, `getOwner()`, `getCreatedAt()`, `getHoldings()`, `getTicker()` and `getPurchasedAt()`.
+The mapper also reads the state it copies. Add the getters you do not have yet, for example `getId()` on `Holding` and `Lot`, `getOwner()`, `getCreatedAt()` and `getPurchasedAt()`.
 
 **FIFO lives in the order of a list.** The lots must come back from the database in the order they were bought:
 
@@ -563,7 +565,7 @@ HexaStock has the same two adapters inside its `portfolio` feature. Its [`Portfo
 - HexaStock rebuilds the aggregate with a constructor and `Holding.addLotFromPersistence`; you use `reconstitute`, and Rule 12 guards it.
 - HexaStock orders lots with `@OrderBy("purchasedAt ASC")` and a sort in the domain; you use `@OrderColumn`, which also keeps two lots bought at the same time in order.
 - HexaStock's JPA adapter has no `@Transactional`, because its services are transactional; yours needs it until Exercise 4.
-- Your Rules 9, 10 and 13 are close to its Rules 5, 6b and 7.
+- Your Rules 9, 10, 12 and 13 are close to its Rules 5, 6b, 13 and 7.
 
 Read next:
 

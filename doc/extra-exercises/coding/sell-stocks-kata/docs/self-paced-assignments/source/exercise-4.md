@@ -135,7 +135,7 @@ Run only the race: `./mvnw -B -ntp test -Dtest=ConcurrentSalesTest`. It takes 10
 - **Sales of 12:** sometimes both succeed, an oversell; other times the second crashes with `ObjectOptimisticLockingFailureException`, a `500` over HTTP instead of the `409` of your error contract.
 - **The waiting test:** two price calls ran at once.
 
-Keep the messages: they go in your README.
+Keep the messages: they go in your README. For the same README, run the race once more with the two logging options that Step 3 shows, and keep about ten lines of the SQL log.
 
 ### Step 2 — One use case, one transaction
 

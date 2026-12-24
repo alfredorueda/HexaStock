@@ -53,7 +53,7 @@ The specification is the contract for this kata. One rule differs from HexaStock
 
 ### Step 1 — Create the project
 
-Create a Git repository. Start with this `pom.xml`: it has no parent and no main dependency. JUnit, AssertJ and the two plugins use the versions that Spring Boot 4.2.1 manages, and ArchUnit the version HexaStock uses. So nothing changes version when Exercise 3 makes Spring Boot the parent and you delete these version lines.
+Create a Git repository, and an empty one on GitHub as its `origin`: every exercise ends with a push. Start with this `pom.xml`: it has no parent and no main dependency. JUnit, AssertJ and the two plugins use the versions that Spring Boot 4.2.1 manages, and ArchUnit the version HexaStock uses. So nothing changes version when Exercise 3 makes Spring Boot the parent and you delete these version lines.
 
 ```{.long label="pom.xml"}
 <?xml version="1.0" encoding="UTF-8"?>
@@ -167,6 +167,8 @@ Every rejection is a domain exception. Write an abstract `DomainException` that 
 | `ConflictQuantityException` | a sale or a lot reduction asks for more shares than there are | AC-12, 16, 18 |
 | `HoldingNotFoundException` | the portfolio does not hold the ticker | AC-13, 17, 22, 24 |
 
+A value that no user can send, such as a blank id, is a mistake in the program: throw `IllegalArgumentException`.
+
 Build each message from the raw values (`value()`, `amount()`), or override `toString()`. A record's default `toString()` prints `ShareQuantity[value=15]`, and the specification expects `Available: 15`.
 
 ::: note
@@ -264,7 +266,7 @@ Now write `Portfolio`, `Holding` and `Lot` until AC-01 to AC-09 pass. Some hints
 
 - `Holding` keeps its lots in a list, oldest first; buying appends a lot at the end.
 - Selling walks the list from the front: take the smaller of "shares left in this lot" and "shares still to sell", add that lot's cost, reduce the lot, and remove it when it is empty.
-- Let the `SellResult` record refuse a profit that is not proceeds minus cost basis. Then AC-09 holds for every result that can exist.
+- Let the `SellResult` record refuse a profit that is not proceeds minus cost basis, also with `IllegalArgumentException`. Then AC-09 holds for every result that can exist.
 - `Portfolio.sell` adds the proceeds to the cash, and removes the holding once its last share is sold.
 - Only `Portfolio` has public methods that change state. The changing methods of `Holding` and `Lot` are package-private (`~` in the class diagram), and getters such as `getLots()` return copies (`List.copyOf`).
 
