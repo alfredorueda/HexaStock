@@ -51,6 +51,7 @@ export function PortfoliosPage() {
         ? []
         : undefined;
   const stocks = complete ? stocksOfAll(positions.flat()) : [];
+  const outdated = holdings.filter((query) => query.isRefetchError).map((query) => query.dataUpdatedAt);
   const newPortfolio = (
     <ButtonLink to="?do=create" look="primary">
       <Plus size={18} aria-hidden />
@@ -84,7 +85,14 @@ export function PortfoliosPage() {
       {portfolios.data && ids.length > 0 && (
         <div className={styles.stack}>
           {complete ? (
-            all.total > 0 && <HomeHero all={all} points={points} now={now} />
+            all.total > 0 && (
+              <HomeHero
+                all={all}
+                points={points}
+                now={now}
+                pricesOf={outdated.length > 0 ? Math.min(...outdated) : undefined}
+              />
+            )
           ) : holdings.some((query) => query.isError) ? null : (
             <Loading>
               <Skeleton height={380} />
@@ -104,7 +112,7 @@ export function PortfoliosPage() {
               </li>
             ))}
           </ul>
-          {stocks.length > 0 && <StockMap stocks={stocks} pastKnown={(points?.length ?? 0) > 1} now={now} />}
+          {stocks.length > 0 && <StockMap stocks={stocks} pastKnown={(points?.length ?? 0) > 0} now={now} />}
         </div>
       )}
       {params.get('do') === 'create' && <CreateSheet onClose={() => setParams({}, { replace: true })} />}

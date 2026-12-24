@@ -1,4 +1,4 @@
-import { dateAxis, niceAxis } from './axis';
+import { dateAxis, momentFormat, niceAxis } from './axis';
 import { height, line, ringPiece, spans, tiles } from './geometry';
 
 describe('the axis', () => {
@@ -51,6 +51,18 @@ describe('the axis', () => {
     expect(days.ticks.map(days.format)).toEqual(['Mar 3', 'Mar 4', 'Mar 5']);
     const twoWeeks = dateAxis(day(2, 3), day(2, 17));
     expect(twoWeeks.ticks.map(twoWeeks.format)).toEqual(['Mar 3', 'Mar 6', 'Mar 9', 'Mar 12', 'Mar 15']);
+  });
+
+  it.each([
+    [48, 'seconds', ['10:00:00', '10:00:04']],
+    [15 * 60, 'minutes', ['10:00', '10:01']],
+    [2 * 86_400, 'hours of two days', ['Mar 3, 10:00', 'Mar 3, 14:00']],
+    [5 * 86_400, 'hours of some days', ['Mar 3, 10:00', 'Mar 3, 20:00']],
+    [30 * 86_400, 'days', ['Mar 3', 'Mar 5']],
+  ])('marks %i seconds with %s', (seconds, _what, marks) => {
+    const from = new Date(2026, 2, 3, 10).getTime();
+    const format = momentFormat(from, from + seconds * 1000);
+    expect([from, from + (seconds * 1000) / 12].map(format)).toEqual(marks);
   });
 
   it('survives having nothing to show', () => {

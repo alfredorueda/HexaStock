@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { clock } from '@/shared/format/format';
 import { fakeServer, renderApp } from '@/test/server';
 import { deposit, purchase } from '@/test/transactions';
 import { PortfoliosPage } from './PortfoliosPage';
@@ -91,6 +92,50 @@ it('does without lines when the provider has no past prices, and does not ask fo
   await waitFor(() => expect(calls.filter((call) => call.path.endsWith('/transactions'))).toHaveLength(2));
   expect(screen.queryByRole('slider')).not.toBeInTheDocument();
   expect(calls.some((call) => call.path.includes('/stocks/'))).toBe(false);
+});
+
+it('draws the prices of the stocks from the first day on, and speaks of a line only if there is one', async () => {
+  const firstDay = {
+    ...two,
+    'GET /api/portfolios/p1/value-history': { body: [] },
+    'GET /api/portfolios/p2/value-history': { body: [] },
+  };
+  fakeServer(firstDay);
+  const { unmount } = renderApp(<PortfoliosPage />);
+  expect(await screen.findByText(/The line is the price in the last 90 days\.$/)).toBeInTheDocument();
+  unmount();
+
+  const none = { status: 501, body: { title: 'Price History Unavailable', status: 501 } };
+  const calls = fakeServer({ ...firstDay, 'GET /api/stocks/KO/closing-prices': none });
+  renderApp(<PortfoliosPage />);
+  await waitFor(() => expect(calls.some((call) => call.path.endsWith('/closing-prices'))).toBe(true));
+  expect(screen.getByText(/red has lost\.$/)).toBeInTheDocument();
+});
+
+it('says from when the prices are, when newer ones do not arrive', async () => {
+  let failing = false;
+  const holdings = two['GET /api/portfolios/p1/holdings'];
+  fakeServer({
+    ...two,
+    'GET /api/portfolios/p1/holdings': () =>
+      failing ? { status: 503, body: { title: 'External API Error', status: 503 } } : holdings,
+  });
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 2, 10, 10, 0, 5) });
+  renderApp(<PortfoliosPage />);
+  const everything = await screen.findByRole('region', { name: 'Everything together' });
+  expect(everything).not.toHaveTextContent('could not be updated');
+
+  failing = true;
+  vi.setSystemTime(new Date(2026, 2, 10, 10, 0, 20));
+  // Coming back to the window asks for everything again.
+  window.dispatchEvent(new Event('visibilitychange'));
+  await waitFor(() =>
+    expect(everything).toHaveTextContent(
+      `Prices could not be updated. Showing those of ${clock(new Date(2026, 2, 10, 10, 0, 5))}`,
+    ),
+  );
+  expect(everything).toHaveTextContent('$2,120.00');
+  vi.useRealTimers();
 });
 
 it('gives no total when the prices of one portfolio do not arrive', async () => {

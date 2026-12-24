@@ -4,7 +4,7 @@ import { height, line } from '@/portfolio/charts/geometry';
 import { periodStart } from '@/portfolio/model/statistics';
 import type { Valuation } from '@/portfolio/model/valuation';
 import { type ValuePoint, gainOf, inPeriod } from '@/portfolio/model/valueHistory';
-import { axisMonth, date, greeting, money } from '@/shared/format/format';
+import { axisMonth, clock, date, greeting, money } from '@/shared/format/format';
 import { Delta } from '@/shared/ui/Delta';
 import { Amount } from './Amount';
 import styles from './home.module.css';
@@ -14,10 +14,12 @@ type Props = {
   /** Undefined while it is on its way, and empty when the past is not known. */
   points: ValuePoint[] | undefined;
   now: Date;
+  /** When these prices came, if there are no newer ones because the last try has failed. */
+  pricesOf: number | undefined;
 };
 
 /** Everything the person owns: one figure and the way it came. Pointing at a day tells that day. */
-export function HomeHero({ all, points, now }: Props) {
+export function HomeHero({ all, points, now, pricesOf }: Props) {
   const user = useUser();
   const [pointed, setPointed] = useState<number | null>(null);
   const year = points ? inPeriod(points, periodStart('12m', now)).shown : [];
@@ -38,6 +40,9 @@ export function HomeHero({ all, points, now }: Props) {
           <Delta value={gain} pill />
           <span>{`${gain < 0 ? 'lost' : 'gained'} ${day ? 'by that day' : 'so far'}`}</span>
         </p>
+        {pricesOf !== undefined && (
+          <p className={styles.heroNote}>Prices could not be updated. Showing those of {clock(pricesOf)}</p>
+        )}
       </div>
       {year.length > 1 && <Wave points={year} pointed={day && pointed} onPoint={setPointed} />}
     </section>

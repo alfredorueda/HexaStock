@@ -40,7 +40,8 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
   const held = positions.find((p) => p.ticker === ticker)?.shares ?? 0;
   const quantity = parseShares(text);
   const amount = price === null || quantity === null ? null : cents(price * quantity);
-  const affordable = price === null ? 0 : Math.floor(portfolio.balance / price);
+  // In whole cents: 6.85 / 1.37 is a little less than 5 in binary fractions.
+  const affordable = price === null ? 0 : Math.floor(Math.round(portfolio.balance * 100) / Math.round(price * 100));
 
   const choices =
     side === 'sell'
@@ -110,7 +111,7 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
       <div className={styles.quote} aria-live="polite">
         <div>
           <span>Price now</span>
-          <strong>{price === null ? 'Choose a stock' : money(price)}</strong>
+          <strong>{price !== null ? money(price) : isTicker(ticker) ? '—' : 'Choose a stock'}</strong>
         </div>
         {current && <small>{clock(current.time)}</small>}
         {quote.isError && asked === ticker && <small className={styles.warning}>{problemOf(quote.error).title}</small>}

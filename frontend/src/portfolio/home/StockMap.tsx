@@ -14,7 +14,7 @@ const PRICE_DAYS = 90;
 
 type Props = {
   stocks: Stock[];
-  /** Whether the provider of prices knows the past. If not, there is no reason to ask for it stock by stock. */
+  /** False if the provider of prices does not know the past: then there is no reason to ask for it stock by stock. */
   pastKnown: boolean;
   now: Date;
 };
@@ -23,6 +23,7 @@ type Props = {
 export function StockMap({ stocks, pastKnown, now }: Props) {
   const tickers = pastKnown ? stocks.map((stock) => stock.ticker).filter(isTicker) : [];
   const prices = useClosingPricesOfAll(tickers, isoDay(now, PRICE_DAYS), isoDay(now, 1));
+  const drawn = prices.some(({ data }) => data && data.length > 1);
   const values = stocks.map((stock) => stock.value);
   // One layout per shape of the box. The style sheet picks one, so nothing is measured in the browser.
   const wide = tiles(values, 4);
@@ -31,7 +32,7 @@ export function StockMap({ stocks, pastKnown, now }: Props) {
     <Card
       title="Your stocks"
       note={`The larger the tile, the more money in it. Green has gained and red has lost.${
-        pastKnown ? ` The line is the price in the last ${PRICE_DAYS} days.` : ''
+        drawn ? ` The line is the price in the last ${PRICE_DAYS} days.` : ''
       }`}
     >
       <ul className={styles.map}>
