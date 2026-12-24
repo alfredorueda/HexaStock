@@ -61,7 +61,7 @@ All rules operate on package patterns matching the project's naming convention (
 > - [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java): every rule, defined once; every package pattern starts at the HexaStock root, so library packages such as `org.springframework.data.domain` are never taken for HexaStock layers;
 > - `HexagonalArchitectureTest` (rules 1–7, 6b, 13 and 14), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12) run the rules on the production classes;
 > - `ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10, 11, 13 and 14 on deliberately broken classes in `architecture/forbidden/` (test tree only) to prove they fail;
-> - all 59 architecture tests are tagged `architecture` and `fast`;
+> - all 60 architecture tests are tagged `architecture` and `fast`;
 > - `.github/workflows/build.yml`: "Architecture rules" step.
 
 - `bootstrap/pom.xml`: `com.tngtech.archunit:archunit-junit5` version `1.3.0` (test scope)
@@ -76,4 +76,4 @@ All rules operate on package patterns matching the project's naming convention (
 
 - **Gherkin:** Not directly related. ArchUnit tests enforce structural rules, not behavioral ones.
 - **OpenAPI:** Not directly related.
-- **PlantUML:** Architecture diagrams visualise the same dependency structure that ArchUnit tests enforce. The tests check the implemented rules against imported bytecode. They do not parse diagrams or enforce every dependency a diagram might suggest. The ADR and PlantUML diagrams express the same intent through different mechanisms.
+- **PlantUML:** Architecture diagrams visualize the same dependency structure that ArchUnit tests enforce. The tests check the implemented rules against imported bytecode. They do not parse diagrams or enforce every dependency a diagram might suggest. The ADR and PlantUML diagrams express the same intent through different mechanisms.

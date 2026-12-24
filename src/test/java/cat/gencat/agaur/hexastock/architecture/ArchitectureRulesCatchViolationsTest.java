@@ -18,7 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>The package {@code architecture.forbidden} contains small classes that break
  * the rules on purpose (and one that follows them, for contrast). Each test runs one
  * real rule against them and expects a violation that names the offending class.
- * If someone weakens a rule by mistake, the matching test here turns red.</p>
+ * If someone weakens one of these rules by mistake, its test here turns red. The rules
+ * with a test are 1, 3, 5, 6b, 8, 9, 10, 11, 13 and 14.</p>
  *
  * <p>Why this matters: all features share one classpath, so the forbidden
  * imports below compile without errors. Only these checks stop them.</p>
@@ -39,7 +40,7 @@ class ArchitectureRulesCatchViolationsTest {
     @Test
     @DisplayName("Rule 1 rejects a domain class that uses Spring")
     void rule01RejectsSpringInTheDomain() {
-        assertViolation(ArchitectureRules.RULE_01_DOMAIN_IS_PLAIN_JAVA, "PortfolioThatUsesSpring");
+        assertViolation(ArchitectureRules.RULE_01_DOMAIN_IS_PLAIN_JAVA, "PortfolioThatUsesSpring.context");
     }
 
     @Test
@@ -168,6 +169,14 @@ class ArchitectureRulesCatchViolationsTest {
         String report = report(ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING);
         assertFalse(report.contains("UseCaseThatForgetsTheUser.open("),
                 "A use case that takes the user first is right, but the report was:\n" + report);
+    }
+
+    @Test
+    @DisplayName("Rule 14 accepts the input record of a use case")
+    void rule14AcceptsTheInputOfAUseCase() {
+        String report = report(ArchitectureRules.RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING);
+        assertFalse(report.contains("InputOfAUseCase"),
+                "The methods of an input record are not use cases, but the report was:\n" + report);
     }
 
     private static void assertViolation(ArchRule rule, String offendingClass) {
