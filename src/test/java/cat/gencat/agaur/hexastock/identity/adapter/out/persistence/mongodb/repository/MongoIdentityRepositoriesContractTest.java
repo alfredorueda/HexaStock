@@ -12,9 +12,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.mongodb.test.autoconfigure.DataMongoTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+
+import java.time.Duration;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /** Runs the user and session contract against a real MongoDB, like the portfolio contract tests. */
 @DataMongoTest
@@ -40,6 +46,9 @@ class MongoIdentityRepositoriesContractTest extends AbstractIdentityPortsContrac
     @Autowired
     private MongoSessionSpringDataRepository sessions;
 
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
     @BeforeEach
     void cleanCollections() {
         users.deleteAll();
@@ -54,6 +63,14 @@ class MongoIdentityRepositoriesContractTest extends AbstractIdentityPortsContrac
     @Override
     protected SessionPort sessionPort() {
         return sessionRepository;
+    }
+
+    @Test
+    @DisplayName("MongoDB deletes a session when it expires")
+    void expiredSessionsAreDeleted() {
+        assertThat(mongoTemplate.indexOps("sessions").getIndexInfo())
+                .filteredOn(index -> index.isIndexForFields(List.of("expiresAt"))).singleElement()
+                .satisfies(index -> assertThat(index.getExpireAfter()).contains(Duration.ZERO));
     }
 
     @Override @Test protected void user_roundTrip()       { super.user_roundTrip(); }

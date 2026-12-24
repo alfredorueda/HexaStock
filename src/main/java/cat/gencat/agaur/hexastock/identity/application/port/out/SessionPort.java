@@ -8,8 +8,9 @@ import java.util.Optional;
 /**
  * Secondary port: storing the sessions.
  *
- * <p>Signing out deletes a session. One that simply expires stays stored, where nobody can
- * use it; an application with real users would delete those from time to time.</p>
+ * <p>Signing out deletes a session. One that simply expires cannot be used, and each store
+ * may delete it when it likes: MongoDB does so by itself, and with MySQL the tables last as
+ * long as the application.</p>
  */
 public interface SessionPort {
 

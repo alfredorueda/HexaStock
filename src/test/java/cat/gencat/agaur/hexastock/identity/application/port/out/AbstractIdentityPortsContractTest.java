@@ -25,7 +25,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  */
 public abstract class AbstractIdentityPortsContractTest {
 
-    protected static final Instant NOW = Instant.parse("2026-01-15T10:00:00Z");
+    /** Far ahead, because a store may delete the sessions that have expired. */
+    protected static final Instant NOW = Instant.parse("2126-01-15T10:00:00Z");
     private static final EmailAddress EMAIL = EmailAddress.of("alice@example.com");
 
     protected abstract UserPort userPort();
