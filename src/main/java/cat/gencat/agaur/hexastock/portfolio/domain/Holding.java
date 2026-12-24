@@ -41,8 +41,10 @@ public class Holding {
      *
      * @param quantity The number of shares to buy
      * @param unitPrice The price per share
+     * @throws cat.gencat.agaur.hexastock.shared.domain.InvalidQuantityException if the holding would have too many shares to count
      */
     void buy(ShareQuantity quantity, Price unitPrice) {
+        getTotalShares().add(quantity); // throws if the total would be too large
         Lot lot = Lot.create(quantity, unitPrice);
         lots.add(lot);
     }
