@@ -40,7 +40,7 @@ These rules are the aggregate's *invariants*. Inside the aggregate there is one 
 
 Copy the two files from `doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/` in the HexaStock repository into a `docs/` folder in yours:
 
-- [`sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md): the behaviour. Preconditions, the FIFO rule, the money definitions and the acceptance criteria AC-01 to AC-24.
+- [`sell-stocks-spec.md`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md): the behavior. Preconditions, the FIFO rule, the money definitions and the acceptance criteria AC-01 to AC-24.
 - [`domain-class-diagram.puml`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml): the structure. Classes, fields, methods and relationships. To see it as a picture, open [`domain-class-diagram.png`](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.png). A `~` marks a package-private method.
 
 Read the specification in three passes. First, work out the FIFO examples on paper. Second, group the rejection rules. Third, plan one test per criterion. Most criteria start from **the baseline holding**: Alice, cash 0.00, AAPL bought as 10 shares at 100.00 and then 5 shares at 120.00.

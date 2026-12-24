@@ -202,7 +202,7 @@ Then look at the database:
   -Dlogging.level.org.springframework.orm.jpa.JpaTransactionManager=DEBUG
 ```
 
-You should find `for update` twice, in the same millisecond. One thread reads the holdings, waits for the price and commits; Hibernate writes its changes as it commits. Only then does the other thread read the holdings: 3 shares left. The domain throws `ConflictQuantityException`, and that transaction rolls back.
+In each repetition you should find `for update` twice in the same millisecond, once per sale. (A third one comes later: your test reading the final state.) One thread reads the holdings, waits for the price and commits; Hibernate writes its changes as it commits. Only then does the other thread read the holdings: 3 shares left. The domain throws `ConflictQuantityException`, and that transaction rolls back.
 
 In the test report (`target/surefire-reports`), one race took about 0.3 s before the fix and about 0.6 s now. That waiting is the price of a correct balance.
 
@@ -349,7 +349,7 @@ Locks suit data that requests often change at once; versions suit data that rare
 | 5 | Remove `@Transactional` from `PortfolioService` | the race is red; Rule 14 fails | |
 | 6 | Put `findById` back in `getPortfolioById` | the race and the lock test are red | |
 | 7 | The race with the fix, three times | 30 of 30 green each time | |
-| 8 | The SQL log of `twoBigSalesCannotBothWin` | `for update` twice; the second sale reads the holdings only after the first commit; one rollback | |
+| 8 | The SQL log of `twoBigSalesCannotBothWin` | in each repetition: `for update` twice, once per sale, and a third time when your test reads the result; the second sale reads the holdings only after the first commit; one rollback | |
 | 9 | One repetition in the test report | about 0.3 s before the fix, about 0.6 s after | |
 | 10 | Spring's `@Transactional` on a controller method | Rule 15 fails and names the controller | |
 | 11 | `HexagonalArchitectureTest` in the report | 16 runs, one per rule | |
@@ -391,4 +391,4 @@ HexaStock does what you did. Its [`PortfolioStockOperationsService`](https://git
 
 ## What's next
 
-This is the last exercise of the kata. You built the portfolio feature from the inside out: an aggregate that keeps its rules, a hexagon of ports around it, real adapters plugged in from outside, and a transaction and a lock that keep the aggregate whole when requests overlap. Open HexaStock's `portfolio` package next to your repository: you should recognise every package in it.
+This is the last exercise of the kata. You built the portfolio feature from the inside out: an aggregate that keeps its rules, a hexagon of ports around it, real adapters plugged in from outside, and a transaction and a lock that keep the aggregate whole when requests overlap. Open HexaStock's `portfolio` package next to your repository: you should recognize every package in it.
