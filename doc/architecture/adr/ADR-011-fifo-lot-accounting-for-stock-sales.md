@@ -37,7 +37,7 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 **Negative:**
 - Only one lot selection policy is supported. Adding alternatives would require refactoring to a strategy pattern.
-- Lot order must survive persistence. JPA uses `@OrderBy("purchasedAt ASC")`; domain rehydration inserts by purchase timestamp. Equal timestamps have no explicit cross-storage tie-breaker.
+- Lot order must survive persistence. JPA uses `@OrderBy("purchasedAt ASC")`; domain rehydration inserts by purchase timestamp. Equal timestamps have no explicit cross-storage tie-breaker. The timestamp has no time zone, so in the hour that is repeated when summer time ends, two lots can end up in the wrong order.
 
 ## Repository evidence
 
