@@ -64,8 +64,8 @@ public class StockRestController {
      * 
      * @param symbol The ticker symbol of the stock (e.g., "AAPL", "MSFT")
      * @return A DTO containing the current price information
-     * @throws IllegalArgumentException if the ticker symbol is invalid
-     * @throws RuntimeException if the price cannot be retrieved
+     * @throws cat.gencat.agaur.hexastock.shared.domain.InvalidTickerException if the ticker symbol is invalid
+     * @throws cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException if the price cannot be retrieved
      */
     @GetMapping("/{symbol}")
     public StockPriceDTO getStockPrice(@PathVariable String symbol) {

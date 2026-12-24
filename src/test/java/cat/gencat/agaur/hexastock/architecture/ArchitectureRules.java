@@ -37,7 +37,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
 /**
  * The architecture rules of HexaStock, written as executable checks.
  *
- * <p>HexaStock is organised <strong>by feature first</strong> ({@code portfolio},
+ * <p>HexaStock is organized <strong>by feature first</strong> ({@code portfolio},
  * {@code marketdata}, {@code identity}) and <strong>hexagonal inside each feature</strong>
  * ({@code domain}, {@code application}, {@code adapter}). {@code shared} holds the
  * small shared kernel and {@code bootstrap} wires everything together.</p>

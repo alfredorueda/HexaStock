@@ -19,6 +19,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.shared.domain.UserId;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -73,6 +74,7 @@ public class PortfolioRestController {
      * @param portfolioStockOperationsUseCase Port for stock operations
      * @param transactionUseCase Port for transaction history
      * @param reportingUseCase Port for holdings performance reporting
+     * @param valueHistoryUseCase Port for the value of a portfolio day by day
      */
     public PortfolioRestController(PortfolioLifecycleUseCase portfolioLifecycleUseCase,
                                    CashManagementUseCase cashManagementUseCase,
@@ -100,6 +102,7 @@ public class PortfolioRestController {
      *         and Location header
      */
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<CreatePortfolioResponseDTO> createPortfolio(Principal principal, @RequestBody CreatePortfolioDTO request) {
         Portfolio portfolio = portfolioLifecycleUseCase.createPortfolio(userOf(principal), request.name());
         CreatePortfolioResponseDTO responseDTO = CreatePortfolioResponseDTO.from(portfolio);
@@ -224,7 +227,7 @@ public class PortfolioRestController {
      * @return The sale result information with HTTP 200 OK status
      * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
+     * @throws cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     @PostMapping("/{id}/sales")

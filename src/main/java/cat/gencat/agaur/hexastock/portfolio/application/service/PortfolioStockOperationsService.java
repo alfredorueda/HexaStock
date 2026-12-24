@@ -57,7 +57,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
     private final TransactionPort transactionPort;
     
     /**
-     * The secondary port used to retrieve current stock prices.
+     * The market-data use case that supplies current stock prices.
      */
     private final GetStockPriceUseCase getStockPriceUseCase;
 
@@ -67,7 +67,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
     private final OwnedPortfolios ownedPortfolios;
 
     /**
-     * Constructs a new PortfolioStockOperationsService with the required secondary ports.
+     * Constructs a new PortfolioStockOperationsService with the ports it needs.
      * 
      * @param portfolioPort The port for portfolio persistence operations
      * @param getStockPriceUseCase The market-data use case that supplies current stock prices
@@ -140,7 +140,7 @@ public class PortfolioStockOperationsService implements PortfolioStockOperations
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
+     * @throws cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     @Override

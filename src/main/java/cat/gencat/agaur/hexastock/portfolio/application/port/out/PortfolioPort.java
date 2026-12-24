@@ -2,7 +2,6 @@ package cat.gencat.agaur.hexastock.portfolio.application.port.out;
 
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
-import cat.gencat.agaur.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import cat.gencat.agaur.hexastock.shared.domain.UserId;
 
 import java.util.List;
@@ -35,8 +34,7 @@ public interface PortfolioPort {
      * Retrieves a portfolio by its unique identifier.
      * 
      * @param id The unique identifier of the portfolio to retrieve
-     * @return The requested Portfolio domain object
-     * @throws PortfolioNotFoundException if the portfolio is not found
+     * @return The requested Portfolio domain object, or an empty Optional if there is none
      */
     Optional<Portfolio> getPortfolioById(PortfolioId id);
     

@@ -11,12 +11,14 @@ import org.junit.jupiter.api.Test;
  *
  * <pre>
  *   bootstrap ──► portfolio ──► marketdata (only application.port.in + domain)
- *       │             │              │
- *       └─────────────┴──────────────┴──► shared
+ *       │   └───► identity              │
+ *       │             │                 │
+ *       └─────────────┴─────────────────┴──► shared
  * </pre>
  *
- * <p>Portfolio asks market data for prices through {@code GetStockPriceUseCase}.
- * Market data never depends on portfolio, and {@code shared} depends on no feature.
+ * <p>Portfolio asks market data for prices through {@code GetStockPriceUseCase} and
+ * {@code GetClosingPricesUseCase}. Market data never depends on portfolio, identity is
+ * used only by {@code bootstrap}, and {@code shared} depends on no feature.
  * Rules 9 and 10 apply to every feature, including new ones.</p>
  */
 @Tag("fast")

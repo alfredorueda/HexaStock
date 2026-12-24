@@ -45,4 +45,9 @@ public record Ticker(String value) {
     public static Ticker of(String value) {
         return new Ticker(value);
     }
+
+    @Override
+    public String toString() {
+        return value;
+    }
 }

@@ -208,7 +208,8 @@ public class Portfolio {
      * @param price The price per share
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws DomainException if the ticker is not found in holdings
+     * @throws HoldingNotFoundException if the ticker is not found in holdings
+     * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
         // ShareQuantity allows zero for domain state (e.g. depleted lots, arithmetic results).

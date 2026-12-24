@@ -76,7 +76,7 @@ public interface PortfolioStockOperationsUseCase {
      * @return A SellResult containing proceeds, cost basis, and profit information
      * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws InvalidQuantityException if the quantity is not positive
-     * @throws cat.gencat.agaur.hexastock.shared.domain.DomainException if the ticker is not found in holdings
+     * @throws cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
     SellResult sellStock(UserId user, PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);

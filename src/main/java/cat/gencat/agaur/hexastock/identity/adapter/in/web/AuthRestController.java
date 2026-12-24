@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -43,6 +44,7 @@ public class AuthRestController {
 
     /** POST /api/auth/register: creates an account. The user signs in afterwards. */
     @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UserDTO> register(@RequestBody RegisterDTO request) {
         User user = registrationUseCase.register(
                 EmailAddress.of(request.email()),
@@ -66,6 +68,7 @@ public class AuthRestController {
 
     /** POST /api/auth/sign-out: closes the session and removes the cookie. */
     @PostMapping("/sign-out")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> signOut(@Parameter(hidden = true) @CookieValue(name = RefreshCookie.NAME, required = false) String cookie) {
         RefreshToken.parse(cookie).ifPresent(sessionUseCase::signOut);
         return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, refreshCookie.cleared()).build();
