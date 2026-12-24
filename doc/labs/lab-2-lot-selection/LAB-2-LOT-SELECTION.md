@@ -76,19 +76,21 @@ The domain chooses and consumes lots (the note below the table says where each p
 | Persistence adapters | `portfolio/adapter/out/persistence/jpa` and `.../mongodb` | Map and restore the policy without choosing the business algorithm |
 | Bootstrap | `bootstrap` (`SpringAppConfig`) | Wiring changes only if the chosen design needs them |
 
-A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: rule 12 allows sub-packages inside a known layer. Java packages do not nest for access, so a class in `portfolio.domain.lotselection` cannot call the package-private `Holding.sell` or `Lot.reduce`. A strategy there chooses lots: it reads the lot getters and returns a plan, and `Holding` consumes the lots. A strategy that consumes lots itself belongs in `portfolio.domain`. Keep any new `Holding` or `Lot` method package-private and add it to `AggregateRootOnlyTest`.
+A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: rule 12 allows sub-packages inside a known layer. Java packages do not nest for access, so a class in `portfolio.domain.lotselection` cannot call the package-private `Holding.sell` or `Lot.reduce`. A strategy there chooses lots: it reads the lot getters and returns a plan, and `Holding` consumes the lots. A strategy that consumes lots itself belongs in `portfolio.domain`. If a new method changes a `Holding` or a `Lot`, keep it package-private and add it to `AggregateRootOnlyTest`; a method that only reads can be public.
 
 A business change can legitimately affect DTOs and persistence mappings when it adds state. “Rules belong in the domain” does not mean that every other file must remain unchanged. Define how old persisted portfolios receive FIFO and how new data remains readable; the local `create-drop` setup is not a data migration strategy.
 
 The domain must not acquire Spring, JPA or MongoDB dependencies. Such an import would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
 
-REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application).
+REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application) and use Swagger UI or `calls.http`. The front end cannot choose a policy, and its texts speak only of FIFO.
 
 **Checkpoint:** save a non-FIFO portfolio, reload it and show that the next sale still uses its original policy.
 
 ## 4. Optional: specific lot identification
 
 `SPECIFIC_ID` is an additional immutable portfolio policy. A sale for that policy must include chosen lot IDs and quantities. FIFO, LIFO and HIFO requests must reject explicit selections rather than silently ignoring them.
+
+No request returns lot IDs today, so the client cannot know them. Add one that lists the open lots of a holding. For a portfolio of another user it answers 404, like the other portfolio requests.
 
 Define and test unknown IDs, lots belonging to another holding, duplicate IDs, nonpositive quantities, quantities above a lot's remainder and a selection total that differs from the requested sale quantity. Validate the whole plan before mutation. An exposed lot ID is not inherently a boundary violation; the aggregate must still enforce ownership and consistency.
 

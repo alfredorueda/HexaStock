@@ -132,7 +132,7 @@ Your final result must allow:
 ### 3) API key management (free-tier ready)
 
 * Store the API key in an environment variable or an untracked local configuration file. Committed properties should contain placeholders, not credentials.
-* If the key is missing, fail fast with a clear error message.
+* If the key is missing, fail fast with a clear error message. The existing adapters do not check it, so there is no example to copy.
 
 ### 4) Error handling contract (keep behavior consistent)
 
@@ -166,6 +166,7 @@ Write one of these:
 * Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. Then point your adapter at a local HTTP stub with deterministic quotes.
 * Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
 * The base class registers a user and signs in before each test, so its helper methods already send an access token.
+* If you copied `@Cacheable` from the other adapters, clear the cache `stockPrices` before you quote the same ticker at a new price. Otherwise the second quote returns the first price.
 * Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
 
 ## See your prices in the running application
