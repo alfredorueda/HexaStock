@@ -1,5 +1,6 @@
 ### This file contains HTTP requests for testing the portfolio management API.
-### On this branch, register once, sign in, and the access token goes with every other request.
+### Run them in order: register once, sign in, and the access token goes with every other request.
+### The second time, the registration answers 409 because Alice already has an account. Go on with the sign-in.
 ### The token lasts 10 minutes: sign in again when a request answers 401.
 
 ###
@@ -7,9 +8,9 @@ POST http://localhost:8081/api/auth/register
 Content-Type: application/json
 
 {
-  "email": "rachel@example.com",
-  "displayName": "Rachel Green",
-  "password": "central-perk-1994"
+  "email": "alice@example.com",
+  "displayName": "Alice",
+  "password": "correct horse battery"
 }
 
 ###
@@ -17,8 +18,8 @@ POST http://localhost:8081/api/auth/sign-in
 Content-Type: application/json
 
 {
-  "email": "rachel@example.com",
-  "password": "central-perk-1994"
+  "email": "alice@example.com",
+  "password": "correct horse battery"
 }
 
 > {%

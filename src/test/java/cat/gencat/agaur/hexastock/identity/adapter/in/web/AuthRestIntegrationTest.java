@@ -1,6 +1,8 @@
 package cat.gencat.agaur.hexastock.identity.adapter.in.web;
 
 import cat.gencat.agaur.hexastock.ApiUser;
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import io.restassured.RestAssured;
 import io.restassured.http.Cookie;
 import io.restassured.response.Response;
@@ -44,6 +46,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("registering returns the user without any secret")
+    @SpecificationRef(value = "US-13.AC-1", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void registerReturnsTheUser() {
         register("new-" + user.email(), "Alice", ApiUser.PASSWORD).then()
                 .statusCode(201)
@@ -55,6 +58,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("registering an e-mail address twice returns 409")
+    @SpecificationRef(value = "US-13.AC-2", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void registerTwice() {
         register(user.email().toUpperCase(), "Somebody", ApiUser.PASSWORD).then()
                 .statusCode(409)
@@ -68,6 +72,7 @@ class AuthRestIntegrationTest {
             "name,     ok@example.com,  '',    correct horse battery, name of 1 to 60"
     })
     @DisplayName("invalid data returns 400 and says how to fix it")
+    @SpecificationRef(value = "US-13.AC-3", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void registerInvalidData(String what, String email, String name, String password, String hint) {
         register(email, name, password).then()
                 .statusCode(400)
@@ -77,6 +82,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("wrong credentials return 401 and no cookie")
+    @SpecificationRef(value = "US-13.AC-5", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void wrongCredentials() {
         for (Response response : new Response[] {
                 ApiUser.trySignIn(user.email(), "not the password"),
@@ -88,6 +94,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("the refresh token travels only in a cookie that scripts and other sites cannot use")
+    @SpecificationRef(value = "US-13.AC-4", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void theCookieIsProtected() {
         Response response = ApiUser.trySignIn(user.email(), user.password());
 
@@ -103,6 +110,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("a refresh gives a new access token that works, and a new cookie")
+    @SpecificationRef(value = "US-13.AC-6", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void refresh() {
         Response response = refreshWith(user.refreshCookie());
 
@@ -114,6 +122,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("an old refresh token closes the session, although the request itself fails")
+    @SpecificationRef(value = "US-13.AC-7", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void anOldTokenClosesTheSession() {
         Cookie second = refreshWith(user.refreshCookie()).getDetailedCookie("hexastock_refresh");
         Cookie third = refreshWith(second).getDetailedCookie("hexastock_refresh");
@@ -125,6 +134,7 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("signing out closes the session and clears the cookie")
+    @SpecificationRef(value = "US-13.AC-8", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void signOut() {
         Response response = ApiUser.anonymous().cookie(user.refreshCookie()).post("/api/auth/sign-out");
 
@@ -135,6 +145,8 @@ class AuthRestIntegrationTest {
 
     @Test
     @DisplayName("without a cookie there is nothing to refresh, and signing out is not an error")
+    @SpecificationRef(value = "US-13.AC-7", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
+    @SpecificationRef(value = "US-13.AC-8", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void noCookie() {
         ApiUser.anonymous().post("/api/auth/refresh").then().statusCode(401).body("title", equalTo("Session Ended"));
         ApiUser.anonymous().post("/api/auth/sign-out").then().statusCode(204);
@@ -143,6 +155,7 @@ class AuthRestIntegrationTest {
     @ParameterizedTest
     @CsvSource({"Bearer not-a-token", "Bearer", "Basic YTpi", "''"})
     @DisplayName("a request with a wrong Authorization header returns 401 as a problem")
+    @SpecificationRef(value = "US-13.AC-9", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void wrongAuthorizationHeader(String header) {
         ApiUser.anonymous().header("Authorization", header).get("/api/portfolios").then()
                 .statusCode(401)

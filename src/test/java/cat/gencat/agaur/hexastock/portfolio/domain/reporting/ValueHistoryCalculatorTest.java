@@ -1,5 +1,7 @@
 package cat.gencat.agaur.hexastock.portfolio.domain.reporting;
 
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.PurchaseTransaction;
@@ -43,6 +45,7 @@ class ValueHistoryCalculatorTest {
 
     @Test
     @DisplayName("A purchase does not change the value; from then on it follows the closing price")
+    @SpecificationRef(value = "US-11.AC-2", level = TestLevel.DOMAIN, feature = "get-value-history.feature")
     void followsTheClosingPrice() {
         var history = calculator.closingValues(
                 List.of(deposit(THURSDAY, "1000.00"), buy(FRIDAY, AAPL, 5, "100.00")),
@@ -59,6 +62,7 @@ class ValueHistoryCalculatorTest {
 
     @Test
     @DisplayName("Money moved in or out changes the value and the net deposits by the same amount")
+    @SpecificationRef(value = "US-11.AC-3", level = TestLevel.DOMAIN, feature = "get-value-history.feature")
     void separatesDepositsFromGains() {
         var history = calculator.closingValues(
                 List.of(deposit(THURSDAY, "1000.00"), buy(THURSDAY, AAPL, 10, "50.00"),
@@ -100,6 +104,7 @@ class ValueHistoryCalculatorTest {
 
     @Test
     @DisplayName("There is nothing to tell without transactions, or if they all came after the last day")
+    @SpecificationRef(value = "US-11.AC-4", level = TestLevel.DOMAIN, feature = "get-value-history.feature")
     void empty() {
         assertEquals(List.of(), calculator.closingValues(List.of(), Map.of(), MONDAY));
         assertEquals(List.of(), calculator.closingValues(List.of(deposit(MONDAY, "10.00")), Map.of(), SUNDAY));

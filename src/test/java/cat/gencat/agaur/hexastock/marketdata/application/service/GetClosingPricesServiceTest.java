@@ -1,5 +1,7 @@
 package cat.gencat.agaur.hexastock.marketdata.application.service;
 
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.marketdata.application.port.out.ClosingPriceProviderPort;
 import cat.gencat.agaur.hexastock.marketdata.domain.ExternalApiException;
 import cat.gencat.agaur.hexastock.marketdata.domain.InvalidPeriodException;
@@ -35,6 +37,7 @@ class GetClosingPricesServiceTest {
 
     @Test
     @DisplayName("A period that starts on a Sunday begins with the close of Friday")
+    @SpecificationRef(value = "US-12.AC-2", level = TestLevel.DOMAIN, feature = "get-closing-prices.feature")
     void startsWithTheLastClose() {
         assertEquals(Map.of(FRIDAY, Price.of("11.00"), MONDAY, Price.of("12.00")),
                 service.getClosingPrices(AAPL, SUNDAY, MONDAY));
@@ -42,12 +45,14 @@ class GetClosingPricesServiceTest {
 
     @Test
     @DisplayName("A period that starts on a trading day begins with that day")
+    @SpecificationRef(value = "US-12.AC-1", level = TestLevel.DOMAIN, feature = "get-closing-prices.feature")
     void startsOnTheDay() {
         assertEquals(FRIDAY, service.getClosingPrices(AAPL, FRIDAY, MONDAY).firstKey());
     }
 
     @Test
     @DisplayName("A provider that does not know the first price is an error, not a gap")
+    @SpecificationRef(value = "US-12.AC-5", level = TestLevel.DOMAIN, feature = "get-closing-prices.feature")
     void unknownStart() {
         LocalDate before = THURSDAY.minusDays(1);
         assertThrows(ExternalApiException.class, () -> service.getClosingPrices(AAPL, before, MONDAY));
@@ -55,6 +60,7 @@ class GetClosingPricesServiceTest {
 
     @Test
     @DisplayName("The period must have an order and a reasonable length")
+    @SpecificationRef(value = "US-12.AC-3", level = TestLevel.DOMAIN, feature = "get-closing-prices.feature")
     void invalidPeriods() {
         assertThrows(InvalidPeriodException.class, () -> service.getClosingPrices(AAPL, MONDAY, FRIDAY));
         LocalDate longAgo = MONDAY.minusYears(GetClosingPricesService.MAX_YEARS);

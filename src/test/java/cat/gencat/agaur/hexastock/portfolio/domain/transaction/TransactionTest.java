@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Domain unit tests for the Transaction sealed hierarchy.
  *
  * <p>Validates self-validation in each record constructor,
- * default accessor behaviour, factory methods, and exhaustive
+ * default accessor behavior, factory methods, and exhaustive
  * switch coverage for the four subtypes.</p>
  */
 @Tag("fast")

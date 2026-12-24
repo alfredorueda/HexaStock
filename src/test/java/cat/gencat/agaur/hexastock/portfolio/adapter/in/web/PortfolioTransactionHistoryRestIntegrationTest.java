@@ -51,6 +51,7 @@ class PortfolioTransactionHistoryRestIntegrationTest extends AbstractPortfolioRe
 
     @Test
     @DisplayName("The value history starts tomorrow: today has not closed yet")
+    @SpecificationRef(value = "US-11.AC-4", level = TestLevel.INTEGRATION, feature = "get-value-history.feature")
     void valueHistory_isEmptyOnTheFirstDay() {
         String portfolioId = createPortfolio("NewSaver");
         deposit(portfolioId, 10_000);
@@ -64,6 +65,7 @@ class PortfolioTransactionHistoryRestIntegrationTest extends AbstractPortfolioRe
 
     @Test
     @DisplayName("A provider without past prices says so")
+    @SpecificationRef(value = "US-12.AC-4", level = TestLevel.INTEGRATION, feature = "get-closing-prices.feature")
     void closingPrices_areNotInvented() {
         RestAssured.get("/api/stocks/AAPL/closing-prices?from=2026-01-02&to=2026-01-05")
             .then()

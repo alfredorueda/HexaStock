@@ -87,6 +87,7 @@ class StockRestControllerTest {
 
     @Test
     @DisplayName("GET closing-prices returns one price per trading day, oldest first")
+    @SpecificationRef(value = "US-12.AC-1", level = TestLevel.INTEGRATION, feature = "get-closing-prices.feature")
     void returnsClosingPrices() throws Exception {
         LocalDate friday = LocalDate.of(2026, 1, 2);
         LocalDate monday = LocalDate.of(2026, 1, 5);
@@ -103,6 +104,7 @@ class StockRestControllerTest {
 
     @Test
     @DisplayName("GET closing-prices returns 501 when the provider has no past prices")
+    @SpecificationRef(value = "US-12.AC-4", level = TestLevel.INTEGRATION, feature = "get-closing-prices.feature")
     void returns501WithoutPriceHistory() throws Exception {
         when(getClosingPricesUseCase.getClosingPrices(any(), any(), any()))
                 .thenThrow(new PriceHistoryUnavailableException());
@@ -114,6 +116,7 @@ class StockRestControllerTest {
 
     @Test
     @DisplayName("GET closing-prices returns 400 for a period that makes no sense")
+    @SpecificationRef(value = "US-12.AC-3", level = TestLevel.INTEGRATION, feature = "get-closing-prices.feature")
     void returns400ForInvalidPeriod() throws Exception {
         when(getClosingPricesUseCase.getClosingPrices(any(), any(), any()))
                 .thenThrow(new InvalidPeriodException("The period ends before it starts"));

@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <p>This project aligns Gherkin scenarios, domain unit tests and integration
  * tests through {@link SpecificationRef}.  Gherkin scenarios describe
- * <em>user-visible behaviour exposed by the REST API</em> (see
+ * <em>user-visible behavior exposed by the REST API</em> (see
  * {@code doc/features/get-holdings-performance.feature}, US-09).  Only the
  * tests that directly validate those scenarios are annotated:</p>
  * <ul>
@@ -51,7 +51,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *   <li>Weighted-average price rounding (HALF_UP edge cases)</li>
  *   <li>FIFO lot consumption across multiple purchase lots</li>
  *   <li>Graceful handling of missing live prices</li>
- *   <li>Defensive behaviour when a holding is absent from the portfolio</li>
+ *   <li>Defensive behavior when a holding is absent from the portfolio</li>
  *   <li>Immutability of returned collections</li>
  *   <li>Correctness over large deterministic datasets</li>
  *   <li>Filtering of deposit/withdrawal transactions (null ticker)</li>

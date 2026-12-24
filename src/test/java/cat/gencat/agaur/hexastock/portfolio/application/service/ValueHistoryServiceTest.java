@@ -1,5 +1,7 @@
 package cat.gencat.agaur.hexastock.portfolio.application.service;
 
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.marketdata.application.port.in.GetClosingPricesUseCase;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.PortfolioPort;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
@@ -67,6 +69,7 @@ class ValueHistoryServiceTest {
 
     @Test
     @DisplayName("Asks for the prices of each stock once, from its first purchase to yesterday")
+    @SpecificationRef(value = "US-11.AC-1", level = TestLevel.DOMAIN, feature = "get-value-history.feature")
     void asksOnlyForWhatItNeeds() {
         LocalDate first = TODAY.minusDays(3);
         when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of(

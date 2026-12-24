@@ -218,7 +218,7 @@ class PortfolioRestControllerTest {
         @Test
         @DisplayName("ignores extra content after the JSON body, as with Jackson 2")
         void ignoresContentAfterTheBody() throws Exception {
-            // Jackson 3 rejects this by default; application.properties keeps the old behaviour.
+            // Jackson 3 rejects this by default; application.properties keeps the old behavior.
             mockMvc.perform(post("/api/portfolios/{id}/deposits", PORTFOLIO_ID)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("{\"amount\":500.00} {\"amount\":1}"))
@@ -462,6 +462,7 @@ class PortfolioRestControllerTest {
     })
     @WithAnonymousUser
     @DisplayName("returns 401 and calls no use case when nobody is signed in")
+    @SpecificationRef(value = "US-13.AC-9", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void returns401WithoutToken(String method, String path) throws Exception {
         mockMvc.perform(request(HttpMethod.valueOf(method), path)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -483,6 +484,7 @@ class PortfolioRestControllerTest {
 
         @Test
         @DisplayName("returns the value and the net deposits of each day")
+        @SpecificationRef(value = "US-11.AC-1", level = TestLevel.INTEGRATION, feature = "get-value-history.feature")
         void returnsEachDay() throws Exception {
             when(valueHistoryUseCase.getValueHistory(ALICE, PortfolioId.of(PORTFOLIO_ID))).thenReturn(List.of(
                     new ClosingValue(LocalDate.of(2026, 1, 2), Money.of("1000.00"), Money.of("1000.00")),
@@ -498,6 +500,7 @@ class PortfolioRestControllerTest {
 
         @Test
         @DisplayName("returns 404 when the user has no such portfolio")
+        @SpecificationRef(value = "US-11.AC-5", level = TestLevel.INTEGRATION, feature = "get-value-history.feature")
         void returns404() throws Exception {
             when(valueHistoryUseCase.getValueHistory(any(), any()))
                     .thenThrow(new PortfolioNotFoundException(PORTFOLIO_ID));

@@ -2,11 +2,11 @@
 # BEHAVIOURAL SPECIFICATION — Get Transaction History (US-08)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
-# This file describes the functional behaviour of the Get Transaction History
+# This file describes the functional behavior of the Get Transaction History
 # use case in a human-readable format using Gherkin syntax.
 #
 # It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-08. The Gherkin
-# scenarios here define the expected system behaviour independently of any
+# scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #
 # WHY a .feature file?
@@ -18,7 +18,7 @@
 #       Requirement  →  Scenario (.feature)  →  Test (JUnit)  →  Code
 #
 #   - When a test is annotated with @SpecificationRef(value = "US-08.AC-1"),
-#     a reader can look up this file to understand the business behaviour
+#     a reader can look up this file to understand the business behavior
 #     the test is verifying.
 #
 # This file is NOT executed by Cucumber or any BDD framework.
@@ -38,7 +38,7 @@ Feature: Get Transaction History (US-08)
   So that I can review past financial activities
 
   Scenario: Retrieving transaction history for a portfolio with transactions
-    Given a portfolio exists for owner "Alice"
+    Given Alice is signed in and has a portfolio
     And Alice has deposited $10000
     And Alice has bought 5 shares of AAPL
     When I GET /api/portfolios/{id}/transactions
@@ -47,7 +47,7 @@ Feature: Get Transaction History (US-08)
     And each transaction object contains flat fields id, portfolioId, type, ticker, quantity, unitPrice, totalAmount, profit, createdAt
 
   Scenario: Retrieving transaction history with type filter parameter
-    Given a portfolio exists for owner "Alice"
+    Given Alice is signed in and has a portfolio
     And Alice has deposited $10000 and bought 5 shares of AAPL
     When I GET /api/portfolios/{id}/transactions?type=PURCHASE
     Then I receive 200 OK with a JSON array

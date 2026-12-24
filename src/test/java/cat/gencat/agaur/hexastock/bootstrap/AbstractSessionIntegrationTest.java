@@ -1,5 +1,7 @@
 package cat.gencat.agaur.hexastock.bootstrap;
 
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.identity.application.exception.EmailAlreadyRegisteredException;
 import cat.gencat.agaur.hexastock.identity.application.exception.SessionEndedException;
 import cat.gencat.agaur.hexastock.identity.application.port.in.RegistrationUseCase;
@@ -40,6 +42,7 @@ abstract class AbstractSessionIntegrationTest {
 
     @Test
     @DisplayName("an old refresh token closes the session, and the failed request does not undo it")
+    @SpecificationRef(value = "US-13.AC-7", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void anOldTokenClosesTheSession() {
         SignedIn first = signUp();
         SignedIn second = sessionUseCase.refresh(first.refreshToken());
@@ -66,6 +69,7 @@ abstract class AbstractSessionIntegrationTest {
 
     @Test
     @DisplayName("two people who register the same e-mail address at once get one account")
+    @SpecificationRef(value = "US-13.AC-2", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void twoRegistrationsAtOnce() throws Exception {
         EmailAddress email = newEmail();
 

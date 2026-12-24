@@ -1,6 +1,6 @@
 @startuml api-endpoint-map
 !include ../../diagrams/style/hexastock-style.puml
-$title("API / REFERENCE", "Ten endpoints, two controllers")
+$title("API / REFERENCE", "Sixteen endpoints, three controllers")
 left to right direction
 skinparam nodesep 16
 skinparam ranksep 70
@@ -11,22 +11,26 @@ skinparam LineType polyline
 !$H = "<size:13><color:#3F536A><b>"
 
 rectangle "<b>Client</b>\nlocalhost:8081\n<size:12>calls.http · tests · curl</size>" as C <<external>>
+rectangle "<b>AuthRestController</b>\n/api/auth" as AR <<adapter_in>>
 rectangle "<b>PortfolioRestController</b>\n/api/portfolios" as PR <<adapter_in>>
 rectangle "<b>StockRestController</b>\n/api/stocks" as SR <<adapter_in>>
 
-rectangle "$H PORTFOLIOS</b></color></size>\n<#transparent,transparent>| $POST | <b>/</b> | US-01 · create |\n| $GET | <b>/</b> | US-03 · list all |\n| $GET | <b>/{id}</b> | US-02 · get one |" as Life
+rectangle "$H START HERE: NO ACCESS TOKEN NEEDED</b></color></size>\n<#transparent,transparent>| $POST | <b>/register</b> | US-13 · create an account |\n| $POST | <b>/sign-in</b> | US-13 · get an access token |\n| $POST | <b>/refresh</b> | US-13 · get the next token |\n| $POST | <b>/sign-out</b> | US-13 · end the session |" as Auth
+rectangle "$H PORTFOLIOS</b></color></size>\n<#transparent,transparent>| $POST | <b>/</b> | US-01 · create |\n| $GET | <b>/</b> | US-03 · list yours |\n| $GET | <b>/{id}</b> | US-02 · get one |" as Life
 rectangle "$H CASH</b></color></size>\n<#transparent,transparent>| $POST | <b>/{id}/deposits</b> | US-04 · deposit |\n| $POST | <b>/{id}/withdrawals</b> | US-05 · withdraw |" as Cash
 rectangle "$H TRADES</b></color></size>\n<#transparent,transparent>| $POST | <b>/{id}/purchases</b> | US-06 · buy |\n| $POST | <b>/{id}/sales</b> | US-07 · sell |" as Trades
-rectangle "$H HISTORY AND REPORTS</b></color></size>\n<#transparent,transparent>| $GET | <b>/{id}/transactions</b> | US-08 · history |\n| $GET | <b>/{id}/holdings</b> | US-09 · performance |" as Reports
-rectangle "$H MARKET DATA</b></color></size>\n<#transparent,transparent>| $GET | <b>/{symbol}</b> | US-10 · stock price |" as Market
+rectangle "$H HISTORY AND REPORTS</b></color></size>\n<#transparent,transparent>| $GET | <b>/{id}/transactions</b> | US-08 · history |\n| $GET | <b>/{id}/holdings</b> | US-09 · performance |\n| $GET | <b>/{id}/value-history</b> | US-11 · value of each day |" as Reports
+rectangle "$H MARKET DATA</b></color></size>\n<#transparent,transparent>| $GET | <b>/{symbol}</b> | US-10 · stock price |\n| $GET | <b>/{symbol}/closing-prices</b> | US-12 · past prices |" as Market
 
-caption $POST changes state      $GET only reads
+caption $POST changes state      $GET only reads      The two lower controllers need the access token.
 
-C --> PR
 C --> SR
+C --> PR
+C --> AR
+SR --> Market
 PR --> Reports
 PR --> Trades
 PR --> Cash
 PR --> Life
-SR --> Market
+AR --> Auth
 @enduml

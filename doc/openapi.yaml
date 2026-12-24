@@ -7,15 +7,21 @@ info:
     Reverse-engineered from the HexaStock codebase. Code and tests are the single source of truth.
 
     ## Architecture
-    Feature-first packages (`portfolio`, `marketdata`) with **Hexagonal Architecture**
+    Feature-first packages (`portfolio`, `marketdata`, `identity`) with **Hexagonal Architecture**
     (Ports & Adapters) inside each feature, and **Domain-Driven Design**.
     Controllers are primary adapters; persistence and stock-price providers are secondary adapters.
 
+    ## Access token
+    Every operation needs the access token that sign-in returns, sent as
+    `Authorization: Bearer <accessToken>`. Only the four operations under
+    `/api/auth` work without it. In Swagger UI, press **Authorize** and paste the token.
+
     ## Error Contract
     The application exceptions handled by `PortfolioExceptionHandler`,
-    `MarketDataExceptionHandler` and `SharedExceptionHandler` use
+    `MarketDataExceptionHandler`, `IdentityExceptionHandler` and
+    `SharedExceptionHandler` use
     **Problem Detail** (`application/problem+json`, RFC 9457). Responses carry
-    `title`, `status`, `detail` and `instance`; they omit `type`, which therefore
+    `title`, `status` and `detail`; they omit `type`, which therefore
     means `about:blank`. Framework parsing errors and
     unhandled exceptions are not covered by a universal custom error-format guarantee.
     See the `ProblemDetail` schema under `components/schemas`.
@@ -27,7 +33,13 @@ servers:
   - url: http://localhost:8081
     description: Local development
 
+# Every operation needs the access token, except those with "security: []"
+security:
+  - accessToken: []
+
 tags:
+  - name: Accounts
+    description: Register, sign in, refresh the access token and sign out
   - name: Portfolios
     description: Portfolio creation, lookup and cash management
   - name: Stock Trading
@@ -35,14 +47,130 @@ tags:
   - name: Transactions
     description: Transaction history
   - name: Holdings
-    description: Holdings performance reporting
+    description: Holdings performance and value history
   - name: Stock Prices
-    description: Stock price lookup
+    description: Current price and closing prices of a stock
 
 # ═══════════════════════════════════════════════════════════════════════
 #  PATHS
 # ═══════════════════════════════════════════════════════════════════════
 paths:
+  # ── Accounts and sessions ──────────────────────────────────────────
+  /api/auth/register:
+    post:
+      operationId: register
+      tags: [Accounts]
+      summary: Create an account
+      description: |
+        Creates a user. It does not sign the user in.
+
+        - The e-mail address is stored in lower case and can have only one account.
+        - The display name has 1 to 60 characters.
+        - The password has at least 10 characters and at most 72 bytes.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDTO'
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDTO'
+        '400':
+          $ref: '#/components/responses/InvalidUserData'
+        '409':
+          description: The e-mail address already has an account
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                title: "Email Already Registered"
+                status: 409
+                detail: "There is already an account with this e-mail address"
+
+  /api/auth/sign-in:
+    post:
+      operationId: signIn
+      tags: [Accounts]
+      summary: Sign in
+      description: |
+        Starts a session of 7 days. The body carries an access token for 10 minutes;
+        the refresh token travels only in the cookie `hexastock_refresh`.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignInDTO'
+      responses:
+        '200':
+          $ref: '#/components/responses/SignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidUserData'
+        '401':
+          description: Wrong password or unknown e-mail address; the answer is the same
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                title: "Invalid Credentials"
+                status: 401
+                detail: "The e-mail address or the password is not correct"
+
+  /api/auth/refresh:
+    post:
+      operationId: refresh
+      tags: [Accounts]
+      summary: Get a new access token
+      description: |
+        Exchanges the refresh token in the cookie for a new access token and a new
+        cookie. The session keeps its end date. The token replaced last is still accepted
+        for 10 seconds; an older one ends the session.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshCookie'
+      responses:
+        '200':
+          $ref: '#/components/responses/SignedIn'
+        '401':
+          description: There is no cookie, or its session has ended
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                title: "Session Ended"
+                status: 401
+                detail: "Your session has ended. Sign in again to continue"
+
+  /api/auth/sign-out:
+    post:
+      operationId: signOut
+      tags: [Accounts]
+      summary: Sign out
+      description: |
+        Ends the session of this browser and removes the cookie. Without a cookie the
+        answer is the same.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/RefreshCookie'
+      responses:
+        '204':
+          description: Signed out (empty body)
+          headers:
+            Set-Cookie:
+              description: The cookie `hexastock_refresh`, empty and with `Max-Age=0`
+              schema:
+                type: string
+
   # ── Portfolios collection ──────────────────────────────────────────
   /api/portfolios:
     post:
@@ -51,6 +179,7 @@ paths:
       summary: Create a new portfolio
       description: |
         Creates a new investment portfolio with a generated UUID and zero cash balance.
+        It belongs to the signed-in user.
         Returns **201 Created** with a `Location` header.
       requestBody:
         required: true
@@ -59,7 +188,7 @@ paths:
             schema:
               $ref: '#/components/schemas/CreatePortfolioRequest'
             example:
-              ownerName: "Alice"
+              name: "Savings"
       responses:
         '201':
           description: Portfolio created successfully
@@ -74,11 +203,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreatePortfolioResponse'
+        '400':
+          description: The name is missing, empty or longer than 60 characters
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                title: "Invalid Portfolio Name"
+                status: 400
+                detail: "Enter a name of 1 to 60 characters"
+        '401':
+          $ref: '#/components/responses/SignInRequired'
     get:
-      operationId: getAllPortfolios
+      operationId: getPortfolios
       tags: [Portfolios]
       summary: List all portfolios
-      description: Returns all portfolios in the system.
+      description: Returns the portfolios of the signed-in user, in no particular order.
       responses:
         '200':
           description: List of portfolios (may be empty)
@@ -88,6 +229,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/PortfolioResponse'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
 
   # ── Single portfolio ───────────────────────────────────────────────
   /api/portfolios/{id}:
@@ -105,6 +248,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PortfolioResponse'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
 
@@ -133,6 +278,8 @@ paths:
           description: Deposit successful (empty body)
         '400':
           $ref: '#/components/responses/InvalidAmount'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
 
@@ -161,6 +308,8 @@ paths:
           description: Withdrawal successful (empty body)
         '400':
           $ref: '#/components/responses/InvalidAmount'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
         '409':
@@ -204,6 +353,8 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
         '409':
@@ -254,6 +405,8 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
         '404':
           description: |
             Not found. Possible causes:
@@ -273,7 +426,6 @@ paths:
                 title: "Conflict Quantity"
                 status: 409
                 detail: "Not enough shares to sell. Available: 5, Requested: 10"
-                instance: "/api/portfolios/550e8400/sales"
         '503':
           $ref: '#/components/responses/ExternalApiError'
 
@@ -289,8 +441,7 @@ paths:
         **Note:** The `type` query parameter is accepted by the controller but
         is **not currently used for filtering** — all transactions are always
         returned regardless of the value passed. There is no pagination or explicit
-        sorting contract. A non-blank unknown portfolio ID returns an empty list;
-        this operation does not first check portfolio existence.
+        sorting contract.
       parameters:
         - $ref: '#/components/parameters/PortfolioId'
         - name: type
@@ -311,6 +462,10 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/TransactionDTO'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
+        '404':
+          $ref: '#/components/responses/PortfolioNotFound'
 
   # ── Holdings performance ───────────────────────────────────────────
   /api/portfolios/{id}/holdings:
@@ -341,8 +496,42 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/HoldingDTO'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
+        '503':
+          $ref: '#/components/responses/ExternalApiError'
+
+  # ── Value history ──────────────────────────────────────────────────
+  /api/portfolios/{id}/value-history:
+    get:
+      operationId: getValueHistory
+      tags: [Holdings]
+      summary: Get the value of a portfolio on each day
+      description: |
+        Returns one entry per calendar day, oldest first, from the first transaction to
+        yesterday. The list is empty when there is no transaction before today.
+
+        A portfolio that bought shares before today needs a price provider with past
+        prices (`demomarket`). With any other provider the answer is 501.
+      parameters:
+        - $ref: '#/components/parameters/PortfolioId'
+      responses:
+        '200':
+          description: Value at the end of each day (may be empty)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClosingValueDTO'
+        '401':
+          $ref: '#/components/responses/SignInRequired'
+        '404':
+          $ref: '#/components/responses/PortfolioNotFound'
+        '501':
+          $ref: '#/components/responses/PriceHistoryUnavailable'
         '503':
           $ref: '#/components/responses/ExternalApiError'
 
@@ -357,14 +546,7 @@ paths:
         External adapters cache quotes; this is not a guarantee of a live exchange price.
         Ticker must match `^[A-Z]{1,5}$`.
       parameters:
-        - name: symbol
-          in: path
-          required: true
-          description: Stock ticker symbol (1–5 uppercase letters)
-          schema:
-            type: string
-            pattern: '^[A-Z]{1,5}$'
-            example: AAPL
+        - $ref: '#/components/parameters/Symbol'
       responses:
         '200':
           description: Stock price found
@@ -382,7 +564,68 @@ paths:
                 title: "Invalid Ticker"
                 status: 400
                 detail: "Invalid ticker: lowercase"
-                instance: "/api/stocks/lowercase"
+        '401':
+          $ref: '#/components/responses/SignInRequired'
+        '503':
+          $ref: '#/components/responses/ExternalApiError'
+
+  # ── Closing prices ─────────────────────────────────────────────────
+  /api/stocks/{symbol}/closing-prices:
+    get:
+      operationId: getClosingPrices
+      tags: [Stock Prices]
+      summary: Get the closing prices of a period
+      description: |
+        Returns one entry per trading day, oldest first. Both dates are included. When
+        `from` is a day without trading, the first entry is the last close before it.
+
+        Only the `demomarket` price provider knows past prices. With any other provider
+        the answer is 501.
+      parameters:
+        - $ref: '#/components/parameters/Symbol'
+        - name: from
+          in: query
+          required: true
+          description: First day (ISO 8601 date)
+          schema:
+            type: string
+            format: date
+            example: "2026-01-02"
+        - name: to
+          in: query
+          required: true
+          description: Last day (ISO 8601 date), less than 30 years after `from`
+          schema:
+            type: string
+            format: date
+            example: "2026-01-05"
+      responses:
+        '200':
+          description: Closing prices of the period
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClosingPriceDTO'
+        '400':
+          description: |
+            Bad request. Possible causes:
+            - Invalid ticker format → `title: "Invalid Ticker"`
+            - The period ends before it starts, or lasts 30 years or more → `title: "Invalid Period"`
+            - A date is missing or malformed → Spring's own error, without `title`
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                title: "Invalid Period"
+                status: 400
+                detail: "The period ends (2026-01-02) before it starts (2026-01-05)"
+        '401':
+          $ref: '#/components/responses/SignInRequired'
+        '501':
+          $ref: '#/components/responses/PriceHistoryUnavailable'
         '503':
           $ref: '#/components/responses/ExternalApiError'
 
@@ -390,6 +633,14 @@ paths:
 #  COMPONENTS
 # ═══════════════════════════════════════════════════════════════════════
 components:
+  # ── Access token ───────────────────────────────────────────────────
+  securitySchemes:
+    accessToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: The `accessToken` that `POST /api/auth/sign-in` returns. It lasts 10 minutes.
+
   # ── Parameters ─────────────────────────────────────────────────────
   parameters:
     PortfolioId:
@@ -401,10 +652,69 @@ components:
         type: string
         example: 550e8400-e29b-41d4-a716-446655440000
 
+    Symbol:
+      name: symbol
+      in: path
+      required: true
+      description: Stock ticker symbol (1–5 uppercase letters)
+      schema:
+        type: string
+        pattern: '^[A-Z]{1,5}$'
+        example: AAPL
+
+    RefreshCookie:
+      name: hexastock_refresh
+      in: cookie
+      required: false
+      description: Refresh token. The browser stores it and sends it only to `/api/auth`.
+      schema:
+        type: string
+
   # ── Reusable responses ─────────────────────────────────────────────
   responses:
+    SignInRequired:
+      description: The access token is missing, wrong or expired
+      headers:
+        WWW-Authenticate:
+          description: Says that the API expects a `Bearer` token
+          schema:
+            type: string
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+          example:
+            title: "Sign In Required"
+            status: 401
+            detail: "Send a valid access token. The one received is missing, wrong or expired"
+
+    SignedIn:
+      description: Signed in
+      headers:
+        Set-Cookie:
+          description: |
+            The refresh token in the cookie `hexastock_refresh`, with `HttpOnly`, `Secure`,
+            `SameSite=Strict` and `Path=/api/auth`
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SignedInDTO'
+
+    InvalidUserData:
+      description: The e-mail address, the display name or the password is not valid
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+          example:
+            title: "Invalid User Data"
+            status: 400
+            detail: "Enter an e-mail address such as name@example.com"
+
     PortfolioNotFound:
-      description: Portfolio not found
+      description: The portfolio does not exist, or it belongs to somebody else
       content:
         application/problem+json:
           schema:
@@ -413,7 +723,6 @@ components:
             title: "Portfolio Not Found"
             status: 404
             detail: "Portfolio not found with id: 550e8400-e29b-41d4-a716-446655440000"
-            instance: "/api/portfolios/550e8400-e29b-41d4-a716-446655440000"
 
     InvalidAmount:
       description: Amount must be strictly positive
@@ -425,7 +734,6 @@ components:
             title: "Invalid Amount"
             status: 400
             detail: "Deposit amount must be positive"
-            instance: "/api/portfolios/550e8400/deposits"
 
     InsufficientFunds:
       description: Insufficient funds in portfolio
@@ -437,10 +745,9 @@ components:
             title: "Insufficient Funds"
             status: 409
             detail: "Insufficient funds for withdrawal"
-            instance: "/api/portfolios/550e8400/withdrawals"
 
     ExternalApiError:
-      description: Stock price provider unavailable
+      description: Stock price provider unavailable, or it does not know the price
       content:
         application/problem+json:
           schema:
@@ -449,7 +756,17 @@ components:
             title: "External API Error"
             status: 503
             detail: "Invalid response from Finnhub API: missing or malformed price data"
-            instance: "/api/portfolios/550e8400/purchases"
+
+    PriceHistoryUnavailable:
+      description: The active price provider has no past prices
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+          example:
+            title: "Price History Unavailable"
+            status: 501
+            detail: "The active price provider has no past prices"
 
   # ── Schemas ────────────────────────────────────────────────────────
   schemas:
@@ -459,7 +776,8 @@ components:
       description: |
         RFC 9457 Problem Detail (the successor of RFC 7807), produced by Spring's
         `ProblemDetail` class in `PortfolioExceptionHandler`,
-        `MarketDataExceptionHandler` and `SharedExceptionHandler`.
+        `MarketDataExceptionHandler`, `IdentityExceptionHandler`,
+        `SharedExceptionHandler` and `SecurityProblems`.
       properties:
         type:
           type: string
@@ -479,25 +797,60 @@ components:
           type: string
           description: Human-readable explanation specific to this occurrence
           example: "Portfolio not found with id: 550e8400"
-        instance:
-          type: string
-          description: URI reference identifying the specific occurrence
-          example: "/api/portfolios/550e8400"
       required:
         - title
         - status
+        - detail
 
     # ·· Request DTOs ···············································
+    RegisterDTO:
+      type: object
+      description: Request body for creating an account.
+      required: [email, displayName, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          example: "alice@example.com"
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 60
+          example: "Alice"
+        password:
+          type: string
+          format: password
+          minLength: 10
+          description: At least 10 characters and at most 72 bytes
+          example: "correct horse battery"
+
+    SignInDTO:
+      type: object
+      description: Request body for signing in.
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: "alice@example.com"
+        password:
+          type: string
+          format: password
+          example: "correct horse battery"
+
     CreatePortfolioRequest:
       type: object
       description: Request body for creating a new portfolio.
       required:
-        - ownerName
+        - name
       properties:
-        ownerName:
+        name:
           type: string
-          description: Name of the portfolio owner
-          example: "Alice"
+          minLength: 1
+          maxLength: 60
+          description: Name of the portfolio, without the spaces around it
+          example: "Savings"
 
     AmountRequest:
       type: object
@@ -530,6 +883,45 @@ components:
           example: 10
 
     # ·· Response DTOs ··············································
+    UserDTO:
+      type: object
+      description: A user, without any secret.
+      required: [id, email, displayName]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Generated UUID of the user
+          example: "7d0f4c1e-3b52-4a7e-9a44-0c2f5d1b8e63"
+        email:
+          type: string
+          example: "alice@example.com"
+        displayName:
+          type: string
+          example: "Alice"
+
+    SignedInDTO:
+      type: object
+      description: Answer to sign-in and to refresh.
+      required: [accessToken, accessTokenExpiresAt, sessionExpiresAt, user]
+      properties:
+        accessToken:
+          type: string
+          description: JWT to send with every other request
+          example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+        accessTokenExpiresAt:
+          type: string
+          format: date-time
+          description: 10 minutes after the token was issued
+          example: "2026-01-15T10:10:00Z"
+        sessionExpiresAt:
+          type: string
+          format: date-time
+          description: 7 days after sign-in; a refresh does not change it
+          example: "2026-01-22T10:00:00Z"
+        user:
+          $ref: '#/components/schemas/UserDTO'
+
     CreatePortfolioResponse:
       type: object
       description: Response body after creating a portfolio.
@@ -538,10 +930,10 @@ components:
           type: string
           description: Generated UUID of the portfolio
           example: "550e8400-e29b-41d4-a716-446655440000"
-        ownerName:
+        name:
           type: string
-          description: Owner name
-          example: "Alice"
+          description: Name of the portfolio
+          example: "Savings"
         cashBalance:
           type: number
           description: Initial cash balance (always 0.00)
@@ -552,7 +944,7 @@ components:
           example: "USD"
       required:
         - id
-        - ownerName
+        - name
         - cashBalance
         - currency
 
@@ -564,10 +956,10 @@ components:
           type: string
           description: Portfolio UUID
           example: "550e8400-e29b-41d4-a716-446655440000"
-        ownerName:
+        name:
           type: string
-          description: Owner name
-          example: "Alice"
+          description: Name of the portfolio
+          example: "Savings"
         balance:
           type: number
           description: Current cash balance
@@ -578,7 +970,7 @@ components:
           example: "2025-01-15T10:30:00"
       required:
         - id
-        - ownerName
+        - name
         - balance
         - createdAt
 
@@ -727,3 +1119,34 @@ components:
         - price
         - time
         - currency
+
+    ClosingValueDTO:
+      type: object
+      description: What a portfolio was worth at the end of a day.
+      required: [date, value, netDeposits]
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-01-05"
+        value:
+          type: number
+          description: Cash plus shares at their closing price
+          example: 1060.00
+        netDeposits:
+          type: number
+          description: Money put in until that day, minus money taken out
+          example: 1000.00
+
+    ClosingPriceDTO:
+      type: object
+      description: Price of a share when the market closed.
+      required: [date, price]
+      properties:
+        date:
+          type: string
+          format: date
+          example: "2026-01-02"
+        price:
+          type: number
+          example: 219.76

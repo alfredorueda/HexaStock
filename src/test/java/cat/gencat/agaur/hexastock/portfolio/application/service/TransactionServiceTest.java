@@ -26,7 +26,7 @@ import static org.mockito.Mockito.*;
  * Unit tests for {@link TransactionService}.
  *
  * <p>The outgoing ports ({@link PortfolioPort} and {@link TransactionPort}) are mocked.
- * Tests verify delegation and filtering behaviour.</p>
+ * Tests verify delegation and filtering behavior.</p>
  */
 @Tag("fast")
 @DisplayName("TransactionService")

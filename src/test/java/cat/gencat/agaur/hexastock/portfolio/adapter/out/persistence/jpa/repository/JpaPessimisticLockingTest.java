@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * JPA-specific integration tests that verify behaviour unique to the
+ * JPA-specific integration tests that verify behavior unique to the
  * relational/JPA adapter and are <em>not</em> part of the port contract.
  *
  * <p>These tests run against real MySQL via Testcontainers because the

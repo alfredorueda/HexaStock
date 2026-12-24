@@ -1,5 +1,7 @@
 package cat.gencat.agaur.hexastock.identity.domain;
 
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -29,12 +31,14 @@ class UserDataTest {
     @ValueSource(strings = {"alice", "alice@", "@example.com", "alice@example", "a b@example.com",
             "alice@example..com", "alice@@example.com"})
     @DisplayName("text that is not an e-mail address is rejected")
+    @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void badEmailIsRejected(String text) {
         assertThrows(InvalidUserDataException.class, () -> EmailAddress.of(text));
     }
 
     @Test
     @DisplayName("a password needs 10 characters and fits in 72 bytes")
+    @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void passwordLength() {
         assertThrows(InvalidUserDataException.class, () -> Password.of(null));
         assertThrows(InvalidUserDataException.class, () -> Password.of("x".repeat(9)));
@@ -46,6 +50,7 @@ class UserDataTest {
 
     @Test
     @DisplayName("a name is trimmed and may not be empty or longer than 60 characters")
+    @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void displayName() {
         assertEquals("Alice", name(" Alice ").value());
         assertThrows(InvalidUserDataException.class, () -> name("  "));

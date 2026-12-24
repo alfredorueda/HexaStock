@@ -46,6 +46,7 @@ class StockPriceRestIntegrationTest {
 
     @Test
     @DisplayName("GET /api/stocks/{symbol} without a token returns 401")
+    @SpecificationRef(value = "US-13.AC-9", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void getStockPrice_withoutToken_returns401() {
         ApiUser.anonymous()
                 .get("/api/stocks/AAPL")

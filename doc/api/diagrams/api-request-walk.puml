@@ -12,6 +12,15 @@ skinparam sequence {
 participant "calls.http\n(your client)" as C <<external>>
 participant "HexaStock API\nlocalhost:8081" as A <<adapter_in>>
 
+== Sign in ==
+C -> A : $POST /api/auth/register  <color:#3F536A>US-13</color>
+A --> C : 201 Created · 409 if Alice already has an account
+C -> A : $POST /api/auth/sign-in  <color:#3F536A>US-13</color>
+A --> C : 200 OK · token saved as {{accessToken}}
+note right of A
+  Every request below carries
+  Authorization: Bearer {{accessToken}}
+end note
 == Set up ==
 C -> A : $POST /api/portfolios  <color:#3F536A>US-01</color>
 A --> C : 201 Created · id saved as {{portfolioId}}

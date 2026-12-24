@@ -1,5 +1,7 @@
 package cat.gencat.agaur.hexastock.identity.application.service;
 
+import cat.gencat.agaur.hexastock.SpecificationRef;
+import cat.gencat.agaur.hexastock.TestLevel;
 import cat.gencat.agaur.hexastock.identity.application.exception.EmailAlreadyRegisteredException;
 import cat.gencat.agaur.hexastock.identity.application.exception.InvalidCredentialsException;
 import cat.gencat.agaur.hexastock.identity.application.exception.SessionEndedException;
@@ -105,6 +107,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("rejects a second account with the same e-mail address")
+    @SpecificationRef(value = "US-13.AC-2", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void rejectsATakenEmail() {
         assertThrows(EmailAlreadyRegisteredException.class, () -> registration.register(
                 EmailAddress.of("ALICE@example.com"), name("Other"), Password.of("another password")));
@@ -113,6 +116,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("signs in with the right password and stores only the token's fingerprint")
+    @SpecificationRef(value = "US-13.AC-4", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void signsIn() {
         SignedIn result = service.signIn(ALICE, PASSWORD);
 
@@ -124,6 +128,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("gives the same answer to a wrong password and to an unknown e-mail address")
+    @SpecificationRef(value = "US-13.AC-5", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void wrongCredentialsLookTheSame() {
         String wrongPassword = assertThrows(InvalidCredentialsException.class,
                 () -> service.signIn(ALICE, "not the password")).getMessage();
@@ -137,6 +142,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("renews the access token and replaces the refresh token")
+    @SpecificationRef(value = "US-13.AC-6", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void renews() {
         SignedIn first = service.signIn(ALICE, PASSWORD);
         now = now.plus(Duration.ofMinutes(10));
@@ -151,6 +157,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("ends the session for everybody when an old refresh token comes back")
+    @SpecificationRef(value = "US-13.AC-7", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void anOldTokenEndsTheSession() {
         SignedIn first = service.signIn(ALICE, PASSWORD);
         SignedIn second = service.refresh(first.refreshToken());
@@ -177,6 +184,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("ends an expired session")
+    @SpecificationRef(value = "US-13.AC-7", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void anExpiredSessionEnds() {
         SignedIn signedIn = service.signIn(ALICE, PASSWORD);
         now = signedIn.sessionExpiresAt();
@@ -187,6 +195,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("signs out one browser and leaves the others alone")
+    @SpecificationRef(value = "US-13.AC-8", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void signsOutOneBrowser() {
         SignedIn laptop = service.signIn(ALICE, PASSWORD);
         SignedIn phone = service.signIn(ALICE, PASSWORD);
@@ -200,6 +209,7 @@ class SessionServiceTest {
 
     @Test
     @DisplayName("knows nothing about a session that never existed")
+    @SpecificationRef(value = "US-13.AC-7", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void anUnknownSession() {
         assertThrows(SessionEndedException.class,
                 () -> service.refresh(new RefreshToken(SessionId.of("made-up"), "secret")));

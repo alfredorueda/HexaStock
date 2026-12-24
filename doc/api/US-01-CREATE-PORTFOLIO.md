@@ -1,6 +1,6 @@
 # US-01: Create Portfolio
 
-**Purpose:** Create an account with zero cash before making deposits or trades.
+**Purpose:** Create a portfolio with zero cash before making deposits or trades.
 
 **Endpoint:** `POST /api/portfolios`. The default local base URL is `http://localhost:8081`.
 
@@ -8,7 +8,7 @@
 
 ```json
 {
-  "ownerName": "Alice"
+  "name": "Savings"
 }
 ```
 
@@ -16,14 +16,14 @@
 
 The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
 
-- **US-01.AC-1:** Given owner name `Alice`, creating a portfolio returns **201 Created**, a generated ID and a `Location` header pointing to its URI. The body has `id`, `ownerName`, `cashBalance: 0.00` and `currency: "USD"`.
+- **US-01.AC-1:** Given the name `Savings`, creating a portfolio returns **201 Created**, a generated ID and a `Location` header pointing to its URI. The body has `id`, `name`, `cashBalance: 0.00` and `currency: "USD"`.
 
 ## Response example
 
 ```json
 {
   "id": "550e8400-e29b-41d4-a716-446655440000",
-  "ownerName": "Alice",
+  "name": "Savings",
   "cashBalance": 0.00,
   "currency": "USD"
 }
@@ -39,7 +39,9 @@ The `Location` URI is derived from the incoming request. With the default local 
 
 {% endhint %}
 
-Owner-name validation is limited: the domain constructor rejects null, but the request DTO has no Bean Validation annotations defining a complete blank-name error contract. Do not assume every malformed creation request produces the custom 400 response used for monetary validation.
+The owner is always the signed-in user, so the request has no field for it.
+
+`Portfolio.create` removes the spaces around the name. A name that is missing, empty or longer than 60 characters returns **400**, title `Invalid Portfolio Name`.
 
 ## Trace to the code
 
