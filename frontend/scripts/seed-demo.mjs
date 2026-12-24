@@ -13,11 +13,12 @@ const withdraw = (amount) => ['withdrawals', { amount }];
 const buy = (ticker, quantity) => ['purchases', { ticker, quantity }];
 const sell = (ticker, quantity) => ['sales', { ticker, quantity }];
 
+// The prices of the demonstration grow from year to year. The first deposits leave room for that.
 const PORTFOLIOS = [
   {
     name: 'Long-term savings',
     steps: [
-      deposit(20000),
+      deposit(28000),
       buy('AAPL', 20),
       buy('MSFT', 10),
       buy('KO', 40),
@@ -56,7 +57,7 @@ const PORTFOLIOS = [
   {
     name: 'Short-term trades',
     steps: [
-      deposit(6000),
+      deposit(8000),
       buy('TSLA', 9),
       buy('F', 200),
       sell('TSLA', 4),

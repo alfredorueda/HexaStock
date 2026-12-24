@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "license": "Apache-2.0",
+  "engines": {
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
