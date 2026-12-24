@@ -93,6 +93,8 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
   await expect(page.getByText('Savings')).toHaveCount(0);
   await signIn(page, ada);
   await expect(page.getByRole('heading', { name: 'Savings' })).toBeVisible();
+  // The map arrives after the portfolios, with an animation of its own.
+  await expect(page.getByRole('region', { name: 'Your stocks' })).toBeVisible();
   await expectSoundPage(page, 'portfolios');
 
   expect(problems).toEqual([]);
