@@ -12,8 +12,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import org.springframework.web.client.RestClient;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.Instant;
 
 /**
  * AlphaVantageStockPriceAdapter implements the stock price provider port by connecting to the Alpha Vantage API using Spring Boot's RestClient.
@@ -98,7 +97,7 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
         return new StockPrice(
                 ticker,
                 Price.of(currentPrice),
-                LocalDateTime.now().atZone(ZoneId.of("Europe/Madrid")).toInstant()
+                Instant.now()
         );
     }
 }
