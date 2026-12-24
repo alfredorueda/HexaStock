@@ -132,5 +132,6 @@ public abstract class AbstractPortfolioPortContractTest {
         assertThat(foundLot.getInitialShares()).isEqualTo(ShareQuantity.of(10));
         assertThat(foundLot.getRemainingShares()).isEqualTo(ShareQuantity.of(10));
         assertThat(foundLot.getUnitPrice()).isEqualTo(Price.of(150));
+        assertThat(foundLot.getPurchasedAt()).isEqualTo(NOW);
     }
 }

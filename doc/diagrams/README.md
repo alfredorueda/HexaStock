@@ -65,7 +65,7 @@ cp doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.png \
   .gitbook/assets/sell-domain-fifo.png
 ```
 
-All diagrams were last rendered with PlantUML 1.2025.4 and Graphviz. Rendering with another version can change layout; inspect the output. The shared style sets 180 DPI. PlantUML cuts PNGs at 4,096 pixels, so the largest reference diagrams set a lower DPI in their own source. Keep relative includes resolvable. The legacy bulk Docker script mounts each source folder independently, so cross-directory includes need additional handling; it also scans presentation resources. It is not the default workflow for these staged chapters.
+All diagrams were last rendered with PlantUML 1.2025.4 and Graphviz. Rendering with another version can change layout; inspect the output. The shared style sets 180 DPI. PlantUML cuts PNGs at 4,096 pixels, so the largest reference diagrams set a lower DPI in their own source. Keep relative includes resolvable. Without a local PlantUML, `scripts/render-diagram.sh` renders one diagram with Docker, and `scripts/render-diagrams.sh` renders all of them, presentation resources included. Neither copies the PNG to `.gitbook/assets`.
 
 There is no automatic diagram-rendering workflow in the current `.github/workflows` directory. Commit the source, both renders, and the GitBook PNG together after inspection.
 

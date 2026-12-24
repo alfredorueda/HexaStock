@@ -298,7 +298,7 @@ Three things go wrong often:
 
 ![Left: the dependencies you want. Right: the ones each rule forbids.](images/ex2-rules.png){width=86%}
 
-**Prove every rule.** For each rule, add one small class to `src/main` that breaks it, run `./mvnw verify`, read the red message, then delete the class. ArchUnit names the rule, the class and the line. For example:
+**Prove every rule.** For each rule, add one small class to `src/main` that breaks it, run `./mvnw verify`, read the red message, then delete the class. ArchUnit names the rule, the class and the line (line 0 for a field or an annotation). For example:
 
 ```{label="Classes that break a rule (add, watch it fail, delete)"}
 // Rule 1, in domain/

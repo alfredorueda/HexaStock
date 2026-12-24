@@ -4,15 +4,18 @@
 #
 # Usage:   ./scripts/render-diagram.sh <INPUT_FILE> <OUTPUT_DIR>
 #
-# Example: ./scripts/render-diagram.sh diagrams/domain/model.puml diagrams/output
+# Example: ./scripts/render-diagram.sh doc/diagrams/figure-workflow.puml doc/diagrams/Rendered
 #
-# Generates model.svg and model.png inside the specified output directory.
+# Generates figure-workflow.svg and figure-workflow.png inside the output directory.
+# The input file must be inside this repository, because the diagrams include the
+# shared style from doc/diagrams/style. A diagram with an error writes no picture.
 # Exits non-zero if any rendering step fails.
 # ---------------------------------------------------------------------------
 set -euo pipefail
 
 # ── Configuration ──────────────────────────────────────────────────────────
 PLANTUML_IMAGE="plantuml/plantuml:latest"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 
 # ── Argument validation ───────────────────────────────────────────────────
 if [ $# -ne 2 ]; then
@@ -31,10 +34,15 @@ if [ ! -f "$INPUT_FILE" ]; then
 fi
 
 # ── Resolve absolute paths (works on both Linux and macOS) ────────────────
-INPUT_ABS="$(cd "$(dirname "$INPUT_FILE")" && pwd)/$(basename "$INPUT_FILE")"
-INPUT_DIR="$(dirname "$INPUT_ABS")"
+INPUT_ABS="$(cd "$(dirname "$INPUT_FILE")" && pwd -P)/$(basename "$INPUT_FILE")"
+INPUT_REL="${INPUT_ABS#"$REPO_ROOT"/}"
 INPUT_NAME="$(basename "$INPUT_ABS")"
 BASE_NAME="${INPUT_NAME%.*}"
+
+if [ "$INPUT_REL" = "$INPUT_ABS" ]; then
+  echo "Error: input file is not inside the repository: $INPUT_FILE"
+  exit 1
+fi
 
 # Create output directory if it does not exist
 mkdir -p "$OUTPUT_DIR"
@@ -47,12 +55,13 @@ echo "  → ${BASE_NAME}.png"
 
 # ── SVG rendering ─────────────────────────────────────────────────────────
 if docker run --rm \
-     -v "${INPUT_DIR}:/input:ro" \
+     -v "${REPO_ROOT}:/repo:ro" \
      -v "${OUTPUT_ABS}:/output" \
      "$PLANTUML_IMAGE" \
+     -failfast2 \
      -tsvg \
      -o "/output" \
-     "/input/${INPUT_NAME}"; then
+     "/repo/${INPUT_REL}"; then
   echo "SVG OK"
 else
   echo "SVG FAILED"
@@ -61,12 +70,13 @@ fi
 
 # ── PNG rendering ─────────────────────────────────────────────────────────
 if docker run --rm \
-     -v "${INPUT_DIR}:/input:ro" \
+     -v "${REPO_ROOT}:/repo:ro" \
      -v "${OUTPUT_ABS}:/output" \
      "$PLANTUML_IMAGE" \
+     -failfast2 \
      -tpng \
      -o "/output" \
-     "/input/${INPUT_NAME}"; then
+     "/repo/${INPUT_REL}"; then
   echo "PNG OK"
 else
   echo "PNG FAILED"

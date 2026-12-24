@@ -13,8 +13,8 @@ import {
   YAxis,
 } from 'recharts';
 import type { FlowPoint, InvestedPoint, Sale } from '@/portfolio/model/statistics';
-import { axisDay, axisHour, dateTime, money, shares, signedMoney } from '@/shared/format/format';
-import { niceAxis } from './axis';
+import { dateTime, money, shares, signedMoney } from '@/shared/format/format';
+import { momentFormat, niceAxis } from './axis';
 import styles from './charts.module.css';
 
 const HEIGHT = 260;
@@ -209,8 +209,6 @@ export function CashFlow({ points }: { points: FlowPoint[] }) {
   );
 }
 
-const TWO_DAYS = 2 * 86_400_000;
-
 export function InvestedCapital({ points }: { points: InvestedPoint[] }) {
   const from = points[0]?.at ?? 0;
   const to = points.at(-1)?.at ?? 0;
@@ -223,7 +221,7 @@ export function InvestedCapital({ points }: { points: InvestedPoint[] }) {
           type="number"
           scale="time"
           domain={['dataMin', 'dataMax']}
-          tickFormatter={to - from > TWO_DAYS ? axisDay : axisHour(from, to)}
+          tickFormatter={momentFormat(from, to)}
           tick={TICK}
           tickLine={false}
           axisLine={{ stroke: 'var(--axis)' }}

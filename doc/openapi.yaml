@@ -349,6 +349,8 @@ paths:
             Bad request. Possible causes:
             - Invalid ticker format → `title: "Invalid Ticker"`
             - Non-positive quantity → `title: "Invalid Quantity"`
+            - More than 2,147,483,647 shares in one holding → `title: "Invalid Quantity"`
+            - Quantity with decimals, or above 2,147,483,647 → Spring's own error, without `title`
           content:
             application/problem+json:
               schema:
@@ -401,6 +403,7 @@ paths:
             Bad request. Possible causes:
             - Invalid ticker format → `title: "Invalid Ticker"`
             - Non-positive quantity → `title: "Invalid Quantity"`
+            - Quantity with decimals, or above 2,147,483,647 → Spring's own error, without `title`
           content:
             application/problem+json:
               schema:
@@ -647,7 +650,7 @@ components:
       name: id
       in: path
       required: true
-      description: Portfolio identifier; generated IDs are UUIDs, but input validation only requires a non-blank string
+      description: Portfolio identifier; generated IDs are UUIDs, but input validation only requires a non-blank string. A blank ID is not handled yet and ends in 500
       schema:
         type: string
         example: 550e8400-e29b-41d4-a716-446655440000
@@ -860,7 +863,7 @@ components:
       properties:
         amount:
           type: number
-          description: Monetary amount; rounded to two decimals with HALF_UP before the positive-amount business check
+          description: Monetary amount; rounded to two decimals with HALF_UP before the positive-amount business check. A missing amount is not handled yet and ends in 500
           example: 10000.00
 
     TradeRequest:
@@ -878,7 +881,7 @@ components:
         quantity:
           type: integer
           format: int32
-          description: Number of shares (must be > 0)
+          description: Whole number of shares (must be > 0)
           minimum: 1
           example: 10
 

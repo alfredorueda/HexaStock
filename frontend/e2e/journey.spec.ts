@@ -47,7 +47,7 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
   await expect(sheet.getByText('You sold 4 shares of AAPL')).toBeVisible();
   await expectSoundPage(page, 'receipt of a sale');
   await sheet.getByRole('button', { name: 'Done' }).click();
-  await expect(page.getByText('The line starts tomorrow')).toBeVisible();
+  await expect(page.getByText('No line yet')).toBeVisible();
   await expectSoundPage(page, 'overview');
 
   // A new portfolio has no past, so the test lends it one.
@@ -61,6 +61,7 @@ test('register, buy, sell, sign out and come back', async ({ page }) => {
   await expectSoundPage(page, 'overview with a past');
   await chart.getByRole('button', { name: 'Show table' }).click();
   await expect(chart.getByRole('row')).toHaveCount(31);
+  await expectSoundPage(page, 'overview with the table of the value');
 
   await page.getByRole('link', { name: 'All portfolios' }).first().click();
   const everything = page.getByRole('region', { name: 'Everything together' });

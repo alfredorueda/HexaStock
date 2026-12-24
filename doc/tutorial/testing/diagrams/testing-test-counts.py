@@ -102,11 +102,11 @@ class Svg:
 NAME = "testing-test-counts"
 COUNTED_ON = "December 2026"
 ROWS = [  # label, tool, tests (as counted by Surefire), in the fast group?, note on what it starts
-    ("Domain", "JUnit", 153, True, ""),
+    ("Domain", "JUnit", 159, True, ""),
     ("Services and bootstrap", "Mockito", 76, True, ""),
     ("Mappers, market-data adapters", "JUnit, WireMock", 54, True, ""),
-    ("Architecture rules", "ArchUnit", 59, True, ""),
-    ("REST web slices", "@WebMvcTest", 37, False, "starts Spring MVC, no Docker"),
+    ("Architecture rules", "ArchUnit", 60, True, ""),
+    ("REST web slices", "@WebMvcTest", 38, False, "starts Spring MVC, no Docker"),
     ("Database adapters", "Testcontainers", 35, False, "needs Docker"),
     ("Assembled application", "@SpringBootTest", 78, False, "needs Docker"),
 ]

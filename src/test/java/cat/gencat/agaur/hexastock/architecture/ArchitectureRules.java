@@ -191,6 +191,8 @@ final class ArchitectureRules {
 
     static final ArchRule RULE_14_PORTFOLIO_USE_CASES_ASK_WHO_IS_CALLING =
             methods().that().areDeclaredInClassesThat().resideInAPackage(ROOT + "..portfolio.application.port.in..")
+                    // Use cases are interfaces. The records they take and return may live next to them.
+                    .and().areDeclaredInClassesThat().areInterfaces()
                     .should(takeTheUserFirst())
                     .as("Rule 14: every portfolio use case takes the signed-in user first")
                     .because("a portfolio is private to its owner; a use case that is not told who is "

@@ -62,7 +62,7 @@ When you finish, your packages match HexaStock's `portfolio` feature.
 | `portfolio.adapter.out.memory` and `adapter.out.price` | no in-memory adapter: service tests use Mockito mocks; prices come from `marketdata.adapter.out.provider` |
 | `bootstrap.SpringAppConfig` | `bootstrap.SpringAppConfig` |
 
-HexaStock's own ArchUnit rules live in [`ArchitectureRules.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). Some numbers differ from yours: your Rule 3 is its Rule 4 and your Rule 4 is its Rule 3. Your Rules 9, 10 and 13 are close to its Rules 5, 6b and 7.
+HexaStock's own ArchUnit rules live in [`ArchitectureRules.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). Some numbers differ from yours: your Rule 3 is its Rule 4 and your Rule 4 is its Rule 3. Your Rules 9, 10, 12 and 13 are close to its Rules 5, 6b, 13 and 7.
 
 **One difference in the rules.** In the kata, selling the last share of a ticker removes the holding (AC-22). In HexaStock the empty holding stays in the portfolio; only its empty lots go.
 

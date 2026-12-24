@@ -54,4 +54,4 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 
 - **Gherkin:** Caching is transparent to behavioral specifications. A repeated request can receive a cached quote; tests must control the provider and cache state when asserting exact prices.
 - **OpenAPI:** The `GET /api/stocks/{symbol}` endpoint returns stock prices. Caching affects latency and freshness and must be considered when interpreting the returned price and timestamp.
-- **PlantUML:** Not directly represented. Could be visualised in a deployment or component diagram showing the cache layer.
+- **PlantUML:** Not directly represented. Could be visualized in a deployment or component diagram showing the cache layer.

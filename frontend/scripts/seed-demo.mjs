@@ -63,7 +63,7 @@ const PORTFOLIOS = [
       sell('TSLA', 4),
       deposit(1500),
       buy('META', 4),
-      sell('F', 120),
+      sell('F', 100),
       sell('META', 2),
       withdraw(800),
       buy('NVDA', 10),

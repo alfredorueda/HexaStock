@@ -83,9 +83,9 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
 
             withdraw(portfolioId, 1_000);
 
-            // Balance should have decreased
+            // Every price is 150.00: 100,000 - 10 × 150 + 5 × 150 - 1,000 = 98,250
             getPortfolio(portfolioId)
-                    .body("balance", greaterThan(0f));
+                    .body("balance", equalTo(98_250.0f));
         }
 
         @Nested
@@ -351,16 +351,16 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
     }
 
     /**
-     * Gherkin-aligned integration tests that mirror the tutorial's functional specification.
+     * Gherkin-aligned integration tests for the two FIFO scenarios of US-07.
      *
      * <p>These tests execute the full use case through the REST API (true black-box)
      * and verify the exact financial results from the Gherkin scenarios in
-     * {@code doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md}.</p>
+     * {@code doc/features/sell-stocks.feature}.</p>
      *
      * <p>A {@link FixedPriceStockPriceAdapter} is used to control stock prices,
      * making the tests deterministic and allowing verification of exact FIFO calculations.</p>
      *
-     * @see <a href="doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md">Sell Stock Tutorial — Functional Specification</a>
+     * @see <a href="https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature">US-07 — Sell Stocks</a>
      */
     @Nested
     @DisplayName("Gherkin FIFO Scenarios (deterministic prices)")
@@ -432,7 +432,7 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
         }
 
         // Link to Gherkin scenario:
-        // https://github.com/alfredorueda/HexaStock/blob/main/doc/stock-portfolio-api-specification.md#27-us-07--sell-stocks
+        // https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature
         // Traceability: US-07.FIFO-2 corresponds to the Gherkin scenario
         // "Selling shares consumed across multiple lots" in sell-stocks.feature.
         @Test

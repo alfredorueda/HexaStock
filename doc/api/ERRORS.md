@@ -71,7 +71,9 @@ The service then loads the portfolio, which must belong to the user, and obtains
 
 {% endhint %}
 
-For cash operations, `Money` is constructed before service entry; the service looks up the portfolio before invoking the positive-amount business check. A zero amount returns **400**, title `Invalid Amount`. A missing amount is not handled and ends in **500**.
+For cash operations, `Money` is constructed before service entry; the service looks up the portfolio before invoking the positive-amount business check. A zero amount returns **400**, title `Invalid Amount`. A missing amount is not handled and ends in **500**. So does a blank portfolio ID.
+
+A share quantity is a whole number. A request for 1.9 shares gets **400** without a title, like malformed JSON: Jackson rejects it before the controller runs.
 
 ## Read errors as teaching evidence
 

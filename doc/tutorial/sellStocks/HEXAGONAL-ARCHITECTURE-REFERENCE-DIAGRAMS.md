@@ -4,7 +4,7 @@ description: The original source of Hexagonal Architecture and two community dia
 
 # Hexagonal Architecture — Reference Sources and Diagrams
 
-This companion to the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md) presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualise and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities).
+This companion to the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md) presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualize and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities).
 
 ---
 
@@ -12,7 +12,7 @@ This companion to the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md) presents the
 
 Hexagonal Architecture — also known as **Ports and Adapters** — was introduced by Alistair Cockburn in his original 2005 article. That article defines the core structural idea: an application core surrounded by ports (technology-neutral boundaries) and adapters (technology-specific implementations), with all dependencies pointing inward toward the domain. Every subsequent interpretation of this architecture — including the community diagrams reproduced below — builds upon the concepts articulated in that article.
 
-This tutorial and the HexaStock codebase treat Cockburn's article as the primary conceptual source and historical foundation for the architectural style they describe. The community diagrams that follow are later explanatory interpretations that help visualise and teach the idea; they do not replace the original work.
+This tutorial and the HexaStock codebase treat Cockburn's article as the primary conceptual source and historical foundation for the architectural style they describe. The community diagrams that follow are later explanatory interpretations that help visualize and teach the idea; they do not replace the original work.
 
 > **Primary source**
 >

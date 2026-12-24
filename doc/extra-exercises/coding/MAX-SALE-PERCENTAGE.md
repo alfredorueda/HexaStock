@@ -8,11 +8,11 @@ This optional coding exercise adds a new invariant to the sale: a sale of more t
 
 **Type:** Mixed (Design + Coding + Reasoning) · **After:** [Stage 9](../../tutorial/sellStocks/SELL-STOCK-09-VERIFICATION.md), or the [domain-only path](../../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)
 
-**Goal:** Implement a non-trivial business invariant using Domain-Driven Design principles.
+**Goal:** Implement a non-trivial business invariant using Domain-Driven Design principles. **Time:** about 3 hours.
 
 {% hint style="warning" %}
 
-**This exercise changes the specification.** Work in a separate practice copy. The new rule rejects the FIFO-2 acceptance example (selling 12 of 15 shares), so revise that example in your copy and keep the original in the baseline. A few existing tests also sell more than half of a holding (look in `HoldingTest`, `PortfolioTest`, `HoldingPerformanceCalculatorTest` and, with Docker, `PortfolioTradingRestIntegrationTest`): revise the ones that fail.
+**This exercise changes the specification.** Work in a separate practice copy. The new rule rejects the FIFO-2 acceptance example (selling 12 of 15 shares), so revise that example in your copy and keep the original in the baseline. FIFO-1 uses the same two lots: if you change them, its numbers change too. A few existing tests also sell more than half of a holding (look in `HoldingTest`, `PortfolioTest`, `HoldingPerformanceCalculatorTest` and, with Docker, `PortfolioTradingRestIntegrationTest`): revise the ones that fail.
 
 {% endhint %}
 
@@ -102,6 +102,8 @@ Justify your choice using DDD concepts:
 * Enforce the rule in the appropriate domain class
 * Introduce a new domain exception: `ExcessiveSaleException` in the `portfolio.domain` package, next to `ConflictQuantityException`. Make it extend `DomainException` (from `shared.domain`), like the other domain exceptions
 * Ensure the invariant is validated **before any mutation**
+
+The exercise ends in the domain. Optional: try a forbidden sale in the running application, look at the HTTP answer and improve it ([Stage 8](../../tutorial/sellStocks/SELL-STOCK-08-ERRORS.md)).
 
 ### 3. Test (code)
 

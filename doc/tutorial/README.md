@@ -85,7 +85,7 @@ The `@SpecificationRef` annotation is the mechanism that links Java tests to Ghe
 | Attribute | Purpose |
 |---|---|
 | `value` | The scenario identifier (e.g., `US-04.AC-2`). Matches a scenario ID in the corresponding `.feature` file. |
-| `level` | Either `TestLevel.DOMAIN` (unit/domain tests) or `TestLevel.INTEGRATION` (REST integration tests). |
+| `level` | Either `TestLevel.DOMAIN` (unit/domain tests) or `TestLevel.INTEGRATION` (tests that need Spring: the complete request path, or one adapter). |
 | `feature` | The `.feature` file that contains the referenced scenario (optional for pre-existing annotations). |
 
 The annotation is `@Repeatable`, so a single test method can reference multiple acceptance criteria when it verifies more than one scenario.
@@ -94,7 +94,7 @@ The annotation is `@Repeatable`, so a single test method can reference multiple 
 
 Tests annotated with `@SpecificationRef` exercise the production code through either:
 - **Domain-level tests** — direct invocation of domain entities and services (e.g., `PortfolioTest`, `HoldingTest`, `ReportingServiceTest`, `HoldingPerformanceCalculatorTest`)
-- **Integration-level tests** — HTTP requests via RestAssured against the running Spring Boot application (e.g., `PortfolioLifecycleRestIntegrationTest`, `PortfolioTradingRestIntegrationTest`, `PortfolioErrorHandlingRestIntegrationTest`)
+- **Integration-level tests** — HTTP requests via RestAssured against the running Spring Boot application (e.g., `PortfolioLifecycleRestIntegrationTest`, `PortfolioTradingRestIntegrationTest`, `PortfolioErrorHandlingRestIntegrationTest`), or tests of one adapter with Spring (e.g., `PortfolioRestControllerTest`)
 
 ---
 

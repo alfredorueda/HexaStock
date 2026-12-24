@@ -36,6 +36,8 @@ In a two-week lab, week 3 disappears: keep the optional items small and write th
 
 ## Work in git so that everyone's part is visible
 
+**First, the team repository.** A clone of HexaStock still points to the original, where you cannot push. Ask your teacher how to create your copy, and give access to the four members and the teachers.
+
 Grading looks at the **git history of each member**. Make that history honest and readable:
 
 * Commit your own work under your own name and email. Do not commit for a teammate.
@@ -51,7 +53,7 @@ Grading looks at the **git history of each member**. Make that history honest an
 
 ### Check the build
 
-`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`).
+`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`). You have [seen a signal arrive](02-DETECTION-AND-PORTS.md#see-a-signal-arrive) in both channels.
 
 {% endstep %}
 {% step %}

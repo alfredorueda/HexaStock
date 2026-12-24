@@ -242,7 +242,7 @@ public class PortfolioRestController {
      * <p>GET /api/portfolios/{id}/transactions?type=TYPE</p>
      * 
      * @param id The ID of the portfolio to get transactions for
-     * @param type Optional transaction type to filter by (e.g., "DEPOSIT", "WITHDRAWAL", "PURCHASE", "SALE")
+     * @param type Accepted but not used yet: transactions of every type are returned
      * @return A list of transactions with HTTP 200 OK status
      * @throws PortfolioNotFoundException if the user has no such portfolio
      */

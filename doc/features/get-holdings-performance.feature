@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Get Holdings Performance (US-09)
+# BEHAVIORAL SPECIFICATION — Get Holdings Performance (US-09)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of the Get Holdings Performance
 # use case in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-09. The Gherkin
+# It serves as the CANONICAL BEHAVIORAL SPECIFICATION for US-09. The Gherkin
 # scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #

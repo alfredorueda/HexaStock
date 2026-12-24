@@ -8,7 +8,7 @@ Each extension changes a contract. Keep its rules, schema changes and tests toge
 
 > **Optional** · O1
 
-A percentage-drop alert fires when the price has fallen at least a given percentage below a reference price. Each alert stores **its own reference price**, captured when the user creates it, and **its own drop percentage**. `StockPrice` has no previous close, so there is no single reference per ticker.
+A percentage-drop alert fires when the price has fallen at least a given percentage below a reference price. Each alert stores **its own reference price**, captured when the user creates it, and **its own drop percentage**. `StockPrice` has no previous close, so there is no single reference per ticker. Decide who gives the reference: the service asks market data for the price, or the client sends it.
 
 ```text
 drop = 100 × (reference − observed price) / reference
@@ -23,7 +23,7 @@ Rules to enforce and test:
 * An exact duplicate is the same ticker, reference and percentage.
 * Test just above, at and just below the boundary.
 
-You can model the two kinds as one alert type with optional fields, validated for allowed combinations, or as separate condition types that make invalid combinations hard to write. Either way, the mapping and the REST body change.
+You can model the two kinds as one alert type with optional fields, validated for allowed combinations, or as separate condition types that make invalid combinations hard to write. Either way, more than the domain changes: the mapping, the REST body, the route that removes one alert, the error table and the signal. Decide each one and write it in the README.
 
 The alerts-that-fire query must now also return percentage alerts that fire at the observed price, each compared with its own reference. The filtering stays in the database, and the sentinel still loads no aggregate. Extend the contract tests with boundary cases.
 

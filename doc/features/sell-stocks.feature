@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Sell Stocks (US-07)
+# BEHAVIORAL SPECIFICATION — Sell Stocks (US-07)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of the Sell Stocks use case

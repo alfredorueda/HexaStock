@@ -37,7 +37,11 @@ export function ValueCard({ portfolioId, valuation }: { portfolioId: string; val
 
   const points = valueOverTime(history.data, now, valuation);
   if (points.length < 2)
-    return plain(<Empty title="The line starts tomorrow">It joins the value at the end of each day.</Empty>);
+    return plain(
+      <Empty title="No line yet">
+        It joins the value at the end of each day, and needs a price provider that knows past prices.
+      </Empty>,
+    );
 
   const { shown, gain } = inPeriod(points, periodStart(period, now));
   return (

@@ -42,6 +42,12 @@
   gap: 6px 10px;
   color: var(--ink-2);
 }
+.heroNote {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
 .wave {
   display: grid;
   grid-template-rows: 1fr auto;

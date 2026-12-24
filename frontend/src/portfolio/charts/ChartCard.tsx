@@ -30,7 +30,8 @@ export function ChartCard({ title, note, legend, controls, columns, rows, childr
     >
       {controls}
       {asTable ? (
-        <div className={styles.tableScroll}>
+        // It scrolls, so the keyboard must be able to reach it.
+        <div className={styles.tableScroll} role="group" aria-label={`Table: ${title}`} tabIndex={0}>
           <table className={styles.table}>
             <thead>
               <tr>

@@ -167,7 +167,7 @@ public class Portfolio {
      * @param ticker The ticker symbol of the stock to buy
      * @param quantity The number of shares to buy
      * @param price The price per share
-     * @throws InvalidQuantityException if the quantity is not positive
+     * @throws InvalidQuantityException if the quantity is not positive, or too large to add to the shares held
      * @throws InsufficientFundsException if there are insufficient funds for the purchase
      */
     public void buy(Ticker ticker, ShareQuantity quantity, Price price) {

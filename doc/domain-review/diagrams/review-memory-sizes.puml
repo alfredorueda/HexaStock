@@ -28,5 +28,5 @@ LL --> L1
 H --> X
 R2 -up-> X
 
-caption Illustrative graph. Allocation rate and process memory are separate measures; use a heap analyser and a profiler.
+caption Illustrative graph. Allocation rate and process memory are separate measures; use a heap analyzer and a profiler.
 @enduml

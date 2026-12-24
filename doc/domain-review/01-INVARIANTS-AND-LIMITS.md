@@ -51,7 +51,7 @@ So every business change goes through `Portfolio`, and the build checks it.
 
 ## Value objects reduce, but do not eliminate, invalid states
 
-`Money`, `Price`, `ShareQuantity`, and `Ticker` distinguish meanings that primitives would conflate. Inspect validation and normalization order: `Price` checks positivity before rounding to two decimals, so a tiny positive input can normalize to zero. Decide whether that is allowed before proposing a behavior change.
+`Money`, `Price`, `ShareQuantity`, and `Ticker` distinguish meanings that primitives would conflate. Inspect the order of rounding and validation: `Price` rounds to two decimals first and then checks that the result is positive, so 0.004 is rejected. In the other order, 0.004 would become a price of zero.
 
 Records provide final component fields, not automatic deep immutability or complete validation. A record containing a mutable collection needs defensive handling. A public canonical constructor is still available even if a convenience factory computes derived fields. See the [Java 25 Record contract](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html).
 

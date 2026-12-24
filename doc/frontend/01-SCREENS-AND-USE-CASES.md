@@ -12,7 +12,7 @@ description: Find the use case behind every button.
 
 | | On the screen | Request | Inbound port |
 |---|---|---|---|
-| 1 | Your portfolios | [`GET /api/portfolios`](../api/US-03-LIST-PORTFOLIOS.md) | `PortfolioLifecycleUseCase` |
+| 1 | Your portfolios, and the one you open | [`GET /api/portfolios`](../api/US-03-LIST-PORTFOLIOS.md), [`GET /api/portfolios/{id}`](../api/US-02-GET-PORTFOLIO.md) | `PortfolioLifecycleUseCase` |
 | 2 | Move cash | [`POST …/deposits`](../api/US-04-DEPOSIT-FUNDS.md), [`POST …/withdrawals`](../api/US-05-WITHDRAW-FUNDS.md) | `CashManagementUseCase` |
 | 3 | Buy | [`POST …/purchases`](../api/US-06-BUY-STOCKS.md) | `PortfolioStockOperationsUseCase` |
 | 4 | Sell | [`POST …/sales`](../api/US-07-SELL-STOCKS.md) | `PortfolioStockOperationsUseCase` |
@@ -20,7 +20,7 @@ description: Find the use case behind every button.
 | 6 | Holdings and gains | [`GET …/holdings`](../api/US-09-GET-HOLDINGS-PERFORMANCE.md) | `ReportingUseCase` |
 | 7 | Value over time | [`GET …/value-history`](../api/US-11-GET-VALUE-HISTORY.md) | `ValueHistoryUseCase` |
 
-Three more are on other screens: *New portfolio* ([US-01](../api/US-01-CREATE-PORTFOLIO.md)), *Price now* in the order form ([US-10](../api/US-10-GET-STOCK-PRICE.md)) and the sign-in page ([US-13](../api/US-13-REGISTER-AND-SIGN-IN.md)).
+Four more are on other screens: *New portfolio* ([US-01](../api/US-01-CREATE-PORTFOLIO.md)), the price lines of *Your stocks* on the home page ([US-12](../api/US-12-GET-CLOSING-PRICES.md)), *Price now* in the order form ([US-10](../api/US-10-GET-STOCK-PRICE.md)) and the sign-in page ([US-13](../api/US-13-REGISTER-AND-SIGN-IN.md)).
 
 {% hint style="success" %}
 

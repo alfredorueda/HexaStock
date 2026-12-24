@@ -87,7 +87,7 @@ public class HoldingPerformanceCalculator {
 
             var acc = accumulators.computeIfAbsent(tx.ticker(), k -> new TickerAccumulator());
 
-            // Java 21 switch expression — exhaustive, no fall-through
+            // Arrow cases do not fall through to the next one
             switch (tx.type()) {
                 case PURCHASE -> {
                     var qty = BigDecimal.valueOf(tx.quantity().value());
@@ -98,8 +98,8 @@ public class HoldingPerformanceCalculator {
                 case SALE -> acc.realizedGain = acc.realizedGain.add(
                         tx.profit().amount());
 
-                // Deposits and withdrawals should already be filtered by the null-ticker
-                // guard above, but the switch must be exhaustive.
+                // The null-ticker guard above has already skipped deposits and withdrawals.
+                // They are listed to show that no type has been forgotten.
                 case DEPOSIT, WITHDRAWAL -> { /* no-op for stock metrics */ }
             }
         }

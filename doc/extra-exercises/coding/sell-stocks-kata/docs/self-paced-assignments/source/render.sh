@@ -15,6 +15,24 @@ CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
+# Chrome sometimes stops answering when it starts: give it one minute, three times.
+print_pdf() {  # <page.html> <page.pdf>
+  for _ in 1 2 3; do
+    rm -rf "$TMP/profile"
+    if python3 - "$CHROME" --headless --disable-gpu --no-first-run --user-data-dir="$TMP/profile" \
+        --no-pdf-header-footer --print-to-pdf="$2" "file://$1" <<'PY'
+import subprocess, sys
+try:
+    sys.exit(subprocess.run(sys.argv[1:], stderr=subprocess.DEVNULL, timeout=60).returncode)
+except subprocess.TimeoutExpired:
+    sys.exit("Chrome did not answer in one minute")
+PY
+    then return 0; fi
+  done
+  echo "Chrome could not print $1" >&2
+  return 1
+}
+
 names=("$@")
 if [[ ${#names[@]} -eq 0 ]]; then
   names=(exercise-1 exercise-2 exercise-3 exercise-4 spec)
@@ -30,8 +48,7 @@ build_spec() {
       --metadata subtitle="The requirements: preconditions, the FIFO rule, the money definitions and the acceptance criteria AC-01 to AC-24" \
       --metadata footer="Sell Stocks Kata — Specification" \
       --embed-resources --output "$TMP/spec.html")
-  "$CHROME" --headless --disable-gpu --no-first-run --user-data-dir="$TMP/profile" \
-      --no-pdf-header-footer --print-to-pdf="$TMP/spec.pdf" "file://$TMP/spec.html" 2>/dev/null
+  print_pdf "$TMP/spec.html" "$TMP/spec.pdf"
   python3 "$HERE/set-pdf-metadata.py" "$TMP/spec.pdf" "$OUT/spec/sell-stocks-spec.pdf" "$OUT/spec/sell-stocks-spec.md"
   echo "built $OUT/spec/sell-stocks-spec.pdf"
 }
@@ -44,8 +61,7 @@ for name in "${names[@]}"; do
   (cd "$HERE" && pandoc "$name.md" --from markdown --to html5 --standalone \
       --template assignment.html --css assignment.css --embed-resources \
       --output "$TMP/$name.html")
-  "$CHROME" --headless --disable-gpu --no-first-run --user-data-dir="$TMP/profile" \
-      --no-pdf-header-footer --print-to-pdf="$TMP/$name.pdf" "file://$TMP/$name.html" 2>/dev/null
+  print_pdf "$TMP/$name.html" "$TMP/$name.pdf"
   python3 "$HERE/set-pdf-metadata.py" "$TMP/$name.pdf" "$OUT/$name-self-paced-assignment.pdf" "$HERE/$name.md"
   echo "built $OUT/$name-self-paced-assignment.pdf"
 done

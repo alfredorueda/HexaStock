@@ -53,10 +53,10 @@ it('moves "today" when the page is left open past midnight', async () => {
   vi.useRealTimers();
 });
 
-it('says when the line will start', async () => {
+it('says what the line needs, on the first day', async () => {
   fakeServer({ [HISTORY]: { body: [] } });
   show();
-  expect(await screen.findByText('The line starts tomorrow')).toBeInTheDocument();
+  expect(await screen.findByText('No line yet')).toBeInTheDocument();
 });
 
 it('is not there when the provider has no past prices', async () => {
@@ -74,5 +74,5 @@ it('offers another try when the prices do not arrive', async () => {
   show();
   failing = await screen.findByText('External API Error').then(() => false);
   await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
-  expect(await screen.findByText('The line starts tomorrow')).toBeInTheDocument();
+  expect(await screen.findByText('No line yet')).toBeInTheDocument();
 });

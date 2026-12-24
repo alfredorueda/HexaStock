@@ -6,7 +6,7 @@
 
 > **Required** · R5
 
-Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defense behind the aggregate. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
+Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defense behind the aggregate. It can also reject a correct edit: if you save the alerts as new entities, JPA inserts the new rows before it deletes the old ones. So also test the second save of a list that keeps some of its alerts. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
 
 ![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
 
@@ -31,9 +31,11 @@ Declare indexes in the JPA mapping, because Hibernate creates the schema here. L
 
 Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolioPortContractTest`) and one subclass per database (like `JpaPortfolioRepositoryContractTest`). They use Testcontainers, so run `./mvnw clean verify` with Docker running.
 
+In the JPA subclass, override every inherited test, as the portfolio class does. Otherwise it runs outside the transaction of `@DataJpaTest` and leaves its rows behind. The test of two concurrent edits is the exception: it needs committed transactions, so it must delete its own rows.
+
 | Check | Evidence |
 |---|---|
-| Round trip | ID, names, active flag and every alert survive save and reload |
+| Round trip | ID, names, active flag and every alert survive save and reload, also after an edit |
 | Duplicates | A stored list never holds the same ticker and threshold twice, even after two concurrent edits |
 | Active filter | Inactive watchlists are left out of both queries |
 | Distinct tickers | A ticker used in two lists comes back once |
@@ -41,7 +43,7 @@ Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolio
 | Row identity | Two alerts stay apart even when owner and list names coincide |
 | Precision | Domain and database agree on two decimals |
 
-Finally, add every new `watchlist` package to rule 12 and to `ArchitectureCoverageTest`, and keep `./mvnw test -Dgroups=architecture` green.
+Finally, check that every new `watchlist` package is in rule 12 and in `ArchitectureCoverageTest`, and keep `./mvnw test -Dgroups=architecture` green.
 
 ![Proposed command and detection paths](../../../.gitbook/assets/cqrs-read-vs-write-overview.png)
 

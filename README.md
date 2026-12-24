@@ -24,7 +24,7 @@ java -version
 ./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS` with about 340 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `.\mvnw.cmd` in place of `./mvnw`.
+Expected result: `BUILD SUCCESS` with about 350 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `.\mvnw.cmd` in place of `./mvnw`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 
@@ -37,7 +37,9 @@ docker compose up -d --wait mysql
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,mockfinhub
 ```
 
-The first command waits until MySQL is ready. The second starts the application on **http://localhost:8081**. In Windows PowerShell, write it as `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,mockfinhub"`.
+The first command waits until MySQL is ready. The second starts the application on **http://localhost:8081**. In Windows PowerShell, write it as `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,mockfinhub"`. In an IDE, write `jpa,mockfinhub` in the *Active profiles* of the run configuration: without profiles, the application does not start.
+
+With an empty database, the log shows two long errors, `Table ... doesn't exist`. They are harmless: Hibernate deletes the old tables before it creates the new ones. The application is ready when you read `Started HexaStockApplication`.
 
 Now send some requests, with [Swagger UI](http://localhost:8081/swagger-ui.html) or with [the HTTP request collection](doc/calls.http) (for the HTTP client of IntelliJ IDEA):
 
@@ -84,7 +86,7 @@ An *adapter* connects application logic to a technology. Choose one persistence 
 
 For MongoDB, start `docker compose up -d --wait mongo` and use `mongodb,mockfinhub`. The bundled service configures the `rs0` replica set needed for transactions. The default URI is `mongodb://localhost:27017/hexaStock?replicaSet=rs0`; override it with the `SPRING_DATA_MONGODB_URI` environment variable if needed (it feeds the `spring.mongodb.uri` property).
 
-To try an external provider, copy `.env.example` to `.env`, replace the relevant placeholder and run `source .env` before the Maven command. The example uses `export`, so the variables reach the Java process. In an IDE, set these environment variables in the run configuration instead. `.env` is ignored by Git; keep credentials out of tracked files.
+To try an external provider, copy `.env.example` to `.env`, replace the relevant placeholder and run `source .env` before the Maven command. The example uses `export`, so the variables reach the Java process. In Windows PowerShell, set the variable directly: `$env:FINNHUB_API_KEY = "your key"`. In an IDE, set these environment variables in the run configuration instead. `.env` is ignored by Git; keep credentials out of tracked files.
 
 ## Run the complete checks
 
@@ -94,7 +96,7 @@ With Docker running:
 ./mvnw clean verify
 ```
 
-This runs all the tests (about 490), including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
+This runs all the tests (about 500), including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
 
 ## Find your way through the code
 
@@ -165,8 +167,8 @@ For commercial use, including commercial training, paid courses, corporate progr
 
 This dual-license approach is intentional: the software remains open source under Apache 2.0, while the book is shared openly for learning and non-commercial educational use under Creative Commons.
 
-> If you use HexaStock in a university course, a corporate training program, a consulting engagement, or as the foundation for your own project, the author would genuinely appreciate hearing about it. A quick note — an issue, a discussion, or a message — goes a long way and helps the project grow in the right directions. **This is a courtesy invitation, not a legal requirement.**
+> If you use HexaStock in a university course, a corporate training program, a consulting engagement, or as the foundation for your own project, the author would genuinely appreciate hearing about it. A quick note — an issue or a message — goes a long way and helps the project grow in the right directions. **This is a courtesy invitation, not a legal requirement.**
 
 ## Using HexaStock? Let us know
 
-If you would like to share how you are using HexaStock — or simply say hello — feel free to [open a discussion](https://github.com/alfredorueda/HexaStock/discussions) or [create an issue](https://github.com/alfredorueda/HexaStock/issues). Hearing from practitioners, students, and organizations helps shape the project and is always welcome.
+If you would like to share how you are using HexaStock — or simply say hello — feel free to [create an issue](https://github.com/alfredorueda/HexaStock/issues). Hearing from practitioners, students, and organizations helps shape the project and is always welcome.

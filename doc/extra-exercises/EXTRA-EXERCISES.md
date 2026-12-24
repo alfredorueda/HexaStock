@@ -27,7 +27,7 @@ Each coding exercise extends the baseline, so work in a separate practice copy.
 | Exercise | You build | Start after |
 | --- | --- | --- |
 | [Maximum sale percentage](coding/MAX-SALE-PERCENTAGE.md) | A new sale invariant inside the `Portfolio` aggregate | Sell Stage 9, or the [domain-only path](../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md) |
-| [API extensions](coding/API-EXTENSIONS.md) | A new API contract: filtering, pagination, quote freshness, validation or history | The [API reference](../stock-portfolio-api-specification.md) |
+| [API extensions](coding/API-EXTENSIONS.md) | A new API contract. Filtering and validation also in code; quote freshness, history and fees on paper | The [API reference](../stock-portfolio-api-specification.md) |
 | [Sell stocks kata](coding/sell-stocks-kata/README.md) | A small portfolio application from scratch, in four exercises: domain, ports, adapters, then two sales at once | Sell Stages 1–3 for exercise 1; Stages 4–9 for exercises 2 to 4 |
 
 ---

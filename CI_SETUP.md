@@ -37,7 +37,7 @@ The upload steps run even after a failure. A green upload step does not prove th
 
 ## Distinguish Sonar analysis from this workflow
 
-SonarCloud analyses `main` and pull requests with its **automatic analysis**, a service connected to the repository. The checked-in `build.yml` contains no Sonar scanner and no quality-gate step, so the Sonar check is not a required merge condition.
+SonarCloud analyzes `main` and pull requests with its **automatic analysis**, a service connected to the repository. The checked-in `build.yml` contains no Sonar scanner and no quality-gate step, so the Sonar check is not a required merge condition.
 
 Automatic analysis reads [`.sonarcloud.properties`](.sonarcloud.properties), follows the Maven layout (`src/main/java`, `src/test/java`) and **does not import coverage**. Coverage is in the JaCoCo report that this workflow uploads. Do not infer from the badge that SonarCloud has seen that report.
 

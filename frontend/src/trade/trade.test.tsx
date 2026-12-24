@@ -49,7 +49,8 @@ describe('what a person types', () => {
     expect(parseAmount('1,250.50')).toBe(1250.5);
     expect(parseAmount('$ 99')).toBe(99);
     expect(parseAmount('1,250')).toBe(1250);
-    for (const wrong of ['', '0', '-5', '1.234', 'ten', '1e5']) expect(parseAmount(wrong)).toBeNull();
+    expect(parseAmount('999,999,999,999.99')).toBe(999_999_999_999.99);
+    for (const wrong of ['', '0', '-5', '1.234', 'ten', '1e5', '1000000000000']) expect(parseAmount(wrong)).toBeNull();
   });
 
   it('may have a decimal comma, and is never read as much more', () => {
@@ -155,6 +156,37 @@ describe('buying', () => {
     expect(calls.map((call) => call.path).filter((path) => path.startsWith('/api/stocks'))).toEqual([
       '/api/stocks/AAPL',
     ]);
+  });
+
+  it('does not ask to choose a stock again while its price is on the way, or when it does not come', async () => {
+    let answer = () => {};
+    const waiting = new Promise<void>((resolve) => (answer = resolve));
+    fakeServer({
+      ...reads,
+      'GET /api/stocks/AAPL': async () => {
+        await waiting;
+        return { status: 503, body: { title: 'No Price Today', status: 503 } };
+      },
+    });
+    openAt('?do=buy');
+    expect(await screen.findByText('Choose a stock')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'AAPL' }));
+    expect(screen.queryByText('Choose a stock')).not.toBeInTheDocument();
+    answer();
+    expect(await screen.findByText('No Price Today')).toBeInTheDocument();
+    expect(screen.queryByText('Choose a stock')).not.toBeInTheDocument();
+  });
+
+  it('knows how many shares the cash pays for, to the last cent', async () => {
+    fakeServer({
+      ...reads,
+      'GET /api/portfolios/p1': { body: { ...portfolio, balance: 6.85 } },
+      'GET /api/stocks/F': { body: { symbol: 'F', price: 1.37, time: '2026-01-02T09:00:00Z', currency: 'USD' } },
+    });
+    openAt('?do=buy&ticker=F');
+    expect(await screen.findByText('Your cash pays for up to 5 shares.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Max' }));
+    expect(screen.getByLabelText('Shares')).toHaveValue('5');
   });
 
   it('shows the price and the cost, sends the order and closes', async () => {

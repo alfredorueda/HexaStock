@@ -309,7 +309,7 @@ def test_scope():
         else:
             s.text(bx + bw / 2, by + 23, what, size=14, color=TEST[2], weight="bold", anchor="middle")
         y += h + 12
-    s.text(30, y + 22, "Smallest scope at the top. Dashed: ArchUnit checks dependencies, not behaviour.", size=15,
+    s.text(30, y + 22, "Smallest scope at the top. Dashed: ArchUnit checks dependencies, not behavior.", size=15,
            color=INK_SOFT, style="italic")
     s.h = y + 40
     s.save("sell-test-scope")

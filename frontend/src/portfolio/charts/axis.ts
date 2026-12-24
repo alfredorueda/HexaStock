@@ -1,4 +1,4 @@
-import { axisDay, axisMoney, axisMonth, cents } from '@/shared/format/format';
+import { axisDay, axisHour, axisMoney, axisMonth, cents, clock } from '@/shared/format/format';
 
 export type Axis = { ticks: number[]; format: (value: number) => string };
 
@@ -31,6 +31,7 @@ export function niceAxis(values: number[], { zero = true } = {}): Axis {
   return { ticks, format: (value) => axisMoney(value, largest, step) };
 }
 
+const MINUTE = 60_000;
 const DAY = 86_400_000;
 const MOST_DATES = 6;
 
@@ -47,4 +48,14 @@ export function dateAxis(from: number, to: number): Axis {
   }
   const every = Math.ceil(all.length / MOST_DATES);
   return { ticks: all.filter((_, i) => i % every === 0), format: long ? axisMonth : axisDay };
+}
+
+/** The most marks that fit beside one another on a wide screen. */
+const MOST_LABELS = 12;
+
+/** Marks at any moment of a period: the day, the time, or also the seconds, so that no two marks look the same. */
+export function momentFormat(from: number, to: number): Axis['format'] {
+  const apart = (to - from) / MOST_LABELS;
+  if (apart >= DAY) return axisDay;
+  return apart >= MINUTE ? axisHour(from, to) : clock;
 }

@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# BEHAVIOURAL SPECIFICATION — Register and Sign In (US-13)
+# BEHAVIORAL SPECIFICATION — Register and Sign In (US-13)
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # This file describes the functional behavior of accounts and sessions
 # in a human-readable format using Gherkin syntax.
 #
-# It serves as the CANONICAL BEHAVIOURAL SPECIFICATION for US-13. The Gherkin
+# It serves as the CANONICAL BEHAVIORAL SPECIFICATION for US-13. The Gherkin
 # scenarios here define the expected system behavior independently of any
 # implementation detail — they describe WHAT the system does, not HOW.
 #

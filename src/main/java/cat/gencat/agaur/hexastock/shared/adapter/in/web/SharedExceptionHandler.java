@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 /**
- * Translates validation errors of the shared value objects ({@code Money},
+ * Translates validation errors of the shared value objects ({@code Price},
  * {@code ShareQuantity}, {@code Ticker}) into {@code 400 Bad Request}
  * Problem Detail responses for every feature.
  */

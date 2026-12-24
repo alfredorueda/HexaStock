@@ -90,10 +90,10 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 **Goal:** Understand how domain exceptions become HTTP responses.
 
 **What to deliver:**
-- [ ] A table mapping each domain exception to its appropriate HTTP status code
+- [ ] A table mapping each exception that a purchase or a sale can meet to its appropriate HTTP status code
 - [ ] For each mapping, explain WHY that status code is correct (not just "because that's what the code does")
 
-**Tip:** after you write your table, compare it with the code. Three handlers do the mapping for portfolios and prices, one per package: `PortfolioExceptionHandler` (`portfolio.adapter.in.web`), `MarketDataExceptionHandler` (`marketdata.adapter.in.web`) and `SharedExceptionHandler` (`shared.adapter.in.web`). A fourth, `IdentityExceptionHandler`, answers for user accounts; leave it out of your table.
+**Tip:** to find the exceptions, look in `portfolio.domain`, `shared.domain`, `marketdata.domain` and `portfolio.application.exception`. After you write your table, compare it with the code. Three handlers do the mapping for portfolios and prices, one per package: `PortfolioExceptionHandler` (`portfolio.adapter.in.web`), `MarketDataExceptionHandler` (`marketdata.adapter.in.web`) and `SharedExceptionHandler` (`shared.adapter.in.web`). A fourth, `IdentityExceptionHandler`, answers for user accounts; leave it out of your table.
 
 ---
 

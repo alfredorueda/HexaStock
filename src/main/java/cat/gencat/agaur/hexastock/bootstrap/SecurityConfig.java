@@ -36,7 +36,9 @@ import java.util.Base64;
  * Who may call the API, and the keys that prove it.
  *
  * <p>Everything needs an access token except signing in, its three companions and the API
- * documentation. A new endpoint is therefore closed until somebody opens it here.</p>
+ * documentation. A new endpoint is therefore closed until somebody opens it here. Spring
+ * Security itself also answers {@code /.well-known/oauth-protected-resource}, a public note
+ * about how to send a token.</p>
  *
  * <p>Whether a user may see one particular portfolio is not decided here. That is a rule
  * of the portfolio use cases, which know who the owner is.</p>

@@ -28,6 +28,8 @@ docker compose up -d --wait mysql
 
 `demomarket` is a price provider for demonstrations. Its prices are invented, but they move smoothly and have a past, so the charts work.
 
+The backend is ready when you read `Started HexaStockApplication`. Before that line, the log may show two long errors, `Table ... doesn't exist`. They are harmless.
+
 {% endstep %}
 {% step %}
 
@@ -53,7 +55,7 @@ Go to <http://localhost:5173> in Chrome, Edge or Firefox, and create an account.
 
 ### Optional: bring a year of history
 
-An empty portfolio has no charts. In a third terminal, this command creates a user with two portfolios and a year of movements, and prints how to sign in:
+An empty portfolio has no charts. If the backend uses `demomarket`, this command in a third terminal creates a user with two portfolios and a year of movements, and prints how to sign in:
 
 ```bash
 cd frontend

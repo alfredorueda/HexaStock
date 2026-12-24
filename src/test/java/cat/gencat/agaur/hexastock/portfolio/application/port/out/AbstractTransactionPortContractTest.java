@@ -10,14 +10,11 @@ import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.PurchaseTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.SaleTransaction;
-import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId;
-import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -47,19 +44,14 @@ public abstract class AbstractTransactionPortContractTest {
                 TransactionId.of("tx-d"), PID, Money.of(500), NOW);
         port().save(tx);
 
-        List<Transaction> txs = port().getTransactionsByPortfolioId(PID);
-        assertThat(txs).hasSize(1);
-
-        Transaction found = txs.get(0);
-        assertThat(found.type()).isEqualTo(TransactionType.DEPOSIT);
-        assertThat(found.totalAmount()).isEqualTo(Money.of(500));
-        assertThat(found.ticker()).isNull();
+        // Transactions are records, so equality compares every field, the date included.
+        assertThat(port().getTransactionsByPortfolioId(PID)).containsExactly(tx);
     }
 
     // ── Purchase round-trip ──────────────────────────────────────────
 
     @Test
-    @DisplayName("save and retrieve purchase transaction preserves stock fields")
+    @DisplayName("save and retrieve purchase transaction preserves all fields")
     protected void purchaseRoundTrip() {
         PurchaseTransaction tx = new PurchaseTransaction(
                 TransactionId.of("tx-p"), PID,
@@ -67,15 +59,7 @@ public abstract class AbstractTransactionPortContractTest {
                 Price.of(150), Money.of(1500), NOW);
         port().save(tx);
 
-        List<Transaction> txs = port().getTransactionsByPortfolioId(PID);
-        assertThat(txs).hasSize(1);
-
-        Transaction found = txs.get(0);
-        assertThat(found.type()).isEqualTo(TransactionType.PURCHASE);
-        assertThat(found.ticker()).isEqualTo(Ticker.of("AAPL"));
-        assertThat(found.quantity()).isEqualTo(ShareQuantity.of(10));
-        assertThat(found.unitPrice()).isEqualTo(Price.of(150));
-        assertThat(found.totalAmount()).isEqualTo(Money.of(1500));
+        assertThat(port().getTransactionsByPortfolioId(PID)).containsExactly(tx);
     }
 
     // ── Sale round-trip ──────────────────────────────────────────────
@@ -83,7 +67,7 @@ public abstract class AbstractTransactionPortContractTest {
     @Test
     @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.INTEGRATION,
             feature = "sell-stocks.feature")
-    @DisplayName("save and retrieve sale transaction preserves profit")
+    @DisplayName("save and retrieve sale transaction preserves all fields")
     protected void saleRoundTrip() {
         SaleTransaction tx = new SaleTransaction(
                 TransactionId.of("tx-s"), PID,
@@ -91,12 +75,7 @@ public abstract class AbstractTransactionPortContractTest {
                 Price.of(300), Money.of(1500), Money.of(250), NOW);
         port().save(tx);
 
-        List<Transaction> txs = port().getTransactionsByPortfolioId(PID);
-        assertThat(txs).hasSize(1);
-
-        Transaction found = txs.get(0);
-        assertThat(found.type()).isEqualTo(TransactionType.SALE);
-        assertThat(found.profit()).isEqualTo(Money.of(250));
+        assertThat(port().getTransactionsByPortfolioId(PID)).containsExactly(tx);
     }
 
     // ── Empty list for unknown portfolio ────────────────────────────

@@ -13,12 +13,11 @@ import java.util.Objects;
  *
  * <p>This class enforces domain rules:</p>
  * <ul>
- *   <li>Price must be positive (greater than zero)</li>
  *   <li>Scale is normalized to 2 decimal places using HALF_UP rounding</li>
+ *   <li>Price must be positive after that rounding, so 0.004 is rejected</li>
  * </ul>
  *
- * <p>Note: This is a single-currency implementation. All prices are assumed to be in USD.
- * For multi-currency support, consider using the Money value object instead.</p>
+ * <p>Note: This is a single-currency implementation. All prices are assumed to be in USD.</p>
  */
 public record Price(BigDecimal value) {
 
@@ -29,14 +28,15 @@ public record Price(BigDecimal value) {
      * Constructs a Price with validation and normalization.
      *
      * @param value The price amount
-     * @throws InvalidAmountException if the value is null or not positive
+     * @throws NullPointerException if the value is null
+     * @throws InvalidAmountException if the rounded value is not positive
      */
     public Price {
         Objects.requireNonNull(value, "Price value must not be null");
-        if (value.compareTo(BigDecimal.ZERO) <= 0) {
+        value = value.setScale(SCALE, ROUNDING_MODE);
+        if (value.signum() <= 0) {
             throw new InvalidAmountException("Price must be positive: " + value);
         }
-        value = value.setScale(SCALE, ROUNDING_MODE);
     }
 
     /**

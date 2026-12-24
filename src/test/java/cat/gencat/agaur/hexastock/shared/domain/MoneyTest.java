@@ -46,6 +46,13 @@ class MoneyTest {
         }
 
         @Test
+        @DisplayName("Should round to cents, with half a cent going up")
+        void shouldRoundToCents() {
+            assertEquals(new BigDecimal("10.13"), Money.of("10.125").amount());
+            assertEquals(new BigDecimal("0.00"), Money.of("0.004").amount());
+        }
+
+        @Test
         @DisplayName("Should create zero money")
         void shouldCreateZeroMoney() {
             assertEquals(0, Money.ZERO.amount().compareTo(BigDecimal.ZERO));
