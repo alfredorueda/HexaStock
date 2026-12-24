@@ -4,7 +4,7 @@ description: Let each portfolio choose how a sale picks its lots (FIFO, LIFO or 
 
 # Lab 2 · Lot selection policies
 
-**About 8 to 10 hours** for the mandatory part, sections 1 to 3. Read [stages 1 to 3](../../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md) of the Sell Stock Deep Dive first: they cover the domain and its FIFO rule.
+**About 8 to 10 hours** for the mandatory part, sections 1 to 3. Read [stages 1 to 3](../../tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md) of the Sell Stock Deep Dive first: they cover the domain and its FIFO rule. Section 3 also builds on stages 4 to 9, which you read for Lab 1.
 
 The teaching scenario is a product team requesting alternative lot-selection policies for simulations. Your task is to add those policies while keeping business decisions in the domain and making the necessary contract and persistence changes explicit.
 
@@ -26,7 +26,7 @@ Mandatory requirements:
 | LIFO | Newest purchase first |
 | HIFO | Highest unit purchase price first |
 
-Specify a deterministic secondary order for ties. For example, HIFO can break equal prices by purchase timestamp and then lot ID. Document the chosen ordering and preserve it across save/reload. The current timestamp ordering does not itself define a stable tie-breaker across storage implementations.
+Specify a deterministic secondary order for ties. For example, HIFO can break equal prices by purchase timestamp and then lot ID. Document the chosen ordering and preserve it across save/reload. Then try it with lots bought one straight after another, in both databases. The current timestamp ordering does not itself define a stable tie-breaker across storage implementations.
 
 **Checkpoint:** explain why merely sorting by price is insufficient for two lots with the same price.
 
@@ -72,17 +72,19 @@ The domain chooses and consumes lots (the note below the table says where each p
 |---|---|---|
 | Domain | `portfolio/domain` | Policy state, selection behavior and invariants |
 | Application | `portfolio/application` | Carry the creation choice and coordinate existing use cases; `UserId` stays the first parameter (rule 14) |
-| REST | `portfolio/adapter/in/web` | Translate the new optional creation field and define invalid-value responses |
-| Persistence adapters | `portfolio/adapter/out/persistence/jpa` and `.../mongodb` | Map and restore the policy without choosing the business algorithm |
+| REST | `portfolio/adapter/in/web` | Translate the new optional creation field, show the policy in the portfolio responses and define invalid-value responses |
+| Persistence adapters | `portfolio/adapter/out/persistence/jpa` and `.../mongodb` | Map and restore the policy in both databases, without choosing the business algorithm |
 | Bootstrap | `bootstrap` (`SpringAppConfig`) | Wiring changes only if the chosen design needs them |
 
 A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: rule 12 allows sub-packages inside a known layer. Java packages do not nest for access, so a class in `portfolio.domain.lotselection` cannot call the package-private `Holding.sell` or `Lot.reduce`. A strategy there chooses lots: it reads the lot getters and returns a plan, and `Holding` consumes the lots. A strategy that consumes lots itself belongs in `portfolio.domain`. If a new method changes a `Holding` or a `Lot`, keep it package-private and add it to `AggregateRootOnlyTest`; a method that only reads can be public.
 
 A business change can legitimately affect DTOs and persistence mappings when it adds state. “Rules belong in the domain” does not mean that every other file must remain unchanged. Define how old persisted portfolios receive FIFO and how new data remains readable; the local `create-drop` setup is not a data migration strategy.
 
+When you change a constructor or a use case, some existing tests stop compiling. Updating those calls is part of the lab, but the results that they expect must not change. You do not need to update `doc/openapi.yaml`.
+
 The domain must not acquire Spring, JPA or MongoDB dependencies. Such an import would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
 
-REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application) and use Swagger UI or `calls.http`. The front end cannot choose a policy, and its texts speak only of FIFO.
+REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application) and use Swagger UI or `calls.http`. The front end cannot choose a policy, and its texts speak only of FIFO. The exact numbers of section 2 belong in tests with fixed prices. In the running application, use `mockfinhub` to get lots at different prices.
 
 **Checkpoint:** save a non-FIFO portfolio, reload it and show that the next sale still uses its original policy.
 
@@ -90,15 +92,15 @@ REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, 
 
 `SPECIFIC_ID` is an additional immutable portfolio policy. A sale for that policy must include chosen lot IDs and quantities. FIFO, LIFO and HIFO requests must reject explicit selections rather than silently ignoring them.
 
-No request returns lot IDs today, so the client cannot know them. Add one that lists the open lots of a holding. For a portfolio of another user it answers 404, like the other portfolio requests.
+No request returns lot IDs today, so the client cannot know them. Add one that lists the open lots of a holding. For a portfolio of another user it answers 404, like the other portfolio requests: add it to `PortfolioOwnershipTest` and `PortfolioOwnershipRestIntegrationTest`, which check this for every request.
 
-Define and test unknown IDs, lots belonging to another holding, duplicate IDs, nonpositive quantities, quantities above a lot's remainder and a selection total that differs from the requested sale quantity. Validate the whole plan before mutation. An exposed lot ID is not inherently a boundary violation; the aggregate must still enforce ownership and consistency.
+Define and test unknown IDs, lots belonging to another holding, duplicate IDs, nonpositive quantities, quantities above a lot's remainder and a selection total that differs from the requested sale quantity. You choose the HTTP answers, in line with the [error table](../../api/ERRORS.md). Validate the whole plan before mutation. An exposed lot ID is not inherently a boundary violation; the aggregate must still enforce ownership and consistency.
 
 This is an optional extension. Assess it separately from the mandatory three-policy work.
 
 ## 5. Optional: verify both existing persistence adapters
 
-`main` already contains JPA/MySQL and MongoDB adapters. In this part you extend both mappings for the policy state and compare their save/reload behavior.
+`main` already contains JPA/MySQL and MongoDB adapters, and section 3 has extended both mappings. In this part you prove that both keep the policy, and compare their save/reload behavior.
 
 Choose one persistence profile at runtime: `jpa` or `mongodb`. Reuse the existing portfolio and transaction ports, keep technology-specific types in adapters and run the relevant shared contracts (for example `JpaPortfolioRepositoryContractTest` and `MongoPortfolioRepositoryContractTest`) with `./mvnw clean verify`; Docker must be running. Domain tests remain independent of the selected storage technology.
 
