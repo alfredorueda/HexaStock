@@ -1,10 +1,10 @@
 ---
-description: Optional coding exercises. Turn a limit of the current API into a new contract, an implementation and tests.
+description: Optional exercises. Turn a limit of the current API into a new contract, and two of them into code with tests.
 ---
 
 # API extensions
 
-These optional coding exercises are part of the [extra exercises](../EXTRA-EXERCISES.md). Each one changes the API contract on purpose. Start from the current behavior in [API behavior and limits](../../api/BEHAVIOUR-AND-LIMITS.md).
+These optional exercises are part of the [extra exercises](../EXTRA-EXERCISES.md). Each one changes the API contract on purpose; two of them ask for code, and three for a written design. Start from the current behavior in [API behavior and limits](../../api/BEHAVIOUR-AND-LIMITS.md).
 
 **Goal:** tell the implemented baseline apart from work that needs a new contract and a new implementation.
 
@@ -12,11 +12,18 @@ These optional coding exercises are part of the [extra exercises](../EXTRA-EXERC
 
 Choose one exercise at a time:
 
-1. **Filtering and pagination:** define allowed filters, stable ordering and page size, and keep the 404 for an unknown portfolio; then update the port (`TransactionPort`), both adapters in `portfolio.adapter.out.persistence` and the tests.
-2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed.
+1. **Filtering and pagination:** define allowed filters, stable ordering and page size, and keep the 404 for an unknown portfolio; then update the port (`TransactionPort`), both adapters in `portfolio.adapter.out.persistence` and the tests. [History and scale](../../architecture/aggregates/02-HISTORY-AND-SCALE.md) prepares this one. Look first for everybody who reads the whole history today, the front end included, and say in your contract what happens to them.
+2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed. The documentation of each provider names the times that it sends; the adapters do not read them today.
 3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation. The portfolio name already has such a contract ([US-01](../../api/US-01-CREATE-PORTFOLIO.md#details-and-limits)); a missing amount does not.
-4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage.
+4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage. Read first [why depleted lots are removed](<../../Remove Lots with Zero Remaining Quantity from Portfolio Aggregate.md>).
 5. **Alternative business rules:** define fees, or the API contract for choosing a portfolio's lot selection policy, in a separate extension contract. [Lab 2](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) builds the policies themselves in the domain.
+
+**What to deliver**
+
+| Exercise | Hand in | Time |
+|---|---|---|
+| 1 and 3 | The contract, then the code and its tests | 6 to 8 hours each |
+| 2, 4 and 5 | A written design: the contract or decision, worked examples and a test plan. No code is needed. | About 3 hours each |
 
 {% hint style="warning" %}
 
