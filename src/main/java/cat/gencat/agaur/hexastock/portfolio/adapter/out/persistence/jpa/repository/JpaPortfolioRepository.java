@@ -73,8 +73,9 @@ public class JpaPortfolioRepository implements PortfolioPort {
     }
 
     /**
-     * Retrieves all portfolios from the database.
+     * Retrieves the portfolios that belong to one user.
      *
+     * @param owner The user whose portfolios are wanted
      * @return List of Portfolio domain objects
      */
     @Override

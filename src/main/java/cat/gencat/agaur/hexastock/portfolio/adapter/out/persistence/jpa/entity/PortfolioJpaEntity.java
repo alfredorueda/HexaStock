@@ -107,14 +107,19 @@ public class PortfolioJpaEntity {
     }
     
     /**
-     * Returns the name of the portfolio owner.
+     * Returns the id of the user who owns the portfolio.
      * 
-     * @return The owner name
+     * @return The owner's user id
      */
     public String getOwnerId() {
         return ownerId;
     }
 
+    /**
+     * Returns the name that the owner gave the portfolio.
+     * 
+     * @return The name of the portfolio
+     */
     public String getName() {
         return name;
     }

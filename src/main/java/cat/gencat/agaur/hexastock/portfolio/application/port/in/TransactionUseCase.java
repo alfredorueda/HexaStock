@@ -15,7 +15,7 @@ import java.util.Optional;
  * the financial transaction history. It encapsulates the use case of retrieving transaction
  * records for a portfolio, with optional filtering.</p>
  * 
- * <p>This interface is implemented by application services in the domain layer and
+ * <p>This interface is implemented by application services in the application layer and
  * used by driving adapters (like REST controllers) in the infrastructure layer.</p>
  * 
  * <p>Transaction history provides valuable information for:</p>
@@ -38,7 +38,7 @@ public interface TransactionUseCase {
      * @param user The signed-in user
      * @param portfolioId The ID of the portfolio to retrieve transactions for
      * @param type Optional transaction type to filter by (e.g., "DEPOSIT", "WITHDRAWAL", "PURCHASE", "SALE")
-     * @return A list of TransactionDTO objects representing the transaction history
+     * @return A list of domain transactions representing the transaction history
      * @throws PortfolioNotFoundException if the user has no such portfolio
      */
     List<Transaction> getTransactions(UserId user, String portfolioId, Optional<String> type);

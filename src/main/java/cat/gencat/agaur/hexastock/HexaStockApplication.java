@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * <p>It stays in the root package so that component scanning, JPA entity scanning and
  * Spring Data repository scanning cover every feature ({@code portfolio},
- * {@code marketdata}) and the {@code shared} and {@code bootstrap} packages. The
+ * {@code marketdata}, {@code identity}) and the {@code shared} and {@code bootstrap} packages. The
  * explicit wiring of the application services lives in
  * {@link cat.gencat.agaur.hexastock.bootstrap.SpringAppConfig}.</p>
  *

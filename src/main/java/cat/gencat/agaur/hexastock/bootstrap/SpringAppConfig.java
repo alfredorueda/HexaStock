@@ -109,6 +109,8 @@ public class SpringAppConfig {
   @Bean
   ValueHistoryUseCase getValueHistoryUseCase(GetClosingPricesUseCase getClosingPricesUseCase) {
     // Transactions carry the local date and time of the server, so its zone says when a day ends.
+    // The demonstration market closes at 21:00 UTC. In a zone ahead of UTC+3, "yesterday" is worth
+    // what it was one close earlier until that hour has passed.
     return new ValueHistoryService(portfolioPort, transactionPort, getClosingPricesUseCase,
             new ValueHistoryCalculator(), Clock.systemDefaultZone());
   }

@@ -28,7 +28,7 @@ public interface CashManagementUseCase {
      * @param portfolioId The ID of the portfolio to deposit into
      * @param amount The amount of money to deposit
      * @throws PortfolioNotFoundException if the user has no such portfolio
-     * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if the deposit amount is not positive
+     * @throws InvalidAmountException if the deposit amount is not positive
      */
     void deposit(UserId user, PortfolioId portfolioId, Money amount);
 

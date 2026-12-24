@@ -153,7 +153,7 @@ public class PortfolioRestController {
      * @param request DTO containing the deposit amount
      * @return HTTP 200 OK with no content
      * @throws PortfolioNotFoundException if the user has no such portfolio
-     * @throws cat.gencat.agaur.hexastock.portfolio.domain.InsufficientFundsException if the deposit amount is not positive
+     * @throws cat.gencat.agaur.hexastock.shared.domain.InvalidAmountException if the deposit amount is not positive
      */
     @PostMapping("/{id}/deposits")
     public ResponseEntity<Void> deposit(Principal principal, @PathVariable String id, @RequestBody DepositRequestDTO request) {
