@@ -33,7 +33,7 @@ All of them are **value objects**: immutable records, compared by their content.
 
 `ShareQuantity.of(0)` is valid state. `ShareQuantity.positive(0)` rejects an invalid command. `Portfolio.sell(...)` also rejects zero, protecting callers that do not enter through HTTP.
 
-For what `SellResult` and `Price` do *not* check, see [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
+For what `SellResult` does *not* check, see [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
 
 ## Turn the scenario into a test
 
