@@ -36,6 +36,7 @@ class PortfolioOwnershipRestIntegrationTest extends AbstractPortfolioRestIntegra
             "GET  |               | {}",
             "GET  | /holdings     | {}",
             "GET  | /transactions | {}",
+            "GET  | /value-history | {}",
             "POST | /deposits     | {\"amount\": 100}",
             "POST | /withdrawals  | {\"amount\": 100}",
             "POST | /purchases    | {\"ticker\": \"AAPL\", \"quantity\": 1}",

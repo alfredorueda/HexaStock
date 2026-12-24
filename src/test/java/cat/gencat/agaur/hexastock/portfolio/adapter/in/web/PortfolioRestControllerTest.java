@@ -457,7 +457,8 @@ class PortfolioRestControllerTest {
             "POST, /api/portfolios/p-1/purchases",
             "POST, /api/portfolios/p-1/sales",
             "GET,  /api/portfolios/p-1/transactions",
-            "GET,  /api/portfolios/p-1/holdings"
+            "GET,  /api/portfolios/p-1/holdings",
+            "GET,  /api/portfolios/p-1/value-history"
     })
     @WithAnonymousUser
     @DisplayName("returns 401 and calls no use case when nobody is signed in")
@@ -471,7 +472,7 @@ class PortfolioRestControllerTest {
                 .andExpect(jsonPath("$.status").value(401));
 
         verifyNoInteractions(portfolioLifecycleUseCase, cashManagementUseCase,
-                portfolioStockOperationsUseCase, transactionUseCase, reportingUseCase);
+                portfolioStockOperationsUseCase, transactionUseCase, reportingUseCase, valueHistoryUseCase);
     }
 
     // ── Value history ────────────────────────────────────────────────
