@@ -1,18 +1,20 @@
 # HexaStock front end
 
-A React application for the HexaStock API: user accounts, portfolios, orders, history and statistics. It is an experiment
-that lives on its own branch; `main`, the book and the course labs do not depend on it.
+A React application for the HexaStock API: user accounts, portfolios, orders, history and statistics. It is optional: you
+can follow the book and the labs without it. For a tour with pictures, read
+[the front end](../doc/frontend/FRONTEND.md) in the book.
 
 ## Run it
 
-You need JDK 25, Docker and Node 22 or newer.
+You need JDK 25, Docker and Node 24 (22.22 or a later 22 also works). From the root of the project:
 
 ```bash
-docker compose up -d mysql
-export HEXASTOCK_SIGNING_KEY=$(openssl rand -base64 48)
-export HEXASTOCK_SECURE_COOKIE=false
+docker compose up -d --wait mysql
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,demomarket
 ```
+
+On Windows, use PowerShell and write the second command as
+`.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,demomarket"`.
 
 In another terminal:
 
@@ -25,9 +27,15 @@ npm run dev
 Open <http://localhost:5173> and create an account. Vite forwards `/api` to `http://localhost:8081`, so the browser sees one origin and the
 backend needs no CORS configuration. To use another address, set `HEXASTOCK_API`.
 
-The signing key proves that an access token is genuine, and each run may have a new one. The second variable lets every
-browser keep the session cookie on `http://localhost`. With MySQL, stopping the application deletes its tables, accounts
-included (`ddl-auto=create-drop`), so register again after a restart.
+With MySQL, stopping the application deletes its tables, accounts included (`ddl-auto=create-drop`), so register again
+after a restart.
+
+Two environment variables of the backend, both optional:
+
+- `HEXASTOCK_SIGNING_KEY` signs the access tokens. Without it, each run makes its own key. Create one with
+  `openssl rand -base64 48`.
+- `HEXASTOCK_SECURE_COOKIE=false` is for Safari on `http://localhost`, which may refuse a `Secure` cookie there and sign you
+  out when you reload the page. Chrome, Edge and Firefox keep it. Never use it where the application is served over HTTPS.
 
 ### Prices for a demonstration
 

@@ -1,0 +1,37 @@
+@startuml frontend-two-tokens
+!include ../../diagrams/style/hexastock-style.puml
+$title("SIGNING IN / THE TWO TOKENS", "A short token for the requests, a cookie to ask for the next one")
+
+participant "Browser\n(React)" as B <<external>>
+participant "AuthRestController" as A <<adapter_in>>
+participant "SessionService" as S <<application>>
+participant "PortfolioRestController" as P <<adapter_in>>
+
+== Sign in ==
+B -> A : e-mail and password
+activate A
+A -> S : signIn(...)
+activate S
+S -> S : compare with the stored hash\nopen a session
+S --> A : access token + refresh token
+deactivate S
+A --> B : JSON: <b>access token</b>, 10 minutes\ncookie: <b>refresh token</b>, HttpOnly
+deactivate A
+
+== Every request ==
+B -> P : Authorization: Bearer <access token>
+activate P
+P --> B : 200 OK
+deactivate P
+
+== The access token is about to end ==
+B -> A : the cookie, sent by the browser itself
+activate A
+A -> S : refresh(...)
+activate S
+S -> S : replace the refresh token:\neach one works once
+S --> A : two new tokens
+deactivate S
+A --> B : a new access token and a new cookie
+deactivate A
+@enduml
