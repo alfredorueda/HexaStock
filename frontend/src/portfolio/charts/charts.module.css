@@ -18,7 +18,7 @@
 .ring path[data-dimmed] {
   opacity: 0.3;
 }
-.ringCentre {
+.ringCenter {
   position: absolute;
   inset: 0;
   display: grid;

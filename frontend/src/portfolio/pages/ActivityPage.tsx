@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Transaction, TransactionType } from '@/api/types';
-import { TYPE_LABELS, cashEffect } from '@/portfolio/components/TransactionList';
+import { TYPE_LABELS } from '@/portfolio/components/TransactionList';
 import { PERIODS, type Period, periodStart, within } from '@/portfolio/model/statistics';
-import { byDate } from '@/portfolio/model/valuation';
+import { byDate, cashEffect } from '@/portfolio/model/valuation';
 import { date, money, number, signedMoney, time } from '@/shared/format/format';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -30,7 +30,6 @@ export function ActivityPage() {
   const [ticker, setTicker] = useState('');
   const [period, setPeriod] = useState<Period>('all');
   const [limit, setLimit] = useState(PAGE);
-  const [now] = useState(() => new Date());
 
   if (transactions.length === 0) {
     return (
@@ -49,7 +48,7 @@ export function ActivityPage() {
     );
   }
 
-  const matching = byDate(within(transactions, periodStart(period, now)))
+  const matching = byDate(within(transactions, periodStart(period, new Date())))
     .filter((t) => (type === 'ALL' || t.type === type) && (ticker === '' || t.ticker === ticker))
     .reverse();
   const clear = () => {
@@ -109,7 +108,7 @@ function History({ transactions, slots }: { transactions: Transaction[]; slots: 
           <th scope="col">Shares</th>
           <th scope="col">Price</th>
           <th scope="col">Cash</th>
-          <th scope="col">Realised gain</th>
+          <th scope="col">Realized gain</th>
         </tr>
       </thead>
       <tbody>

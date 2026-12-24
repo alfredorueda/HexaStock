@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeServer } from '@/test/server';
@@ -151,6 +151,24 @@ describe('the end of a session', () => {
     await open('/');
     await screen.findAllByText('Ada Lovelace');
     expect(await screen.findByText('Your session has ended.')).toBeVisible();
+  });
+
+  it('leaves the page of the user who signed out in another tab', async () => {
+    fakeServer({
+      'POST /api/auth/refresh': session(ada),
+      'GET /api/portfolios': { body: [portfolio('p1', 'Savings')] },
+      'GET /api/portfolios/p1': { body: portfolio('p1', 'Savings') },
+      'GET /api/portfolios/p1/holdings': { body: [] },
+      'GET /api/portfolios/p1/transactions': { body: [] },
+    });
+    await open('/portfolios/p1');
+    await screen.findByRole('heading', { level: 1, name: 'Savings' });
+    act(() => new BroadcastChannel('hexastock-session').postMessage('left'));
+    expect(await screen.findByText('You have signed out.')).toBeVisible();
+    expect(screen.getByLabelText('E-mail')).toHaveValue('');
+    expect(window.location.pathname).toBe('/');
+    await userEvent.click(screen.getByRole('link', { name: 'Create an account' }));
+    expect(screen.getByRole('heading', { name: 'Create your account' })).toBeVisible();
   });
 
   it('shows the next user nothing of the one before', async () => {

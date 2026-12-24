@@ -18,8 +18,11 @@ export function MovingMoney({ value, moment }: Props) {
     const from = before.current;
     before.current = { value, moment };
     const element = text.current;
+    if (!element) return;
+    // An animation leaves its own text in the element, so the figure is written first in every case.
+    element.textContent = money(value);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!element || still || from.moment === moment || from.value === value) return;
+    if (still || from.moment === moment || from.value === value) return;
 
     let start: number | undefined;
     const step = (now: number) => {
@@ -30,10 +33,7 @@ export function MovingMoney({ value, moment }: Props) {
       if (progress < 1) frame = requestAnimationFrame(step);
     };
     let frame = requestAnimationFrame(step);
-    return () => {
-      cancelAnimationFrame(frame);
-      element.textContent = money(value);
-    };
+    return () => cancelAnimationFrame(frame);
   }, [value, moment]);
 
   return <span ref={text}>{money(value)}</span>;

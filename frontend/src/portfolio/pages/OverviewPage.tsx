@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { TransactionList } from '@/portfolio/components/TransactionList';
 import { ValueCard } from '@/portfolio/components/ValueCard';
-import { allocation, byDate, isOpen } from '@/portfolio/model/valuation';
+import { allocation, byDate, hasSales, isOpen } from '@/portfolio/model/valuation';
 import { GainBars } from '@/portfolio/charts/GainBars';
 import { Donut } from '@/portfolio/charts/Donut';
 import { useUser } from '@/auth/session';
@@ -25,7 +25,7 @@ export function OverviewPage() {
   if (transactions.length === 0) return <FirstSteps />;
 
   const open = positions.filter(isOpen);
-  const traded = positions.filter((p) => p.realised !== 0).sort((a, b) => b.realised - a.realised);
+  const traded = positions.filter(hasSales).sort((a, b) => b.realized - a.realized);
   const latest = byDate(transactions).reverse().slice(0, 5);
   return (
     <div className={styles.stack}>
@@ -42,23 +42,23 @@ export function OverviewPage() {
           note="cost of the shares you hold"
         />
         <Figure
-          label="Unrealised gain"
-          value={<Delta value={valuation.unrealised} />}
+          label="Unrealized gain"
+          value={<Delta value={valuation.unrealized} />}
           note="if you sold everything now"
         />
-        <Figure label="Realised gain" value={<Delta value={valuation.realised} />} note="from past sales" />
+        <Figure label="Realized gain" value={<Delta value={valuation.realized} />} note="from past sales" />
       </dl>
       <ValueCard portfolioId={view.portfolio.id} valuation={valuation} />
       <div className={styles.columns}>
-        <Card title="Unrealised gain per holding" note="At current prices, against what the shares you hold cost.">
+        <Card title="Unrealized gain per holding" note="At current prices, against what the shares you hold cost.">
           {open.length > 0 ? (
             <GainBars
               rows={[...open]
-                .sort((a, b) => b.unrealised - a.unrealised)
+                .sort((a, b) => b.unrealized - a.unrealized)
                 .map((p) => ({
                   name: p.ticker,
-                  value: p.unrealised,
-                  ratio: p.unrealisedRatio,
+                  value: p.unrealized,
+                  ratio: p.unrealizedRatio,
                   slot: slots.get(p.ticker),
                 }))}
             />
@@ -81,9 +81,9 @@ export function OverviewPage() {
         >
           <TransactionList transactions={latest} slots={slots} />
         </Card>
-        <Card title="Realised gain per stock" note="From the shares already sold.">
+        <Card title="Realized gain per stock" note="From the shares already sold.">
           {traded.length > 0 ? (
-            <GainBars rows={traded.map((p) => ({ name: p.ticker, value: p.realised, slot: slots.get(p.ticker) }))} />
+            <GainBars rows={traded.map((p) => ({ name: p.ticker, value: p.realized, slot: slots.get(p.ticker) }))} />
           ) : (
             <Empty title="No sales yet">A gain becomes real when you sell the shares.</Empty>
           )}
@@ -111,7 +111,7 @@ function Hero({ view }: { view: PortfolioView }) {
           <MovingMoney value={valuation.total} moment={view.transactions.length} />
         </p>
         <p className={styles.heroGain}>
-          <Delta value={valuation.unrealised} ratio={valuation.unrealisedRatio} pill />
+          <Delta value={valuation.unrealized} ratio={valuation.unrealizedRatio} pill />
           <span>on the shares you hold</span>
         </p>
         <div className={styles.heroActions}>
@@ -162,7 +162,7 @@ function PriceStatus({ view }: { view: PortfolioView }) {
       </button>
       {view.refreshFailed
         ? `Prices could not be updated. Showing those of ${clock(view.pricedAt)}`
-        : `Prices from ${clock(view.pricedAt)}`}
+        : `Updated at ${clock(view.pricedAt)}`}
     </div>
   );
 }
@@ -172,7 +172,7 @@ function Ledger({ view }: { view: PortfolioView }) {
     view.transactions.filter((t) => t.type === type).reduce((sum, t) => sum + t.totalAmount, 0);
   const { valuation } = view;
   const withdrawn = total('WITHDRAWAL');
-  const gain = valuation.unrealised + valuation.realised;
+  const gain = valuation.unrealized + valuation.realized;
   return (
     <>
       <dl className={styles.ledger}>
@@ -187,12 +187,12 @@ function Ledger({ view }: { view: PortfolioView }) {
           </div>
         )}
         <div>
-          <dt>Realised gain</dt>
-          <dd>{signedMoney(valuation.realised)}</dd>
+          <dt>Realized gain</dt>
+          <dd>{signedMoney(valuation.realized)}</dd>
         </div>
         <div>
-          <dt>Unrealised gain</dt>
-          <dd>{signedMoney(valuation.unrealised)}</dd>
+          <dt>Unrealized gain</dt>
+          <dd>{signedMoney(valuation.unrealized)}</dd>
         </div>
         <div className={styles.ledgerTotal}>
           <dt>Total value</dt>

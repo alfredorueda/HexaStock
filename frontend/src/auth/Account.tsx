@@ -1,6 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
 import { LogOut } from 'lucide-react';
-import { useNavigate } from 'react-router';
 import type { User } from '@/api/types';
 import { ThemeButton } from '@/app/ThemeButton';
 import { Button } from '@/shared/ui/Button';
@@ -8,16 +7,7 @@ import { ProblemBanner } from '@/shared/ui/States';
 import { signOut, useUser } from './session';
 import styles from './auth.module.css';
 
-/** Goes back to the first page, so that the next user does not start on an address of this one. */
-const useLeave = () => {
-  const navigate = useNavigate();
-  return useMutation({
-    mutationFn: async () => {
-      await signOut();
-      await navigate('/', { replace: true });
-    },
-  });
-};
+const useLeave = () => useMutation({ mutationFn: signOut });
 
 const initials = (name: string) =>
   name

@@ -99,7 +99,7 @@
   text-decoration-color: currentColor;
 }
 
-/* Gain or loss: arrow + sign + colour, never colour alone */
+/* Gain or loss: arrow + sign + color, never color alone */
 .delta {
   display: inline-flex;
   vertical-align: middle;
@@ -301,7 +301,7 @@
   }
 }
 
-/* Stock mark: a dot in the colour of the stock */
+/* Stock mark: a dot in the color of the stock */
 .mark {
   flex: none;
   display: inline-block;

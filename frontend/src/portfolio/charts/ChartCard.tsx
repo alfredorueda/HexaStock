@@ -7,7 +7,7 @@ type Column = { label: string; numeric?: boolean };
 type Props = {
   title: string;
   note: string;
-  legend?: { label: string; colour: string }[];
+  legend?: { label: string; color: string }[];
   /** Choices that change the figures, for the chart and the table alike. */
   controls?: ReactNode;
   columns: Column[];
@@ -60,7 +60,7 @@ export function ChartCard({ title, note, legend, controls, columns, rows, childr
             <ul className={styles.legend}>
               {legend.map((item) => (
                 <li key={item.label}>
-                  <span style={{ background: item.colour }} aria-hidden />
+                  <span style={{ background: item.color }} aria-hidden />
                   {item.label}
                 </li>
               ))}

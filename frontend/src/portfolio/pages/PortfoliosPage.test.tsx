@@ -24,7 +24,6 @@ const past = [
 const portfolio = (id: string, name: string, balance: number) => ({
   id,
   name,
-  ownerName: 'Ada',
   balance,
   createdAt: '2026-01-05T10:00:00',
 });

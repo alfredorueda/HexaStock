@@ -8,7 +8,7 @@ import { money, signedPercent } from '@/shared/format/format';
 import { Card } from '@/shared/ui/Card';
 import styles from './home.module.css';
 
-/** A gain or a loss of this size has the full colour; beyond it, the colour stays. */
+/** A gain or a loss of this size has the full color; beyond it, the color stays. */
 const FULL = 0.2;
 const PRICE_DAYS = 90;
 
@@ -19,7 +19,7 @@ type Props = {
   now: Date;
 };
 
-/** Every stock as a tile: its size is the money in it and its colour is what it has gained or lost. */
+/** Every stock as a tile: its size is the money in it and its color is what it has gained or lost. */
 export function StockMap({ stocks, pastKnown, now }: Props) {
   const tickers = pastKnown ? stocks.map((stock) => stock.ticker).filter(isTicker) : [];
   const prices = useClosingPricesOfAll(tickers, isoDay(now, PRICE_DAYS), isoDay(now, 1));

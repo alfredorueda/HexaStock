@@ -24,6 +24,23 @@ it('shows a new price at once, without movement', () => {
   expect(screen.getByText('$1,012.50')).toBeInTheDocument();
 });
 
+it('shows a new price after the movement of a trade has ended', () => {
+  const { rerender } = render(<MovingMoney value={1000} moment={1} />);
+  rerender(<MovingMoney value={500} moment={2} />);
+  pass(1000);
+  rerender(<MovingMoney value={520} moment={2} />);
+  expect(screen.getByText('$520.00')).toBeInTheDocument();
+});
+
+it('shows a new price that arrives in the middle of the movement', () => {
+  const { rerender } = render(<MovingMoney value={1000} moment={1} />);
+  rerender(<MovingMoney value={500} moment={2} />);
+  pass(200);
+  rerender(<MovingMoney value={520} moment={2} />);
+  pass(1000);
+  expect(screen.getByText('$520.00')).toBeInTheDocument();
+});
+
 it('does not move for people who ask for less motion', () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   const { rerender } = render(<MovingMoney value={1000} moment={1} />);

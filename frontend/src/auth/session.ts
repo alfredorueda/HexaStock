@@ -81,7 +81,7 @@ export async function register(displayName: string, email: string, password: str
 export async function signOut() {
   await send(auth.POST('/api/auth/sign-out'));
   stop('left');
-  otherTabs?.postMessage('changed');
+  otherTabs?.postMessage('left');
 }
 
 /** Looks for a session that this browser already has. Runs when the page opens. */
@@ -103,11 +103,14 @@ export async function resume() {
 function renew() {
   renewal ??= oneTabAtATime(async () => {
     const wasSignedIn = state.status === 'signed-in';
+    // The user may sign out, here or in another tab, while the answer is on its way. Then the answer is too late.
+    const tooLate = () => wasSignedIn && state.status !== 'signed-in';
     try {
-      begin((await send(auth.POST('/api/auth/refresh'))) as SignedIn);
+      const answer = (await send(auth.POST('/api/auth/refresh'))) as SignedIn;
+      if (!tooLate()) begin(answer);
     } catch (error) {
-      if (error instanceof ApiError && error.status === 401) stop(wasSignedIn ? 'ended' : 'none');
-      else throw error;
+      if (!(error instanceof ApiError && error.status === 401)) throw error;
+      if (!tooLate()) stop(wasSignedIn ? 'ended' : 'none');
     }
   }).finally(() => {
     renewal = null;
@@ -128,7 +131,7 @@ export async function fetchWithToken(request: Request): Promise<Response> {
   const again = request.clone();
   const response = await network(withToken(request));
   if (response.status !== 401 || !sent) return response;
-  // Another request may have renewed the token while this one was travelling.
+  // Another request may have renewed the token while this one was traveling.
   if (accessToken?.value === sent) await renew();
   return accessToken ? network(withToken(again)) : response;
 }
@@ -140,4 +143,7 @@ function withToken(request: Request) {
 
 // Signing in or out in one tab must reach the others: they share the cookie, so they share the user.
 const otherTabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('hexastock-session');
-otherTabs?.addEventListener('message', () => void renew().catch(() => undefined));
+otherTabs?.addEventListener('message', ({ data }) => {
+  if (data !== 'left') void renew().catch(() => undefined);
+  else if (state.status === 'signed-in') stop('left');
+});

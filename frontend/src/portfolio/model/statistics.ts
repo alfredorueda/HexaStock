@@ -1,10 +1,10 @@
 import type { Transaction } from '@/api/types';
-import { cents } from '@/shared/format/format';
+import { axisDay, axisHour, cents } from '@/shared/format/format';
 import { byDate } from './valuation';
 
 /*
  * Every figure here comes from the recorded transactions: money that moved and gains that were
- * realised. What the shares were worth on a day needs past prices: see valueHistory.ts.
+ * realized. What the shares were worth on a day needs past prices: see valueHistory.ts.
  */
 
 const HOUR = 3_600_000;
@@ -28,7 +28,7 @@ export function periodStart(period: Period, now: Date): Date | null {
 export const within = (transactions: Transaction[], from: Date | null) =>
   from === null ? transactions : transactions.filter((t) => new Date(t.createdAt) >= from);
 
-// ── Realised profit ─────────────────────────────────────────────────────────
+// ── Realized profit ─────────────────────────────────────────────────────────
 
 export type Sale = {
   id: string;
@@ -61,7 +61,7 @@ export function sales(transactions: Transaction[]): Sale[] {
 
 export type SalesSummary = {
   count: number;
-  realised: number;
+  realized: number;
   winners: number;
   winRate: number;
   average: number;
@@ -69,16 +69,16 @@ export type SalesSummary = {
   worst: Sale | null;
 };
 
-export function summarise(all: Sale[]): SalesSummary {
-  const realised = cents(all.reduce((total, sale) => total + sale.profit, 0));
+export function summarize(all: Sale[]): SalesSummary {
+  const realized = cents(all.reduce((total, sale) => total + sale.profit, 0));
   const winners = all.filter((sale) => sale.profit > 0).length;
   const ranked = [...all].sort((a, b) => b.profit - a.profit);
   return {
     count: all.length,
-    realised,
+    realized,
     winners,
     winRate: all.length === 0 ? 0 : winners / all.length,
-    average: all.length === 0 ? 0 : cents(realised / all.length),
+    average: all.length === 0 ? 0 : cents(realized / all.length),
     best: ranked[0] ?? null,
     worst: ranked.at(-1) ?? null,
   };
@@ -114,11 +114,7 @@ function nextBucket(start: Date, bucket: Bucket): Date {
   return next;
 }
 
-const LABELS: Record<Bucket, Intl.DateTimeFormat> = {
-  hour: new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
-  day: new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short' }),
-  month: new Intl.DateTimeFormat('en-US', { month: 'short', year: '2-digit' }),
-};
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: '2-digit' });
 
 export type FlowPoint = {
   start: number;
@@ -131,19 +127,24 @@ export type FlowPoint = {
   sales: number;
 };
 
-/** Deposits, withdrawals and realised profit per bucket. Buckets without movements stay, as zeros. */
+/** Deposits, withdrawals and realized profit per bucket. Buckets without movements stay, as zeros. */
 export function flow(transactions: Transaction[], bucket: Bucket): FlowPoint[] {
   const ordered = byDate(transactions);
   const first = ordered[0];
   const last = ordered.at(-1);
   if (!first || !last) return [];
 
+  const label = {
+    hour: axisHour(first.createdAt, last.createdAt),
+    day: axisDay,
+    month: (at: number) => monthFormat.format(at),
+  }[bucket];
   const points = new Map<number, FlowPoint>();
   const end = bucketStart(new Date(last.createdAt), bucket);
   for (let at = bucketStart(new Date(first.createdAt), bucket); at <= end; at = nextBucket(at, bucket)) {
     points.set(at.getTime(), {
       start: at.getTime(),
-      label: LABELS[bucket].format(at),
+      label: label(at.getTime()),
       deposits: 0,
       withdrawals: 0,
       net: 0,
@@ -187,6 +188,7 @@ export function investedOverTime(transactions: Transaction[], from: Date | null,
   }
   if (points.length === 0 && before === 0) return [];
   if (from) points.unshift({ at: from.getTime(), invested: before });
-  points.push({ at: now.getTime(), invested });
+  // The server dates the movements, and its clock may be ahead of this one. A line must not go back in time.
+  points.push({ at: Math.max(now.getTime(), points.at(-1)?.at ?? 0), invested });
   return points;
 }

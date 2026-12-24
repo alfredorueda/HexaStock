@@ -525,7 +525,7 @@
   .holdings td[data-label='Value'] {
     grid-area: 1 / 2;
   }
-  .holdings td[data-label='Unrealised gain'] {
+  .holdings td[data-label='Unrealized gain'] {
     grid-area: 2 / 2;
     font-size: 14px;
   }

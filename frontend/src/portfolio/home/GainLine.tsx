@@ -15,17 +15,17 @@ export function GainLine({ points }: { points: ValuePoint[] }) {
   // The line has a thickness: a little below zero, so that a gain of nothing is not half red.
   const change = Math.min(zero + 2, 100);
   const path = line(gains, low, high);
-  const colours = [
-    { offset: 0, colour: 'var(--gain-fill)' },
-    { offset: change, colour: 'var(--gain-fill)' },
-    { offset: change, colour: 'var(--loss-fill)' },
-    { offset: 100, colour: 'var(--loss-fill)' },
+  const colors = [
+    { offset: 0, color: 'var(--gain-fill)' },
+    { offset: change, color: 'var(--gain-fill)' },
+    { offset: change, color: 'var(--loss-fill)' },
+    { offset: 100, color: 'var(--loss-fill)' },
   ];
   return (
     <svg className={styles.gainLine} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
       <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
-        {colours.map(({ offset, colour }, i) => (
-          <stop key={i} offset={`${offset}%`} stopColor={colour} />
+        {colors.map(({ offset, color }, i) => (
+          <stop key={i} offset={`${offset}%`} stopColor={color} />
         ))}
       </linearGradient>
       <path d={`${path}L100 ${zero}L0 ${zero}Z`} fill={`url(#${id})`} fillOpacity={0.16} />

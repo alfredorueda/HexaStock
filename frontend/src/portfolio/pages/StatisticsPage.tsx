@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChartCard } from '@/portfolio/charts/ChartCard';
-import { CashFlow, FLOW_COLOURS, InvestedCapital, ProfitPerPeriod, ProfitPerSale } from '@/portfolio/charts/TimeCharts';
+import { CashFlow, FLOW_COLORS, InvestedCapital, ProfitPerPeriod, ProfitPerSale } from '@/portfolio/charts/TimeCharts';
 import {
   type Bucket,
   PERIODS,
@@ -11,7 +11,7 @@ import {
   investedOverTime,
   periodStart,
   sales,
-  summarise,
+  summarize,
   within,
 } from '@/portfolio/model/statistics';
 import { date, dateTime, money, number, percent, signedMoney } from '@/shared/format/format';
@@ -29,9 +29,9 @@ const PER: Record<Bucket, string> = { hour: 'hour', day: 'day', month: 'month' }
 export default function StatisticsPage() {
   const { transactions } = usePortfolioView();
   const [period, setPeriod] = useState<Period>('all');
-  const [now] = useState(() => new Date());
 
   const stats = useMemo(() => {
+    const now = new Date();
     const from = periodStart(period, now);
     const slice = within(transactions, from);
     const bucket = bucketFor(slice);
@@ -40,11 +40,11 @@ export default function StatisticsPage() {
       slice,
       bucket,
       sold,
-      summary: summarise(sold),
+      summary: summarize(sold),
       points: flow(slice, bucket),
       invested: investedOverTime(transactions, from, now),
     };
-  }, [transactions, period, now]);
+  }, [transactions, period]);
 
   if (transactions.length === 0) {
     return (
@@ -73,8 +73,8 @@ export default function StatisticsPage() {
 
       <dl className={styles.figures}>
         <Figure
-          label="Realised profit"
-          value={<Delta value={summary.realised} />}
+          label="Realized profit"
+          value={<Delta value={summary.realized} />}
           note={`from ${summary.count} ${summary.count === 1 ? 'sale' : 'sales'}`}
         />
         <Figure
@@ -87,15 +87,15 @@ export default function StatisticsPage() {
       </dl>
 
       {sold.length === 0 ? (
-        <Card title="Realised profit">
+        <Card title="Realized profit">
           <Empty title="No sales in this period">
-            A profit is realised when you sell. Until then it is only on paper.
+            A profit is realized when you sell. Until then it is only on paper.
           </Empty>
         </Card>
       ) : (
         <div className={styles.pair}>
           <ChartCard
-            title="Realised profit per sale"
+            title="Realized profit per sale"
             note="What each sale brought in, minus what those shares cost."
             columns={[
               { label: 'Sale' },
@@ -117,7 +117,7 @@ export default function StatisticsPage() {
             <ProfitPerSale sales={sold} />
           </ChartCard>
           <ChartCard
-            title={`Realised profit per ${PER[bucket]}`}
+            title={`Realized profit per ${PER[bucket]}`}
             note={`All the sales of the same ${PER[bucket]} together.`}
             columns={[
               { label: PER[bucket].replace(/^./, (c) => c.toUpperCase()) },
@@ -137,8 +137,8 @@ export default function StatisticsPage() {
             title={`Cash flow per ${PER[bucket]}`}
             note="Money you put in and took out. Buying and selling do not count."
             legend={[
-              { label: 'Deposits', colour: FLOW_COLOURS.deposits },
-              { label: 'Withdrawals', colour: FLOW_COLOURS.withdrawals },
+              { label: 'Deposits', color: FLOW_COLORS.deposits },
+              { label: 'Withdrawals', color: FLOW_COLORS.withdrawals },
             ]}
             columns={[
               { label: PER[bucket].replace(/^./, (c) => c.toUpperCase()) },
@@ -162,7 +162,7 @@ export default function StatisticsPage() {
             columns={[{ label: 'From' }, { label: 'Invested', numeric: true }]}
             rows={[...invested].reverse().map((p) => [dateTime(p.at), money(p.invested)])}
           >
-            <InvestedCapital points={invested} bucket={bucket} />
+            <InvestedCapital points={invested} />
           </ChartCard>
         ) : (
           <Card title="Invested capital">
@@ -176,4 +176,4 @@ export default function StatisticsPage() {
 
 const saleValue = (sale: Sale | null) => (sale ? <Delta value={sale.profit} /> : 'None');
 const saleNote = (sale: Sale | null) =>
-  sale ? `${number(sale.quantity)} ${sale.ticker}, ${date(sale.date)}` : 'no sales yet';
+  sale ? `${number(sale.quantity)} ${sale.ticker}, ${date(sale.date)}` : 'no sales in this period';

@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import type { Valuation } from '@/portfolio/model/valuation';
 import { fakeServer, renderApp } from '@/test/server';
 import { ValueCard } from './ValueCard';
@@ -29,6 +30,27 @@ it('tells the gain of the chosen period, without the money put in', async () => 
   await userEvent.click(screen.getByRole('radio', { name: 'All time' }));
   await userEvent.click(screen.getByRole('button', { name: 'Show table' }));
   expect(screen.getAllByRole('row')).toHaveLength(4);
+});
+
+it('moves "today" when the page is left open past midnight', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 2, 10, 23, 50) });
+  fakeServer({ [HISTORY]: { body: [{ date: '2026-03-09', value: 1000, netDeposits: 1000 }] } });
+  function Page() {
+    const [total, setTotal] = useState(1200);
+    return (
+      <>
+        <button onClick={() => setTotal(1210)}>New price</button>
+        <ValueCard portfolioId="p1" valuation={{ ...valuation, total }} />
+      </>
+    );
+  }
+  renderApp(<Page />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Show table' }));
+  expect(screen.getByRole('row', { name: /^Mar 10, 2026/ })).toBeInTheDocument();
+  vi.setSystemTime(new Date(2026, 2, 11, 0, 10));
+  await userEvent.click(screen.getByRole('button', { name: 'New price' }));
+  expect(screen.getByRole('row', { name: /^Mar 11, 2026/ })).toBeInTheDocument();
+  vi.useRealTimers();
 });
 
 it('says when the line will start', async () => {

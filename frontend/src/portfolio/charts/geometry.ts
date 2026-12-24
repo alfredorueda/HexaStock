@@ -1,10 +1,10 @@
 /** One piece of a ring between two fractions (0 to 1) of the turn, clockwise from the top. */
-export function ringPiece(from: number, to: number, centre: number, outer: number, inner: number): string {
+export function ringPiece(from: number, to: number, center: number, outer: number, inner: number): string {
   // An arc cannot start and end at the same point, so a full ring stops just before it.
   const end = Math.min(to, from + 0.9999);
   const at = (fraction: number, radius: number) => {
     const angle = 2 * Math.PI * fraction - Math.PI / 2;
-    return `${(centre + radius * Math.cos(angle)).toFixed(2)} ${(centre + radius * Math.sin(angle)).toFixed(2)}`;
+    return `${(center + radius * Math.cos(angle)).toFixed(2)} ${(center + radius * Math.sin(angle)).toFixed(2)}`;
   };
   const large = end - from > 0.5 ? 1 : 0;
   return (

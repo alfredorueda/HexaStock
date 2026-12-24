@@ -20,7 +20,21 @@ describe('the axis', () => {
     expect(ticks.map(format)).toEqual(['$20,000', '$20,250', '$20,500', '$20,750', '$21,000']);
   });
 
-  it('marks months in a long period and Mondays in a short one', () => {
+  it.each([
+    [[0.01], true, ['$0.00', '$0.01']],
+    [[0.09], true, ['$0.00', '$0.05', '$0.10']],
+    [[9], true, ['$0.00', '$2.50', '$5.00', '$7.50', '$10.00']],
+    [[300, 309], false, ['$300.00', '$302.50', '$305.00', '$307.50', '$310.00']],
+    [[95, 97], false, ['$95.00', '$95.50', '$96.00', '$96.50', '$97.00']],
+    [[1_000_000, 1_050_000], false, ['$1M', '$1.02M', '$1.04M', '$1.06M']],
+    [[7], true, ['$0', '$2', '$4', '$6', '$8']],
+    [[-900_000, 1_200_000], true, ['\u2212$1M', '$0', '$1M', '$2M']],
+  ])('writes the exact amount of every mark for %j', (values, zero, marks) => {
+    const { ticks, format } = niceAxis(values, { zero });
+    expect(ticks.map(format)).toEqual(marks);
+  });
+
+  it('marks months in a long period, Mondays in some weeks and days in a few', () => {
     const day = (month: number, date: number) => new Date(2026, month, date).getTime();
     const year = dateAxis(day(0, 5), day(11, 23));
     expect(year.ticks.map(year.format)).toEqual([
@@ -33,6 +47,10 @@ describe('the axis', () => {
     ]);
     const month = dateAxis(day(2, 3), day(2, 31));
     expect(month.ticks.map(month.format)).toEqual(['Mar 9', 'Mar 16', 'Mar 23', 'Mar 30']);
+    const days = dateAxis(day(2, 3), day(2, 5));
+    expect(days.ticks.map(days.format)).toEqual(['Mar 3', 'Mar 4', 'Mar 5']);
+    const twoWeeks = dateAxis(day(2, 3), day(2, 17));
+    expect(twoWeeks.ticks.map(twoWeeks.format)).toEqual(['Mar 3', 'Mar 6', 'Mar 9', 'Mar 12', 'Mar 15']);
   });
 
   it('survives having nothing to show', () => {

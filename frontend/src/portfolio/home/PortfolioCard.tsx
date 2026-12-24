@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import type { ClosingValue, Holding, Portfolio, Transaction } from '@/api/types';
 import { Donut } from '@/portfolio/charts/Donut';
 import { periodStart } from '@/portfolio/model/statistics';
-import { allocation, colourSlots, toPosition, valuate } from '@/portfolio/model/valuation';
+import { allocation, colorSlots, toPosition, valuate } from '@/portfolio/model/valuation';
 import { inPeriod, valueOverTime } from '@/portfolio/model/valueHistory';
 import { money } from '@/shared/format/format';
 import { Delta } from '@/shared/ui/Delta';
@@ -25,9 +25,9 @@ type Props = {
 export function PortfolioCard({ portfolio, holdings, failed, transactions, history, now }: Props) {
   const positions = holdings?.map(toPosition);
   const valuation = positions && valuate(portfolio.balance, positions);
-  const gain = valuation ? valuation.unrealised + valuation.realised : 0;
-  // The colours come from the transactions. Until they are here, the ring would be grey and then change.
-  const slices = positions && transactions ? allocation(positions, portfolio.balance, colourSlots(transactions)) : [];
+  const gain = valuation ? valuation.unrealized + valuation.realized : 0;
+  // The colors come from the transactions. Until they are here, the ring would be gray and then change.
+  const slices = positions && transactions ? allocation(positions, portfolio.balance, colorSlots(transactions)) : [];
   const points = valuation && history ? valueOverTime(history, now, valuation) : [];
   return (
     <Link to={`/portfolios/${portfolio.id}`} className={styles.card}>

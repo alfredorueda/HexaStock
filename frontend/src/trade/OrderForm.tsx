@@ -1,4 +1,4 @@
-import { type FormEvent, useDeferredValue, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { useBuy, useQuote, useSell } from '@/api/queries';
 import type { SaleReceipt } from '@/api/types';
 import { problemOf } from '@/api/problem';
@@ -13,7 +13,11 @@ import { ProblemBanner } from '@/shared/ui/States';
 import { StockMark } from '@/shared/ui/StockMark';
 import { useToast } from '@/shared/ui/toast';
 import { parseShares } from './input';
+import { useDebounced } from './useDebounced';
 import styles from './trade.module.css';
+
+/** Longer than the pause between two keys, and short enough not to be noticed. */
+const TYPING_MS = 300;
 
 type Props = { side: 'buy' | 'sell'; initialTicker: string; view: PortfolioView; onDone: () => void };
 
@@ -29,8 +33,10 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
   const [checked, setChecked] = useState(false);
 
   // Typing "AAPL" should not ask for the prices of A, AA and AAP on the way.
-  const quote = useQuote(useDeferredValue(ticker));
-  const price = quote.data?.symbol === ticker ? quote.data.price : null;
+  const asked = useDebounced(ticker, TYPING_MS);
+  const quote = useQuote(asked);
+  const current = quote.data?.symbol === ticker ? quote.data : null;
+  const price = current?.price ?? null;
   const held = positions.find((p) => p.ticker === ticker)?.shares ?? 0;
   const quantity = parseShares(text);
   const amount = price === null || quantity === null ? null : cents(price * quantity);
@@ -106,8 +112,8 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
           <span>Price now</span>
           <strong>{price === null ? 'Choose a stock' : money(price)}</strong>
         </div>
-        {price !== null && <small>{clock(quote.dataUpdatedAt)}</small>}
-        {quote.isError && isTicker(ticker) && <small className={styles.warning}>{problemOf(quote.error).title}</small>}
+        {current && <small>{clock(current.time)}</small>}
+        {quote.isError && asked === ticker && <small className={styles.warning}>{problemOf(quote.error).title}</small>}
       </div>
 
       <Field

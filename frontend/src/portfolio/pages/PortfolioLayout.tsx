@@ -4,7 +4,7 @@ import { Link, NavLink, Outlet, useLocation, useOutletContext, useParams, useSea
 import { problemOf } from '@/api/problem';
 import { useHoldings, usePortfolio, useTransactions } from '@/api/queries';
 import type { Holding, Portfolio, Transaction } from '@/api/types';
-import { type Position, type Valuation, colourSlots, toPosition, valuate } from '@/portfolio/model/valuation';
+import { type Position, type Valuation, agree, colorSlots, toPosition, valuate } from '@/portfolio/model/valuation';
 import { ActionSheet, actionFrom } from '@/trade/ActionSheet';
 import { ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -47,8 +47,9 @@ function LoadedPortfolio({ id }: { id: string }) {
   const queries = [portfolio, holdings, transactions];
   const [shown, setShown] = useState<Loaded | null>(null);
 
-  // After a trade the cash, the shares and the history arrive one by one. Showing each as it comes
-  // would give a wrong total for a moment, so the page waits until the three have arrived.
+  // After a trade the cash, the shares and the history arrive one by one, and the shares do not arrive while
+  // there are no prices. A mixture of old and new would give a wrong total, so the page keeps the last three
+  // answers that belong together.
   if (portfolio.data && holdings.data && transactions.data) {
     const latest = {
       portfolio: portfolio.data,
@@ -56,8 +57,11 @@ function LoadedPortfolio({ id }: { id: string }) {
       transactions: transactions.data,
       pricedAt: holdings.dataUpdatedAt,
     };
-    const complete = shown === null || !queries.some((query) => query.isFetching);
-    if (complete && !sameAs(shown, latest)) setShown(latest);
+    const arrived = !queries.some((query) => query.isFetching);
+    const allNew = arrived && !queries.some((query) => query.isError);
+    const together =
+      allNew || ((arrived || shown === null) && agree(latest.portfolio.balance, latest.holdings, latest.transactions));
+    if (together && !sameAs(shown, latest)) setShown(latest);
   }
 
   // To try again would not bring it back, so the way out is the list of the ones that exist.
@@ -70,11 +74,11 @@ function LoadedPortfolio({ id }: { id: string }) {
       positions,
       valuation: valuate(shown.portfolio.balance, positions),
       transactions: shown.transactions,
-      slots: colourSlots(shown.transactions),
+      slots: colorSlots(shown.transactions),
       pricedAt: shown.pricedAt,
       refreshing: holdings.isFetching,
-      refreshFailed: holdings.isRefetchError || portfolio.isRefetchError,
-      refresh: () => void holdings.refetch(),
+      refreshFailed: queries.some((query) => query.isRefetchError),
+      refresh: () => queries.forEach((query) => void query.refetch()),
     };
     return <PortfolioFrame view={view} />;
   }

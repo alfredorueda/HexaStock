@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useState } from 'react';
-import { type Position, isOpen } from '@/portfolio/model/valuation';
+import { type Position, hasSales, isOpen } from '@/portfolio/model/valuation';
 import { companyName } from '@/marketdata/tickers';
 import { money, number, shares } from '@/shared/format/format';
 import { ButtonLink } from '@/shared/ui/Button';
@@ -11,7 +11,7 @@ import { StockMark } from '@/shared/ui/StockMark';
 import { usePortfolioView } from './PortfolioLayout';
 import styles from './pages.module.css';
 
-type SortKey = 'ticker' | 'shares' | 'price' | 'cost' | 'value' | 'unrealised' | 'realised';
+type SortKey = 'ticker' | 'shares' | 'price' | 'cost' | 'value' | 'unrealized' | 'realized';
 
 const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'ticker', label: 'Stock' },
@@ -19,8 +19,8 @@ const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'price', label: 'Price' },
   { key: 'cost', label: 'Cost' },
   { key: 'value', label: 'Value' },
-  { key: 'unrealised', label: 'Unrealised gain' },
-  { key: 'realised', label: 'Realised gain' },
+  { key: 'unrealized', label: 'Unrealized gain' },
+  { key: 'realized', label: 'Realized gain' },
 ];
 
 const compare = (key: SortKey) => (a: Position, b: Position) =>
@@ -96,11 +96,11 @@ export function HoldingsPage() {
                   <td data-label="Value">
                     <strong>{money(p.value)}</strong>
                   </td>
-                  <td data-label="Unrealised gain">
-                    <Delta value={p.unrealised} ratio={p.unrealisedRatio} />
+                  <td data-label="Unrealized gain">
+                    <Delta value={p.unrealized} ratio={p.unrealizedRatio} />
                   </td>
-                  <td data-label="Realised gain">
-                    {p.realised === 0 ? <span className="muted">None</span> : <Delta value={p.realised} />}
+                  <td data-label="Realized gain">
+                    {hasSales(p) ? <Delta value={p.realized} /> : <span className="muted">None</span>}
                   </td>
                   <td className={styles.rowActions}>
                     <ButtonLink look="quiet" to={`?do=buy&ticker=${p.ticker}`} aria-label={`Buy ${p.ticker}`}>
@@ -124,7 +124,7 @@ export function HoldingsPage() {
                 <StockMark slot={slots.get(p.ticker)} />
                 <strong>{p.ticker}</strong>
                 <span className="muted">{shares(p.sharesBought)} bought and sold</span>
-                <Delta value={p.realised} />
+                <Delta value={p.realized} />
               </li>
             ))}
           </ul>

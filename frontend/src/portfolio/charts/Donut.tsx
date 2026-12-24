@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Slice } from '@/portfolio/model/valuation';
-import { slotColour } from '@/shared/ui/StockMark';
+import { slotColor } from '@/shared/ui/StockMark';
 import styles from './charts.module.css';
 import { ringPiece, spans } from './geometry';
 
@@ -34,8 +34,8 @@ export function Donut({ slices, active, onActivate, children }: Props) {
               <path
                 key={slice.name}
                 d={ringPiece(span.from, span.to, SIZE / 2, OUTER, INNER)}
-                fill={slotColour(slice.slot)}
-                stroke={slotColour(slice.slot)}
+                fill={slotColor(slice.slot)}
+                stroke={slotColor(slice.slot)}
                 data-dimmed={active !== null && active !== slice.name ? '' : undefined}
                 onPointerEnter={() => onActivate?.(slice.name)}
                 onPointerLeave={() => onActivate?.(null)}
@@ -44,7 +44,7 @@ export function Donut({ slices, active, onActivate, children }: Props) {
           );
         })}
       </svg>
-      <div className={styles.ringCentre}>{children}</div>
+      <div className={styles.ringCenter}>{children}</div>
     </div>
   );
 }

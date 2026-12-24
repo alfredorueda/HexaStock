@@ -13,7 +13,7 @@ import { PortfolioCard } from '@/portfolio/home/PortfolioCard';
 import { StockMap } from '@/portfolio/home/StockMap';
 import home from '@/portfolio/home/home.module.css';
 import { historyOfAll, stocksOfAll } from '@/portfolio/model/together';
-import { summarise, toPosition, valuate } from '@/portfolio/model/valuation';
+import { agree, summarize, toPosition, valuate } from '@/portfolio/model/valuation';
 import { valueOverTime } from '@/portfolio/model/valueHistory';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -30,12 +30,18 @@ export function PortfoliosPage() {
   const transactions = useTransactionsOfAll(ids);
   const histories = useValueHistoryOfAll(ids);
   const [params, setParams] = useSearchParams();
-  const [now] = useState(() => new Date());
+  const now = new Date();
 
+  // Without prices after an order, the balance is new and the shares are old. Those count as not loaded.
+  const current = holdings.map((query, i) => {
+    const balance = portfolios.data?.[i]?.balance ?? 0;
+    const usable = query.data && (!query.isError || agree(balance, query.data, transactions[i]?.data ?? []));
+    return usable ? query.data : undefined;
+  });
   // A total that leaves a portfolio out would be wrong, so it waits until every one is loaded.
-  const positions = holdings.map((query) => query.data?.map(toPosition)).filter((loaded) => loaded !== undefined);
+  const positions = current.map((loaded) => loaded?.map(toPosition)).filter((loaded) => loaded !== undefined);
   const complete = positions.length === ids.length;
-  const all = summarise(positions.map((loaded, i) => valuate(portfolios.data?.[i]?.balance ?? 0, loaded)));
+  const all = summarize(positions.map((loaded, i) => valuate(portfolios.data?.[i]?.balance ?? 0, loaded)));
   const past = histories.map((query) => query.data).filter((loaded) => loaded !== undefined);
   // The same for the past. If a part of it does not come, the page does without the line.
   const points =
@@ -89,7 +95,7 @@ export function PortfoliosPage() {
               <li key={portfolio.id}>
                 <PortfolioCard
                   portfolio={portfolio}
-                  holdings={holdings[i]?.data}
+                  holdings={current[i]}
                   failed={holdings[i]?.isError ?? false}
                   transactions={transactions[i]?.data}
                   history={histories[i]?.data}

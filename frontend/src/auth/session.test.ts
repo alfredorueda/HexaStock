@@ -1,3 +1,4 @@
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeServer } from '@/test/server';
 
@@ -92,6 +93,39 @@ describe('a session in the browser', () => {
     await page.signIn('ada@example.com', 'a good password');
     await expect(page.send(page.api.GET('/api/portfolios'))).rejects.toMatchObject({ status: 401 });
     expect(calls.filter((call) => call.path === '/api/portfolios')).toHaveLength(2);
+  });
+
+  it('ends in every tab when the user signs out in one, without asking the server again', async () => {
+    const calls = fakeServer({
+      'POST /api/auth/sign-in': signedIn('first'),
+      'POST /api/auth/refresh': signedIn('second'),
+      'POST /api/auth/sign-out': { status: 204 },
+    });
+    const [one, other] = [await openPage(), await openPage()];
+    await one.signIn('ada@example.com', 'a good password');
+    const session = renderHook(() => other.useSession());
+    await waitFor(() => expect(session.result.current).toMatchObject({ status: 'signed-in' }));
+
+    await act(() => one.signOut());
+    expect(session.result.current).toEqual({ status: 'signed-out', reason: 'left', email: undefined });
+    expect(calls.map((call) => call.path)).toEqual(['/api/auth/sign-in', '/api/auth/refresh', '/api/auth/sign-out']);
+  });
+
+  it('stays closed when the answer to a renewal arrives after the user has signed out', async () => {
+    let answer: (late: ReturnType<typeof signedIn>) => void = () => undefined;
+    fakeServer({
+      'POST /api/auth/sign-in': signedIn('almost over', 0.1),
+      'POST /api/auth/refresh': () => new Promise((resolve) => (answer = resolve)),
+      'POST /api/auth/sign-out': { status: 204 },
+      'GET /api/portfolios': rejected,
+    });
+    const page = await openPage();
+    await page.signIn('ada@example.com', 'a good password');
+    const request = page.send(page.api.GET('/api/portfolios'));
+    await page.signOut();
+    answer(signedIn('too late'));
+    await expect(request).rejects.toMatchObject({ status: 401 });
+    expect(renderHook(() => page.useSession()).result.current).toMatchObject({ status: 'signed-out', reason: 'left' });
   });
 
   it('keeps the user signed in when signing out does not reach the server', async () => {

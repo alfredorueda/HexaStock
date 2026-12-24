@@ -25,11 +25,14 @@ test('several tabs of the same user can open and reload at the same time', async
 
 test('signing out in one tab signs out the others', async ({ page, context }) => {
   await register(page, somebody());
+  await createPortfolio(page, 'Savings');
   const other = await context.newPage();
-  await other.goto('/');
-  await expect(other.getByRole('heading', { name: 'Portfolios' })).toBeVisible();
+  await other.goto(page.url());
+  await expect(other.getByRole('heading', { level: 1, name: 'Savings' })).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(other.getByLabel('Password', { exact: true })).toBeVisible();
+  await expect(other.getByText('You have signed out.')).toBeVisible();
+  await expect(other.getByLabel('E-mail')).toHaveValue('');
+  await expect(other).toHaveURL('/');
 });
 
 test('a session that ends asks for the password and returns to the same page', async ({ page, context }) => {
@@ -82,6 +85,25 @@ test('an account, a deposit and an order with the keyboard alone', async ({ page
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page).not.toHaveURL(/do=/);
+  await expect(page.getByRole('link', { name: 'Buy', exact: true })).toBeFocused();
+});
+
+test('selecting text with the mouse does not close the panel, and a click outside does', async ({ page }) => {
+  await register(page, somebody());
+  await createPortfolio(page, 'Savings');
+  await deposit(page, '1000');
+  await page.getByRole('link', { name: 'Buy', exact: true }).click();
+  const shares = page.getByRole('dialog').getByLabel('Shares', { exact: true });
+  await shares.fill('12');
+  await shares.hover();
+  await page.mouse.down();
+  await page.mouse.move(20, 300, { steps: 5 });
+  await page.mouse.up();
+  // What is typed now takes the place of the selected number.
+  await page.keyboard.type('30', { delay: 100 });
+  await expect(shares).toHaveValue('30');
+  await page.mouse.click(20, 300);
+  await expect(page.getByRole('dialog')).toBeHidden();
 });
 
 test('an order larger than the cash is refused in the words of the server', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { deposit, purchase, sale, withdrawal } from '@/test/transactions';
-import { bucketFor, flow, investedOverTime, periodStart, sales, summarise, within } from './statistics';
+import { bucketFor, flow, investedOverTime, periodStart, sales, summarize, within } from './statistics';
 
 const history = [
   // Out of order on purpose: the API does not promise one.
@@ -20,15 +20,15 @@ describe('sales', () => {
     ]);
   });
 
-  it('are summarised', () => {
-    const summary = summarise(sales(history));
-    expect(summary).toMatchObject({ count: 2, realised: 100, winners: 1, winRate: 0.5, average: 50 });
+  it('are summarized', () => {
+    const summary = summarize(sales(history));
+    expect(summary).toMatchObject({ count: 2, realized: 100, winners: 1, winRate: 0.5, average: 50 });
     expect(summary.best?.ticker).toBe('AAPL');
     expect(summary.worst?.ticker).toBe('KO');
   });
 
   it('have an empty summary when nothing was sold', () => {
-    expect(summarise([])).toMatchObject({ count: 0, realised: 0, winRate: 0, best: null, worst: null });
+    expect(summarize([])).toMatchObject({ count: 0, realized: 0, winRate: 0, best: null, worst: null });
   });
 });
 
@@ -47,6 +47,24 @@ describe('the flow per month', () => {
   it('counts deposits up, withdrawals down, and leaves purchases and sales out', () => {
     expect(months[4]).toMatchObject({ deposits: 200, withdrawals: -700, net: -500 });
     expect(months[1]).toMatchObject({ deposits: 0, withdrawals: 0, net: 0 });
+  });
+});
+
+describe('the flow per hour', () => {
+  const labels = (...days: string[]) =>
+    flow(
+      days.map((day) => deposit(day, 1)),
+      'hour',
+    ).map((point) => point.label);
+
+  it('is told by the hour alone within one day', () => {
+    expect(labels('2026-01-02T10:05:00', '2026-01-02T12:30:00')).toEqual(['10:00', '11:00', '12:00']);
+  });
+
+  it('is told with the day when there are several, so that no two labels are the same', () => {
+    const twoDays = labels('2026-01-01T10:05:00', '2026-01-02T10:05:00');
+    expect([twoDays[0], twoDays.at(-1)]).toEqual(['Jan 1, 10:00', 'Jan 2, 10:00']);
+    expect(new Set(twoDays).size).toBe(twoDays.length);
   });
 });
 
@@ -71,6 +89,12 @@ describe('invested capital', () => {
     const points = investedOverTime(history, new Date('2026-03-01T00:00:00'), now);
     expect(points.map((p) => p.invested)).toEqual([1500, 1000, 500, 500]);
     expect(points[0]?.at).toBe(new Date('2026-03-01T00:00:00').getTime());
+  });
+
+  it('never goes back in time, even if the clock of the server is ahead', () => {
+    const early = new Date('2026-03-20T11:00:00');
+    const times = investedOverTime(history, null, early).map((p) => p.at);
+    expect(times).toEqual([...times].sort((a, b) => a - b));
   });
 
   it('has nothing to draw without purchases', () => {

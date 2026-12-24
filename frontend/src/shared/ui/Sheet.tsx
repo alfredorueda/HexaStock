@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { Button } from './Button';
 import styles from './ui.module.css';
 
@@ -11,8 +11,11 @@ type Props = { title: string; onClose: () => void; children: ReactNode };
  */
 export function Sheet({ title, onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const pressedOutside = useRef(false);
 
-  useEffect(() => {
+  // The browser gives the focus back only if the dialog is closed while it is still in the page. The cleanup of a
+  // layout effect runs just before React removes it; the one of a plain effect would run too late.
+  useLayoutEffect(() => {
     const element = dialog.current;
     if (element && !element.open) {
       element.showModal();
@@ -35,8 +38,12 @@ export function Sheet({ title, onClose, children }: Props) {
         event.preventDefault();
         onClose();
       }}
+      // The backdrop belongs to the dialog itself. Selecting text may start in a field and end outside: that is no click.
+      onPointerDown={(event) => {
+        pressedOutside.current = event.target === dialog.current;
+      }}
       onClick={(event) => {
-        if (event.target === dialog.current) onClose();
+        if (event.target === dialog.current && pressedOutside.current) onClose();
       }}
     >
       <header className={styles.sheetHead}>

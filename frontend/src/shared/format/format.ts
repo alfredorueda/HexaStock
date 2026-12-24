@@ -7,7 +7,7 @@ const usdCompact = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
   currency: 'USD',
   notation: 'compact',
-  maximumFractionDigits: 1,
+  maximumFractionDigits: 3,
 });
 const pct = new Intl.NumberFormat(LOCALE, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const plain = new Intl.NumberFormat(LOCALE);
@@ -23,11 +23,15 @@ export const signedMoney = (value: number) => {
   const rounded = cents(value);
   return signOf(rounded) + usd.format(Math.abs(rounded));
 };
-/** For axes: $0, $2.50, $500, and $20K once the axis reaches ten thousand. One style for the whole axis. */
-export const axisMoney = (value: number, largest: number, step = largest) => {
-  // The short style has one decimal, so it would write $20,250 and $20,300 in the same way.
-  if (largest >= 10_000 && step % 100 === 0) return withMinus(value === 0 ? '$0' : usdCompact.format(value));
-  return withMinus((largest < 10 ? usd : usdWhole).format(value));
+/**
+ * For axes: $2.50, $500, $20K or $1.02M. The largest mark and the step choose one style for the whole axis, so that
+ * every mark is exact and no two look the same.
+ */
+export const axisMoney = (value: number, largest: number, step: number) => {
+  // Thousands are short only with one decimal at most: $20.5K, but $20,250.
+  const short = largest >= 1_000_000 || (largest >= 10_000 && step % 100 === 0);
+  if (short) return withMinus(value === 0 ? '$0' : usdCompact.format(value));
+  return withMinus((step % 1 === 0 ? usdWhole : usd).format(value));
 };
 
 export const percent = (ratio: number) => withMinus(pct.format(ratio));
@@ -54,6 +58,9 @@ export const date = (value: string | number | Date) => dateFormat.format(new Dat
 export const axisDay = (value: number) => dayFormat.format(value);
 export const axisMonth = (value: number) => monthFormat.format(value);
 export const time = (value: string | number | Date) => timeFormat.format(new Date(value));
+/** The hours between two moments: "10:00", or "Jan 2, 10:00" when they are on different days. */
+export const axisHour = (from: string | number, to: string | number) =>
+  date(from) === date(to) ? time : (value: number | Date) => `${dayFormat.format(value)}, ${time(value)}`;
 export const clock = (value: string | number | Date) => clockFormat.format(new Date(value));
 export const dateTime = (value: string | number | Date) => `${date(value)}, ${time(value)}`;
 

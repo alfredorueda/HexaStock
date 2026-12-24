@@ -24,6 +24,6 @@ export default defineConfig({
   expect: { timeout: 8_000 },
   reporter: 'list',
   use: { baseURL: 'http://localhost:5173', channel: 'chrome', screenshot: 'only-on-failure' },
-  projects: [...looks, { name: 'behaviour', testIgnore: 'journey.spec.ts', use: sizes.desktop }],
+  projects: [...looks, { name: 'behavior', testIgnore: 'journey.spec.ts', use: sizes.desktop }],
   webServer: { command: 'npm run dev', url: 'http://localhost:5173', reuseExistingServer: true },
 });

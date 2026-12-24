@@ -1,6 +1,6 @@
 import type { Holding } from '@/api/types';
 import { deposit, purchase, sale, withdrawal } from '@/test/transactions';
-import { allocation, colourSlots, toPosition, valuate } from './valuation';
+import { agree, allocation, colorSlots, hasSales, toPosition, valuate } from './valuation';
 
 const holding = (ticker: string, over: Partial<Holding> = {}): Holding => ({
   ticker,
@@ -28,24 +28,29 @@ describe('a position', () => {
     );
     expect(position.value).toBe(2100);
     expect(position.cost).toBe(2000);
-    expect(position.unrealisedRatio).toBeCloseTo(0.05);
+    expect(position.unrealizedRatio).toBeCloseTo(0.05);
   });
 
   it('has no gain ratio once everything is sold', () => {
     const position = toPosition(holding('AAPL', { remaining: 0, unrealizedGain: 0, realizedGain: 50 }));
-    expect(position).toMatchObject({ value: 0, cost: 0, unrealisedRatio: 0, realised: 50 });
+    expect(position).toMatchObject({ value: 0, cost: 0, unrealizedRatio: 0, realized: 50 });
   });
 });
 
+it('knows that there were sales, also when they brought no gain', () => {
+  expect(hasSales(toPosition(holding('AAPL')))).toBe(false);
+  expect(hasSales(toPosition(holding('AAPL', { remaining: 4, realizedGain: 0 })))).toBe(true);
+});
+
 describe('the valuation', () => {
-  it('adds up: total = net deposits + realised + unrealised', () => {
+  it('adds up: total = net deposits + realized + unrealized', () => {
     // Deposit 5,000, withdraw 500, buy 10 at 100, buy 10 at 200, sell 10 at 150, price now 210.
     const cash = 5000 - 500 - 1000 - 2000 + 1500;
     const position = toPosition(
       holding('AAPL', { quantity: 20, remaining: 10, currentPrice: 210, unrealizedGain: 100, realizedGain: 500 }),
     );
     const result = valuate(cash, [position]);
-    expect(result).toMatchObject({ total: 5100, invested: 2000, unrealised: 100, realised: 500, netDeposits: 4500 });
+    expect(result).toMatchObject({ total: 5100, invested: 2000, unrealized: 100, realized: 500, netDeposits: 4500 });
   });
 
   it('does not accumulate floating-point dust', () => {
@@ -56,7 +61,36 @@ describe('the valuation', () => {
   });
 });
 
-describe('colour slots', () => {
+describe('three answers of the API', () => {
+  const before = [deposit('2026-01-01T09:00:00', 2000), purchase('2026-01-02T09:00:00', 'AAPL', 10, 100)];
+  const after = [...before, purchase('2026-01-03T09:00:00', 'AAPL', 3, 120)];
+  const old = [holding('AAPL')];
+
+  it('agree when the movements give this cash and these shares', () => {
+    expect(agree(1000, old, before)).toBe(true);
+    expect(agree(640, [holding('AAPL', { quantity: 13, remaining: 13 })], after)).toBe(true);
+    expect(agree(0, [], [])).toBe(true);
+  });
+
+  it('do not agree when one of them is older than the others', () => {
+    expect(agree(640, old, after)).toBe(false);
+    expect(agree(1000, old, after)).toBe(false);
+    expect(agree(640, old, before)).toBe(false);
+    expect(agree(640, [], after)).toBe(false);
+  });
+
+  it('do not agree when shares were bought and sold again in the meantime', () => {
+    const again = [...after, sale('2026-01-04T09:00:00', 'AAPL', 3, 120, 60)];
+    expect(agree(1000, old, again)).toBe(false);
+    expect(agree(1000, [holding('AAPL', { quantity: 13, remaining: 10 })], again)).toBe(true);
+  });
+
+  it('still agree after a deposit, which changes no shares', () => {
+    expect(agree(1500, old, [...before, deposit('2026-01-03T09:00:00', 500)])).toBe(true);
+  });
+});
+
+describe('color slots', () => {
   it('follow the first purchase and ignore the order the server answers in', () => {
     const history = [
       sale('2026-03-01T10:00:00', 'AAPL', 1, 1, 0),
@@ -65,7 +99,7 @@ describe('colour slots', () => {
       purchase('2026-01-01T10:00:00', 'AAPL', 1, 1),
       withdrawal('2026-04-01T10:00:00', 1),
     ];
-    expect([...colourSlots(history)]).toEqual([
+    expect([...colorSlots(history)]).toEqual([
       ['AAPL', 1],
       ['KO', 2],
     ]);

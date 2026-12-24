@@ -1,9 +1,9 @@
 /*
- * Design tokens. Components use roles (--ink, --gain, --series-3), never raw colours.
+ * Design tokens. Components use roles (--ink, --gain, --series-3), never raw colors.
  *
  * Blue marks what can be acted on or is selected, and orange asks for attention. Green and red
- * mean gain and loss and nothing else. The series colours identify stocks: their order was
- * checked for colour-blind separation on these surfaces, so keep it.
+ * mean gain and loss and nothing else. The series colors identify stocks: their order was
+ * checked for color-blind separation on these surfaces, so keep it.
  */
 :root {
   color-scheme: light;

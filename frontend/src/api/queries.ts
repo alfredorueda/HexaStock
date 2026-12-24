@@ -1,4 +1,5 @@
-import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { focusManager, useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { api, send } from './client';
 import type {
   ClosingPrice,
@@ -16,6 +17,7 @@ export const PRICE_REFRESH_MS = 15_000;
 
 const keys = {
   portfolios: ['portfolios'] as const,
+  anyPortfolio: ['portfolio'] as const,
   portfolio: (id: string) => ['portfolio', id] as const,
   details: (id: string) => ['portfolio', id, 'details'] as const,
   holdings: (id: string) => ['portfolio', id, 'holdings'] as const,
@@ -27,10 +29,25 @@ const keys = {
 
 const path = (id: string) => ({ params: { path: { id } } });
 
+/**
+ * Asks again for the portfolios on the screen: prices change, and another tab or program may have sent an order.
+ * Everything at once, because new shares with the old cash would give a wrong total.
+ */
+export function useAutoRefresh() {
+  const client = useQueryClient();
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (!focusManager.isFocused()) return;
+      for (const queryKey of [keys.portfolios, keys.anyPortfolio])
+        void client.invalidateQueries({ queryKey }, { cancelRefetch: false });
+    }, PRICE_REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [client]);
+}
+
 const holdingsQuery = (id: string) => ({
   queryKey: keys.holdings(id),
   queryFn: () => send(api.GET('/api/portfolios/{id}/holdings', path(id))) as Promise<Holding[]>,
-  refetchInterval: PRICE_REFRESH_MS,
 });
 
 /** The API does not promise an order. Oldest first, a new one goes to the end and the others stay in their place. */

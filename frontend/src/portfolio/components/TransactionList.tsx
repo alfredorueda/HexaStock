@@ -1,4 +1,5 @@
 import type { Transaction, TransactionType } from '@/api/types';
+import { cashEffect } from '@/portfolio/model/valuation';
 import { dateTime, money, number, shares, signedMoney } from '@/shared/format/format';
 import { Delta } from '@/shared/ui/Delta';
 import { StockMark } from '@/shared/ui/StockMark';
@@ -10,10 +11,6 @@ export const TYPE_LABELS: Record<TransactionType, string> = {
   PURCHASE: 'Purchase',
   SALE: 'Sale',
 };
-
-/** How the cash changed: money in is positive, money out is negative. */
-export const cashEffect = (t: Transaction) =>
-  t.type === 'DEPOSIT' || t.type === 'SALE' ? t.totalAmount : -t.totalAmount;
 
 const VERBS: Record<TransactionType, string> = {
   DEPOSIT: 'Deposit',

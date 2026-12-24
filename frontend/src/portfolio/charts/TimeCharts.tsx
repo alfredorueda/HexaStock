@@ -12,8 +12,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import type { Bucket, FlowPoint, InvestedPoint, Sale } from '@/portfolio/model/statistics';
-import { date, dateTime, money, shares, signedMoney, time } from '@/shared/format/format';
+import type { FlowPoint, InvestedPoint, Sale } from '@/portfolio/model/statistics';
+import { axisDay, axisHour, dateTime, money, shares, signedMoney } from '@/shared/format/format';
 import { niceAxis } from './axis';
 import styles from './charts.module.css';
 
@@ -61,7 +61,7 @@ export function Frame({
   );
 }
 
-type Line = { label: string; value: string; colour?: string };
+type Line = { label: string; value: string; color?: string };
 
 function Readout({ title, lines, children }: { title: string; lines: Line[]; children?: ReactNode }) {
   return (
@@ -71,7 +71,7 @@ function Readout({ title, lines, children }: { title: string; lines: Line[]; chi
         {lines.map((line) => (
           <div key={line.label}>
             <dt>
-              {line.colour && <span style={{ background: line.colour }} aria-hidden />}
+              {line.color && <span style={{ background: line.color }} aria-hidden />}
               {line.label}
             </dt>
             <dd>{line.value}</dd>
@@ -93,7 +93,7 @@ function readout<Row>(render: (row: Row) => ReactNode) {
 
 export function ProfitPerSale({ sales }: { sales: Sale[] }) {
   return (
-    <Frame label="Realised profit of each sale">
+    <Frame label="Realized profit of each sale">
       <BarChart data={sales} margin={MARGIN}>
         {grid}
         <XAxis
@@ -113,7 +113,7 @@ export function ProfitPerSale({ sales }: { sales: Sale[] }) {
             <Readout
               title={`${sale.ticker}, ${dateTime(sale.date)}`}
               lines={[
-                { label: 'Profit', value: signedMoney(sale.profit), colour: gainFill(sale.profit) },
+                { label: 'Profit', value: signedMoney(sale.profit), color: gainFill(sale.profit) },
                 { label: 'Sold', value: shares(sale.quantity) },
                 { label: 'Brought in', value: money(sale.proceeds) },
                 { label: 'Had cost', value: money(sale.cost) },
@@ -135,7 +135,7 @@ const flowAxis = <XAxis dataKey="label" tick={TICK} tickLine={false} axisLine={f
 
 export function ProfitPerPeriod({ points }: { points: FlowPoint[] }) {
   return (
-    <Frame label="Realised profit per period">
+    <Frame label="Realized profit per period">
       <BarChart data={points} margin={MARGIN}>
         {grid}
         {flowAxis}
@@ -148,7 +148,7 @@ export function ProfitPerPeriod({ points }: { points: FlowPoint[] }) {
             <Readout
               title={point.label}
               lines={[
-                { label: 'Profit', value: signedMoney(point.profit), colour: gainFill(point.profit) },
+                { label: 'Profit', value: signedMoney(point.profit), color: gainFill(point.profit) },
                 { label: 'Sales', value: String(point.sales) },
               ]}
             />
@@ -164,7 +164,7 @@ export function ProfitPerPeriod({ points }: { points: FlowPoint[] }) {
   );
 }
 
-export const FLOW_COLOURS = { deposits: 'var(--series-1)', withdrawals: 'var(--series-2)' };
+export const FLOW_COLORS = { deposits: 'var(--series-1)', withdrawals: 'var(--series-2)' };
 
 export function CashFlow({ points }: { points: FlowPoint[] }) {
   return (
@@ -181,8 +181,8 @@ export function CashFlow({ points }: { points: FlowPoint[] }) {
             <Readout
               title={point.label}
               lines={[
-                { label: 'Deposits', value: money(point.deposits), colour: FLOW_COLOURS.deposits },
-                { label: 'Withdrawals', value: money(point.withdrawals), colour: FLOW_COLOURS.withdrawals },
+                { label: 'Deposits', value: money(point.deposits), color: FLOW_COLORS.deposits },
+                { label: 'Withdrawals', value: money(point.withdrawals), color: FLOW_COLORS.withdrawals },
                 { label: 'Net', value: signedMoney(point.net) },
               ]}
             />
@@ -191,7 +191,7 @@ export function CashFlow({ points }: { points: FlowPoint[] }) {
         <Bar
           dataKey="deposits"
           stackId="cash"
-          fill={FLOW_COLOURS.deposits}
+          fill={FLOW_COLORS.deposits}
           maxBarSize={24}
           radius={[4, 4, 0, 0]}
           isAnimationActive={false}
@@ -199,7 +199,7 @@ export function CashFlow({ points }: { points: FlowPoint[] }) {
         <Bar
           dataKey="withdrawals"
           stackId="cash"
-          fill={FLOW_COLOURS.withdrawals}
+          fill={FLOW_COLORS.withdrawals}
           maxBarSize={24}
           radius={[4, 4, 0, 0]}
           isAnimationActive={false}
@@ -209,8 +209,11 @@ export function CashFlow({ points }: { points: FlowPoint[] }) {
   );
 }
 
-export function InvestedCapital({ points, bucket }: { points: InvestedPoint[]; bucket: Bucket }) {
-  const tick = (at: number) => (bucket === 'hour' ? time(at) : date(at).replace(/, \d+$/, ''));
+const TWO_DAYS = 2 * 86_400_000;
+
+export function InvestedCapital({ points }: { points: InvestedPoint[] }) {
+  const from = points[0]?.at ?? 0;
+  const to = points.at(-1)?.at ?? 0;
   return (
     <Frame label="Invested capital over time">
       <AreaChart data={points} margin={MARGIN}>
@@ -220,7 +223,7 @@ export function InvestedCapital({ points, bucket }: { points: InvestedPoint[]; b
           type="number"
           scale="time"
           domain={['dataMin', 'dataMax']}
-          tickFormatter={tick}
+          tickFormatter={to - from > TWO_DAYS ? axisDay : axisHour(from, to)}
           tick={TICK}
           tickLine={false}
           axisLine={{ stroke: 'var(--axis)' }}
@@ -233,7 +236,7 @@ export function InvestedCapital({ points, bucket }: { points: InvestedPoint[]; b
           content={readout<InvestedPoint>((point) => (
             <Readout
               title={dateTime(point.at)}
-              lines={[{ label: 'Invested', value: money(point.invested), colour: 'var(--series-1)' }]}
+              lines={[{ label: 'Invested', value: money(point.invested), color: 'var(--series-1)' }]}
             />
           ))}
         />

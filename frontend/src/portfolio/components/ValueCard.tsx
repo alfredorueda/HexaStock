@@ -22,7 +22,7 @@ const ValueChart = lazy(() => import('@/portfolio/charts/ValueChart'));
 export function ValueCard({ portfolioId, valuation }: { portfolioId: string; valuation: Valuation }) {
   const history = useValueHistory(portfolioId);
   const [period, setPeriod] = useState<Period>('all');
-  const [now] = useState(() => new Date());
+  const now = new Date();
 
   // Not every provider of prices knows the past. Without it there is nothing to draw or to repair.
   if (history.error && problemOf(history.error).status === 501) return null;

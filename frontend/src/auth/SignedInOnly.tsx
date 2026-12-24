@@ -16,7 +16,7 @@ import styles from './auth.module.css';
  */
 export function SignedInOnly({ children }: { children: (userId: string) => ReactNode }) {
   const session = useSession();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const atTheDoor = pathname === '/register' || pathname === '/sign-in';
 
   useEffect(() => {
@@ -38,6 +38,8 @@ export function SignedInOnly({ children }: { children: (userId: string) => React
         </main>
       );
     case 'signed-out':
+      // Whoever signs in next must not start on an address of the user who left, in this tab or in another one.
+      if (session.reason === 'left' && !atTheDoor && pathname + search !== '/') return <Navigate to="/" replace />;
       return pathname === '/register' ? <RegisterPage /> : <SignInPage key={session.reason} />;
     case 'signed-in':
       return atTheDoor ? <Navigate to="/" replace /> : children(session.user.id);
