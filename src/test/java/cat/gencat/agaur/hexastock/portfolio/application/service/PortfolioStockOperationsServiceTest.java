@@ -15,8 +15,10 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.SellResult;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
+import org.mockito.ArgumentCaptor;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -78,9 +80,19 @@ class PortfolioStockOperationsServiceTest {
             // Domain state mutated: balance reduced by 10 × $100.00
             assertEquals(Money.of("4000.00"), portfolio.getBalance());
 
-            // Portfolio persisted and transaction recorded
+            // Portfolio persisted
             verify(portfolioPort).savePortfolio(portfolio);
-            verify(transactionPort).save(any(Transaction.class));
+
+            // Transaction recorded
+            ArgumentCaptor<Transaction> txCaptor = ArgumentCaptor.forClass(Transaction.class);
+            verify(transactionPort).save(txCaptor.capture());
+            Transaction recorded = txCaptor.getValue();
+            assertEquals(TransactionType.PURCHASE, recorded.type());
+            assertEquals(id, recorded.portfolioId());
+            assertEquals(AAPL, recorded.ticker());
+            assertEquals(ShareQuantity.of(10), recorded.quantity());
+            assertEquals(Price.of("100.00"), recorded.unitPrice());
+            assertEquals(Money.of("1000.00"), recorded.totalAmount());
         }
 
         @Test
@@ -151,7 +163,18 @@ class PortfolioStockOperationsServiceTest {
             assertEquals(Money.of("100.00"), result.profit());
 
             verify(portfolioPort).savePortfolio(portfolio);
-            verify(transactionPort).save(any(Transaction.class));
+
+            // The recorded sale carries the same amounts as the result
+            ArgumentCaptor<Transaction> txCaptor = ArgumentCaptor.forClass(Transaction.class);
+            verify(transactionPort).save(txCaptor.capture());
+            Transaction recorded = txCaptor.getValue();
+            assertEquals(TransactionType.SALE, recorded.type());
+            assertEquals(id, recorded.portfolioId());
+            assertEquals(AAPL, recorded.ticker());
+            assertEquals(ShareQuantity.of(5), recorded.quantity());
+            assertEquals(Price.of("120.00"), recorded.unitPrice());
+            assertEquals(result.proceeds(), recorded.totalAmount());
+            assertEquals(result.profit(), recorded.profit());
         }
 
         @Test

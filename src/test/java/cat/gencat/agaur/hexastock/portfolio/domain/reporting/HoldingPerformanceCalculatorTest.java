@@ -28,8 +28,8 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <p>The calculator is a pure domain service with no I/O — every test builds
  * its inputs in memory and asserts against the returned {@link HoldingPerformance}
- * list.  Results are sorted by ticker before assertion so that tests are
- * independent of insertion order.</p>
+ * list.  When there are several results, each one is found by its ticker, so the
+ * order of the list does not matter.</p>
  *
  * <h3>Why only some tests carry {@code @SpecificationRef}</h3>
  *
@@ -309,7 +309,7 @@ class HoldingPerformanceCalculatorTest {
             var sellResult = portfolio.sell(AAPL, ShareQuantity.of(10), Price.of("130.00"));
 
             // After full sell the holding's lots are empty → getTotalShares() == 0.
-            // But the holding still exists in the portfolio map until lots are empty.
+            // The holding itself stays in the portfolio, with no lots.
             var txs = List.of(
                     Transaction.createPurchase(portfolio.getId(), AAPL,
                             ShareQuantity.of(10), Price.of("100.00")),
@@ -431,13 +431,17 @@ class HoldingPerformanceCalculatorTest {
                     // 3500/30 = 116.6666… → 116.67
                     Arguments.of(10, "100.00", 20, "125.00", "116.67"),
                     // 3*33.33 + 7*66.67 = 99.99 + 466.69 = 566.68 / 10 = 56.668 → 56.67
-                    Arguments.of(3, "33.33", 7, "66.67", "56.67")
+                    Arguments.of(3, "33.33", 7, "66.67", "56.67"),
+                    // 200.01/2 = 100.005 → 100.01 (exactly half goes up)
+                    Arguments.of(1, "100.00", 1, "100.01", "100.01"),
+                    // 300.01/3 = 100.0033… → 100.00 (less than half goes down)
+                    Arguments.of(2, "100.00", 1, "100.01", "100.00")
             );
         }
     }
 
     // ====================================================================
-    //  7. Missing price scenario  (domain: resilience when provider fails)
+    //  7. Missing price scenario  (domain: the price map has a gap)
     // ====================================================================
 
     @Nested
@@ -454,7 +458,7 @@ class HoldingPerformanceCalculatorTest {
                     Transaction.createPurchase(portfolio.getId(), AAPL,
                             ShareQuantity.of(10), Price.of("100.00"))
             );
-            // Empty price map — simulates provider failure
+            // Empty price map: it has no price for this ticker
             Map<Ticker, Price> prices = Map.of();
 
             var result = calculator.getHoldingsPerformance(portfolio, txs, prices);
@@ -462,9 +466,9 @@ class HoldingPerformanceCalculatorTest {
 
             assertAll("missing price defaults",
                     () -> assertEquals(bd("0.00"), h.currentPrice(),
-                            "currentPrice should be 0.00 when provider has no data"),
+                            "currentPrice should be 0.00 when the price map has no price"),
                     () -> assertEquals(bd("0.00"), h.unrealizedGain(),
-                            "unrealizedGain should be 0.00 when provider has no data"),
+                            "unrealizedGain should be 0.00 when the price map has no price"),
                     // Non-price fields still calculated normally
                     () -> assertEquals(new BigDecimal("10"), h.quantity()),
                     () -> assertEquals(bd("100.00"), h.averagePurchasePrice()),

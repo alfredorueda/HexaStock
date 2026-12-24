@@ -15,7 +15,6 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.SaleTransaction;
-import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId;
 import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
@@ -190,7 +189,7 @@ class MapperTest {
     class TransactionMapperTests {
 
         @Test
-        @DisplayName("deposit round-trip preserves all non-stock fields")
+        @DisplayName("deposit round-trip preserves all fields")
         void depositRoundTrip() {
             DepositTransaction deposit = new DepositTransaction(
                     TransactionId.of("tx-d"), PortfolioId.of("p-1"), Money.of(500), NOW);
@@ -198,14 +197,11 @@ class MapperTest {
             var doc = TransactionDocumentMapper.toDocument(deposit);
             var back = TransactionDocumentMapper.toModelEntity(doc);
 
-            assertThat(back.type()).isEqualTo(TransactionType.DEPOSIT);
-            assertThat(back.totalAmount()).isEqualTo(Money.of(500));
-            assertThat(back.id().value()).isEqualTo("tx-d");
-            assertThat(back.ticker()).isNull();
+            assertThat(back).isEqualTo(deposit);
         }
 
         @Test
-        @DisplayName("sale round-trip preserves stock fields and profit")
+        @DisplayName("sale round-trip preserves all fields")
         void saleRoundTrip() {
             SaleTransaction sale = new SaleTransaction(
                     TransactionId.of("tx-s"), PortfolioId.of("p-1"), Ticker.of("MSFT"),
@@ -214,11 +210,7 @@ class MapperTest {
             var doc = TransactionDocumentMapper.toDocument(sale);
             var back = TransactionDocumentMapper.toModelEntity(doc);
 
-            assertThat(back.type()).isEqualTo(TransactionType.SALE);
-            assertThat(back.ticker()).isEqualTo(Ticker.of("MSFT"));
-            assertThat(back.quantity()).isEqualTo(ShareQuantity.of(5));
-            assertThat(back.unitPrice()).isEqualTo(Price.of(300));
-            assertThat(back.profit()).isEqualTo(Money.of(250));
+            assertThat(back).isEqualTo(sale);
         }
     }
 }

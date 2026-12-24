@@ -9,6 +9,7 @@ import cat.gencat.agaur.hexastock.shared.domain.Money;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.Transaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionType;
 import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.*;
 import org.mockito.ArgumentCaptor;
@@ -71,7 +72,9 @@ class CashManagementServiceTest {
             ArgumentCaptor<Transaction> txCaptor = ArgumentCaptor.forClass(Transaction.class);
             verify(transactionPort).save(txCaptor.capture());
             Transaction recorded = txCaptor.getValue();
-            assertNotNull(recorded);
+            assertEquals(TransactionType.DEPOSIT, recorded.type());
+            assertEquals(id, recorded.portfolioId());
+            assertEquals(amount, recorded.totalAmount());
         }
 
         @Test
@@ -127,9 +130,16 @@ class CashManagementServiceTest {
             // Balance reduced
             assertEquals(new BigDecimal("700.00"), portfolio.getBalance().amount());
 
-            // Portfolio saved and transaction recorded
+            // Portfolio saved
             verify(portfolioPort).savePortfolio(portfolio);
-            verify(transactionPort).save(any(Transaction.class));
+
+            // Transaction recorded
+            ArgumentCaptor<Transaction> txCaptor = ArgumentCaptor.forClass(Transaction.class);
+            verify(transactionPort).save(txCaptor.capture());
+            Transaction recorded = txCaptor.getValue();
+            assertEquals(TransactionType.WITHDRAWAL, recorded.type());
+            assertEquals(id, recorded.portfolioId());
+            assertEquals(amount, recorded.totalAmount());
         }
 
         @Test

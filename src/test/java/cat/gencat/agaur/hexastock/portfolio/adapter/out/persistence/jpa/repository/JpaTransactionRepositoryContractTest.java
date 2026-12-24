@@ -3,6 +3,7 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.reposit
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.SharedMySQLContainer;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.AbstractTransactionPortContractTest;
 import cat.gencat.agaur.hexastock.portfolio.application.port.out.TransactionPort;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,8 +45,14 @@ class JpaTransactionRepositoryContractTest extends AbstractTransactionPortContra
     @Autowired
     private JpaTransactionRepository repository;
 
+    @Autowired
+    private EntityManager entityManager;
+
+    /** Writes and forgets what Hibernate keeps in memory, so that every read comes from MySQL. */
     @Override
     protected TransactionPort port() {
+        entityManager.flush();
+        entityManager.clear();
         return repository;
     }
 

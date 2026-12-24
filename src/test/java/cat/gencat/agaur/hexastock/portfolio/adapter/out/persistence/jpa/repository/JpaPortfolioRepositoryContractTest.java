@@ -13,6 +13,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Lot;
 import cat.gencat.agaur.hexastock.portfolio.domain.LotId;
 import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,8 +57,14 @@ class JpaPortfolioRepositoryContractTest extends AbstractPortfolioPortContractTe
     @Autowired
     private JpaPortfolioRepository repository;
 
+    @Autowired
+    private EntityManager entityManager;
+
+    /** Writes and forgets what Hibernate keeps in memory, so that every read comes from MySQL. */
     @Override
     protected PortfolioPort port() {
+        entityManager.flush();
+        entityManager.clear();
         return repository;
     }
 

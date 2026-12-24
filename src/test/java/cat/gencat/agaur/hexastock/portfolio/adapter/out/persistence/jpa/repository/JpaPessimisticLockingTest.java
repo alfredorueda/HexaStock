@@ -13,6 +13,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -60,12 +61,10 @@ class JpaPessimisticLockingTest {
         // Act: retrieve with pessimistic lock
         var locked = springDataRepository.findByIdForUpdate("p-lock");
 
-        // Assert: entity is returned and managed (lock is held within this tx)
+        // Assert: the entity is returned, and this transaction holds the write lock on it
         assertThat(locked).isPresent();
         assertThat(locked.get().getId()).isEqualTo("p-lock");
-        assertThat(em.contains(locked.get()))
-                .as("Entity should be managed (lock held in current persistence context)")
-                .isTrue();
+        assertThat(em.getLockMode(locked.get())).isEqualTo(LockModeType.PESSIMISTIC_WRITE);
     }
 
     @Test
