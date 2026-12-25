@@ -44,7 +44,7 @@ class RetryOnWriteConflictMongoIntegrationTest {
     private static final UserId ALICE = UserId.of("user-alice");
 
     @Container
-    static final MongoDBContainer MONGODB = new MongoDBContainer("mongo:7.0.12").withReplicaSet();
+    static final MongoDBContainer MONGODB = new MongoDBContainer("mongo:7.0.31").withReplicaSet();
 
     @DynamicPropertySource
     static void mongoProperties(DynamicPropertyRegistry registry) {

@@ -4,7 +4,7 @@ services:
     image: mysql:8.4.13
     mem_limit: 512m
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=rootpwd
       - MYSQL_DATABASE=hexaStock
@@ -17,10 +17,10 @@ services:
       retries: 60
 
   mongo:
-    image: mongo:7.0
+    image: mongo:7.0.31
     mem_limit: 512m
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
     healthcheck:
       test: ["CMD-SHELL", "mongosh --quiet --eval \"try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}); 1 }\" | grep 1"]
