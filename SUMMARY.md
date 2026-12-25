@@ -23,7 +23,6 @@
   * [Architecture Reference Diagrams](doc/tutorial/sellStocks/HEXAGONAL-ARCHITECTURE-REFERENCE-DIAGRAMS.md)
 * [HexaStock Project Overview](doc/tutorial/sellStocks/HEXASTOCK-PROJECT-OVERVIEW.md)
 * [Sell Stock — Domain Layer Only](doc/tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)
-* [Self-paced kata: four ways to build the sale](sell-stocks-domain-kata/README.md)
 
 ## Architecture and Design
 
