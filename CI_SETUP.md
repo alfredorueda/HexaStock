@@ -18,7 +18,7 @@
 | Fast tests | `./mvnw -B -ntp test -Dgroups=fast` | No |
 | Full build and tests | `./mvnw -B -ntp clean verify` | Yes |
 
-If a step fails, the later test steps do not run. Testcontainers supplies MySQL and MongoDB for the last step. The workflow has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
+If a step fails, the later test steps do not run. Testcontainers supplies MySQL and MongoDB for the last step. This job has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
 
 `frontend` checks the [React front end](doc/frontend/FRONTEND.md) with Node 24, in the `frontend/` folder: `npm ci`, `npm run lint`, `npm test` and `npm run build`. It needs neither Java nor Docker. The tests that drive a real browser (`npm run e2e`) need the running application, so you run them on your computer.
 
@@ -37,7 +37,7 @@ The upload steps run even after a failure. A green upload step does not prove th
 
 ## Distinguish Sonar analysis from this workflow
 
-SonarCloud analyzes `main` and pull requests with its **automatic analysis**, a service connected to the repository. The checked-in `build.yml` contains no Sonar scanner and no quality-gate step, so the Sonar check is not a required merge condition.
+SonarCloud analyzes `main` and pull requests with its **automatic analysis**, a service connected to the repository. The checked-in `build.yml` contains no Sonar scanner and no quality-gate step. SonarCloud adds its own checks to a pull request, and the ruleset does not require them.
 
 Automatic analysis reads [`.sonarcloud.properties`](.sonarcloud.properties), follows the Maven layout (`src/main/java`, `src/test/java`) and **does not import coverage**. Coverage is in the JaCoCo report that this workflow uploads. Do not infer from the badge that SonarCloud has seen that report.
 

@@ -27,7 +27,7 @@ A green check is necessary when required by the ruleset, but other conditions ca
 
 ## Why the fast tests run first
 
-HexaStock is one Maven module. The workflow runs three steps, cheapest first:
+HexaStock is one Maven module. The job `build-and-test` runs three test steps, cheapest first (a second job, `frontend`, checks the React application at the same time):
 
 1. **Architecture rules:** the ArchUnit tests, in seconds.
 2. **Fast tests:** domain, services, mappers and provider adapters. No database, no Docker.
@@ -80,4 +80,4 @@ Why does “the code compiles” not mean “the change can merge”?
 
 **Answer:** compilation is only one build step. Tests, required status checks and repository rules add independent conditions. None of them removes the need to review whether the behavior is correct.
 
-For smaller examples, see [ci-demo-python](https://github.com/alfredorueda/ci-demo-python) and [ci-demo-java](https://github.com/alfredorueda/ci-demo-java). They introduce the same mechanism with smaller test suites.
+For a smaller example, see [ci-demo-java](https://github.com/alfredorueda/ci-demo-java). It introduces the same mechanism with a smaller test suite.
