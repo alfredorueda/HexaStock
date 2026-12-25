@@ -6,6 +6,8 @@ import cat.gencat.agaur.hexastock.identity.domain.PasswordHash;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
+
 /** Hashes passwords with the {@link PasswordEncoder} chosen in {@code bootstrap}. */
 @Component
 public class SpringPasswordHasherAdapter implements PasswordHasherPort {
@@ -23,6 +25,9 @@ public class SpringPasswordHasherAdapter implements PasswordHasherPort {
 
     @Override
     public boolean matches(String typed, PasswordHash hash) {
-        return typed != null && passwordEncoder.matches(typed, hash.value());
+        // bcrypt reads only the first bytes: without this check, a longer text would match too.
+        return typed != null
+                && typed.getBytes(StandardCharsets.UTF_8).length <= Password.MAX_BYTES
+                && passwordEncoder.matches(typed, hash.value());
     }
 }

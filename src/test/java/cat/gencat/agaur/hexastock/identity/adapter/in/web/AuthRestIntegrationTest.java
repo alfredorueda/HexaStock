@@ -20,6 +20,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.nullValue;
 
 /**
  * Accounts and sessions through the running API, as a browser uses them.
@@ -149,7 +150,7 @@ class AuthRestIntegrationTest {
     @SpecificationRef(value = "US-13.AC-8", level = TestLevel.INTEGRATION, feature = "register-and-sign-in.feature")
     void noCookie() {
         ApiUser.anonymous().post("/api/auth/refresh").then().statusCode(401).body("title", equalTo("Session Ended"));
-        ApiUser.anonymous().post("/api/auth/sign-out").then().statusCode(204);
+        ApiUser.anonymous().post("/api/auth/sign-out").then().statusCode(204).header("Set-Cookie", nullValue());
     }
 
     @ParameterizedTest
@@ -169,6 +170,7 @@ class AuthRestIntegrationTest {
         ApiUser.anonymous().get("/api-docs").then().statusCode(200);
         ApiUser.anonymous().get("/api/something-new").then().statusCode(401);
         ApiUser.anonymous().post("/api/auth/something-new").then().statusCode(401);
+        ApiUser.anonymous().get("/logout").then().statusCode(401);
         user.request().get("/api/something-new").then().statusCode(404);
     }
 

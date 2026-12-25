@@ -63,6 +63,8 @@ public class SecurityConfig {
                 // Another site cannot make a browser send the Authorization header, and the refresh
                 // cookie is SameSite=Strict, so there is no request for a CSRF token to protect.
                 .csrf(AbstractHttpConfigurer::disable)
+                // Signing out is POST /api/auth/sign-out. Spring's own /logout would answer without a token.
+                .logout(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(requests -> requests
                         // The error page describes a request that has already passed these checks.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()

@@ -70,6 +70,10 @@ public class AuthRestController {
     @PostMapping("/sign-out")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> signOut(@Parameter(hidden = true) @CookieValue(name = RefreshCookie.NAME, required = false) String cookie) {
+        if (cookie == null) {
+            // Another website can send this request, but never with the cookie. It must not remove it.
+            return ResponseEntity.noContent().build();
+        }
         RefreshToken.parse(cookie).ifPresent(sessionUseCase::signOut);
         return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, refreshCookie.cleared()).build();
     }

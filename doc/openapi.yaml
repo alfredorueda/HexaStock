@@ -158,7 +158,7 @@ paths:
       summary: Sign out
       description: |
         Ends the session of this browser and removes the cookie. Without a cookie the
-        answer is the same.
+        answer is also 204.
       security: []
       parameters:
         - $ref: '#/components/parameters/RefreshCookie'

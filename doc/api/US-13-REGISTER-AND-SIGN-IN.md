@@ -11,6 +11,8 @@
 | `POST /api/auth/refresh` | Only the cookie | **200 OK**, a new access token and a new cookie | 401 `Session Ended` |
 | `POST /api/auth/sign-out` | Only the cookie | **204 No Content**; the cookie is removed | None |
 
+Send these four requests **without** an `Authorization` header. Spring Security checks any token that it receives, so an expired one gets **401** `Sign In Required`, even when you are signing in. Swagger UI, `calls.http` and the Postman collection already leave it out.
+
 ## Request example
 
 Register once:
