@@ -26,6 +26,7 @@ public record Money(BigDecimal amount) {
 
     private static final int SCALE = 2;
     private static final RoundingMode ROUNDING_MODE = RoundingMode.HALF_UP;
+    private static final int MAX_EXPONENT = 1_000;
 
     public static final Money ZERO = new Money(BigDecimal.ZERO.setScale(SCALE, ROUNDING_MODE));
 
@@ -34,9 +35,13 @@ public record Money(BigDecimal amount) {
      *
      * @param amount The numeric value of the monetary amount
      * @throws NullPointerException if amount is null
+     * @throws InvalidAmountException if amount has an exponent beyond 1000, such as 1e100000000
      */
     public Money {
         Objects.requireNonNull(amount, "'amount' must not be null");
+        if (Math.abs(amount.scale()) > MAX_EXPONENT) { // rounding 1e100000000 takes half a minute
+            throw new InvalidAmountException("The amount has too many digits");
+        }
         amount = amount.setScale(SCALE, ROUNDING_MODE);
     }
 

@@ -22,8 +22,6 @@ public class Lot {
     private Price unitPrice;
     private LocalDateTime purchasedAt;
 
-    protected Lot() {}
-
     /**
      * Constructs a Lot with the specified attributes.
      *

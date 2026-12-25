@@ -64,6 +64,16 @@ class MoneyTest {
             assertThrows(NullPointerException.class,
                     () -> Money.of((BigDecimal) null));
         }
+
+        @Test
+        @DisplayName("Should refuse a huge exponent instead of writing millions of zeros")
+        void shouldRefuseAHugeExponent() {
+            BigDecimal huge = new BigDecimal("1e100000000");
+            BigDecimal tiny = new BigDecimal("1e-100000000");
+
+            assertThrows(InvalidAmountException.class, () -> Money.of(huge));
+            assertThrows(InvalidAmountException.class, () -> Money.of(tiny));
+        }
     }
 
     @Nested

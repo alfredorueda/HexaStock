@@ -74,8 +74,6 @@ public class Portfolio {
      */
     private final Map<Ticker, Holding> holdings = new HashMap<>();
 
-    protected Portfolio() {}
-    
     /**
      * Constructs a Portfolio with the specified attributes.
      *

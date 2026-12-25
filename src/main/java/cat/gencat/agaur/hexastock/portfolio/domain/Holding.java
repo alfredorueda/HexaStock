@@ -19,8 +19,6 @@ public class Holding {
     private Ticker ticker;
     private final List<Lot> lots = new ArrayList<>();
 
-    protected Holding() {}
-
     public Holding(HoldingId id, Ticker ticker) {
         Objects.requireNonNull(id, "Holding id must not be null");
         Objects.requireNonNull(ticker, "Ticker must not be null");
