@@ -65,7 +65,8 @@ public abstract class AbstractTransactionPortContractTest {
     // ── Sale round-trip ──────────────────────────────────────────────
 
     @Test
-    @SpecificationRef(value = "US-07.AC-1", level = TestLevel.INTEGRATION)
+    @SpecificationRef(value = "US-08.AC-1", level = TestLevel.INTEGRATION,
+            feature = "get-transaction-history.feature")
     @DisplayName("save and retrieve sale transaction preserves all fields")
     protected void saleRoundTrip() {
         SaleTransaction tx = new SaleTransaction(

@@ -45,7 +45,7 @@ class PortfolioTransactionHistoryRestIntegrationTest extends AbstractPortfolioRe
         @SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION, feature = "get-transaction-history.feature")
         void getTransactions_withTypeParameter_returnsTransactions() {
             getTransactions(portfolioId, "PURCHASE")
-                    .body("size()", greaterThanOrEqualTo(1));
+                    .body("type", containsInAnyOrder("DEPOSIT", "PURCHASE"));
         }
     }
 

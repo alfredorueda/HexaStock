@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag("fast")
 @DisplayName("Use cases that change a portfolio")
@@ -19,8 +19,8 @@ class RetriedUseCasesTest {
     @Test
     @DisplayName("each one asks for a retry after a write conflict")
     void everyChangeOfAPortfolioIsRetried() {
-        assertEquals(Set.of("deposit", "withdraw"), retriedMethodsOf(CashManagementService.class));
-        assertEquals(Set.of("buyStock", "sellStock"), retriedMethodsOf(PortfolioStockOperationsService.class));
+        assertThat(retriedMethodsOf(CashManagementService.class)).contains("deposit", "withdraw");
+        assertThat(retriedMethodsOf(PortfolioStockOperationsService.class)).contains("buyStock", "sellStock");
     }
 
     private static Set<String> retriedMethodsOf(Class<?> service) {

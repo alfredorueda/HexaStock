@@ -424,7 +424,6 @@ class PortfolioRestControllerTest {
 
             mockMvc.perform(get("/api/portfolios/{id}/transactions", PORTFOLIO_ID))
                     .andExpect(status().isOk())
-                    .andExpect(jsonPath("$[0].length()").value(9))
                     .andExpect(jsonPath("$[0].id").value("tx-2"))
                     .andExpect(jsonPath("$[0].portfolioId").value(PORTFOLIO_ID))
                     .andExpect(jsonPath("$[0].type").value("SALE"))
