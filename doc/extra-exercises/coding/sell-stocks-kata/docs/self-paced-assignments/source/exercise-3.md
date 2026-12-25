@@ -124,7 +124,7 @@ Spring Boot 4 renamed the web starter (`-web` was the Boot 3 name), gave each te
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-            <argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+            <argLine>"-javaagent:${org.mockito:mockito-core:jar}"</argLine>
         </configuration>
     </plugin>
 </plugins>
