@@ -32,7 +32,8 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 
      ```java
      portfolio.getHolding(ticker).addLotFromPersistence(
-             new Lot(LotId.generate(), quantity, quantity, price, LocalDateTime.now()));
+             new Lot(LotId.generate(), quantity, quantity, price,
+                     LocalDateTime.now()));
      ```
 
   Explain both failures. Then explain why `HoldingTest` can still call `holding.sell(...)`, and why `addLotFromPersistence` stays public although a service must never call it.

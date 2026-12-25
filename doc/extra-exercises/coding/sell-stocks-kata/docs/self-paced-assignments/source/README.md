@@ -47,10 +47,12 @@ Open the PNG before you commit it: no overlapping labels, no cut text, no arrows
 
 You need pandoc 3, Google Chrome (or Chromium) and Python 3 with PyMuPDF (`pip install pymupdf`).
 
+The first command builds the four exercises and the specification, the second one exercise, and the third only the specification:
+
 ```bash
-./render.sh               # all four exercises and the specification
-./render.sh exercise-4    # one exercise
-./render.sh spec          # only the specification
+./render.sh
+./render.sh exercise-4
+./render.sh spec
 ```
 
 Set `CHROME` if Chrome is not in the default macOS location, for example `CHROME=/usr/bin/chromium ./render.sh`.
