@@ -116,7 +116,7 @@ public class SpringAppConfig {
   }
 
   @Bean
-  Clock clock() {
+  static Clock clock() { // static, so that an adapter that this class needs can ask for the clock too
     return Clock.systemUTC();
   }
 
