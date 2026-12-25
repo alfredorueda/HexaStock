@@ -53,7 +53,7 @@ The specification is the contract for this kata. One rule differs from HexaStock
 
 ### Step 1 — Create the project
 
-Create a Git repository, and an empty one on GitHub as its `origin`: every exercise ends with a push. Start with this `pom.xml`: it has no parent and no main dependency. JUnit, AssertJ and the two plugins use the versions that Spring Boot 4.2.1 manages, and ArchUnit the version HexaStock uses. So nothing changes version when Exercise 3 makes Spring Boot the parent and you delete these version lines.
+Create a Git repository with `git init -b main`, and an empty one on GitHub as its `origin`: every exercise ends with a push. Start with this `pom.xml`: it has no parent and no main dependency. JUnit, AssertJ and the two plugins use the versions that Spring Boot 4.2.1 manages, and ArchUnit the version HexaStock uses. So nothing changes version when Exercise 3 makes Spring Boot the parent and you delete these version lines.
 
 ```{.long label="pom.xml"}
 <?xml version="1.0" encoding="UTF-8"?>
@@ -126,7 +126,7 @@ Create a Git repository, and an empty one on GitHub as its `origin`: every exerc
 </project>
 ```
 
-Copy `mvnw`, `mvnw.cmd` and `.mvn/wrapper/` from HexaStock, and add a `.gitignore` with `target/` and your IDE files. By the end of the exercise your project looks like this. The tests share the domain's package because AC-18 and AC-19 create and reduce a single `Lot`, and those methods are not public.
+Copy `mvnw`, `mvnw.cmd` and `.mvn/wrapper/` from HexaStock, and add a `.gitignore` with `target/` and your IDE files. On Windows, also run `git add --chmod=+x mvnw` once, so that `./mvnw` works on macOS and Linux. By the end of the exercise your project looks like this. The tests share the domain's package because AC-18 and AC-19 create and reduce a single `Lot`, and those methods are not public.
 
 ```{label="Project layout"}
 sell-stocks-kata/
@@ -269,6 +269,7 @@ Now write `Portfolio`, `Holding` and `Lot` until AC-01 to AC-09 pass. Some hints
 - Let the `SellResult` record refuse a profit that is not proceeds minus cost basis, also with `IllegalArgumentException`. Then AC-09 holds for every result that can exist.
 - `Portfolio.sell` adds the proceeds to the cash, and removes the holding once its last share is sold.
 - Only `Portfolio` has public methods that change state. The changing methods of `Holding` and `Lot` are package-private (`~` in the class diagram), and getters such as `getLots()` return copies (`List.copyOf`).
+- Give `Portfolio` the getters `getId()` and `getHoldings()` (a copy) too. The class diagram does not show them, and Exercise 2 needs them.
 
 ### Step 4 — A rejected call changes nothing
 

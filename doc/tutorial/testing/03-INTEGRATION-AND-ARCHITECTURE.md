@@ -23,7 +23,7 @@ The rules are written once in `ArchitectureRules`. Four test classes in the `arc
 | `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the persistence adapters rebuild a stored portfolio. Rule 14: every portfolio use case takes the signed-in user first. |
 | `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (use cases such as `GetStockPriceUseCase` and domain types such as `StockPrice`). |
 | `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
-| `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that the rules really fail. |
+| `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that most of the rules really fail. |
 
 The full list of rules is in the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
@@ -43,7 +43,7 @@ To watch a rule fail on purpose, follow [Lesson: let the build guard the boundar
 
 There is one feature file per user story.
 
-A concrete gap illustrates why references need review: the transaction-history integration test supplies a `type` parameter and asserts that at least one record returns. It does not assert that all returned records have the requested type. `TransactionService` currently ignores that parameter. A passing annotated test therefore does not establish filtering support.
+A concrete example shows why references need review. The transaction-history integration test sends `type=PURCHASE` and expects both the deposit and the purchase, because `TransactionService` ignores that parameter. An earlier version only checked that at least one record came back. It carried the same `@SpecificationRef` and passed too, but it would have passed with a working filter as well. The annotation did not show the difference; the assertion does.
 
 When reviewing a scenario, compare its preconditions and every observable outcome with the test. Check values and state, not only that a response exists.
 
@@ -55,7 +55,7 @@ For a useful test report, record the revision, command, environment, failures an
 
 ## Checkpoint
 
-A test carries `@SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION)` but only checks that a list is nonempty. What should a reviewer do?
+Suppose that a test carries `@SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION)` but only checks that a list is nonempty. What should a reviewer do?
 
 <details>
 

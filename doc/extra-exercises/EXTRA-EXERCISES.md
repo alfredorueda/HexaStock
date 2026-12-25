@@ -16,13 +16,13 @@ There are two groups: comprehension exercises first, then optional coding exerci
 | --- | --- | --- |
 | [1](comprehension/SELL-STOCK-COMPREHENSION.md#exercise-1-identify-aggregate-boundaries) | Stage 3 | Why `Portfolio` is the aggregate root |
 | [2](comprehension/SELL-STOCK-COMPREHENSION.md#exercise-2-distinguish-value-objects-from-entities) | Stage 3 | Value objects and entities |
-| [3](comprehension/SELL-STOCK-COMPREHENSION.md#exercise-3-trace-the-buy-flow) | Stage 5 | The buy flow, layer by layer |
+| [3](comprehension/SELL-STOCK-COMPREHENSION.md#exercise-3-trace-the-buy-flow) | Stage 7 | The buy flow, layer by layer |
 | [4](comprehension/SELL-STOCK-COMPREHENSION.md#exercise-4-explain-the-role-of-transactional) | Stage 7 | Where `@Transactional` belongs |
 | [5](comprehension/SELL-STOCK-COMPREHENSION.md#exercise-5-map-domain-exceptions-to-http-status-codes) | Stage 8 | Domain exceptions as HTTP status codes |
 
 ## Optional coding exercises
 
-Each coding exercise extends the baseline, so work in a separate practice copy.
+The first two exercises extend the baseline, so work in a separate practice copy. The kata is a project of its own, in a new repository.
 
 | Exercise | You build | Start after |
 | --- | --- | --- |

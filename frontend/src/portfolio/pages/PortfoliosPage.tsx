@@ -21,6 +21,7 @@ import { Field } from '@/shared/ui/Field';
 import { Sheet } from '@/shared/ui/Sheet';
 import { Empty, Failure, Loading, ProblemBanner, Skeleton } from '@/shared/ui/States';
 import { useToast } from '@/shared/ui/toast';
+import { useCloseForm } from './useCloseForm';
 import styles from './pages.module.css';
 
 export function PortfoliosPage() {
@@ -29,7 +30,8 @@ export function PortfoliosPage() {
   const holdings = useHoldingsOfAll(ids);
   const transactions = useTransactionsOfAll(ids);
   const histories = useValueHistoryOfAll(ids);
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const close = useCloseForm();
   const now = new Date();
 
   // Without prices after an order, the balance is new and the shares are old. Those count as not loaded.
@@ -115,7 +117,7 @@ export function PortfoliosPage() {
           {stocks.length > 0 && <StockMap stocks={stocks} pastKnown={(points?.length ?? 0) > 0} now={now} />}
         </div>
       )}
-      {params.get('do') === 'create' && <CreateSheet onClose={() => setParams({}, { replace: true })} />}
+      {params.get('do') === 'create' && <CreateSheet onClose={close} />}
     </>
   );
 }

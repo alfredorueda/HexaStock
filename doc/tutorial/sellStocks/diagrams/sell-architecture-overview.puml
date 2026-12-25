@@ -15,7 +15,7 @@ App .down.> Domain
 note bottom of Domain
   Arrows show source-code dependencies.
   At runtime, services call outbound ports.
-  Portfolio uses market data only through GetStockPriceUseCase.
+  The sale uses market data only through GetStockPriceUseCase.
   bootstrap wires the selected implementations.
 end note
 @enduml

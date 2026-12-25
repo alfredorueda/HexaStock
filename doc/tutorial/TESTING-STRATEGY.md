@@ -76,7 +76,7 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
 | `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
-![Tests per boundary, as counted by Surefire: 349 of 500 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
+![Tests per boundary, as counted by Surefire: 358 of 513 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-test-counts.svg)
 
@@ -97,30 +97,30 @@ Start with [session 1: test rules and orchestration](testing/01-RULES-AND-ORCHES
 ### Foundational Works
 
 - Beck, Kent. *Test-Driven Development: By Example.* Addison-Wesley, 2003.
-- Cockburn, Alistair. \"Hexagonal Architecture.\" 2005. https://alistair.cockburn.us/hexagonal-architecture/
+- Cockburn, Alistair. \"Hexagonal Architecture.\" 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 - Cohn, Mike. *Succeeding with Agile: Software Development Using Scrum.* Addison-Wesley, 2009. (The test pyramid.)
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
-- Fowler, Martin. \"TestPyramid.\" *martinfowler.com*, 2012. https://martinfowler.com/bliki/TestPyramid.html
-- Fowler, Martin. \"TestDouble.\" *martinfowler.com*, 2006. https://martinfowler.com/bliki/TestDouble.html
+- Fowler, Martin. \"TestPyramid.\" *martinfowler.com*, 2012. <https://martinfowler.com/bliki/TestPyramid.html>
+- Fowler, Martin. \"TestDouble.\" *martinfowler.com*, 2006. <https://martinfowler.com/bliki/TestDouble.html>
 - Meszaros, Gerard. *xUnit Test Patterns: Refactoring Test Code.* Addison-Wesley, 2007.
-- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. https://dannorth.net/introducing-bdd/
+- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. <https://dannorth.net/introducing-bdd/>
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 
 ### Testing Framework Documentation
 
-- **JUnit 6 (Jupiter API, same annotations as JUnit 5):** https://docs.junit.org/current/user-guide/
-- **Mockito:** https://site.mockito.org/
-- **AssertJ:** https://assertj.github.io/doc/
-- **Testcontainers:** https://testcontainers.com/
-- **WireMock:** https://wiremock.org/docs/
-- **ArchUnit:** https://www.archunit.org/userguide/html/000_Index.html
-- **REST Assured:** https://rest-assured.io/
+- **JUnit 6 (Jupiter API, same annotations as JUnit 5):** <https://docs.junit.org/current/user-guide/>
+- **Mockito:** <https://site.mockito.org/>
+- **AssertJ:** <https://assertj.github.io/doc/>
+- **Testcontainers:** <https://testcontainers.com/>
+- **WireMock:** <https://wiremock.org/docs/>
+- **ArchUnit:** <https://www.archunit.org/userguide/html/000_Index.html>
+- **REST Assured:** <https://rest-assured.io/>
 
 ### Spring Testing Documentation
 
-- **`@WebMvcTest`:** https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.spring-mvc-tests
-- **`@DataJpaTest`:** https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-spring-data-jpa
-- **`@SpringBootTest`:** https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- **`@WebMvcTest`:** <https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.spring-mvc-tests>
+- **`@DataJpaTest`:** <https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-spring-data-jpa>
+- **`@SpringBootTest`:** <https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html>
 
 ### Project Documents
 

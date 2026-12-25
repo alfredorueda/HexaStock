@@ -42,7 +42,8 @@
     </properties>
 
     <dependencies>
-        <!-- Inbound web adapters (REST controllers, validation, OpenAPI UI) -->
+        <!-- Inbound web adapters (REST controllers, OpenAPI UI). Bean Validation is here for
+             the labs and the extra exercises: HexaStock itself validates in the domain -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
@@ -188,8 +189,8 @@
                 <configuration>
                     <!-- Load Mockito's agent at JVM start (JDK 21+ warns about, and future
                          JDKs will block, agents attached at runtime). @{argLine} keeps
-                         the JaCoCo agent. -->
-                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                         the JaCoCo agent, and the quotes allow a home folder with spaces. -->
+                    <argLine>@{argLine} "-javaagent:${org.mockito:mockito-core:jar}"</argLine>
                     <includes>
                         <include>**/*Test.java</include>
                         <include>**/*Tests.java</include>

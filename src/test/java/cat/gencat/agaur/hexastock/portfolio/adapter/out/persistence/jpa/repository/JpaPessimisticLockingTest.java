@@ -3,11 +3,13 @@ package cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.reposit
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.SharedMySQLContainer;
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.entity.PortfolioJpaEntity;
 import cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.springdatarepository.JpaPortfolioSpringDataRepository;
+import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -29,6 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Import(JpaPortfolioRepository.class)
 @ActiveProfiles("jpa")
 @DisplayName("JPA-specific – pessimistic locking (Testcontainers MySQL)")
 class JpaPessimisticLockingTest {
@@ -43,6 +46,9 @@ class JpaPessimisticLockingTest {
 
     @Autowired
     private JpaPortfolioSpringDataRepository springDataRepository;
+
+    @Autowired
+    private JpaPortfolioRepository repository;
 
     @Autowired
     private EntityManager em;
@@ -65,6 +71,19 @@ class JpaPessimisticLockingTest {
         assertThat(locked).isPresent();
         assertThat(locked.get().getId()).isEqualTo("p-lock");
         assertThat(em.getLockMode(locked.get())).isEqualTo(LockModeType.PESSIMISTIC_WRITE);
+    }
+
+    @Test
+    @DisplayName("the adapter loads a portfolio with a write lock on its row")
+    void getPortfolioById_locksTheRow() {
+        springDataRepository.saveAndFlush(new PortfolioJpaEntity("p-lock", "user-alice", "LockTest",
+                new BigDecimal("1000.00"), NOW));
+        em.clear();
+
+        assertThat(repository.getPortfolioById(PortfolioId.of("p-lock"))).isPresent();
+
+        PortfolioJpaEntity loaded = em.find(PortfolioJpaEntity.class, "p-lock");
+        assertThat(em.getLockMode(loaded)).isEqualTo(LockModeType.PESSIMISTIC_WRITE);
     }
 
     @Test

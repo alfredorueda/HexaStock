@@ -62,16 +62,21 @@ For these lots, FIFO cost is **1240.00**; LIFO cost would be **1300.00** (`5 × 
 
 ## Run checks in increasing scope
 
-From the repository root:
+Run these from the repository root. First, the architecture rules only (a few seconds):
 
 ```bash
-# Architecture rules only (a few seconds)
 ./mvnw test -Dgroups=architecture
+```
 
-# Fast tests: domain, application services, architecture and more; no Docker, no Spring Boot application
+The fast tests: domain, application services, architecture and more, with no Docker and no Spring Boot application:
+
+```bash
 ./mvnw test -Dgroups=fast
+```
 
-# REST adapter slice test with mocked use cases; no database
+The REST adapter slice test, with mocked use cases and no database:
+
+```bash
 ./mvnw test -Dtest=PortfolioRestControllerTest
 ```
 

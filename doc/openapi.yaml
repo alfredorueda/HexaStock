@@ -158,7 +158,7 @@ paths:
       summary: Sign out
       description: |
         Ends the session of this browser and removes the cookie. Without a cookie the
-        answer is the same.
+        answer is also 204.
       security: []
       parameters:
         - $ref: '#/components/parameters/RefreshCookie'
@@ -733,10 +733,17 @@ components:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetail'
-          example:
-            title: "Invalid Amount"
-            status: 400
-            detail: "Deposit amount must be positive"
+          examples:
+            deposit:
+              value:
+                title: "Invalid Amount"
+                status: 400
+                detail: "Deposit amount must be positive"
+            withdrawal:
+              value:
+                title: "Invalid Amount"
+                status: 400
+                detail: "Withdrawal amount must be positive"
 
     InsufficientFunds:
       description: Insufficient funds in portfolio
@@ -744,10 +751,17 @@ components:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetail'
-          example:
-            title: "Insufficient Funds"
-            status: 409
-            detail: "Insufficient funds for withdrawal"
+          examples:
+            withdrawal:
+              value:
+                title: "Insufficient Funds"
+                status: 409
+                detail: "Insufficient funds for withdrawal"
+            purchase:
+              value:
+                title: "Insufficient Funds"
+                status: 409
+                detail: "Insufficient funds to buy 10 shares of AAPL"
 
     ExternalApiError:
       description: Stock price provider unavailable, or it does not know the price

@@ -77,7 +77,7 @@ No. `GetStockPriceService` would then import an interface from an adapter packag
 
 ## References
 
-- Cockburn, Alistair. "Hexagonal Architecture." 2005. https://alistair.cockburn.us/hexagonal-architecture/
+- Cockburn, Alistair. "Hexagonal Architecture." 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
 - Martin, Robert C. "The Dependency Inversion Principle." *C++ Report*, vol. 8, no. 6, 1996, pp. 61–66. (Original statement of DIP.)
 - Martin, Robert C. *Clean Architecture: A Craftsman's Guide to Software Structure and Design.* Prentice Hall, 2017. (Chs. 11 and 22.)

@@ -31,13 +31,13 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 ## Details and limits
 
-The REST controller maps domain records through `TransactionDTO.from`; the service does not return DTOs or expose nested value objects. Cash transactions have null `ticker` and `unitPrice`, quantity zero and profit zero. Purchases also have profit zero; sales carry their realized profit.
+The service returns domain records, not DTOs. The REST controller turns them into flat objects with `TransactionDTO.from`. Cash transactions have null `ticker` and `unitPrice`, quantity zero and profit zero. Purchases also have profit zero; sales carry their realized profit.
 
 There is no pagination, date/ticker filtering or guaranteed ordering contract. The `type` string is not validated against an enum by the controller. The service loads the portfolio first, so an unknown non-blank portfolio ID returns **404**, title `Portfolio Not Found`.
 
 {% hint style="warning" %}
 
-**A passing test is not a filter.** The annotated integration test for the type parameter checks that records return. It does not establish filtering support. A future filtering feature must change the contract, implementation and assertions together.
+**The parameter is not a filter.** The annotated integration test sends `type=PURCHASE` and still expects the deposit in the answer. If you add filtering, that test fails: change the contract, the implementation and the assertions together.
 
 {% endhint %}
 

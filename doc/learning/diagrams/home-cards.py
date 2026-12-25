@@ -10,7 +10,7 @@ Convert and publish from the repository root:
       cp "${f%.svg}.png" .gitbook/assets/
     done
 
-Colours come from the shared diagram style (doc/diagrams/style/hexastock-style.puml).
+Colors come from the shared diagram style (doc/diagrams/style/hexastock-style.puml).
 """
 import math
 import os
@@ -70,7 +70,7 @@ def arrow(x1, y1, x2, y2, color=BRAND, width=14, head=34):
 
 
 def canvas(bg, accent, body):
-    """A soft background in the role colour, a faint hexagon pattern and the motif."""
+    """A soft background in the role color, a faint hexagon pattern and the motif."""
     pattern = "".join(
         f'<polygon points="{hexagon_points(x, y, 70)}" fill="none" stroke="{accent}" '
         f'stroke-opacity="0.10" stroke-width="3"/>'

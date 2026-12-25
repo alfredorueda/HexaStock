@@ -47,7 +47,7 @@ rectangle "<b>Ex 5</b>\nexceptions\nto HTTP\n<size:12><i>reasoning</i></size>" a
 
 S3 -[$KEY]down-> E1
 S3 -[$KEY]down-> E2
-S5 -[$KEY]down-> E3
+S7 -[$KEY]down-> E3
 S7 -[$KEY]down-> E4
 S8 -[$KEY]down-> E5
 @enduml

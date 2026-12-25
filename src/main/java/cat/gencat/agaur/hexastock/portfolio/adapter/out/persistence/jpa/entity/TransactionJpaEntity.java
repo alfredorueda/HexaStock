@@ -166,7 +166,7 @@ public class TransactionJpaEntity {
      * Returns the profit or loss from a sale transaction.
      * Only applicable for SALE transactions.
      * 
-     * @return The profit amount or null if not applicable
+     * @return The profit amount or 0.00 if not applicable
      */
     public BigDecimal getProfit() {
         return profit;

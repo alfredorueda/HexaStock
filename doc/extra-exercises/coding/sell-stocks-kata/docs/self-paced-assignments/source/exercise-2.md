@@ -226,7 +226,7 @@ class Saving {
 
 ### Step 6 — Let the build guard the hexagon
 
-The compiler cannot stop the service from creating an adapter, or an adapter from calling the service. ArchUnit can. Switch the Exercise 1 dependency to the JUnit 5 flavour, which gives you `@AnalyzeClasses` and `@ArchTest`. It works with JUnit Jupiter 6.
+The compiler cannot stop the service from creating an adapter, or an adapter from calling the service. ArchUnit can. Switch the Exercise 1 dependency to the JUnit 5 flavor, which gives you `@AnalyzeClasses` and `@ArchTest`. It works with JUnit Jupiter 6.
 
 ```{label="pom.xml: replace the archunit dependency"}
 <dependency>
@@ -364,7 +364,7 @@ git push origin main --tags
 | # | Check | Required result | Yours |
 |--|-----------|-------------------|-----|
 | 1 | `./mvnw -B -ntp verify` on a fresh clone | `BUILD SUCCESS`, around 75 test runs, none failing | |
-| 2 | `git diff ex1` on the `domain` package of `src/main` | no change at all | |
+| 2 | `git diff ex1` on the `domain` package of `src/main` | no change at all (a getter you still needed, such as `getId()`, is fine) | |
 | 3 | The `<dependencies>` in `pom.xml` | test scope only; no main dependency | |
 | 4 | `src/main`: annotations and imports | no annotation except `@Override`; no import outside `java.*` and your own packages | |
 | 5 | Through `SellStockUseCase`: Alice sells 12 AAPL at 150.00, then you read the portfolio | 1800.00, 1240.00, 560.00; cash 1800.00; one lot, 3 @ 120.00 | |

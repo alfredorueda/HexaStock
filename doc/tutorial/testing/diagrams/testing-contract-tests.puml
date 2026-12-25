@@ -16,6 +16,7 @@ rectangle "<b>MongoOptimistic</b>\n<b>LockingTest</b>\n<size:12>MongoDB only</si
 
 rectangle "JpaPortfolioRepository" as Jpa <<adapter_out>>
 rectangle "MongoPortfolioRepository" as Mongo <<adapter_out>>
+rectangle "JpaPortfolioSpringData\nRepository\n<size:12>findByIdForUpdate</size>" as JpaSpring <<adapter_out>>
 
 database "MySQL\n<size:12>Testcontainers</size>" as MySQL <<external>>
 database "MongoDB\n<size:12>Testcontainers</size>" as MongoDB <<external>>
@@ -26,9 +27,11 @@ JpaLock -[hidden]right- JpaTest
 JpaTest -[hidden]right- MongoTest
 MongoTest -[hidden]right- MongoLock
 JpaTest -down-> Jpa : tests
+JpaLock -down-> JpaSpring : tests
 JpaLock -down-> Jpa : tests
+Jpa -left-> JpaSpring : uses
 MongoTest -down-> Mongo : tests
 MongoLock -down-> Mongo : tests
-Jpa -down-> MySQL
+JpaSpring -down-> MySQL
 Mongo -down-> MongoDB
 @enduml

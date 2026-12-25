@@ -28,9 +28,9 @@ import static org.mockito.Mockito.*;
 /**
  * Unit tests for {@link ReportingService}.
  *
- * <p>This is an <strong>application-layer</strong> test: the three outgoing ports
- * ({@link PortfolioPort}, {@link TransactionPort}, {@link GetStockPriceUseCase})
- * are mocked so that no I/O takes place.  The real
+ * <p>This is an <strong>application-layer</strong> test: the two outgoing ports
+ * ({@link PortfolioPort} and {@link TransactionPort}) and the market-data use case
+ * ({@link GetStockPriceUseCase}) are mocked so that no I/O takes place.  The real
  * {@link HoldingPerformanceCalculator} is used because it is a pure domain
  * service with no side effects — using the real implementation gives higher
  * confidence than mocking it.</p>
@@ -41,7 +41,7 @@ class ReportingServiceTest {
 
     private static final UserId ALICE = UserId.of("user-alice");
 
-    // ── Mocks for the three outgoing ports ──────────────────────────────
+    // ── Mocks: two outgoing ports and the market-data use case ──────────
     private PortfolioPort portfolioPort;
     private TransactionPort transactionPort;
     private GetStockPriceUseCase getStockPriceUseCase;

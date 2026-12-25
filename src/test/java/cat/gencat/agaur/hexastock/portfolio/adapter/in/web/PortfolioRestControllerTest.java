@@ -12,6 +12,7 @@ import cat.gencat.agaur.hexastock.portfolio.application.port.in.TransactionUseCa
 import cat.gencat.agaur.hexastock.portfolio.application.port.in.ValueHistoryUseCase;
 import cat.gencat.agaur.hexastock.shared.domain.Ticker;
 import cat.gencat.agaur.hexastock.shared.domain.Money;
+import cat.gencat.agaur.hexastock.shared.domain.Price;
 import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
 import cat.gencat.agaur.hexastock.portfolio.domain.ConflictQuantityException;
 import cat.gencat.agaur.hexastock.portfolio.domain.HoldingNotFoundException;
@@ -22,6 +23,7 @@ import cat.gencat.agaur.hexastock.portfolio.domain.Portfolio;
 import cat.gencat.agaur.hexastock.portfolio.domain.PortfolioId;
 import cat.gencat.agaur.hexastock.portfolio.domain.SellResult;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.DepositTransaction;
+import cat.gencat.agaur.hexastock.portfolio.domain.transaction.SaleTransaction;
 import cat.gencat.agaur.hexastock.portfolio.domain.transaction.TransactionId;
 import cat.gencat.agaur.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
@@ -335,8 +337,7 @@ class PortfolioRestControllerTest {
     class SellStock {
 
         @Test
-        @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.INTEGRATION,
-                feature = "sell-stocks.feature")
+        @SpecificationRef(value = "US-07.AC-1", level = TestLevel.INTEGRATION)
         @DisplayName("returns 200 OK with sale response on successful sale")
         void returns200WithSaleResponse() throws Exception {
             SellResult sellResult = SellResult.of(Money.of(1500), Money.of(1000));
@@ -408,6 +409,30 @@ class PortfolioRestControllerTest {
                     .andExpect(jsonPath("$[0].portfolioId").value(PORTFOLIO_ID))
                     .andExpect(jsonPath("$[0].type").value("DEPOSIT"))
                     .andExpect(jsonPath("$[0].totalAmount").value(500.00));
+        }
+
+        @Test
+        @SpecificationRef(value = "US-08.AC-1", level = TestLevel.INTEGRATION,
+                feature = "get-transaction-history.feature")
+        @DisplayName("a sale carries every field that the specification lists")
+        void aSaleCarriesEveryField() throws Exception {
+            SaleTransaction tx = new SaleTransaction(TransactionId.of("tx-2"), PortfolioId.of(PORTFOLIO_ID),
+                    Ticker.of("AAPL"), ShareQuantity.of(5), Price.of("150.00"),
+                    Money.of("750.00"), Money.of("250.00"), NOW);
+            when(transactionUseCase.getTransactions(eq(ALICE), eq(PORTFOLIO_ID), any()))
+                    .thenReturn(List.of(tx));
+
+            mockMvc.perform(get("/api/portfolios/{id}/transactions", PORTFOLIO_ID))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].id").value("tx-2"))
+                    .andExpect(jsonPath("$[0].portfolioId").value(PORTFOLIO_ID))
+                    .andExpect(jsonPath("$[0].type").value("SALE"))
+                    .andExpect(jsonPath("$[0].ticker").value("AAPL"))
+                    .andExpect(jsonPath("$[0].quantity").value(5))
+                    .andExpect(jsonPath("$[0].unitPrice").value(150.00))
+                    .andExpect(jsonPath("$[0].totalAmount").value(750.00))
+                    .andExpect(jsonPath("$[0].profit").value(250.00))
+                    .andExpect(jsonPath("$[0].createdAt").exists());
         }
 
         @Test

@@ -17,7 +17,7 @@ This tutorial and the HexaStock codebase treat Cockburn's article as the primary
 > **Primary source**
 >
 > Cockburn, Alistair. "Hexagonal Architecture (Ports and Adapters)." *alistair.cockburn.us*, 2005.
-> https://alistair.cockburn.us/hexagonal-architecture/
+> <https://alistair.cockburn.us/hexagonal-architecture/>
 
 ---
 
@@ -53,9 +53,9 @@ This diagram extends Cockburn's foundational model into a richer environment whe
 
 ## Foundational and Community References
 
-1. **Cockburn, Alistair.** "Hexagonal Architecture (Ports and Adapters)." *alistair.cockburn.us*, 2005. https://alistair.cockburn.us/hexagonal-architecture/ — **The original article that introduced the architectural style.**
+1. **Cockburn, Alistair.** "Hexagonal Architecture (Ports and Adapters)." *alistair.cockburn.us*, 2005. <https://alistair.cockburn.us/hexagonal-architecture/> — **The original article that introduced the architectural style.**
 2. **Hombergs, Tom.** *Get Your Hands Dirty on Clean Architecture.* Packt Publishing, 2019. Reference implementation: [BuckPal](https://github.com/thombergs/buckpal).
-3. **Graça, Herberto.** "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." *herbertograca.com*, 2017. https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/
+3. **Graça, Herberto.** "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." *herbertograca.com*, 2017. <https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/>
 
 ---
 

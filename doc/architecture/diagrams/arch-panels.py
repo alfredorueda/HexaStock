@@ -2,7 +2,7 @@
 
 PlantUML places nested packages well, but it cannot give four panels the same
 size and the same top edge. This script draws them as SVG with the HexaStock
-colours, using the Python standard library only, then converts each SVG to PNG
+colors, using the Python standard library only, then converts each SVG to PNG
 with rsvg-convert.
 
 Run from the repository root:
@@ -20,7 +20,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "Rendered")
 
-# Colours from doc/diagrams/style/hexastock-style.puml: (fill, border, text)
+# Colors from doc/diagrams/style/hexastock-style.puml: (fill, border, text)
 INK, INK_SOFT, LINE, LINE_SOFT, BRAND = "#1B2B3C", "#3F536A", "#566B84", "#B4C2D0", "#0A7584"
 SURFACE = "#F5F8FB"
 DOMAIN = ("#DFF3E5", "#2E9A5C", "#155E35")
@@ -78,13 +78,13 @@ class Svg:
 
 
 def grid(svg, top, cols, rows, pw, ph, gap):
-    """Top-left corners of equal panels, centred on the canvas."""
+    """Top-left corners of equal panels, centered on the canvas."""
     left = (svg.w - (cols * pw + (cols - 1) * gap)) / 2
     return [(left + c * (pw + gap), top + r * (ph + gap)) for r in range(rows) for c in range(cols)]
 
 
 def box(svg, x, y, w, h, role, title, lines, size=14, dash=None, sw=2):
-    """A role-coloured box with a bold first line and centred detail lines."""
+    """A role-colored box with a bold first line and centered detail lines."""
     svg.rect(x, y, w, h, role[0], role[1], sw=sw, r=10, dash=dash)
     n = 1 + len(lines)
     ty = y + h / 2 - (n - 1) * (size + 4) / 2 + size * 0.35
@@ -177,7 +177,7 @@ def history_options():
               f'<tspan font-weight="bold">{letter}</tspan> · {esc(head)}</text>')
         if tag:
             s.text(px + 26, py + 64, tag, size=14, color=BRAND, weight="bold")
-        # Body: boxes in one row, centred in the panel.
+        # Body: boxes in one row, centered in the panel.
         by, bh = py + 78, 92
         cx = px + pw / 2
         if letter == "A":

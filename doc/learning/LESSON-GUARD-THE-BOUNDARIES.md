@@ -36,6 +36,8 @@ static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
                 .as("Rule 5: inbound adapters call use cases (port.in), never services or persistence");
 ```
 
+Rule 5 only knows HexaStock's own packages. It does not see a controller that opens the database itself with a library class, such as `EntityManager`; a reviewer has to catch that.
+
 ## 3. Guided activity: break it, watch it fail, fix it
 
 1. Run the architecture rules. They pass.
@@ -96,6 +98,6 @@ Now try a border **between features**. In `PortfolioStockOperationsService`, add
 * Some boundaries live in the compiler. `Holding.sell` is package-private, so a call from `PortfolioStockOperationsService` does not compile. Rule 13 guards what the compiler cannot reach: only the persistence adapters rebuild a stored portfolio.
 * [Integration and architecture tests](../tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md).
 * [ADR-017](../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md): why one module with feature packages.
-* `ArchitectureRulesCatchViolationsTest`: runs the rules on broken example classes to prove they catch violations.
+* `ArchitectureRulesCatchViolationsTest`: runs most of the rules on broken example classes to prove they catch violations.
 
 Next: [the sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).

@@ -124,7 +124,7 @@ Spring Boot 4 renamed the web starter (`-web` was the Boot 3 name), gave each te
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-            <argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+            <argLine>"-javaagent:${org.mockito:mockito-core:jar}"</argLine>
         </configuration>
     </plugin>
 </plugins>
@@ -309,7 +309,7 @@ Three mistakes are common:
 
 - **No `@Transactional` on the adapter.** The mapper reads the lazy `holdings` list after `findById` has closed the database session: `LazyInitializationException`.
 - **`@GeneratedValue` on the ids.** The domain already set them, so Hibernate fails with a misleading "Row was already updated or deleted by another transaction". Write only `@Id private String id;`.
-- **No `orphanRemoval`.** An emptied lot can stay in the table as a row nobody reads. The port contract cannot see it; the optional row-count test in Step 4 can.
+- **No `orphanRemoval`.** Without it on the holdings, a sold-out holding comes back, and `soldOutHoldingIsRemoved` is red. Without it on the lots, the row of an emptied lot stays: the port contract cannot see it, but selling the last share later fails with a foreign key error. The optional row-count test in Step 4 finds it.
 
 For now, each call to the adapter is one short transaction: loading is one, saving is another. Exercise 4 shows what can happen between the two.
 
@@ -379,7 +379,7 @@ public class SpringAppConfig {
 
 Spring fills `portfolioPort` with the JPA adapter, found through `@Component`. The in-memory adapter has no annotation, so Spring never sees it. The controller asks for five use cases, and Spring gives it this one bean five times.
 
-Start the application with `./mvnw spring-boot:run` and try it:
+Start the application with `./mvnw spring-boot:run` and try it. On Windows, run these commands in Git Bash, which is installed with Git.
 
 ```{label="A short session with curl"}
 curl -i -X POST localhost:8080/api/portfolios \
@@ -413,7 +413,7 @@ class SellStocksEndToEndTest {
 
 Write three tests. Build Alice's baseline over HTTP; she sells 12 at 150.00 and gets 1800.00, 1240.00 and 560.00, and a `GET` shows cash 1800.00 and one lot, 3 @ 120.00. Selling 16 answers `409` and changes nothing. An unknown id answers `404`.
 
-![The new tests. Each one makes one part real and replaces the rest.](images/ex3-tests.png){width=82%}
+![The new tests. The contract and web tests make one part real; the end-to-end test runs the whole application.](images/ex3-tests.png){width=82%}
 
 ### Step 6 — Extend the rules
 
@@ -521,7 +521,7 @@ git push origin main --tags
 |--|-----------|-------------------|-----|
 | 1 | `./mvnw -B -ntp verify` on a fresh clone | `BUILD SUCCESS`, around 113 test runs, none failing | |
 | 2 | `git diff ex2` on the `application` package of `src/main` | no change at all | |
-| 3 | `git diff ex2` on the `domain` package | only the three `reconstitute` factories and the getters the mapper reads | |
+| 3 | `git diff ex2` on the `domain` package | only the three `reconstitute` factories, the getters the mapper reads and, if your constructors created the id or the time, those non-public constructors | |
 | 4 | Annotations on the classes of `application` | none, not even `@Service` | |
 | 5 | The constructor of `PortfolioRestController` | five `...UseCase` parameters, nothing else | |
 | 6 | Sell 12 AAPL at 150.00 over HTTP, then `GET` | 1800.00, 1240.00, 560.00; cash 1800.00; one lot, 3 @ 120.00 | |

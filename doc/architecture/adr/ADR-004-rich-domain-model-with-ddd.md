@@ -14,7 +14,7 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 - **Aggregate root:** `Portfolio` is the only entry point for business operations that coordinate cash and shares. The business methods of `Holding` and `Lot` (create, buy, sell, reduce) are package-private; the rebuild methods stay public for persistence, and ArchUnit rule 13 guards them.
 - **Entities:** `Holding` and `Lot` have identity and lifecycle within their aggregate.
-- **Value objects:** `Money`, `Price`, `ShareQuantity`, `Ticker`, `PortfolioId`, `HoldingId`, `LotId`, `SellResult`, `HoldingPerformance`, `StockPrice` are immutable records with type-specific validation. Validation coverage differs: `Money` permits negative values, `ShareQuantity.of(0)` is valid, and the public `SellResult` constructor does not derive profit.
+- **Value objects:** `Money`, `Price`, `ShareQuantity`, `Ticker`, `PortfolioId`, `HoldingId`, `LotId`, `SellResult`, `HoldingPerformance`, `StockPrice` are immutable records. Validation differs: `Money` permits negative values, `ShareQuantity.of(0)` is valid, and `SellResult`, `HoldingPerformance` and `StockPrice` have no checks of their own. The public `SellResult` constructor does not derive profit.
 - **Domain service:** `HoldingPerformanceCalculator` encapsulates computation that spans aggregate and transaction data.
 - **Domain exceptions:** Typed exceptions (`InsufficientFundsException`, `InvalidAmountException`, etc.) express business rule violations.
 - **Application services:** Orchestrate use cases by coordinating ports and delegating to the domain; they do not contain business logic.
@@ -56,4 +56,4 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 
 - **Gherkin:** Behavioral scenarios (e.g. `sell-stocks.feature`) describe the business rules that the rich domain model enforces. The domain model is the *how*; Gherkin is the *what*.
 - **OpenAPI:** The API contract operates at the HTTP boundary. The domain model sits behind the port interface. DTOs translate between API representations and domain objects.
-- **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualize the same aggregate/entity/value-object structure this ADR formalises.
+- **PlantUML:** Domain model diagrams (`hexastock-domain-model.puml`, `domain-class-diagram.puml`) visualize the same aggregate/entity/value-object structure this ADR formalizes.

@@ -1,6 +1,6 @@
 @startuml ex3-tests
 !include ../../../../../../../diagrams/style/hexastock-style.puml
-$title("EXERCISE 3 / NEW TESTS", "Each test makes one part real and replaces the rest")
+$title("EXERCISE 3 / NEW TESTS", "Two tests make one part real, the last one runs everything")
 
 top to bottom direction
 skinparam defaultTextAlignment center

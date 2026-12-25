@@ -51,7 +51,7 @@ The [complete learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) give
 {% stepper %}
 {% step %}
 
-### Install JDK 25
+### Install JDK 25 and Git
 
 No Maven install is needed: the project includes a Maven wrapper.
 
@@ -66,14 +66,14 @@ cd HexaStock
 ./mvnw test -Dgroups=fast
 ```
 
-This runs the fast tests (business rules, use cases and architecture rules) without starting the Spring Boot application, a database or a real market-price service. The first run needs network access to download dependencies. On Windows, use `.\mvnw.cmd` instead of `./mvnw`.
+This runs the fast tests (business rules, use cases and architecture rules) without starting the Spring Boot application, a database or a real market-price service. The first run needs network access to download dependencies. On Windows, use `.\mvnw.cmd` instead of `./mvnw`. In PowerShell, put an option that contains a dot or a comma between double quotes, as in `"-Dtest=PortfolioTest,HoldingTest"`.
 
 {% endstep %}
 {% endstepper %}
 
 {% hint style="success" %}
 
-**Expected result:** Maven reports `BUILD SUCCESS`. If it fails, check `java -version` and the first error.
+**Expected result:** Maven reports `BUILD SUCCESS`. If it fails, run `./mvnw -version`: it must show `Java version: 25`. If it shows another version, set `JAVA_HOME` to the folder of JDK 25. Then read the first error.
 
 {% endhint %}
 

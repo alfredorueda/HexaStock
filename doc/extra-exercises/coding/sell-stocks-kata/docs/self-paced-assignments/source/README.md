@@ -32,7 +32,7 @@ Every diagram includes the shared style with a path relative to `diagrams/`:
 !include ../../../../../../../diagrams/style/hexastock-style.puml
 ```
 
-Use the role tags and arrow tokens of the [visual language](../../../../../../diagrams/README.md#visual-language): green domain, blue application and ports, amber inbound adapters, violet outbound adapters, grey outside systems. Then render and copy the PNG next to the text:
+Use the role tags and arrow tokens of the [visual language](../../../../../../diagrams/README.md#visual-language): green domain, blue application and ports, amber inbound adapters, violet outbound adapters, gray outside systems. Then render and copy the PNG next to the text:
 
 ```bash
 cd diagrams
@@ -47,10 +47,12 @@ Open the PNG before you commit it: no overlapping labels, no cut text, no arrows
 
 You need pandoc 3, Google Chrome (or Chromium) and Python 3 with PyMuPDF (`pip install pymupdf`).
 
+The first command builds the four exercises and the specification, the second one exercise, and the third only the specification:
+
 ```bash
-./render.sh               # all four exercises and the specification
-./render.sh exercise-4    # one exercise
-./render.sh spec          # only the specification
+./render.sh
+./render.sh exercise-4
+./render.sh spec
 ```
 
 Set `CHROME` if Chrome is not in the default macOS location, for example `CHROME=/usr/bin/chromium ./render.sh`.

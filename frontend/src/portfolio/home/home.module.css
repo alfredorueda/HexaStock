@@ -20,6 +20,7 @@
 }
 .greeting {
   margin-bottom: 14px;
+  overflow-wrap: anywhere;
   font-size: 20px;
   font-weight: var(--bold);
   letter-spacing: var(--tight);
@@ -30,6 +31,7 @@
 }
 .heroNumber {
   margin: 2px 0 12px;
+  overflow-wrap: anywhere;
   font-size: clamp(42px, 4.6vw, 64px);
   line-height: 1.06;
   font-weight: var(--bold);
@@ -144,7 +146,7 @@
 .card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(min-content, 1fr) minmax(0, auto);
   grid-template-rows: auto auto 1fr;
   gap: 14px 16px;
   height: 100%;
@@ -170,6 +172,9 @@
   color: var(--ink-2);
 }
 .cardText h2 {
+  /* A long name must not take the place of the ring; a long sum may. */
+  width: 0;
+  min-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -185,6 +190,7 @@
 }
 .cardRing {
   width: 112px;
+  max-width: 100%;
   animation: appear 0.5s var(--ease) both;
   transition: rotate 0.6s var(--ease);
 }
@@ -237,6 +243,7 @@
   width: var(--wide-width);
   height: var(--wide-height);
   padding: 2px;
+  overflow: hidden;
   animation: appear 0.4s calc(var(--i) * 35ms) var(--ease) both;
 }
 .map li > div {

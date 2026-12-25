@@ -36,7 +36,7 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
     @Value("${alphaVantage.api.timeout:5000}")
     private int timeout;
 
-    // Throttles outbound API calls to avoid hitting free-tier rate limits.
+    // Spaces out the calls of one request. It does not keep the application inside the limits of the free plan.
     // We intentionally sleep the current thread before performing the request.
     // NOTE: If you move to reactive/non-blocking I/O in the future, replace this with a non-blocking delay.
     private static final long THROTTLE_MS = 500L;
@@ -62,7 +62,7 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
     @Override
     @Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)
     public StockPrice fetchStockPrice(Ticker ticker) {
-        // Throttle to stay within free-tier rate limits (Alpha Vantage).
+        // A short pause before each call. The cache is what saves requests.
         throttle();
 
         // Alpha Vantage endpoint for real-time quote

@@ -4,9 +4,9 @@ description: Optional reasoning exercises, each one after a stage of the Sell St
 
 # Comprehension exercises
 
-These optional exercises go with the [Sell Stock Deep Dive](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). Each one asks for a short written answer about the code you have just read. Stages 3, 5, 7 and 8 each have one or two exercises: do each one right after the stage named in its **After:** line.
+These optional exercises go with the [Sell Stock Deep Dive](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md). Each one asks for a short written answer about the code you have just read. Stages 3, 7 and 8 each have one or two exercises: do each one right after the stage named in its **After:** line.
 
-![After Stage 3: Exercises 1 and 2. After Stage 5: Exercise 3. After Stage 7: Exercise 4. After Stage 8: Exercise 5](../../../.gitbook/assets/comprehension-exercise-menu.png)
+![After Stage 3: Exercises 1 and 2. After Stage 7: Exercises 3 and 4. After Stage 8: Exercise 5](../../../.gitbook/assets/comprehension-exercise-menu.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/comprehension/diagrams/Rendered/comprehension-exercise-menu.svg)
 
@@ -32,7 +32,8 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 
      ```java
      portfolio.getHolding(ticker).addLotFromPersistence(
-             new Lot(LotId.generate(), quantity, quantity, price, LocalDateTime.now()));
+             new Lot(LotId.generate(), quantity, quantity, price,
+                     LocalDateTime.now()));
      ```
 
   Explain both failures. Then explain why `HoldingTest` can still call `holding.sell(...)`, and why `addLotFromPersistence` stays public although a service must never call it.
@@ -55,7 +56,7 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 ---
 
 ## Exercise 3: Trace the Buy Flow
-**Type:** Execution Understanding / Documentation · **After:** [Stage 5](../../tutorial/sellStocks/SELL-STOCK-05-ORCHESTRATION.md)
+**Type:** Execution Understanding / Documentation · **After:** [Stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md)
 
 **Goal:** Understand how the `buyStock` use case mirrors the `sellStock` flow.
 
@@ -99,9 +100,9 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 
 ## References
 
-- Cockburn, Alistair. "Hexagonal Architecture." 2005. https://alistair.cockburn.us/hexagonal-architecture/
+- Cockburn, Alistair. "Hexagonal Architecture." 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
-- Fowler, Martin. "AnemicDomainModel." *martinfowler.com*, 2003. https://martinfowler.com/bliki/AnemicDomainModel.html
+- Fowler, Martin. "AnemicDomainModel." *martinfowler.com*, 2003. <https://martinfowler.com/bliki/AnemicDomainModel.html>
 - Haerder, Theo, and Andreas Reuter. "Principles of Transaction-Oriented Database Recovery." *ACM Computing Surveys*, vol. 15, no. 4, 1983, pp. 287–317.
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 

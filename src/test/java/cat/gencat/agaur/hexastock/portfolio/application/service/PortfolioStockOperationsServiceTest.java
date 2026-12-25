@@ -29,8 +29,8 @@ import static org.mockito.Mockito.*;
 /**
  * Unit tests for {@link PortfolioStockOperationsService}.
  *
- * <p>The three outgoing ports ({@link PortfolioPort}, {@link GetStockPriceUseCase},
- * and {@link TransactionPort}) are mocked so no I/O takes place. Tests verify
+ * <p>The two outgoing ports ({@link PortfolioPort} and {@link TransactionPort}) and the
+ * market-data use case ({@link GetStockPriceUseCase}) are mocked so no I/O takes place. Tests verify
  * correct orchestration: fetch portfolio, fetch price, execute domain operation,
  * persist, record transaction.</p>
  */
@@ -140,8 +140,7 @@ class PortfolioStockOperationsServiceTest {
 
         @Test
         @DisplayName("should sell stock, save portfolio, record sale, and return SellResult")
-        @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.DOMAIN,
-                feature = "sell-stocks.feature")
+        @SpecificationRef(value = "US-07.AC-1", level = TestLevel.DOMAIN)
         void sellsStockSuccessfully() {
             Portfolio portfolio = Portfolio.create(ALICE, "Savings");
             portfolio.deposit(Money.of("5000.00"));

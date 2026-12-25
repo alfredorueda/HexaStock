@@ -18,7 +18,7 @@ Suppose two deposits read version 4 and balance 100.00. One succeeds with a bala
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-mongo-retry.svg)
 
-The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framework imports) marks `deposit`, `withdraw`, `buyStock` and `sellStock`. Its implementation is `RetryOnWriteConflictAspect` in the `bootstrap` package. The aspect uses the retry support built into Spring Framework 7: `RetryPolicy` and `RetryTemplate` from `org.springframework.core.retry`.
+The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framework imports) marks `deposit`, `withdraw`, `buyStock` and `sellStock`. In `identity` it also marks `register`, `refresh` and `signOut`. The implementation of the annotation is `RetryOnWriteConflictAspect` in the `bootstrap` package. The aspect uses the retry support built into Spring Framework 7: `RetryPolicy` and `RetryTemplate` from `org.springframework.core.retry`.
 
 | Policy | Current implementation |
 |---|---|

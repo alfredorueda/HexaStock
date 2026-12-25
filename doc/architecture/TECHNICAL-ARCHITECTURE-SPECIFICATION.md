@@ -43,9 +43,9 @@ Stop after each pass. No database setup is necessary to understand the first map
 
 ## Different artifacts answer different questions
 
-| Artefact | Role | Limit |
+| Artifact | Role | Limit |
 |---|---|---|
-| [Behavioral scenarios](../tutorial/README.md) | Examples of required behavior | Feature files are documents, not Cucumber executions. Some describe proposed extensions. |
+| [Behavioral scenarios](../tutorial/README.md) | Examples of required behavior | Feature files are documents, not Cucumber executions. |
 | [API reference](../stock-portfolio-api-specification.md) and [OpenAPI](https://github.com/alfredorueda/HexaStock/blob/main/doc/openapi.yaml) | HTTP requests, responses and errors | Maintained separately from generated SpringDoc output; drift is possible. |
 | [Diagrams](../tutorial/sellStocks/diagrams/README.md) | Explain structure and execution | Diagrams do not execute or enforce the architecture. |
 | [ADRs](adr/README.md) | Record decisions and consequences | Alternatives are analysis, not necessarily measured experiments. |

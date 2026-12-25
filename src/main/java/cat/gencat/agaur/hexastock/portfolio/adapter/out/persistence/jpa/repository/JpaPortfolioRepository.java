@@ -27,9 +27,9 @@ import java.util.Optional;
  *   <li>Handles the persistence of Portfolio aggregates and their components (Holdings and Lots)</li>
  * </ul>
  * 
- * <p>The adapter is only active when the "jpa" Spring profile is enabled,
- * allowing the application to use different persistence mechanisms (like in-memory
- * repositories for testing) based on the runtime environment.</p>
+ * <p>The adapter is only active when the "jpa" Spring profile is enabled.
+ * With the "mongodb" profile, the MongoDB adapter implements the same port
+ * instead, and the application core does not change.</p>
  * 
  * <p>This implementation demonstrates the clean separation between domain logic and
  * persistence details that hexagonal architecture provides, allowing the domain model

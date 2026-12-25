@@ -20,15 +20,17 @@ Each of the first four parts has one owner. The last part is shared: each person
 
 {% hint style="info" %}
 
-Write the ports **on day one**, together. A port is a short interface; once it exists, the sentinel can run against a fake query port while the persistence person is still writing SQL.
+Write the ports **on day one**, together, with the types they name (`WatchlistId`, a first `Watchlist` with its `AlertEntry`, the query row and the signal) and the exceptions of the [error table](01-WATCHLIST-COMMANDS.md#the-rest-api). A port is a short interface; once it exists, the sentinel can run against a fake query port while the persistence person is still writing SQL.
 
 {% endhint %}
+
+**Merge the adapters before the code that needs them:** persistence, commands, REST, sentinel. Every `@SpringBootTest` starts the whole application, and Spring does not start while a bean is missing. If a service with its `@Bean` method, a controller or the scheduler reaches `main` before the adapters behind its ports, the tests of `portfolio` fail too. Until then, test your part with fakes or `@WebMvcTest`.
 
 ## A suggested calendar
 
 | Week | Team goal |
 |---|---|
-| 1 | Ports agreed; domain and its tests done; the first REST route and the log adapter work |
+| 1 | Ports agreed; domain and its tests done; a first version of the repository adapter on `main`; the first REST route and the log adapter work |
 | 2 | Persistence and both queries pass their contract tests; the sentinel runs one full cycle against MySQL; the second channel works |
 | 3 | Optional items, the README justification, clean-up and hand-in |
 

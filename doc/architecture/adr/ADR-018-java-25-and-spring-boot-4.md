@@ -38,7 +38,7 @@ We do not add new Java features just to show them. Clarity for students comes fi
 * Students use the same JDK in IAL and ISD.
 * The upgrade was done in separate commits (wrapper, Boot 4.1.3 on Java 21, then Java 25) and checked with the full test suite at each step (300 tests at the time; the suite has grown since). Apart from the rules replaced by ADR-017, the same tests ran before and after.
 * In December 2026 the project moved from Spring Boot 4.1.3 to 4.2.1 with no code change; HexaStock uses none of the APIs that 4.2 removes or deprecates, such as `RestTemplate`. IAL uses Spring Boot 4.1; the two courses share Java 25 and the Spring Boot 4 generation.
-* Contributors need JDK 25 locally. Docker is still needed only for the full `./mvnw verify`.
+* Contributors need JDK 25 locally. Docker is needed for the full `./mvnw verify` and for the database of the running application; the fast tests do not need it.
 
 ## Repository evidence
 

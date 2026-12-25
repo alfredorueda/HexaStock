@@ -107,19 +107,20 @@ class HoldingTest {
         @Test
         @DisplayName("Should sell shares from oldest lot first (FIFO)")
         @SpecificationRef(value = "US-07.AC-2", level = TestLevel.DOMAIN)
+        @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.DOMAIN, feature = "sell-stocks.feature")
         void shouldSellSharesFromOldestLotFirst() {
             holding.buy(ShareQuantity.of(10), PRICE_100);
             holding.buy(ShareQuantity.of(5), PRICE_120);
 
-            SellResult result = holding.sell(ShareQuantity.of(8), PRICE_110);
+            SellResult result = holding.sell(ShareQuantity.of(8), PRICE_150);
 
             assertEquals(ShareQuantity.of(7), holding.getTotalShares());
             assertEquals(ShareQuantity.of(2), holding.getLots().get(0).getRemainingShares());
             assertEquals(ShareQuantity.of(5), holding.getLots().get(1).getRemainingShares());
 
-            assertEquals(Money.of("880.00"), result.proceeds());
+            assertEquals(Money.of("1200.00"), result.proceeds());
             assertEquals(Money.of("800.00"), result.costBasis());
-            assertEquals(Money.of("80.00"), result.profit());
+            assertEquals(Money.of("400.00"), result.profit());
         }
 
         @Test
@@ -151,6 +152,9 @@ class HoldingTest {
             ShareQuantity excessive = ShareQuantity.of(15);
 
             assertThrows(ConflictQuantityException.class, () -> holding.sell(excessive, PRICE_110));
+
+            assertEquals(1, holding.getLots().size());
+            assertEquals(ShareQuantity.of(10), holding.getLots().getFirst().getRemainingShares());
         }
 
         @Test

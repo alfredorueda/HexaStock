@@ -27,13 +27,13 @@ Holding -> Holding: proceeds = Price(150.00) × ShareQuantity(12)\n<U+003D> Mone
 
 note over Holding
   **FIFO Algorithm starts**
-  remainingToSell = ShareQuantity(12)
+  remaining = ShareQuantity(12)
   costBasis = Money.ZERO
 end note
 
 == FIFO Step 1: Lot #1 (oldest) ==
 
-Holding -> Holding: sharesSoldFromLot =\nmin(ShareQuantity(10), ShareQuantity(12))\n<U+003D> ShareQuantity(10)
+Holding -> Holding: take =\nmin(ShareQuantity(10), ShareQuantity(12))\n<U+003D> ShareQuantity(10)
 
 Holding -> Lot1: calculateCostBasis(ShareQuantity(10))
 activate Lot1
@@ -47,13 +47,13 @@ Lot1 -> Lot1: remainingShares =\nShareQuantity(10) − ShareQuantity(10)\n<U+003
 Lot1 --> Holding
 deactivate Lot1
 
-Holding -> Holding: costBasis = Money(0) + Money(1000.00)\n<U+003D> Money(1000.00)\nremainingToSell = ShareQuantity(12) − ShareQuantity(10)\n<U+003D> ShareQuantity(2)
+Holding -> Holding: costBasis = Money(0) + Money(1000.00)\n<U+003D> Money(1000.00)\nremaining = ShareQuantity(12) − ShareQuantity(10)\n<U+003D> ShareQuantity(2)
 
 Holding -> Holding: Lot #1 isEmpty() → iterator.remove()
 
 == FIFO Step 2: Lot #2 (next oldest) ==
 
-Holding -> Holding: sharesSoldFromLot =\nmin(ShareQuantity(5), ShareQuantity(2))\n<U+003D> ShareQuantity(2)
+Holding -> Holding: take =\nmin(ShareQuantity(5), ShareQuantity(2))\n<U+003D> ShareQuantity(2)
 
 Holding -> Lot2: calculateCostBasis(ShareQuantity(2))
 activate Lot2
@@ -67,7 +67,7 @@ Lot2 -> Lot2: remainingShares =\nShareQuantity(5) − ShareQuantity(2)\n<U+003D>
 Lot2 --> Holding
 deactivate Lot2
 
-Holding -> Holding: costBasis = Money(1000.00) + Money(240.00)\n<U+003D> Money(1240.00)\nremainingToSell = ShareQuantity(2) − ShareQuantity(2)\n<U+003D> ShareQuantity(0) ✓
+Holding -> Holding: costBasis = Money(1000.00) + Money(240.00)\n<U+003D> Money(1240.00)\nremaining = ShareQuantity(2) − ShareQuantity(2)\n<U+003D> ShareQuantity(0) ✓
 
 == Finalize ==
 

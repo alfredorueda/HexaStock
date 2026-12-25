@@ -22,7 +22,7 @@ class UserDataTest {
 
     @Test
     @DisplayName("an e-mail address is the same in capitals and with spaces around it")
-    void emailIsNormalised() {
+    void emailIsNormalized() {
         assertEquals(EmailAddress.of("alice@example.com"), EmailAddress.of("  Alice@Example.COM "));
     }
 
@@ -34,6 +34,14 @@ class UserDataTest {
     @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void badEmailIsRejected(String text) {
         assertThrows(InvalidUserDataException.class, () -> EmailAddress.of(text));
+    }
+
+    @Test
+    @DisplayName("an e-mail address has at most 254 characters")
+    void emailLength() {
+        String longest = "x".repeat(242) + "@example.com";
+        assertEquals(longest, EmailAddress.of(longest).value());
+        assertThrows(InvalidUserDataException.class, () -> EmailAddress.of("x" + longest));
     }
 
     @Test
@@ -53,6 +61,7 @@ class UserDataTest {
     @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void displayName() {
         assertEquals("Alice", name(" Alice ").value());
+        assertEquals("x".repeat(60), name("x".repeat(60)).value());
         assertThrows(InvalidUserDataException.class, () -> name("  "));
         assertThrows(InvalidUserDataException.class, () -> name("x".repeat(61)));
     }

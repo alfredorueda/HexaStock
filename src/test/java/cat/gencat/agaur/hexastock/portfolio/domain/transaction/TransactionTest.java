@@ -97,8 +97,12 @@ class TransactionTest {
         @DisplayName("factory method generates id and timestamp")
         void factoryMethod() {
             var tx = Transaction.createWithdrawal(PID, Money.of("200.00"));
-            assertNotNull(tx.id());
-            assertEquals(Money.of("200.00"), tx.totalAmount());
+            assertAll(
+                    () -> assertNotNull(tx.id()),
+                    () -> assertEquals(PID, tx.portfolioId()),
+                    () -> assertEquals(Money.of("200.00"), tx.totalAmount()),
+                    () -> assertNotNull(tx.createdAt())
+            );
         }
 
         @Test

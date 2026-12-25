@@ -69,6 +69,12 @@ class PortfolioTest {
         }
 
         @Test
+        @DisplayName("Should accept a name of exactly 60 characters")
+        void shouldAcceptTheLongestName() {
+            assertEquals("x".repeat(60), Portfolio.create(ALICE, "x".repeat(60)).getName());
+        }
+
+        @Test
         @DisplayName("Should belong to its owner and to nobody else")
         void shouldBelongToItsOwner() {
             assertTrue(portfolio.belongsTo(UserId.of("user-alice")));
@@ -133,6 +139,20 @@ class PortfolioTest {
             Money excessiveWithdrawal = Money.of("1500.00");
 
             assertThrows(InsufficientFundsException.class, () -> portfolio.withdraw(excessiveWithdrawal));
+            assertEquals(INITIAL_BALANCE, portfolio.getBalance());
+        }
+
+        @Test
+        @DisplayName("Should allow withdrawing the whole balance, and not one cent more")
+        @SpecificationRef(value = "US-05.AC-1", level = TestLevel.DOMAIN, feature = "withdraw-funds.feature")
+        @SpecificationRef(value = "US-05.AC-4", level = TestLevel.DOMAIN, feature = "withdraw-funds.feature")
+        void shouldAllowWithdrawingTheWholeBalance() {
+            Money oneCentMore = INITIAL_BALANCE.add(Money.of("0.01"));
+            assertThrows(InsufficientFundsException.class, () -> portfolio.withdraw(oneCentMore));
+
+            portfolio.withdraw(INITIAL_BALANCE);
+
+            assertEquals(Money.ZERO, portfolio.getBalance());
         }
     }
 
@@ -187,6 +207,19 @@ class PortfolioTest {
             Price price = Price.of("50.00");
 
             assertThrows(InsufficientFundsException.class, () -> portfolio.buy(APPLE, quantity, price));
+
+            assertEquals(INITIAL_BALANCE, portfolio.getBalance());
+            assertTrue(portfolio.getHoldings().isEmpty());
+        }
+
+        @Test
+        @DisplayName("Should allow a purchase that spends the whole balance")
+        @SpecificationRef(value = "US-06.AC-1", level = TestLevel.DOMAIN, feature = "buy-stocks.feature")
+        void shouldAllowSpendingTheWholeBalance() {
+            portfolio.buy(APPLE, ShareQuantity.of(20), Price.of("50.00"));
+
+            assertEquals(Money.ZERO, portfolio.getBalance());
+            assertEquals(ShareQuantity.of(20), portfolio.getHolding(APPLE).getTotalShares());
         }
 
         @Test
@@ -197,6 +230,8 @@ class PortfolioTest {
             Price price = Price.of("50.00");
 
             assertThrows(InvalidQuantityException.class, () -> portfolio.buy(APPLE, zeroQuantity, price));
+
+            assertTrue(portfolio.getHoldings().isEmpty(), "a rejected purchase opens no holding");
         }
 
         @Test
@@ -257,6 +292,10 @@ class PortfolioTest {
 
             assertThrows(ConflictQuantityException.class,
                     () -> portfolio.sell(APPLE, ShareQuantity.of(15), Price.of("60.00")));
+
+            // A rejected sale changes nothing
+            assertEquals(Money.of("500.00"), portfolio.getBalance());
+            assertEquals(ShareQuantity.of(10), portfolio.getHolding(APPLE).getTotalShares());
         }
 
         // Link to Gherkin scenario:

@@ -101,8 +101,8 @@ export function bucketFor(transactions: Transaction[]): Bucket {
 export function bucketStart(moment: Date, bucket: Bucket): Date {
   const start = new Date(moment);
   start.setMinutes(0, 0, 0);
-  if (bucket !== 'hour') start.setHours(0);
   if (bucket === 'month') start.setDate(1);
+  if (bucket !== 'hour') start.setHours(0);
   return start;
 }
 
@@ -111,7 +111,8 @@ function nextBucket(start: Date, bucket: Bucket): Date {
   if (bucket === 'hour') next.setTime(next.getTime() + HOUR);
   if (bucket === 'day') next.setDate(next.getDate() + 1);
   if (bucket === 'month') next.setMonth(next.getMonth() + 1);
-  return next;
+  // Where summer time starts at midnight, that day starts at 01:00, but the next one does not.
+  return bucket === 'hour' ? next : bucketStart(next, bucket);
 }
 
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: '2-digit' });

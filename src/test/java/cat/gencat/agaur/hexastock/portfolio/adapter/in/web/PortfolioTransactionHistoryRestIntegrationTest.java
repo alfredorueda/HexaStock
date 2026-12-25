@@ -41,11 +41,11 @@ class PortfolioTransactionHistoryRestIntegrationTest extends AbstractPortfolioRe
         }
 
         @Test
-        @DisplayName("GET transactions with type parameter returns transactions")
+        @DisplayName("GET transactions with type=PURCHASE returns every type: the parameter is ignored")
         @SpecificationRef(value = "US-08.AC-2", level = TestLevel.INTEGRATION, feature = "get-transaction-history.feature")
-        void getTransactions_withTypeParameter_returnsTransactions() {
+        void getTransactions_withTypeParameter_returnsEveryType() {
             getTransactions(portfolioId, "PURCHASE")
-                    .body("size()", greaterThanOrEqualTo(1));
+                    .body("type", containsInAnyOrder("DEPOSIT", "PURCHASE"));
         }
     }
 

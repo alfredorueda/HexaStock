@@ -128,7 +128,7 @@ Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` an
 ## References
 
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
-- Fowler, Martin. "AnemicDomainModel." *martinfowler.com*, 2003. https://martinfowler.com/bliki/AnemicDomainModel.html
+- Fowler, Martin. "AnemicDomainModel." *martinfowler.com*, 2003. <https://martinfowler.com/bliki/AnemicDomainModel.html>
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 
 ---

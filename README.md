@@ -20,11 +20,13 @@ Install **JDK 25** and Git. Use the included Maven wrapper; a separate Maven ins
 ```bash
 git clone https://github.com/alfredorueda/HexaStock.git
 cd HexaStock
-java -version
+./mvnw -version
 ./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS` with about 350 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. On Windows, use `.\mvnw.cmd` in place of `./mvnw`.
+Expected result: `BUILD SUCCESS` with about 350 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. The first `mvnw` command must show `Java version: 25`. If it shows another version, set `JAVA_HOME` to the folder of JDK 25.
+
+On Windows, use `.\mvnw.cmd` in place of `./mvnw`. In PowerShell, put an option that contains a dot or a comma between double quotes, as in `"-Dtest=PortfolioTest,HoldingTest"`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
 
@@ -53,7 +55,7 @@ The token lasts 10 minutes. When a request answers 401, sign in again. [Signing 
 
 The `mockfinhub` provider generates random prices. It is useful for exploration, but repeated requests are not an accounting test with a fixed expected price. Automated trading tests use a separate fixed-price adapter.
 
-**Local database lifecycle:** the checked-in JPA configuration uses `spring.jpa.hibernate.ddl-auto=create-drop`. It recreates the application's tables at startup and drops them on a normal shutdown, user accounts included. Use this configuration with disposable learning data.
+**Local database lifecycle:** the checked-in JPA configuration uses `spring.jpa.hibernate.ddl-auto=create-drop`. It recreates the application's tables at startup and drops them on a normal shutdown, user accounts included. Use this configuration with disposable learning data. Run one copy at a time: a second one stops with `Port 8081 was already in use`, but it has already deleted the tables of the first one. If that happens, stop both and start again.
 
 Stop the application with Ctrl+C and stop the database with `docker compose stop mysql`.
 
@@ -61,13 +63,15 @@ Stop the application with Ctrl+C and stop the database with `docker compose stop
 
 ![The home page of HexaStock on a computer, with the value of two portfolios, and one of the portfolios on a phone](.gitbook/assets/frontend-hero.png)
 
-HexaStock also has a front end, made with React. It needs Node 24 (22.22 or a later 22 also works). With the application running, open another terminal:
+HexaStock also has a front end, made with React. It needs Node 24 (26, and 22.22 or a later 22, also work). With the application running, open another terminal:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
+
+If PowerShell answers that running scripts is disabled, write `npm.cmd` in place of `npm`.
 
 Open <http://localhost:5173> in Chrome, Edge or Firefox and create an account. For smooth prices and charts, start the application with `jpa,demomarket` instead. See [the front end](doc/frontend/FRONTEND.md) for a tour.
 
@@ -84,7 +88,7 @@ An *adapter* connects application logic to a technology. Choose one persistence 
 | Price provider | `finhub` | Finnhub API; requires `FINNHUB_API_KEY` |
 | Price provider | `alphaVantage` | Alpha Vantage API; requires `ALPHA_VANTAGE_API_KEY` |
 
-For MongoDB, start `docker compose up -d --wait mongo` and use `mongodb,mockfinhub`. The bundled service configures the `rs0` replica set needed for transactions. The default URI is `mongodb://localhost:27017/hexaStock?replicaSet=rs0`; override it with the `SPRING_DATA_MONGODB_URI` environment variable if needed (it feeds the `spring.mongodb.uri` property).
+For MongoDB, start `docker compose up -d --wait mongo` and use `mongodb,mockfinhub`. The bundled service configures the `rs0` replica set needed for transactions. The default URI is `mongodb://localhost:27017/hexaStock?replicaSet=rs0`; override it with the `SPRING_DATA_MONGODB_URI` environment variable if needed (it feeds the `spring.mongodb.uri` property). If you publish MongoDB on another port, use `?directConnection=true` in place of `?replicaSet=rs0`.
 
 To try an external provider, copy `.env.example` to `.env`, replace the relevant placeholder and run `source .env` before the Maven command. The example uses `export`, so the variables reach the Java process. In Windows PowerShell, set the variable directly: `$env:FINNHUB_API_KEY = "your key"`. In an IDE, set these environment variables in the run configuration instead. `.env` is ignored by Git; keep credentials out of tracked files.
 

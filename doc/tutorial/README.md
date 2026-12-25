@@ -84,9 +84,9 @@ The `@SpecificationRef` annotation is the mechanism that links Java tests to Ghe
 
 | Attribute | Purpose |
 |---|---|
-| `value` | The scenario identifier (e.g., `US-04.AC-2`). Matches a scenario ID in the corresponding `.feature` file. |
+| `value` | The identifier of the scenario or criterion (e.g., `US-04.AC-2`). When `feature` is given, it matches a scenario ID in that file. |
 | `level` | Either `TestLevel.DOMAIN` (unit/domain tests) or `TestLevel.INTEGRATION` (tests that need Spring: the complete request path, or one adapter). |
-| `feature` | The `.feature` file that contains the referenced scenario (optional for pre-existing annotations). |
+| `feature` | The `.feature` file that contains the scenario. Leave it out when the criterion is not in a feature file: `US-07.AC-1` to `US-07.AC-7` are on the [US-07 API page](../api/US-07-SELL-STOCKS.md). |
 
 The annotation is `@Repeatable`, so a single test method can reference multiple acceptance criteria when it verifies more than one scenario.
 
@@ -134,6 +134,6 @@ Choose `US-07.FIFO-1`. Find its feature scenario, then search the test sources (
 
 ## References
 
-- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. https://dannorth.net/introducing-bdd/
-- OpenAPI Initiative. *OpenAPI Specification, Version 3.0.3.* 2021. https://spec.openapis.org/oas/v3.0.3
+- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. <https://dannorth.net/introducing-bdd/>
+- OpenAPI Initiative. *OpenAPI Specification, Version 3.0.3.* 2020. <https://spec.openapis.org/oas/v3.0.3>
 

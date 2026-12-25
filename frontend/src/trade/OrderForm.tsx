@@ -52,7 +52,8 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
         );
 
   const tickerError = checked && !isTicker(ticker) ? 'Write a ticker of one to five letters, such as AAPL.' : undefined;
-  const quantityError = checked && quantity === null ? 'Write a whole number of shares, at least 1.' : undefined;
+  const quantityError =
+    checked && quantity === null ? 'Write a whole number of shares, without commas, from 1 to 999999999.' : undefined;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -70,7 +71,7 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
 
   if (sell.isSuccess) return <Receipt receipt={sell.data} onDone={onDone} />;
 
-  const all = side === 'buy' ? affordable : held;
+  const all = Math.min(side === 'buy' ? affordable : held, 999_999_999);
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
       <div>

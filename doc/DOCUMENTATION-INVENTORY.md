@@ -23,7 +23,7 @@ This page records what happened to every Markdown file in the repository during 
 
 ## The core learning path, before and after
 
-The core path is the route a student follows first: the book home, the first steps, the sell use case in nine stages, and the architecture map. Issue #50 added two pages to it: [From IAL to ISD](architecture/LAI-TO-DSI.md) and the lesson [Let the build guard the boundaries](learning/LESSON-GUARD-THE-BOUNDARIES.md). Words are counted outside code blocks.
+The core path is the route a student follows first: the book home, the first steps, the sell use case in nine stages, and the architecture map. Issue #50 added two pages to it: [From IAL to ISD](architecture/LAI-TO-DSI.md) and the lesson [Let the build guard the boundaries](learning/LESSON-GUARD-THE-BOUNDARIES.md). Words are counted outside code blocks, when issue #50 was merged; the pages have changed since then.
 
 | Page | Words before | Words after | Pictures before | Pictures after |
 |---|---:|---:|---:|---:|
@@ -44,7 +44,7 @@ The core path is the route a student follows first: the book home, the first ste
 | [ARCHITECTURE-MAP.md](architecture/ARCHITECTURE-MAP.md) | 631 | 750 | 1 | 2 |
 | **Total** | **8,162** | **7,759** | **13** | **16** |
 
-The path is 5% shorter in words and has +3 pictures, although it now has two more pages. Ideas that several pages used to explain, such as how to run the fast tests or why a wrong import still compiles, now have one home page; the other pages give one sentence and a link. Advanced material (concurrency, reporting at scale, the domain review) stays outside the core path, in the book sections after it.
+When issue #50 was merged, the path was 5% shorter in words and had 3 more pictures, although it had two more pages. Ideas that several pages used to explain, such as how to run the fast tests or why a wrong import still compiles, now have one home page; the other pages give one sentence and a link. Advanced material (concurrency, reporting at scale, the domain review) stays outside the core path, in the book sections after it.
 
 ## Every Markdown file
 

@@ -86,6 +86,6 @@ Continue with [Stage 1: specify the sale](SELL-STOCK-01-BEHAVIOUR.md).
 ## References
 
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003. (See chapter 2 on Ubiquitous Language.)
-- Fowler, Martin. "Ubiquitous Language." *martinfowler.com*, 2006. https://martinfowler.com/bliki/UbiquitousLanguage.html
+- Fowler, Martin. "Ubiquitous Language." *martinfowler.com*, 2006. <https://martinfowler.com/bliki/UbiquitousLanguage.html>
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013. (See chapter 1 on language and context.)
 

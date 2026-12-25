@@ -4,13 +4,13 @@
 ' Include it once, right after @startuml, with a path relative to the diagram:
 '   !include ../../diagrams/style/hexastock-style.puml
 '
-' 1. Colour by MEANING: add one role stereotype to an element.
+' 1. Color by MEANING: add one role stereotype to an element.
 '      <<domain>>       rules, aggregates, entities, value objects   green
 '      <<application>>  application services (use-case code)        blue
 '      <<port>>         inbound and outbound port interfaces        blue pill
 '      <<adapter_in>>   driving adapters: REST, scheduler, handlers amber
 '      <<adapter_out>>  driven adapters: JPA, MongoDB, quote APIs   violet
-'      <<external>>     databases, outside services, people         grey
+'      <<external>>     databases, outside services, people         gray
 '      <<feature>>      a whole feature seen from outside           steel
 '      <<bootstrap>>    composition root that wires adapters        slate
 '      <<test>>         tests and test doubles                      teal
@@ -18,18 +18,18 @@
 '      <<highlight>>    the one idea or outcome the figure is about yellow
 '    Example:  rectangle "PortfolioPort" as Port <<port>>
 '    The role word itself is hidden; write the role in the label when it
-'    matters, so colour is never the only clue.
+'    matters, so color is never the only clue.
 '    Mark proposed (not yet implemented) elements with a dashed border:
 '      rectangle "Watchlist" as W <<domain>> $PROPOSED
 '
 ' 2. Arrows:
 '      A --> B          calls / uses at run time            (solid)
 '      A ..> B          depends on, in source code          (dashed)
-'      A ..|> B         implements (realises an interface)  (dashed, hollow head)
+'      A ..|> B         implements (realizes an interface)  (dashed, hollow head)
 '      A -[$OK]->  B    allowed path, passing check         (green)
 '      A -[$ERR]-> B    error path, forbidden dependency    (coral red)
 '      A -[$KEY]-> B    the arrow the figure is about       (teal, thick)
-'    Sequence diagrams take a colour only:      A -[$ERR_COLOR]> B
+'    Sequence diagrams take a color only:      A -[$ERR_COLOR]> B
 '    Combine a token with a style:              A -[$KEY,dashed]-> B
 '
 ' 3. Titles: one small kicker line (CHAPTER / TOPIC) above a short claim.
@@ -92,7 +92,7 @@
 !$KEY  = "#0A7584,thickness=3"
 !$PROPOSED = "#line.dashed"
 
-' ---------- Title with a small coloured kicker ----------
+' ---------- Title with a small colored kicker ----------
 !procedure $title($kicker, $text)
 title <size:13><color:$BRAND><b>$kicker</b></color></size>\n$text
 !endprocedure

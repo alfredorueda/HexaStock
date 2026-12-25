@@ -62,6 +62,6 @@ Gherkin scenario identifiers follow the convention `US-XX.AC-N` or `US-XX.FIFO-N
 
 ## Relation to other specifications
 
-- **Gherkin:** This ADR directly bridges code and Gherkin. The `@SpecificationRef` annotation's `value` element contains the scenario identifier from the feature file. The `feature` element names the file.
+- **Gherkin:** This ADR directly bridges code and Gherkin. The `@SpecificationRef` annotation's `value` element contains the scenario identifier from the feature file. The `feature` element names the file. The exception is `US-07.AC-1` to `US-07.AC-7`: they are defined in [US-07](../../api/US-07-SELL-STOCKS.md), and tests that use them name no feature file.
 - **OpenAPI:** Not directly related. API contract verification uses conventional REST-Assured assertions.
 - **PlantUML:** Not directly related. Structural verification uses ArchUnit (ADR-010).

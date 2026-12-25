@@ -18,16 +18,23 @@ Explain the resulting behavior and why it matters. A useful bug report includes 
 
 Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so run every command from the repository root. Follow the [README](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application) for application startup.
 
-```bash
-# 1. Architecture rules (ArchUnit) only: a few seconds, no Docker
-./mvnw test -Dgroups=architecture
+1. The architecture rules (ArchUnit) only: a few seconds, no Docker.
 
-# 2. Fast tests: domain, services, mappers, provider adapters, architecture. No Docker
-./mvnw test -Dgroups=fast
+   ```bash
+   ./mvnw test -Dgroups=architecture
+   ```
 
-# 3. Everything, including Testcontainers tests. Docker must be running
-./mvnw clean verify
-```
+2. The fast tests: domain, services, mappers, provider adapters and architecture. No Docker.
+
+   ```bash
+   ./mvnw test -Dgroups=fast
+   ```
+
+3. Everything, including the Testcontainers tests. Docker must be running.
+
+   ```bash
+   ./mvnw clean verify
+   ```
 
 CI runs the same three steps in the same order. To run one test class, use `./mvnw test -Dtest=PortfolioTest`.
 

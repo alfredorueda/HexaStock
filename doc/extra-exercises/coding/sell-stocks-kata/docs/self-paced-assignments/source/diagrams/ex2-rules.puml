@@ -11,7 +11,7 @@ skinparam ranksep 56
 frame "<b>Allowed</b>: every arrow points towards the domain" as Ok {
   rectangle "<b>adapter.out</b>\nmemory · price" as A1 <<adapter_out>>
   rectangle "<b>application.service</b>\nPortfolioService" as S1 <<application>>
-  rectangle "<b>application.port.in</b>\n<b>application.port.out</b>\ninterfaces only (Rules 5, 6)" as P1 <<port>>
+  rectangle "<b>application.port.in</b>\n<b>application.port.out</b>\nports are interfaces (Rules 5, 6)" as P1 <<port>>
   rectangle "<b>domain</b>\nplain Java, no double (Rule 8)" as D1 <<domain>>
   A1 -[$OK,dashed]-> P1 : implements\nport.out
   S1 -[$OK,dashed]-> P1 : implements port.in,\nuses port.out

@@ -43,12 +43,12 @@ Stage 4 places the sale on the [ports and feature packages](SELL-STOCK-04-HTTP-A
 
 ## Course labs
 
-Two of the [three labs](../../labs/LABS.md) build on this tutorial. [Lab 1 · A new price provider](../../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) needs Stages 4–9. [Lab 2 · Lot selection policies](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) needs only Stages 1–3.
+The [three labs](../../labs/LABS.md) build on this tutorial. [Lab 1 · A new price provider](../../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) needs Stages 4–9. [Lab 2 · Lot selection policies](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) starts from Stages 1–3, and its section 3 also needs Stages 4–9. [Lab 3 · Watchlists and Market Sentinel](../../labs/lab-3-watchlists/LAB-3-WATCHLISTS.md) needs the whole tutorial.
 
 ## Optional practice and reference
 
 * [Comprehension exercises](../../extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md) — short written answers; try each one after its stage.
-* [Coding exercises](../../extra-exercises/EXTRA-EXERCISES.md#optional-coding-exercises) — optional tasks that extend the baseline.
+* [Coding exercises](../../extra-exercises/EXTRA-EXERCISES.md#optional-coding-exercises) — optional: two extend the baseline, and the sell stocks kata is a project of its own.
 * [References and further reading](SELL-STOCK-REFERENCE.md) — bibliography, companion chapters, source map and toolchain.
 * [Project overview](HEXASTOCK-PROJECT-OVERVIEW.md) — the broader system.
 * [Domain-only companion](SELL-STOCK-DOMAIN-TUTORIAL.md) — Stages 1–3 as three short sessions, with extra practice.

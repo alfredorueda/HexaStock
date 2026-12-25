@@ -63,13 +63,13 @@ endif
 
 repeat
   |$DOMAIN_FILL| Lot (Entity) |
-  :lot.calculateCostBasis(sharesToSell) → Money;
-  :lot.reduce(sharesToSell);
+  :lot.calculateCostBasis(take) → Money;
+  :lot.reduce(take);
   |$DOMAIN_FILL| Holding (Entity) |
   :Accumulate costBasis;
-  :Subtract sold shares from remainingToSell;
+  :Subtract sold shares from remaining;
   :Remove the lot if **isEmpty()**;
-repeat while (remainingToSell > 0?) is (yes)
+repeat while (remaining > 0?) is (yes)
 ->no;
 
 :Create **SellResult**(proceeds, costBasis);

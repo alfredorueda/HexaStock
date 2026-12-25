@@ -27,11 +27,11 @@ Each exercise takes a first session of 2 h plus 2 to 5 more hours. Exercise 3 is
 
 The requirements are two files: the [sell-stocks specification](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md), with the acceptance criteria AC-01 to AC-24, and its [class diagram](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml). Exercise 1 turns them into code. Exercises 2 to 4 keep every rule and build around it.
 
-![The domain of the kata: Portfolio, Holding and Lot, with their value objects and exceptions](../../../../.gitbook/assets/kata-domain-class-diagram.png)
+![The domain of the kata: Portfolio, Holding and Lot, with their value objects](../../../../.gitbook/assets/kata-domain-class-diagram.png)
 
 [Open the full-size class diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.svg)
 
-A `+` marks a public method and a `~` a package-private one. Only `Portfolio`, in the same package, may call the `~` methods of `Holding` and `Lot`.
+A `+` marks a public method and a `~` a package-private one. Only classes of the same package may call the `~` methods: `Portfolio` calls `Holding`, and `Holding` calls `Lot`.
 
 ## Platform
 

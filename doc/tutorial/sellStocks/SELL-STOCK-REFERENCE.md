@@ -75,43 +75,43 @@ The API behavior is specified in project documents; SpringDoc generates the runt
 ### Foundational Works
 
 * Berenson, H., Bernstein, P. A., Gray, J., Melton, J., O’Neil, E., and O’Neil, P. "A Critique of ANSI SQL Isolation Levels." _Proceedings of the 1995 ACM SIGMOD International Conference on Management of Data_, 1995.
-* Cockburn, Alistair. "Hexagonal Architecture (Ports and Adapters)." _alistair.cockburn.us_, 2005. https://alistair.cockburn.us/hexagonal-architecture/
+* Cockburn, Alistair. "Hexagonal Architecture (Ports and Adapters)." _alistair.cockburn.us_, 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 * Cohn, Mike. _Succeeding with Agile: Software Development Using Scrum._ Addison-Wesley, 2009. (Source of the test-pyramid model.)
 * Evans, Eric. _Domain-Driven Design: Tackling Complexity in the Heart of Software._ Addison-Wesley, 2003.
 * Evans, Eric. _Domain-Driven Design Reference: Definitions and Pattern Summaries._ Dog Ear Publishing, 2014.
 * Fowler, Martin. _Patterns of Enterprise Application Architecture._ Addison-Wesley, 2002. (Unit of Work, Repository, Domain Model, Data Mapper.)
-* Fowler, Martin. "AnemicDomainModel." _martinfowler.com_, 2003. https://martinfowler.com/bliki/AnemicDomainModel.html
-* Fowler, Martin. "Ubiquitous Language." _martinfowler.com_, 2006. https://martinfowler.com/bliki/UbiquitousLanguage.html
+* Fowler, Martin. "AnemicDomainModel." _martinfowler.com_, 2003. <https://martinfowler.com/bliki/AnemicDomainModel.html>
+* Fowler, Martin. "Ubiquitous Language." _martinfowler.com_, 2006. <https://martinfowler.com/bliki/UbiquitousLanguage.html>
 * Fowler, Martin. _Refactoring: Improving the Design of Existing Code._ 2nd ed., Addison-Wesley, 2018. (Primitive Obsession code smell.)
 * Gray, Jim and Reuter, Andreas. _Transaction Processing: Concepts and Techniques._ Morgan Kaufmann, 1993.
 * Haerder, Theo and Reuter, Andreas. "Principles of Transaction-Oriented Database Recovery." _ACM Computing Surveys_, 15(4):287–317, December 1983. (Original statement of the ACID properties.)
 * Hombergs, Tom. _Get Your Hands Dirty on Clean Architecture._ Packt Publishing, 2019. Reference implementation: [BuckPal](https://github.com/thombergs/buckpal).
-* Graça, Herberto. "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." _herbertograca.com_, 2017. https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/
+* Graça, Herberto. "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." _herbertograca.com_, 2017. <https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/>
 * Martin, Robert C. "The Dependency Inversion Principle." _C++ Report_, 8(6), May 1996.
 * Martin, Robert C. _Clean Architecture: A Craftsman's Guide to Software Structure and Design._ Prentice Hall, 2017.
 * Meszaros, Gerard. _xUnit Test Patterns: Refactoring Test Code._ Addison-Wesley, 2007.
-* North, Dan. "Introducing BDD." _Better Software_, March 2006. https://dannorth.net/introducing-bdd/
+* North, Dan. "Introducing BDD." _Better Software_, March 2006. <https://dannorth.net/introducing-bdd/>
 * Vernon, Vaughn. _Implementing Domain-Driven Design._ Addison-Wesley, 2013.
 
 ### Framework and Platform References
 
 * Bauer, Christian, King, Gavin, and Gregory, Gary. _Java Persistence with Hibernate._ 2nd ed., Manning, 2015.
-* _Hibernate ORM User Guide._ Red Hat. https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html (cited for batch fetching and fetching strategies).
-* _MySQL 8.4 Reference Manual._ Oracle. https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html (cited for InnoDB transaction isolation levels).
-* _Spring Framework Reference Documentation — Data Access._ Pivotal/VMware. https://docs.spring.io/spring-framework/reference/data-access/transaction.html (cited for declarative transaction management).
+* _Hibernate ORM User Guide._ Red Hat. <https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html> (cited for batch fetching and fetching strategies).
+* _MySQL 8.4 Reference Manual._ Oracle. <https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html> (cited for InnoDB transaction isolation levels).
+* _Spring Framework Reference Documentation — Data Access._ Pivotal/VMware. <https://docs.spring.io/spring-framework/reference/data-access/transaction.html> (cited for declarative transaction management).
 
 ### Standards and Specifications
 
-* Nottingham, M. and Wilde, E. "Problem Details for HTTP APIs." RFC 7807, IETF, March 2016. https://www.rfc-editor.org/rfc/rfc7807
-* Nottingham, M., Wilde, E. and Dalal, S. "Problem Details for HTTP APIs." RFC 9457, IETF, July 2023. https://www.rfc-editor.org/rfc/rfc9457 (replaces RFC 7807; cited in [Stage 8](SELL-STOCK-08-ERRORS.md)).
-* OpenAPI Initiative. _OpenAPI Specification, Version 3.0.3._ 2021. https://spec.openapis.org/oas/v3.0.3
+* Nottingham, M. and Wilde, E. "Problem Details for HTTP APIs." RFC 7807, IETF, March 2016. <https://www.rfc-editor.org/rfc/rfc7807>
+* Nottingham, M., Wilde, E. and Dalal, S. "Problem Details for HTTP APIs." RFC 9457, IETF, July 2023. <https://www.rfc-editor.org/rfc/rfc9457> (replaces RFC 7807; cited in [Stage 8](SELL-STOCK-08-ERRORS.md)).
+* OpenAPI Initiative. _OpenAPI Specification, Version 3.0.3._ 2020. <https://spec.openapis.org/oas/v3.0.3>
 
 
-## Acknowledgements
+## Acknowledgments
 
 Thank you to [Víctor García](https://www.linkedin.com/in/garcia-victor/) for his collaboration on the hexagonal architecture diagram of the first editions of this tutorial.
 
-See the broader [project acknowledgements](../../ACKNOWLEDGEMENTS.md).
+See the broader [project acknowledgments](../../ACKNOWLEDGEMENTS.md).
 
 ---
 

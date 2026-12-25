@@ -23,7 +23,7 @@ You know JSON Web Tokens (JWT) from IAL. Here you see where they fit in a hexago
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/frontend/diagrams/Rendered/frontend-two-tokens.svg)
 
-Why two? The access token travels all the time, so it must expire soon. The refresh token lasts longer, so it travels little and works **once**. If an old one comes back, somebody has a copy, and the session ends for both.
+Why two? The access token travels all the time, so it must expire soon. The refresh token lasts longer, so it travels little and works **once**. If an old one comes back, somebody has a copy, and the session ends for both. (The last one replaced still works for 10 seconds, because a page that reloads may repeat its request.)
 
 The database never holds a password or a refresh token, only a hash of the password and a fingerprint of the token.
 

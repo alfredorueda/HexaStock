@@ -64,7 +64,7 @@ The current sale service fetches the quote after loading the portfolio. Under JP
 Use JDK 25, and start Docker for the database-backed tests. From the repository root:
 
 ```bash
-./mvnw test -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictJpaIntegrationTest,RetryOnWriteConflictMongoIntegrationTest
+./mvnw test "-Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictJpaIntegrationTest,RetryOnWriteConflictMongoIntegrationTest"
 ```
 
 `RetryOnWriteConflictAspectTest` checks the retry policy without a database; it is also part of `./mvnw test -Dgroups=fast`. The other two tests exercise real databases through Testcontainers.
@@ -95,10 +95,10 @@ No. That balance was calculated from old state. Reload the portfolio and rerun t
 
 ### Framework and platform references
 
-* _Hibernate ORM User Guide_ — § "Locking". https://docs.jboss.org/hibernate/orm/current/userguide/html\_single/Hibernate\_User\_Guide.html
-* _Jakarta Persistence (JPA) Specification_ — § "Lock Modes". https://jakarta.ee/specifications/persistence/
-* _MySQL 8.4 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html , https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html
-* _Spring Data MongoDB Reference Documentation_ — § "Optimistic Locking". https://docs.spring.io/spring-data/mongodb/reference/mongodb/template-crud-operations.html
-* _MongoDB Manual_ — § "Transactions" (replica-set requirement, retryable writes). https://www.mongodb.com/docs/manual/core/transactions/
-* _Spring Framework Reference Documentation — Data Access_ — § "Declarative transaction management". https://docs.spring.io/spring-framework/reference/data-access/transaction.html
-* _Spring Framework Reference Documentation — Core_ — § "Resilience Features" (`RetryPolicy`, `RetryTemplate`). https://docs.spring.io/spring-framework/reference/core/resilience.html
+* _Hibernate ORM User Guide_ — § "Locking". <https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html>
+* _Jakarta Persistence (JPA) Specification_ — § "Lock Modes". <https://jakarta.ee/specifications/persistence/>
+* _MySQL 8.4 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". <https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html>, <https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html>
+* _Spring Data MongoDB Reference Documentation_ — § "Optimistic Locking". <https://docs.spring.io/spring-data/mongodb/reference/mongodb/template-crud-operations.html>
+* _MongoDB Manual_ — § "Transactions" (replica-set requirement, retryable writes). <https://www.mongodb.com/docs/manual/core/transactions/>
+* _Spring Framework Reference Documentation — Data Access_ — § "Declarative transaction management". <https://docs.spring.io/spring-framework/reference/data-access/transaction.html>
+* _Spring Framework Reference Documentation — Core_ — § "Resilience Features" (`RetryPolicy`, `RetryTemplate`). <https://docs.spring.io/spring-framework/reference/core/resilience.html>

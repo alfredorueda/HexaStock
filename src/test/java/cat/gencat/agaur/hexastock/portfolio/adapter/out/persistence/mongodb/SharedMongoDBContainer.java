@@ -8,7 +8,7 @@ import org.testcontainers.mongodb.MongoDBContainer;
 public final class SharedMongoDBContainer {
 
     public static final MongoDBContainer INSTANCE =
-            new MongoDBContainer("mongo:7.0.12").withReplicaSet();
+            new MongoDBContainer("mongo:7.0.31").withReplicaSet();
 
     static {
         INSTANCE.start();

@@ -25,9 +25,9 @@ import java.util.List;
  *   <li>Provides methods to save new transactions and retrieve transaction history</li>
  * </ul>
  * 
- * <p>The adapter is only active when the "jpa" Spring profile is enabled,
- * allowing the application to use different persistence mechanisms (like in-memory
- * repositories for testing) based on the runtime environment.</p>
+ * <p>The adapter is only active when the "jpa" Spring profile is enabled.
+ * With the "mongodb" profile, the MongoDB adapter implements the same port
+ * instead, and the application core does not change.</p>
  * 
  * <p>Transaction records are a critical part of the system, providing an audit trail
  * of all financial activities and supporting reporting and analysis use cases.</p>
