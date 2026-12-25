@@ -78,7 +78,7 @@ The access token lasts **10 minutes** and the session **7 days**. The refresh to
 
 {% endhint %}
 
-The refresh token that was replaced last still works for 10 seconds, so that a page reloaded at a bad moment stays signed in. Signing out does not cancel an access token: it works until it expires.
+The refresh token that was replaced last still works for 10 seconds, so that a page reloaded at a bad moment stays signed in. Signing out does not cancel an access token: it works until it expires, plus one minute for clocks that differ.
 
 E-mail addresses are not confirmed, and passwords cannot be recovered. For the reasons behind the two tokens, read [Signing in, step by step](../frontend/02-SIGNING-IN.md).
 

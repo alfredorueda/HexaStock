@@ -82,7 +82,7 @@ Read [API errors and validation order](api/ERRORS.md) for the handled exception/
 
 `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. Financial transaction records are separate and refer to the portfolio by ID. The [shared vocabulary](tutorial/sellStocks/UBIQUITOUS-LANGUAGE.md) defines the terms, and [aggregate boundaries](architecture/aggregates/01-CONSISTENCY-BOUNDARY.md) explains their responsibilities and limits.
 
-![Portfolio, holdings, lots and sale values](../.gitbook/assets/sell-domain-model.png)
+![Portfolio contains holdings and lots; Transaction is a separate historical aggregate](../.gitbook/assets/sell-domain-model.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg)
 

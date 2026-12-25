@@ -21,6 +21,7 @@ Portfolio and financial-transaction timestamps use `LocalDateTime` without a tim
 | Historical allocations | Sale records do not preserve each consumed lot ID and allocation. |
 | HTTP replay | No idempotency-key mechanism prevents duplicate submitted operations. |
 | Quote freshness | External adapters can return cached quotes. |
+| Price of zero | Some providers send a price of 0 for a symbol they do not know. The answer is then 400, title `Invalid Amount`, and not 503. |
 | Past prices | Only the `demomarket` provider has them. With the others, [US-12](US-12-GET-CLOSING-PRICES.md) returns 501, and so does [US-11](US-11-GET-VALUE-HISTORY.md) once shares were bought on an earlier day. |
 | Accounts | E-mail addresses are not confirmed, passwords cannot be recovered and sign-in attempts are not limited. |
 | Input errors | The four exception handlers cover the [listed application exceptions](ERRORS.md), not every malformed request. A missing amount, a blank portfolio ID or an amount too large for the database ends in 500. |

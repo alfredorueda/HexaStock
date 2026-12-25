@@ -31,7 +31,7 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 ## Details and limits
 
-The REST controller maps domain records through `TransactionDTO.from`; the service does not return DTOs or expose nested value objects. Cash transactions have null `ticker` and `unitPrice`, quantity zero and profit zero. Purchases also have profit zero; sales carry their realized profit.
+The service returns domain records, not DTOs. The REST controller turns them into flat objects with `TransactionDTO.from`. Cash transactions have null `ticker` and `unitPrice`, quantity zero and profit zero. Purchases also have profit zero; sales carry their realized profit.
 
 There is no pagination, date/ticker filtering or guaranteed ordering contract. The `type` string is not validated against an enum by the controller. The service loads the portfolio first, so an unknown non-blank portfolio ID returns **404**, title `Portfolio Not Found`.
 
