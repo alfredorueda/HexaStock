@@ -6,7 +6,7 @@
 
 > **Required** · R5
 
-Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defense behind the aggregate. It can also reject a correct edit: if you save the alerts as new entities, JPA inserts the new rows before it deletes the old ones. So also test the second save of a list that keeps some of its alerts. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
+Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defense behind the aggregate. It can also reject a correct edit: if you save the alerts as new entities, JPA inserts the new rows before it deletes the old ones. So also test the second save of a list that keeps some of its alerts. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict. With a version, the second save fails: run the use case again on fresh data, as `@RetryOnWriteConflict` does in [Stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md#mongodb-detect-conflicts-and-retry), or that user gets a 500.
 
 ![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
 

@@ -78,13 +78,13 @@ class Svg:
 
 
 def grid(svg, top, cols, rows, pw, ph, gap):
-    """Top-left corners of equal panels, centred on the canvas."""
+    """Top-left corners of equal panels, centered on the canvas."""
     left = (svg.w - (cols * pw + (cols - 1) * gap)) / 2
     return [(left + c * (pw + gap), top + r * (ph + gap)) for r in range(rows) for c in range(cols)]
 
 
 def box(svg, x, y, w, h, role, title, lines, size=14, dash=None, sw=2):
-    """A role-coloured box with a bold first line and centred detail lines."""
+    """A role-colored box with a bold first line and centered detail lines."""
     svg.rect(x, y, w, h, role[0], role[1], sw=sw, r=10, dash=dash)
     n = 1 + len(lines)
     ty = y + h / 2 - (n - 1) * (size + 4) / 2 + size * 0.35
@@ -177,7 +177,7 @@ def history_options():
               f'<tspan font-weight="bold">{letter}</tspan> · {esc(head)}</text>')
         if tag:
             s.text(px + 26, py + 64, tag, size=14, color=BRAND, weight="bold")
-        # Body: boxes in one row, centred in the panel.
+        # Body: boxes in one row, centered in the panel.
         by, bh = py + 78, 92
         cx = px + pw / 2
         if letter == "A":
