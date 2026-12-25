@@ -158,7 +158,7 @@
                     <!-- Load Mockito's agent at JVM start (JDK 21+ warns about, and future
                          JDKs will block, agents attached at runtime). @{argLine} keeps
                          the JaCoCo agent. -->
-                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                    <argLine>@{argLine} "-javaagent:${org.mockito:mockito-core:jar}"</argLine>
                     <includes>
                         <include>**/*Test.java</include>
                         <include>**/*Tests.java</include>
