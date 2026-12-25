@@ -65,8 +65,7 @@ public abstract class AbstractTransactionPortContractTest {
     // ── Sale round-trip ──────────────────────────────────────────────
 
     @Test
-    @SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.INTEGRATION,
-            feature = "sell-stocks.feature")
+    @SpecificationRef(value = "US-07.AC-1", level = TestLevel.INTEGRATION)
     @DisplayName("save and retrieve sale transaction preserves all fields")
     protected void saleRoundTrip() {
         SaleTransaction tx = new SaleTransaction(
@@ -76,6 +75,21 @@ public abstract class AbstractTransactionPortContractTest {
         port().save(tx);
 
         assertThat(port().getTransactionsByPortfolioId(PID)).containsExactly(tx);
+    }
+
+    // ── Only the transactions of that portfolio ─────────────────────
+
+    @Test
+    @DisplayName("getTransactionsByPortfolioId returns nothing from another portfolio")
+    protected void otherPortfolio_isLeftOut() {
+        DepositTransaction mine = new DepositTransaction(
+                TransactionId.of("tx-mine"), PID, Money.of(500), NOW);
+        DepositTransaction other = new DepositTransaction(
+                TransactionId.of("tx-other"), PortfolioId.of("p-2"), Money.of(900), NOW);
+        port().save(mine);
+        port().save(other);
+
+        assertThat(port().getTransactionsByPortfolioId(PID)).containsExactly(mine);
     }
 
     // ── Empty list for unknown portfolio ────────────────────────────

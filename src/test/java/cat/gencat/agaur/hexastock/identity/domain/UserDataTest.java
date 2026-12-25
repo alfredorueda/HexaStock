@@ -37,6 +37,14 @@ class UserDataTest {
     }
 
     @Test
+    @DisplayName("an e-mail address has at most 254 characters")
+    void emailLength() {
+        String longest = "x".repeat(242) + "@example.com";
+        assertEquals(longest, EmailAddress.of(longest).value());
+        assertThrows(InvalidUserDataException.class, () -> EmailAddress.of("x" + longest));
+    }
+
+    @Test
     @DisplayName("a password needs 10 characters and fits in 72 bytes")
     @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void passwordLength() {
@@ -53,6 +61,7 @@ class UserDataTest {
     @SpecificationRef(value = "US-13.AC-3", level = TestLevel.DOMAIN, feature = "register-and-sign-in.feature")
     void displayName() {
         assertEquals("Alice", name(" Alice ").value());
+        assertEquals("x".repeat(60), name("x".repeat(60)).value());
         assertThrows(InvalidUserDataException.class, () -> name("  "));
         assertThrows(InvalidUserDataException.class, () -> name("x".repeat(61)));
     }

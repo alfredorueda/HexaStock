@@ -36,7 +36,7 @@ The current `getPortfolioById` port does not distinguish a read-only lookup from
 
 ## Read the evidence accurately
 
-`JpaPessimisticLockingTest` verifies that the locking query returns the entity with a write lock and handles an absent ID. The test uses one transaction, so it does not demonstrate that a second transaction blocks.
+`JpaPessimisticLockingTest` verifies that the locking query returns the entity with a write lock and handles an absent ID, and that the adapter loads a portfolio with that lock. The test uses one transaction, so it does not demonstrate that a second transaction blocks.
 
 `RetryOnWriteConflictJpaIntegrationTest` exercises concurrent deposits and checks their combined balance and attempt count. That is stronger behavioral evidence for this scenario, but it does not cover every isolation anomaly or arbitrary transaction pattern.
 

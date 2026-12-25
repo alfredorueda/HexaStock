@@ -74,14 +74,14 @@ class ValueHistoryServiceTest {
         LocalDate first = TODAY.minusDays(3);
         when(transactionPort.getTransactionsByPortfolioId(id)).thenReturn(List.of(
                 deposit(TODAY.minusDays(5)),
-                buy(AAPL, YESTERDAY), buy(AAPL, first), buy(KO, TODAY)));
+                buy(AAPL, TODAY.minusDays(2)), buy(AAPL, first), buy(AAPL, YESTERDAY), buy(KO, TODAY)));
         when(closingPrices.getClosingPrices(AAPL, first, YESTERDAY))
                 .thenReturn(new TreeMap<>(Map.of(first, Price.of("10.00"), YESTERDAY, Price.of("11.00"))));
 
         List<ClosingValue> history = service.getValueHistory(ALICE, id);
 
         assertEquals(5, history.size());
-        assertEquals(new ClosingValue(YESTERDAY, Money.of("1002.00"), Money.of("1000.00")), history.getLast());
+        assertEquals(new ClosingValue(YESTERDAY, Money.of("1003.00"), Money.of("1000.00")), history.getLast());
         // KO was bought today, which has not closed: its price is not needed.
         verify(closingPrices).getClosingPrices(AAPL, first, YESTERDAY);
         verifyNoMoreInteractions(closingPrices);

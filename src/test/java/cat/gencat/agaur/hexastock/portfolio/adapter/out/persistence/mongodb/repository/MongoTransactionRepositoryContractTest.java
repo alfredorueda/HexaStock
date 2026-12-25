@@ -44,5 +44,6 @@ class MongoTransactionRepositoryContractTest extends AbstractTransactionPortCont
     @Override @Test protected void depositRoundTrip()                  { super.depositRoundTrip(); }
     @Override @Test protected void purchaseRoundTrip()                 { super.purchaseRoundTrip(); }
     @Override @Test protected void saleRoundTrip()                     { super.saleRoundTrip(); }
+    @Override @Test protected void otherPortfolio_isLeftOut()          { super.otherPortfolio_isLeftOut(); }
     @Override @Test protected void unknownPortfolio_returnsEmptyList() { super.unknownPortfolio_returnsEmptyList(); }
 }

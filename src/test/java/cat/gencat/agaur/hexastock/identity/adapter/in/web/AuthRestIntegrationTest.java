@@ -105,7 +105,11 @@ class AuthRestIntegrationTest {
         assertThat(cookie.getSameSite()).isEqualTo("Strict");
         assertThat(cookie.getPath()).isEqualTo("/api/auth");
         assertThat(cookie.getMaxAge()).isBetween(7 * 24 * 3600L - 60, 7 * 24 * 3600L);
-        response.then().body(not(containsString(cookie.getValue())))
+        response.then().body("accessToken", notNullValue())
+                .body("accessTokenExpiresAt", notNullValue())
+                .body("sessionExpiresAt", notNullValue())
+                .body("user.email", equalTo(user.email()))
+                .body(not(containsString(cookie.getValue())))
                 .header("Cache-Control", containsString("no-store"));
     }
 
