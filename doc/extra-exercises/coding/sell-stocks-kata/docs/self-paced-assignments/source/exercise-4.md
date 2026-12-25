@@ -194,7 +194,7 @@ Hibernate sends `select ... from portfolio ... where id=? for update`. H2 locks 
 
 ![After the fix: the second sale waits for the lock, then decides on fresh data. Yellow bar: sale 1 holds the lock; red bar: sale 2 waits.](images/ex4-race-after.png){width=66%}
 
-Then look at the database:
+Then look at the database. On Windows, run this command in Git Bash, which is installed with Git.
 
 ```{label="See the SQL and the transactions"}
 ./mvnw -B -ntp test -Dtest='ConcurrentSalesTest#twoBigSalesCannotBothWin' \

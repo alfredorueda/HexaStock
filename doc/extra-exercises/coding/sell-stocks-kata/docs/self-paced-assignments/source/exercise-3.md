@@ -379,7 +379,7 @@ public class SpringAppConfig {
 
 Spring fills `portfolioPort` with the JPA adapter, found through `@Component`. The in-memory adapter has no annotation, so Spring never sees it. The controller asks for five use cases, and Spring gives it this one bean five times.
 
-Start the application with `./mvnw spring-boot:run` and try it:
+Start the application with `./mvnw spring-boot:run` and try it. On Windows, run these commands in Git Bash, which is installed with Git.
 
 ```{label="A short session with curl"}
 curl -i -X POST localhost:8080/api/portfolios \
