@@ -61,7 +61,7 @@ Let T be transaction count, K distinct stock tickers in history, and L the remai
 
 ## Empty holdings and missing prices
 
-Selling the last share removes depleted lots but retains the holding. A historical ticker can therefore still appear in the report with zero remaining quantity and realized gain.
+Selling the last share removes depleted lots but retains the holding. A historical ticker can therefore still appear in the report, with zero remaining quantity and the realized gain of its sales.
 
 The calculator supplies zero current price and unrealized gain when a ticker is absent from the supplied price map. That local fallback does **not** mean the HTTP report catches provider failures. The service does not catch `ExternalApiException`; `MarketDataExceptionHandler` maps it to 503. Distinguish a unit-test input with a missing map entry from a failed external request.
 

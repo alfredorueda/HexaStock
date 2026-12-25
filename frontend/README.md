@@ -77,7 +77,7 @@ The folders follow the backend: business first, technology second.
 
 | Folder                                        | What lives there                                                                                  |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `src/portfolio/model`                         | Valuation and statistics: plain functions over what the API returns, with most of the tests       |
+| `src/portfolio/model`                         | Valuation and statistics: plain functions over what the API returns, with the most tests          |
 | `src/portfolio/pages`, `components`, `charts` | The screens of a portfolio                                                                        |
 | `src/trade`                                   | Order and cash forms                                                                              |
 | `src/auth`                                    | Registering, signing in and out, and the session: where the tokens live and when they are renewed |

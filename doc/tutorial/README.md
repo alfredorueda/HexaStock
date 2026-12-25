@@ -134,6 +134,6 @@ Choose `US-07.FIFO-1`. Find its feature scenario, then search the test sources (
 
 ## References
 
-- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. https://dannorth.net/introducing-bdd/
-- OpenAPI Initiative. *OpenAPI Specification, Version 3.0.3.* 2021. https://spec.openapis.org/oas/v3.0.3
+- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. <https://dannorth.net/introducing-bdd/>
+- OpenAPI Initiative. *OpenAPI Specification, Version 3.0.3.* 2020. <https://spec.openapis.org/oas/v3.0.3>
 

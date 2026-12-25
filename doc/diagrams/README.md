@@ -21,7 +21,7 @@ Every PlantUML diagram includes one shared style, [`style/hexastock-style.puml`]
 | `<<port>>` | white, thick blue border, pill shape | inbound and outbound port interfaces |
 | `<<adapter_in>>` | orange | REST controllers, schedulers, exception handlers |
 | `<<adapter_out>>` | purple | persistence, security and quote-provider adapters |
-| `<<external>>` | grey | databases, external APIs, the client |
+| `<<external>>` | gray | databases, external APIs, the client |
 | `<<feature>>` | slate blue | another feature seen from outside (a `hexagon` works well) |
 | `<<bootstrap>>` | dark slate | the composition root |
 | `<<test>>` | teal | tests and fixtures |

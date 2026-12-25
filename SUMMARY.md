@@ -130,7 +130,7 @@
 * [Classroom demonstration: one sale in 30 minutes](doc/demo/Agenda.md)
 * [Maintain diagrams](doc/diagrams/README.md)
 * [Contributing](CONTRIBUTING.md)
-* [Acknowledgements](doc/ACKNOWLEDGEMENTS.md)
+* [Acknowledgments](doc/ACKNOWLEDGEMENTS.md)
 
 ## Legal
 

@@ -96,6 +96,6 @@ Now try a border **between features**. In `PortfolioStockOperationsService`, add
 * Some boundaries live in the compiler. `Holding.sell` is package-private, so a call from `PortfolioStockOperationsService` does not compile. Rule 13 guards what the compiler cannot reach: only the persistence adapters rebuild a stored portfolio.
 * [Integration and architecture tests](../tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md).
 * [ADR-017](../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md): why one module with feature packages.
-* `ArchitectureRulesCatchViolationsTest`: runs the rules on broken example classes to prove they catch violations.
+* `ArchitectureRulesCatchViolationsTest`: runs most of the rules on broken example classes to prove they catch violations.
 
 Next: [the sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).

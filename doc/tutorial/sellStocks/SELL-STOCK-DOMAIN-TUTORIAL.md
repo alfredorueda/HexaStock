@@ -59,9 +59,9 @@ Depleted lots are removed during the loop. The empty holding itself remains in t
 ## References
 
 * Evans, Eric. _Domain-Driven Design: Tackling Complexity in the Heart of Software._ Addison-Wesley, 2003.
-* Fowler, Martin. "AnemicDomainModel." _martinfowler.com_, 2003. https://martinfowler.com/bliki/AnemicDomainModel.html
+* Fowler, Martin. "AnemicDomainModel." _martinfowler.com_, 2003. <https://martinfowler.com/bliki/AnemicDomainModel.html>
 * Fowler, Martin. _Refactoring: Improving the Design of Existing Code._ 2nd ed., Addison-Wesley, 2018. (Primitive Obsession code smell.)
-* North, Dan. "Introducing BDD." _Better Software_, March 2006. https://dannorth.net/introducing-bdd/
+* North, Dan. "Introducing BDD." _Better Software_, March 2006. <https://dannorth.net/introducing-bdd/>
 * Vernon, Vaughn. _Implementing Domain-Driven Design._ Addison-Wesley, 2013.
 
 ---

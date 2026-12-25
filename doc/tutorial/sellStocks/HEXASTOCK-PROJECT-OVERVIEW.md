@@ -110,7 +110,7 @@ Continue with the [domain vocabulary](UBIQUITOUS-LANGUAGE.md) or [the staged sal
 
 ## References
 
-* Cockburn, Alistair. "Hexagonal Architecture (Ports and Adapters)." _alistair.cockburn.us_, 2005. https://alistair.cockburn.us/hexagonal-architecture/
+* Cockburn, Alistair. "Hexagonal Architecture (Ports and Adapters)." _alistair.cockburn.us_, 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 * Evans, Eric. _Domain-Driven Design: Tackling Complexity in the Heart of Software._ Addison-Wesley, 2003.
 * Martin, Robert C. _Clean Architecture: A Craftsman's Guide to Software Structure and Design._ Prentice Hall, 2017.
 * Vernon, Vaughn. _Implementing Domain-Driven Design._ Addison-Wesley, 2013.

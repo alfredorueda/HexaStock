@@ -23,7 +23,7 @@ The rules are written once in `ArchitectureRules`. Four test classes in the `arc
 | `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the persistence adapters rebuild a stored portfolio. Rule 14: every portfolio use case takes the signed-in user first. |
 | `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (use cases such as `GetStockPriceUseCase` and domain types such as `StockPrice`). |
 | `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
-| `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that the rules really fail. |
+| `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that most of the rules really fail. |
 
 The full list of rules is in the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 

@@ -217,6 +217,6 @@ Add a small "provider comparison" to `LAB-1-NOTES.md`:
 
 ## References
 
-- Cockburn, Alistair. "Hexagonal Architecture." 2005. https://alistair.cockburn.us/hexagonal-architecture/
+- Cockburn, Alistair. "Hexagonal Architecture." 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 
 [The three labs](../LABS.md) · Next: [Lab 2 · Lot selection policies](../lab-2-lot-selection/LAB-2-LOT-SELECTION.md)
