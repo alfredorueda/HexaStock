@@ -16,7 +16,7 @@ Choose one exercise at a time:
 2. **Explicit quote freshness:** decide which timestamp represents the source quote and how stale data is rejected or displayed. Look at the sample answers in the documentation of each provider: they show the time or the date that it sends. The adapters do not read it today.
 3. **Validation contract:** define missing, null and blank fields, precedence when several inputs are invalid, and the intended HTTP representation. The portfolio name already has such a contract ([US-01](../../api/US-01-CREATE-PORTFOLIO.md#details-and-limits)); a missing amount does not. Say also whether your contract covers register and sign-in.
 4. **History evidence:** specify whether per-lot sale allocations must survive depletion before designing storage. Read first [why depleted lots are removed](<../../Remove Lots with Zero Remaining Quantity from Portfolio Aggregate.md>).
-5. **Alternative business rules:** define fees in a separate extension contract. [Lab 2](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) already covers the lot selection policies, their API field included.
+5. **Alternative business rules:** define fees in a separate extension contract. If you have done [Lab 2](../../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md), you can write the full API contract of its lot selection policies instead: the values, the errors, the order of equal lots and the old portfolios.
 
 **What to deliver**
 

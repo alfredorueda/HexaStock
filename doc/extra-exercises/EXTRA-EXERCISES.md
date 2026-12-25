@@ -22,7 +22,7 @@ There are two groups: comprehension exercises first, then optional coding exerci
 
 ## Optional coding exercises
 
-Each coding exercise extends the baseline, so work in a separate practice copy.
+The first two exercises extend the baseline, so work in a separate practice copy. The kata is a project of its own, in a new repository.
 
 | Exercise | You build | Start after |
 | --- | --- | --- |

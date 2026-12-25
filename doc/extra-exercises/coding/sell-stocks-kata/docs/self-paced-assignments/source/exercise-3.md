@@ -413,7 +413,7 @@ class SellStocksEndToEndTest {
 
 Write three tests. Build Alice's baseline over HTTP; she sells 12 at 150.00 and gets 1800.00, 1240.00 and 560.00, and a `GET` shows cash 1800.00 and one lot, 3 @ 120.00. Selling 16 answers `409` and changes nothing. An unknown id answers `404`.
 
-![The new tests. Each one makes one part real and replaces the rest.](images/ex3-tests.png){width=82%}
+![The new tests. The contract and web tests make one part real; the end-to-end test runs the whole application.](images/ex3-tests.png){width=82%}
 
 ### Step 6 — Extend the rules
 
@@ -521,7 +521,7 @@ git push origin main --tags
 |--|-----------|-------------------|-----|
 | 1 | `./mvnw -B -ntp verify` on a fresh clone | `BUILD SUCCESS`, around 113 test runs, none failing | |
 | 2 | `git diff ex2` on the `application` package of `src/main` | no change at all | |
-| 3 | `git diff ex2` on the `domain` package | only the three `reconstitute` factories and the getters the mapper reads | |
+| 3 | `git diff ex2` on the `domain` package | only the three `reconstitute` factories, the getters the mapper reads and, if your constructors created the id or the time, those non-public constructors | |
 | 4 | Annotations on the classes of `application` | none, not even `@Service` | |
 | 5 | The constructor of `PortfolioRestController` | five `...UseCase` parameters, nothing else | |
 | 6 | Sell 12 AAPL at 150.00 over HTTP, then `GET` | 1800.00, 1240.00, 560.00; cash 1800.00; one lot, 3 @ 120.00 | |

@@ -85,8 +85,8 @@ package "Domain model (plain Java, no infrastructure)" {
     and Lot must pass through
     Portfolio.
     **&#126;** marks a package-private
-    method: only Portfolio, in the
-    same package, may call it.
+    method: only classes of the same
+    package may call it.
   end note
 
   note right of Holding

@@ -134,7 +134,7 @@ fulfilled. `proceeds = 12 × 150.00 = 1800.00`;
 
 <img src="domain-class-diagram.png" alt="The class diagram: Portfolio, Holding and Lot with their fields and operations, and the value objects" width="70%">
 
-The picture is rendered from `domain-class-diagram.puml`. `+` marks a public method and `~` a package-private one: only `Portfolio`, in the same package, may call the `~` methods of `Holding` and `Lot`.
+The picture is rendered from `domain-class-diagram.puml`. `+` marks a public method and `~` a package-private one: only classes of the same package may call the `~` methods. `Portfolio` calls `Holding`, and `Holding` calls `Lot`.
 
 The diagram lists the domain fields and operations, not every Java detail. You may add constructors or factories, the accessors you need to inspect the listed state, and the exceptions that AC-10 to AC-24 require. Do not add business operations that no criterion needs, and keep infrastructure out of the domain. `SellResult` contains proceeds, cost basis and profit; the ticker and the quantity are input, not extra result fields.
 

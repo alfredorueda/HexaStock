@@ -31,7 +31,7 @@ The requirements are two files: the [sell-stocks specification](https://github.c
 
 [Open the full-size class diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.svg)
 
-A `+` marks a public method and a `~` a package-private one. Only `Portfolio`, in the same package, may call the `~` methods of `Holding` and `Lot`.
+A `+` marks a public method and a `~` a package-private one. Only classes of the same package may call the `~` methods: `Portfolio` calls `Holding`, and `Holding` calls `Lot`.
 
 ## Platform
 

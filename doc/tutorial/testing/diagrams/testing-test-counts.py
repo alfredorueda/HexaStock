@@ -102,12 +102,12 @@ class Svg:
 NAME = "testing-test-counts"
 COUNTED_ON = "December 2026"
 ROWS = [  # label, tool, tests (as counted by Surefire), in the fast group?, note on what it starts
-    ("Domain", "JUnit", 159, True, ""),
-    ("Services and bootstrap", "Mockito", 76, True, ""),
+    ("Domain", "JUnit", 167, True, ""),
+    ("Services and bootstrap", "Mockito", 77, True, ""),
     ("Mappers, market-data adapters", "JUnit, WireMock", 54, True, ""),
     ("Architecture rules", "ArchUnit", 60, True, ""),
-    ("REST web slices", "@WebMvcTest", 38, False, "starts Spring MVC, no Docker"),
-    ("Database adapters", "Testcontainers", 35, False, "needs Docker"),
+    ("REST web slices", "@WebMvcTest", 39, False, "starts Spring MVC, no Docker"),
+    ("Database adapters", "Testcontainers", 38, False, "needs Docker"),
     ("Assembled application", "@SpringBootTest", 78, False, "needs Docker"),
 ]
 
@@ -122,7 +122,7 @@ def main():
 
     fast_fill, fast_border = "#7CC4C8", ROLE["test"][1]
     slow_fill, slow_border = "#F2B98A", ROLE["adapter_in"][1]
-    x0, scale, y = 290, 3.2, 128
+    x0, scale, y = 290, 3.0, 128
     for label, tool, n, is_fast, needs in ROWS:
         if not is_fast and label == "REST web slices":
             y += 16
