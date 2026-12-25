@@ -110,3 +110,16 @@ describe('periods', () => {
     expect(within(history, periodStart('all', now))).toHaveLength(7);
   });
 });
+
+describe('where summer time starts at midnight', () => {
+  beforeEach(() => vi.stubEnv('TZ', 'America/Santiago'));
+  afterEach(() => vi.unstubAllEnvs());
+  it.each(['day', 'month'] as const)('no movement is left out of the flow per %s', (bucket) => {
+    // On September 6, 2026, the clocks of Chile go from 23:59 to 01:00.
+    const points = flow(
+      [deposit('2026-09-06T10:00:00', 100), withdrawal('2026-09-20T10:00:00', 30), deposit('2026-10-03T10:00:00', 7)],
+      bucket,
+    );
+    expect(points.reduce((total, point) => total + point.net, 0)).toBe(77);
+  });
+});

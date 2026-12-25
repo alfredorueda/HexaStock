@@ -9,6 +9,7 @@ import { ActionSheet, actionFrom } from '@/trade/ActionSheet';
 import { ButtonLink } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Empty, Failure, Loading, Skeleton } from '@/shared/ui/States';
+import { useCloseForm } from './useCloseForm';
 import styles from './pages.module.css';
 
 export type PortfolioView = {
@@ -121,12 +122,12 @@ const sameAs = (a: Loaded | null, b: Loaded) =>
 
 function PortfolioFrame({ view }: { view: PortfolioView }) {
   const base = `/portfolios/${view.portfolio.id}`;
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const action = actionFrom(params);
   const { pathname } = useLocation();
   // The first card of the overview has its own buttons to buy and sell.
   const ordersAbove = pathname !== base || view.transactions.length === 0;
-  const close = () => setParams({}, { replace: true });
+  const close = useCloseForm();
 
   return (
     <>

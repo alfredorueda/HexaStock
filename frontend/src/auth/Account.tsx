@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { LogOut } from 'lucide-react';
+import { usePortfolios } from '@/api/queries';
 import type { User } from '@/api/types';
 import { ThemeButton } from '@/app/ThemeButton';
 import { Button } from '@/shared/ui/Button';
@@ -7,7 +8,12 @@ import { ProblemBanner } from '@/shared/ui/States';
 import { signOut, useUser } from './session';
 import styles from './auth.module.css';
 
-const useLeave = () => useMutation({ mutationFn: signOut });
+/** To sign out. A failure is forgotten when the server answers again, so that no old error stays on the screen. */
+function useLeave() {
+  const leave = useMutation({ mutationFn: signOut });
+  const { dataUpdatedAt } = usePortfolios();
+  return { ...leave, isError: leave.isError && leave.submittedAt > dataUpdatedAt };
+}
 
 const initials = (name: string) =>
   name

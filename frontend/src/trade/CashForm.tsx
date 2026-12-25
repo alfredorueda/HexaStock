@@ -21,7 +21,10 @@ export function CashForm({ side, view, onDone }: Props) {
   const [checked, setChecked] = useState(false);
 
   const amount = parseAmount(text);
-  const error = checked && amount === null ? 'Write an amount above zero, such as 250 or 99.50.' : undefined;
+  const error =
+    checked && amount === null
+      ? 'Write an amount such as 250 or 99.50: above zero, and at most twelve digits before the point.'
+      : undefined;
   const after = amount === null ? null : cents(side === 'deposit' ? balance + amount : balance - amount);
   const quick = side === 'deposit' ? [500, 1000, 5000, 10000] : [];
 
