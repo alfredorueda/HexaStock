@@ -32,8 +32,8 @@ C4 -[$KEY]-> C5
 C5 -[$KEY]-> C6
 C6 -[$KEY]-> C7
 
-C4 -right[$OK,dashed]-> L2
 C5 -right[$OK,dashed]-> L1
+C5 -right[$OK,dashed]-> L2
 C6 -right[$OK,dashed]-> L3
 
 ' Optional material sits apart from the labs, with no arrows: none of it is required.
