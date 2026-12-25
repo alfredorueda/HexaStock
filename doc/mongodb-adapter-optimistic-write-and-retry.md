@@ -51,7 +51,7 @@ Activate `mongodb` with one price-provider profile, for example `mongodb,mockfin
 mongodb://localhost:27017/hexaStock?replicaSet=rs0
 ```
 
-Override it with the `SPRING_DATA_MONGODB_URI` environment variable. The bundled Compose service uses MongoDB 7.0 and initializes `rs0`; tests use a Testcontainers replica set. These learning configurations are distinct from a deployment and availability design.
+Override it with the `SPRING_DATA_MONGODB_URI` environment variable. On another port, use `?directConnection=true` in place of `?replicaSet=rs0`. The bundled Compose service uses MongoDB 7.0 and initializes `rs0`; tests use a Testcontainers replica set. These learning configurations are distinct from a deployment and availability design.
 
 ## Evidence to inspect
 
@@ -70,8 +70,8 @@ Equal test counts do not imply equal confidence. Compare exercised behaviors and
 With JDK 25 and Docker running, from the repository root:
 
 ```bash
-./mvnw test -Dtest='Mongo*Test'
-./mvnw test -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictMongoIntegrationTest,RetryOnWriteConflictJpaIntegrationTest
+./mvnw test "-Dtest=Mongo*Test"
+./mvnw test "-Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictMongoIntegrationTest,RetryOnWriteConflictJpaIntegrationTest"
 ```
 
 The first command runs the three `Mongo` tests of the table and the one for the `identity` feature. It does not run the MongoDB `MapperTest`. That test and `RetryOnWriteConflictAspectTest` need no Docker; both run with `./mvnw test -Dgroups=fast`.

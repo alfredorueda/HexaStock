@@ -6,7 +6,7 @@ can follow the book and the labs without it. For a tour with pictures, read
 
 ## Run it
 
-You need JDK 25, Docker and Node 24 (22.22 or a later 22 also works). From the root of the project:
+You need JDK 25, Docker and Node 24 (26, and 22.22 or a later 22, also work). From the root of the project:
 
 ```bash
 docker compose up -d --wait mysql
@@ -14,13 +14,14 @@ docker compose up -d --wait mysql
 ```
 
 On Windows, use PowerShell and write the second command as
-`.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,demomarket"`.
+`.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,demomarket"`. If PowerShell answers that running scripts is
+disabled, write `npm.cmd` in place of `npm`.
 
 In another terminal:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 

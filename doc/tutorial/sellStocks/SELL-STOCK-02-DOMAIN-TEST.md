@@ -87,7 +87,7 @@ The class sits in the same package as `Portfolio`, so `Holding`, `Lot` and `Sell
 From the repository root:
 
 ```bash
-./mvnw test -Dtest=PortfolioTest,HoldingTest
+./mvnw test "-Dtest=PortfolioTest,HoldingTest"
 ```
 
 If you created the standalone class, run `./mvnw test -Dtest=SellStockTutorialTest`.

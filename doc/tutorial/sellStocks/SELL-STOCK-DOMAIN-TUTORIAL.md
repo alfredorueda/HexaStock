@@ -20,7 +20,7 @@ Before continuing, explain why cash increases by 1800.00 while profit is only 56
 Read [Stage 2: model and test the aggregate](SELL-STOCK-02-DOMAIN-TEST.md), then run:
 
 ```bash
-./mvnw test -Dtest=PortfolioTest,HoldingTest
+./mvnw test "-Dtest=PortfolioTest,HoldingTest"
 ```
 
 To run every fast test (domain, application services and architecture rules; no Docker), use `./mvnw test -Dgroups=fast`.

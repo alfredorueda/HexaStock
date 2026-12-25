@@ -40,7 +40,7 @@ For a local application without credentials, follow the [README setup](https://g
 
 ```bash
 docker compose up -d --wait mysql
-./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,mockfinhub
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=jpa,mockfinhub"
 ```
 
 The first command waits until MySQL is ready. When the application is running, [sign in](../../frontend/02-SIGNING-IN.md) before you send requests; [calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) does it for you. Changing only the quote profile changes provider selection; it does not make provider latency, quote freshness or failures identical.

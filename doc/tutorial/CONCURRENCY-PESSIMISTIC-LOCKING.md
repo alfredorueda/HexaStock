@@ -64,7 +64,7 @@ The current sale service fetches the quote after loading the portfolio. Under JP
 Use JDK 25, and start Docker for the database-backed tests. From the repository root:
 
 ```bash
-./mvnw test -Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictJpaIntegrationTest,RetryOnWriteConflictMongoIntegrationTest
+./mvnw test "-Dtest=RetryOnWriteConflictAspectTest,RetryOnWriteConflictJpaIntegrationTest,RetryOnWriteConflictMongoIntegrationTest"
 ```
 
 `RetryOnWriteConflictAspectTest` checks the retry policy without a database; it is also part of `./mvnw test -Dgroups=fast`. The other two tests exercise real databases through Testcontainers.
