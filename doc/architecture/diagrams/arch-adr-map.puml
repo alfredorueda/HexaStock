@@ -67,6 +67,6 @@ A18 -[hidden]right- A08
 A12 -[hidden]right- A09
 
 legend bottom
-  <back:#FFF6B5> yellow </back> start here: 017, 003, 004      grey dashed: superseded, kept as history      "in part": still accepted, partly updated by 017
+  <back:#FFF6B5> yellow </back> start here: 017, 003, 004      gray dashed: superseded, kept as history      "in part": still accepted, partly updated by 017
 endlegend
 @enduml

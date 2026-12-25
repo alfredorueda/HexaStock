@@ -13,7 +13,7 @@ When a portfolio holds multiple purchase lots of the same stock (bought at diffe
 Implement FIFO lot accounting as a core domain rule within the `Holding.sell()` method:
 
 1. Iterate lots in insertion order (oldest first).
-2. From each lot, consume `min(lot.remainingQuantity, requestedQuantity)` shares.
+2. From each lot, take `min(remaining shares of the lot, shares still to sell)`, until nothing is left to sell.
 3. Accumulate cost basis from each lot's purchase price proportional to consumed shares.
 4. Reduce each lot's remaining quantity.
 5. Remove fully depleted lots from the holding.

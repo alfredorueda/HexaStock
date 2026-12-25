@@ -64,4 +64,4 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 
 - **Gherkin:** Behavioral specifications are independent of architecture. However, the architectural separation enables domain-level tests and integration-level tests to verify the same Gherkin scenario at different layers.
 - **OpenAPI:** The API contract is implemented by the inbound REST adapter, which is explicitly separated from the domain by the port boundary.
-- **PlantUML:** Architecture diagrams under `doc/tutorial/sellStocks/diagrams/` (e.g. `hexastock-hexagonal-architecture.puml`) visualize the same port-and-adapter structure this ADR formalises. The ADR documents the decision and enforcement mechanism; PlantUML visualizes the result.
+- **PlantUML:** Architecture diagrams under `doc/tutorial/sellStocks/diagrams/` (e.g. `hexastock-hexagonal-architecture.puml`) visualize the same port-and-adapter structure this ADR formalizes. The ADR documents the decision and enforcement mechanism; PlantUML visualizes the result.

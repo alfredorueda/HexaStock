@@ -47,7 +47,7 @@ Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in 
 - `AbstractPortfolioRestIntegrationTest.java`: `@Testcontainers`, `@ActiveProfiles({"test", "jpa", "mockfinhub"})`, `@SpringBootTest(webEnvironment = RANDOM_PORT)`
 - `.github/workflows/build.yml`: Docker diagnostics step (`docker version`, `docker info`) verifying container runtime availability
 - `README.md`: Docker listed for database-backed execution, not for domain-only tests
-- `CI_SETUP.md`: Notes on Docker availability in GitHub Actions runners
+- `CI_SETUP.md`: which CI step needs Docker
 
 ## Relation to other specifications
 

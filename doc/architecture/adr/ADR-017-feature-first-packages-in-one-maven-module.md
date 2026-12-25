@@ -57,7 +57,7 @@ We named the inbound adapter package `adapter.in.web` (not `rest`) so that it li
 * `pom.xml`: single module, `<artifactId>hexastock</artifactId>`, jar packaging.
 * `src/main/java/cat/gencat/agaur/hexastock/{portfolio,marketdata,identity,shared,bootstrap}`.
 * `src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java`: the rules.
-* `ArchitectureRulesCatchViolationsTest` and `architecture/forbidden/`: deliberately broken classes (test tree only) that prove the rules fail.
+* `ArchitectureRulesCatchViolationsTest` and `architecture/forbidden/`: deliberately broken classes (test tree only) that prove most of the rules fail.
 * `.github/workflows/build.yml`: "Architecture rules" step.
 
 ## Relation to other specifications
