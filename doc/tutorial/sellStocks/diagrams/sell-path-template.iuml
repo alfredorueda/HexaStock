@@ -1,6 +1,6 @@
 ' "You are here" strip for the Sell Stock stages.
 ' Each sell-path-N.puml sets !$STAGE = N and includes this file.
-' A stop keeps the colour of the hexagon area it studies (see the hub's
+' A stop keeps the color of the hexagon area it studies (see the hub's
 ' journey map, sell-journey-map.puml); the current stop is filled.
 !include ../../../diagrams/style/hexastock-style.puml
 skinparam defaultTextAlignment center

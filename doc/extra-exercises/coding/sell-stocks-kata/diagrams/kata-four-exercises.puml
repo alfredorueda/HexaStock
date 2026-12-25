@@ -25,7 +25,7 @@ rectangle {
 </style>
 
 ' One container per exercise. Its heading names the architecture idea;
-' the coloured boxes inside are what the exercise adds, coloured by role.
+' the colored boxes inside are what the exercise adds, colored by role.
 ' The numbered boxes form the spine: one exercise after the other, one tag each.
 ' They are neutral on purpose; no single exercise is the focus.
 !$IDEA = "<size:13><color:#3F536A>"

@@ -28,5 +28,5 @@ rnote over DB #DFF3E5
   <color:#155E35><b>Stored 1800.00 and 3 shares</b></color>
   over HTTP, sale 2 is a 409
 endrnote
-' The caption explains the colours: yellow = sale 1 holds the lock, red = sale 2 waits.
+' The caption explains the colors: yellow = sale 1 holds the lock, red = sale 2 waits.
 @enduml

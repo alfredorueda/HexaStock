@@ -12,7 +12,7 @@ skinparam rectangle {
   FontSize 13
 }
 skinparam ArrowFontSize 12
-' Supersession is history, not an error: slate arrows, not the red error colour.
+' Supersession is history, not an error: slate arrows, not the red error color.
 !$SUP = "#4F6F8F,thickness=2"
 
 package "Platform" as Plat <<bootstrap>> {
