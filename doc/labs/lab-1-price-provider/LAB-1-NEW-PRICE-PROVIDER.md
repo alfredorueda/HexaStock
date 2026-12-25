@@ -90,6 +90,8 @@ public class TwelveDataStockPriceProviderAdapter implements StockPriceProviderPo
 }
 ```
 
+Create the HTTP client with `RestClient.builder()`, as the existing adapters do. HexaStock has no `RestClient.Builder` bean to inject.
+
 **Strict rule:**
 
 * ✅ You may add new classes in the adapter layer
@@ -97,6 +99,7 @@ public class TwelveDataStockPriceProviderAdapter implements StockPriceProviderPo
 * ❌ You must NOT change the application services (`GetStockPriceService`, `PortfolioStockOperationsService`)
 * ❌ You must NOT change the domain (`Portfolio`, `Holding`, `Lot`)
 * ❌ You must NOT change the REST controllers
+* ❌ You must NOT change `SpringAppConfig`: it already receives whichever adapter is active
 
 This is the point of the lab: **only infrastructure changes**.
 
@@ -114,14 +117,28 @@ Put them in `src/main/resources`. Only the third file is required: the Finnhub a
 
 Then activate via:
 
-* `./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,twelvedata` from the repository root, after `docker compose up -d --wait mysql` (keep a persistence profile active). In Windows PowerShell: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,twelvedata"`
+* `./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa,twelvedata` from the repository root, after `docker compose up -d --wait mysql` (keep a persistence profile active). In Windows PowerShell:
+
+    ```powershell
+    .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=jpa,twelvedata"
+    ```
+
 * or `--spring.profiles.active=jpa,twelvedata` when launching the packaged application
 
 **Option B: Property-based selection**
 
 * `stock.price.provider=twelvedata`
 
-Then create conditional beans. For this option you may also change the `@Profile` line of the two existing adapters, and nothing else in them.
+Then put `@ConditionalOnProperty` on your adapter class, in place of `@Profile`. For this option you may also change the `@Profile` line of the two existing adapters, and nothing else in them.
+
+Give the property when you start the application:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=jpa \
+  -Dspring-boot.run.arguments=--stock.price.provider=twelvedata
+```
+
+In Windows PowerShell, use `.\mvnw.cmd`, write everything on one line and put quotes around each `-D` option. Do not write the property in `application.properties` or export it as an environment variable: the tests use the `mockfinhub` profile, so they would find two active adapters and fail.
 
 Your final result must allow:
 
@@ -150,7 +167,7 @@ Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), 
 
 ### 5) Tests (prove the adapter works without breaking the hexagon)
 
-Write one of these:
+Write one of these. With either one, also test the three cases of [section 4](#4-error-handling-contract-keep-behavior-consistent): each must end in the exception you chose.
 
 **Option A (strongly recommended): Adapter unit test with mocked HTTP**
 
@@ -165,7 +182,7 @@ Write one of these:
 **Option B: Add a dedicated full-stack test with a stubbed provider**
 
 * Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so Docker must be running; `./mvnw verify` runs it.
-* Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. Then point your adapter at a local HTTP stub with deterministic quotes.
+* Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. If you select by property, use the profiles `test` and `jpa` only, and give the property in `@TestPropertySource`. Then point your adapter at a local HTTP stub with deterministic quotes.
 * Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
 * The base class registers a user and signs in before each test, so its helper methods already send an access token.
 * If you copied `@Cacheable` from the other adapters, clear the cache `stockPrices` before you quote the same ticker at a new price. Otherwise the second quote returns the first price.
@@ -177,7 +194,7 @@ Start the application with your profile. You need your key for this part, or a l
 
 * **Swagger UI**, at `http://localhost:8081/swagger-ui.html`. Send `POST /api/auth/register` and then `POST /api/auth/sign-in` with [your e-mail and password](../../api/US-13-REGISTER-AND-SIGN-IN.md#request-example). Copy the `accessToken` of the answer, press **Authorize** and paste it. `GET /api/stocks/AAPL` now answers with the price from your adapter.
 * **[calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http)**, with the HTTP Client of IntelliJ IDEA. Run the requests from top to bottom: the first two register and sign in, and the others create a portfolio, buy and sell.
-* **The front end.** Start it as [its page](../../frontend/FRONTEND.md) says, but with your profile in place of `demomarket`. Create an account and a portfolio, press **Buy or sell** and choose a stock: *Price now* comes from your adapter. Skip the step that brings a year of history, because it needs `demomarket`. The label *simulated data* under the logo is always there.
+* **The front end.** Start it as [its page](../../frontend/FRONTEND.md) says, but with your profile in place of `demomarket` (or, if you select by property, with the profile `jpa` alone and your property). Create an account and a portfolio, press **Buy or sell** and choose a stock: *Price now* comes from your adapter. Skip the step that brings a year of history, because it needs `demomarket`. The label *simulated data* under the logo is always there.
 
 The access token lasts 10 minutes. If a request answers 401, sign in again. If you have restarted the application, register again first, because MySQL starts with empty tables.
 
