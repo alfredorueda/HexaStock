@@ -14,7 +14,7 @@ import java.util.Optional;
  * only good one. If an older token comes back, somebody has a copy: the session cannot
  * tell the thief from the owner, so it accepts neither and the application ends it.</p>
  *
- * <p>There is one honest exception. A page reloaded while its answer is still travelling
+ * <p>There is one honest exception. A page reloaded while its answer is still traveling
  * never receives the new token and sends the old one again. The token that was replaced
  * last is therefore still accepted for {@link #RETRY_WINDOW}.</p>
  *

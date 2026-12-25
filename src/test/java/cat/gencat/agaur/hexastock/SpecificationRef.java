@@ -46,7 +46,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.METHOD, ElementType.TYPE})
 @Repeatable(SpecificationRefs.class)
 public @interface SpecificationRef {
-    /** Scenario identifier, e.g. {@code "US-07.AC-1"} or {@code "US-07.FIFO-2"}. */
+    /** Scenario identifier, e.g. {@code "US-06.AC-1"} or {@code "US-07.FIFO-2"}. */
     String value();
 
     /** Whether this test operates at the domain or integration level. */

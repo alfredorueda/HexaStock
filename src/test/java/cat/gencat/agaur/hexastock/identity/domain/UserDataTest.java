@@ -22,7 +22,7 @@ class UserDataTest {
 
     @Test
     @DisplayName("an e-mail address is the same in capitals and with spaces around it")
-    void emailIsNormalised() {
+    void emailIsNormalized() {
         assertEquals(EmailAddress.of("alice@example.com"), EmailAddress.of("  Alice@Example.COM "));
     }
 
