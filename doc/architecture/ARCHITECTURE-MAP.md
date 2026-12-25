@@ -60,7 +60,7 @@ Details: [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 
 ## 4. The rules that keep it this way
 
-A wrong import **still compiles**; these ArchUnit tests fail the build ([why](../learning/LESSON-GUARD-THE-BOUNDARIES.md)). Run them alone:
+A wrong import **still compiles**; these ArchUnit tests fail the build ([why](../learning/LESSON-GUARD-THE-BOUNDARIES.md)). An import that the code never uses leaves no trace in the compiled class, so the rules do not see it: to watch a rule fail, use the type, for example in a field. Run them alone:
 
 ```bash
 ./mvnw test -Dgroups=architecture
@@ -77,7 +77,7 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 3. The application layer uses only Java, domain and application code, plus `jakarta.transaction` for `@Transactional`.
 4. The application layer does not know adapters or bootstrap.
 5. Inbound adapters call use cases (`port.in`), never services, `port.out` or outbound adapters.
-6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. 6b: outbound adapters never use each other. For example, JPA never uses MongoDB, and persistence never uses security.
+6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. 6b: outbound adapters never use each other. For example, JPA never uses MongoDB, and persistence never uses security. The rule compares packages: it does not see one price provider that uses another inside the `provider` package.
 7. Nothing depends on bootstrap.
 
 **Between features** (`FeatureBoundariesTest`):

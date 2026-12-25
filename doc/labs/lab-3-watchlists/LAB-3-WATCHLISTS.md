@@ -78,8 +78,8 @@ Before you start:
 
 1. Get prices only through `marketdata`'s public contract, `GetStockPriceUseCase`. Rule 9 fails if you use `StockPriceProviderPort` or a provider adapter.
 2. Wire the new services with `@Bean` methods in `SpringAppConfig` (`bootstrap`).
-3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules`. Add each one to `ArchitectureCoverageTest` together with its first class: that test fails while a package is empty. Rules 9 and 10 check the new feature automatically. Rule 14 is only about `portfolio`, so your use cases do not need a `UserId`.
-4. Run `./mvnw test -Dgroups=architecture` often. A wrong import still compiles; these tests catch it.
+3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules`, one line per layer, as for the other features: a single line for the whole of `watchlist` would let classes outside the layers escape the other rules. Add each one to `ArchitectureCoverageTest` together with its first class: that test fails while a package is empty. Rules 9 and 10 check the new feature automatically. Rule 14 is only about `portfolio`, so your use cases do not need a `UserId`.
+4. Run `./mvnw test -Dgroups=architecture` often. Code that uses a forbidden class still compiles; these tests catch it.
 5. Leave `SecurityConfig` as it is. It closes every new route to anyone who has not signed in; page 1 shows how to [call and test your routes](01-WATCHLIST-COMMANDS.md#call-your-routes).
 
 ## Attribution

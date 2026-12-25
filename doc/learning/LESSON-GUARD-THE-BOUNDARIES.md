@@ -36,6 +36,8 @@ static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
                 .as("Rule 5: inbound adapters call use cases (port.in), never services or persistence");
 ```
 
+Rule 5 only knows HexaStock's own packages. It does not see a controller that opens the database itself with a library class, such as `EntityManager`; a reviewer has to catch that.
+
 ## 3. Guided activity: break it, watch it fail, fix it
 
 1. Run the architecture rules. They pass.

@@ -82,7 +82,7 @@ A business change can legitimately affect DTOs and persistence mappings when it 
 
 When you change a constructor or a use case, some existing tests stop compiling. Updating those calls is part of the lab, but the results that they expect must not change. You do not need to update `doc/openapi.yaml`.
 
-The domain must not acquire Spring, JPA or MongoDB dependencies. Such an import would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
+The domain must not acquire Spring, JPA or MongoDB dependencies. Code that uses them would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
 
 REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application) and use Swagger UI or `calls.http`. The front end cannot choose a policy, and its texts speak only of FIFO. The exact numbers of section 2 belong in tests with fixed prices. In the running application, use `mockfinhub` to get lots at different prices.
 

@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>The package {@code architecture.forbidden} contains small classes that break
  * the rules on purpose (and one that follows them, for contrast). Each test runs one
  * real rule against them and expects a violation that names the offending class.
- * If someone weakens one of these rules by mistake, its test here turns red. The rules
+ * It is one concrete example, not a proof that every part of the rule is right. The rules
  * with a test are 1, 3, 5, 6b, 8, 9, 10, 11, 13 and 14.</p>
  *
  * <p>Why this matters: all features share one classpath, so the forbidden
