@@ -63,7 +63,7 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/book-route.svg)
 
-The course runs the three labs in number order. Each lab sits after the step that teaches what it needs. The extra exercises are optional: pick them up whenever you want more practice.
+The course runs the three labs in number order. Each lab sits after the step that teaches its main idea; section 3 of Lab 2 also uses step 5, which you read for Lab 1. The extra exercises are optional: pick them up whenever you want more practice.
 
 Step 7: [aggregates](DDD%20Portfolio%20and%20Transactions.md) and [concurrency](tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md).
 

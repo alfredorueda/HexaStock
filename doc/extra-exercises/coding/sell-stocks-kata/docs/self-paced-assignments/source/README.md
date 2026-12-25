@@ -32,7 +32,7 @@ Every diagram includes the shared style with a path relative to `diagrams/`:
 !include ../../../../../../../diagrams/style/hexastock-style.puml
 ```
 
-Use the role tags and arrow tokens of the [visual language](../../../../../../diagrams/README.md#visual-language): green domain, blue application and ports, amber inbound adapters, violet outbound adapters, grey outside systems. Then render and copy the PNG next to the text:
+Use the role tags and arrow tokens of the [visual language](../../../../../../diagrams/README.md#visual-language): green domain, blue application and ports, amber inbound adapters, violet outbound adapters, gray outside systems. Then render and copy the PNG next to the text:
 
 ```bash
 cd diagrams

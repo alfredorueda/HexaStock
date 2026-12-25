@@ -70,9 +70,11 @@ class MoneyTest {
         void shouldRefuseAHugeExponent() {
             BigDecimal huge = new BigDecimal("1e100000000");
             BigDecimal tiny = new BigDecimal("1e-100000000");
+            BigDecimal hugest = new BigDecimal("1e2147483648"); // its scale has no positive twin in an int
 
             assertThrows(InvalidAmountException.class, () -> Money.of(huge));
             assertThrows(InvalidAmountException.class, () -> Money.of(tiny));
+            assertThrows(InvalidAmountException.class, () -> Money.of(hugest));
         }
     }
 

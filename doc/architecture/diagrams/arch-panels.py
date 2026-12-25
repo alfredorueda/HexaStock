@@ -2,7 +2,7 @@
 
 PlantUML places nested packages well, but it cannot give four panels the same
 size and the same top edge. This script draws them as SVG with the HexaStock
-colours, using the Python standard library only, then converts each SVG to PNG
+colors, using the Python standard library only, then converts each SVG to PNG
 with rsvg-convert.
 
 Run from the repository root:
@@ -20,7 +20,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "Rendered")
 
-# Colours from doc/diagrams/style/hexastock-style.puml: (fill, border, text)
+# Colors from doc/diagrams/style/hexastock-style.puml: (fill, border, text)
 INK, INK_SOFT, LINE, LINE_SOFT, BRAND = "#1B2B3C", "#3F536A", "#566B84", "#B4C2D0", "#0A7584"
 SURFACE = "#F5F8FB"
 DOMAIN = ("#DFF3E5", "#2E9A5C", "#155E35")

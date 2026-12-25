@@ -20,7 +20,7 @@ Each of the first four parts has one owner. The last part is shared: each person
 
 {% hint style="info" %}
 
-Write the ports **on day one**, together, with the types they name (`WatchlistId`, `AlertEntry` and a first `Watchlist`) and the exceptions of the [error table](01-WATCHLIST-COMMANDS.md#the-rest-api). A port is a short interface; once it exists, the sentinel can run against a fake query port while the persistence person is still writing SQL.
+Write the ports **on day one**, together, with the types they name (`WatchlistId`, a first `Watchlist` with its `AlertEntry`, the query row and the signal) and the exceptions of the [error table](01-WATCHLIST-COMMANDS.md#the-rest-api). A port is a short interface; once it exists, the sentinel can run against a fake query port while the persistence person is still writing SQL.
 
 {% endhint %}
 

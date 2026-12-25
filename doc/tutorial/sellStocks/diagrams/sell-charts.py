@@ -1,7 +1,7 @@
 """Draw the Sell Stock charts that show quantities: shares, lots and money.
 
 PlantUML draws boxes and arrows well, but not "12 squares, 10 of them sold".
-This script writes those figures as SVG with the HexaStock colours, using the
+This script writes those figures as SVG with the HexaStock colors, using the
 Python standard library only, then converts each SVG to PNG with rsvg-convert.
 
 Run from the repository root:
@@ -22,7 +22,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "Rendered")
 
-# Colours from doc/diagrams/style/hexastock-style.puml
+# Colors from doc/diagrams/style/hexastock-style.puml
 INK, INK_SOFT, LINE, LINE_SOFT, BRAND = "#1B2B3C", "#3F536A", "#566B84", "#B4C2D0", "#0A7584"
 SURFACE = "#F5F8FB"
 DOMAIN = ("#DFF3E5", "#2E9A5C", "#155E35")
@@ -100,11 +100,11 @@ def shares(svg, x, y, sold, kept, size=26, gap=6, removed=False):
     return x + (sold + kept) * (size + gap) - gap
 
 
-def chip(svg, x, y, label, colours, size=16, w=None, anchor="start"):
+def chip(svg, x, y, label, colors, size=16, w=None, anchor="start"):
     w = w or (len(label) * size * 0.56 + 20)
     x0 = x - w / 2 if anchor == "middle" else x
-    svg.rect(x0, y, w, size + 14, colours[0], colours[1], sw=1.5, r=(size + 14) / 2)
-    svg.text(x0 + w / 2, y + size + 2, label, size=size, color=colours[2], weight="bold", anchor="middle")
+    svg.rect(x0, y, w, size + 14, colors[0], colors[1], sw=1.5, r=(size + 14) / 2)
+    svg.text(x0 + w / 2, y + size + 2, label, size=size, color=colors[2], weight="bold", anchor="middle")
     return w
 
 
@@ -158,10 +158,10 @@ def fifo_lot_by_lot():
     s.title("03 / DOMAIN", "FIFO, lot by lot: the oldest shares go first")
     # Legend
     lx = 330
-    for colours, label, dash in [((KEY[0], KEY[1]), "taken by the sale", None),
+    for colors, label, dash in [((KEY[0], KEY[1]), "taken by the sale", None),
                                  ((DOMAIN[0], DOMAIN[1]), "kept", None),
                                  (("#FFFFFF", LINE_SOFT), "removed lot", "4,3")]:
-        s.rect(lx, 88, 18, 18, colours[0], colours[1], sw=2, r=4, dash=dash)
+        s.rect(lx, 88, 18, 18, colors[0], colors[1], sw=2, r=4, dash=dash)
         s.text(lx + 26, 103, label, size=15, color=INK_SOFT)
         lx += 26 + len(label) * 8.2 + 30
     panels = [
@@ -180,14 +180,14 @@ def fifo_lot_by_lot():
         for j, (sold, kept, removed) in enumerate(lots):
             y = top + 62 + j * 62
             name = "Lot 1 · 100.00" if j == 0 else "Lot 2 · 120.00"
-            colour = LINE_SOFT if removed else INK_SOFT
-            s.text(x + 18, y + 2, name + ("  (removed)" if removed else ""), size=15, color=colour)
+            color = LINE_SOFT if removed else INK_SOFT
+            s.text(x + 18, y + 2, name + ("  (removed)" if removed else ""), size=15, color=color)
             shares(s, x + 18, y + 12, sold, kept, size=20, gap=6, removed=removed)
         s.text(x + 18, top + 202, l1, size=17, weight="bold")
         s.text(x + 18, top + 226, l2, size=16, color=INK_SOFT)
         cx = x + 18
-        for label, colours in chips:
-            cx += chip(s, cx, top + 244, label, colours, size=15) + 10
+        for label, colors in chips:
+            cx += chip(s, cx, top + 244, label, colors, size=15) + 10
         if i < 2:
             s.line(x + pw + 4, top + 145, x + pw + gap - 4, top + 145, arrow=True)
     # Result strip
@@ -207,9 +207,9 @@ def two_sellers():
     FEAT = ("#E9F0F7", "#4F6F8F", "#30465C")
     OKC = ("#FFFFFF", OK_COLOR, OK_COLOR)
 
-    def block(x, y, w, label, colours, dash=None, bold=False):
-        s.rect(x, y, w, 36, colours[0], colours[1], sw=2, r=8, dash=dash)
-        s.text(x + w / 2, y + 24, label, size=15, color=colours[2], weight="bold" if bold else "normal",
+    def block(x, y, w, label, colors, dash=None, bold=False):
+        s.rect(x, y, w, 36, colors[0], colors[1], sw=2, r=8, dash=dash)
+        s.text(x + w / 2, y + 24, label, size=15, color=colors[2], weight="bold" if bold else "normal",
                anchor="middle")
 
     def panel(top, heading, note, lanes, marker_x, retry=None):
@@ -221,9 +221,9 @@ def two_sellers():
         for i, (name, blocks) in enumerate(lanes):
             y = top + 56 + i * 54
             s.text(40, y + 24, name, size=15, color=INK_SOFT, weight="bold")
-            for x, w, label, colours, *rest in blocks:
-                block(x, y, w, label, colours, dash=rest[0] if rest else None,
-                      bold=colours in (WARN, KEY, OKC))
+            for x, w, label, colors, *rest in blocks:
+                block(x, y, w, label, colors, dash=rest[0] if rest else None,
+                      bold=colors in (WARN, KEY, OKC))
         if retry:
             x1, x2, y = retry
             s.line(x1, y, x2, y, color=WARN[1], sw=2)
@@ -254,8 +254,8 @@ def two_sellers():
     lx, ly = 40, 584
     items = [(OUTP, "load or save (persistence)"), (FEAT, "price from marketdata"), (DOMAIN, "domain rule"),
              (KEY, "commit"), (WARN, "rejected or failed")]
-    for colours, label in items:
-        s.rect(lx, ly, 20, 20, colours[0], colours[1], sw=2, r=4)
+    for colors, label in items:
+        s.rect(lx, ly, 20, 20, colors[0], colors[1], sw=2, r=4)
         s.text(lx + 28, ly + 16, label, size=15, color=INK_SOFT)
         lx += 28 + len(label) * 7.9 + 26
     s.text(40, 640, "Illustrative order of steps, not to time scale. The dashed line marks A's commit.", size=15,
@@ -273,12 +273,12 @@ def test_scope():
     cols = [("HTTP", "adapter", IN), ("Service", "", APP), ("Domain", "", DOMAIN),
             ("Persistence", "adapter", OUTP), ("MySQL or", "MongoDB", EXT)]
     gx, cw, top = 390, 118, 96
-    for i, (a, b, colours) in enumerate(cols):
+    for i, (a, b, colors) in enumerate(cols):
         x = gx + i * cw
-        s.rect(x + 3, top, cw - 6, 52, colours[0], colours[1], sw=2, r=8)
+        s.rect(x + 3, top, cw - 6, 52, colors[0], colors[1], sw=2, r=8)
         s.text(x + cw / 2, top + (22 if b else 32), a, size=15, color=INK, weight="bold", anchor="middle")
         if b:
-            s.text(x + cw / 2, top + 42, b, size=14, color=colours[2], anchor="middle")
+            s.text(x + cw / 2, top + 42, b, size=14, color=colors[2], anchor="middle")
         s.line(x + cw / 2, top + 56, x + cw / 2, 560, color="#E3EAF1", sw=2)
     rows = [
         (["HoldingTest"], "fast", 2, 2, "FIFO cost, remaining lots", None),
@@ -361,12 +361,12 @@ def max_sale_rule():
     # Example points from the exercise: E1-E4 are its Examples 1-4 (not exercise numbers).
     pts = [(3, 1, True, "E1"), (12, 10, True, "E2"), (22, 11, True, "E3"), (20, 11, False, "E4")]
     for x, y, ok, label in pts:
-        colour = OK_COLOR if ok else ERR_COLOR
-        s.circle(X(x), Y(y), 8, colour, "#FFFFFF", sw=2)
+        color = OK_COLOR if ok else ERR_COLOR
+        s.circle(X(x), Y(y), 8, color, "#FFFFFF", sw=2)
         # E3 sits on the rising 50% line, so its label goes below the point, in the allowed area.
         dx = -12 if label == "E4" else 12
         dy = 24 if label == "E3" else -10
-        s.text(X(x) + dx, Y(y) + dy, label, size=15, color=colour, weight="bold",
+        s.text(X(x) + dx, Y(y) + dy, label, size=15, color=color, weight="bold",
                anchor="start" if dx > 0 else "end")
     s.circle(X(15), Y(12), 8, "#FFFFFF", ERR_COLOR, sw=3)
     s.text(X(15) - 12, Y(12) - 10, "FIFO-2", size=15, color=ERR_COLOR, weight="bold", anchor="end")
@@ -389,8 +389,8 @@ def max_sale_rule():
     s.text(lx, y + 14, "EXAMPLES 1 TO 4", size=15, color=INK_SOFT, weight="bold")
     y += 44
     for x, yy, ok, label in pts:
-        colour = OK_COLOR if ok else ERR_COLOR
-        s.circle(lx + 8, y - 6, 7, colour, "#FFFFFF", sw=2)
+        color = OK_COLOR if ok else ERR_COLOR
+        s.circle(lx + 8, y - 6, 7, color, "#FFFFFF", sw=2)
         s.text(lx + 24, y, f"{label}: hold {x}, sell {yy}", size=16, color=INK)
         y += 28
     s.circle(lx + 8, y - 6, 7, "#FFFFFF", ERR_COLOR, sw=3)

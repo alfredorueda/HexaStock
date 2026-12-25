@@ -99,7 +99,7 @@ class Svg:
 # ---- end of chart kit ----
 
 NAME = "watchlist-delivery-failure-windows"
-ROWS = [  # title, first step, second step, what a restart does, consequence, consequence colour
+ROWS = [  # title, first step, second step, what a restart does, consequence, consequence color
     ("Send, then record success", ("send", "adapter_out"), ("record success", "application"),
      "nothing recorded: the alert can be sent again", "duplicate delivery", "warning"),
     ("Record success, then send", ("record success", "application"), ("send", "adapter_out"),

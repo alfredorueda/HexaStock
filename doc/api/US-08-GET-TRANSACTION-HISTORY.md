@@ -37,7 +37,7 @@ There is no pagination, date/ticker filtering or guaranteed ordering contract. T
 
 {% hint style="warning" %}
 
-**A passing test is not a filter.** The annotated integration test for the type parameter checks that records return. It does not establish filtering support. A future filtering feature must change the contract, implementation and assertions together.
+**The parameter is not a filter.** The annotated integration test sends `type=PURCHASE` and still expects the deposit in the answer. If you add filtering, that test fails: change the contract, the implementation and the assertions together.
 
 {% endhint %}
 

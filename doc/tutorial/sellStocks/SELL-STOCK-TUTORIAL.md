@@ -48,7 +48,7 @@ The [three labs](../../labs/LABS.md) build on this tutorial. [Lab 1 · A new pri
 ## Optional practice and reference
 
 * [Comprehension exercises](../../extra-exercises/comprehension/SELL-STOCK-COMPREHENSION.md) — short written answers; try each one after its stage.
-* [Coding exercises](../../extra-exercises/EXTRA-EXERCISES.md#optional-coding-exercises) — optional tasks that extend the baseline.
+* [Coding exercises](../../extra-exercises/EXTRA-EXERCISES.md#optional-coding-exercises) — two optional tasks that extend the baseline, and the sell stocks kata, a project of its own.
 * [References and further reading](SELL-STOCK-REFERENCE.md) — bibliography, companion chapters, source map and toolchain.
 * [Project overview](HEXASTOCK-PROJECT-OVERVIEW.md) — the broader system.
 * [Domain-only companion](SELL-STOCK-DOMAIN-TUTORIAL.md) — Stages 1–3 as three short sessions, with extra practice.

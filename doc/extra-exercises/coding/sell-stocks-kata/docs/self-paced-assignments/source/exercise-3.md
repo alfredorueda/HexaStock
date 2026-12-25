@@ -309,7 +309,7 @@ Three mistakes are common:
 
 - **No `@Transactional` on the adapter.** The mapper reads the lazy `holdings` list after `findById` has closed the database session: `LazyInitializationException`.
 - **`@GeneratedValue` on the ids.** The domain already set them, so Hibernate fails with a misleading "Row was already updated or deleted by another transaction". Write only `@Id private String id;`.
-- **No `orphanRemoval`.** An emptied lot can stay in the table as a row nobody reads: only the optional row-count test in Step 4 sees it. If it is missing on the holdings too, the contract test `soldOutHoldingIsRemoved` turns red.
+- **No `orphanRemoval`.** Without it on the holdings, a sold-out holding comes back, and `soldOutHoldingIsRemoved` is red. Without it on the lots, the row of an emptied lot stays: the port contract cannot see it, but selling the last share later fails with a foreign key error. The optional row-count test in Step 4 finds it.
 
 For now, each call to the adapter is one short transaction: loading is one, saving is another. Exercise 4 shows what can happen between the two.
 

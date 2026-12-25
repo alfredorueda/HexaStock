@@ -74,7 +74,7 @@ class JpaPessimisticLockingTest {
     }
 
     @Test
-    @DisplayName("the adapter loads a portfolio with the lock, so a second change has to wait")
+    @DisplayName("the adapter loads a portfolio with a write lock on its row")
     void getPortfolioById_locksTheRow() {
         springDataRepository.saveAndFlush(new PortfolioJpaEntity("p-lock", "user-alice", "LockTest",
                 new BigDecimal("1000.00"), NOW));

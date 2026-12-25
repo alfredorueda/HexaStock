@@ -39,7 +39,7 @@ public record Money(BigDecimal amount) {
      */
     public Money {
         Objects.requireNonNull(amount, "'amount' must not be null");
-        if (Math.abs(amount.scale()) > MAX_EXPONENT) { // rounding 1e100000000 takes half a minute
+        if (amount.scale() < -MAX_EXPONENT || amount.scale() > MAX_EXPONENT) { // rounding 1e100000000 takes half a minute
             throw new InvalidAmountException("The amount has too many digits");
         }
         amount = amount.setScale(SCALE, ROUNDING_MODE);

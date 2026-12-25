@@ -17,8 +17,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class RetriedUseCasesTest {
 
     @Test
-    @DisplayName("each one asks for a retry after a write conflict")
-    void everyChangeOfAPortfolioIsRetried() {
+    @DisplayName("deposit, withdraw, buy and sell ask for a retry after a write conflict")
+    void theFourChangesOfAPortfolioAreRetried() {
         assertThat(retriedMethodsOf(CashManagementService.class)).contains("deposit", "withdraw");
         assertThat(retriedMethodsOf(PortfolioStockOperationsService.class)).contains("buyStock", "sellStock");
     }

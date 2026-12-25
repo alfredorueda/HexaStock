@@ -53,7 +53,7 @@ export function OrderForm({ side, initialTicker, view, onDone }: Props) {
 
   const tickerError = checked && !isTicker(ticker) ? 'Write a ticker of one to five letters, such as AAPL.' : undefined;
   const quantityError =
-    checked && quantity === null ? 'Write a whole number of shares, from 1 to 999,999,999.' : undefined;
+    checked && quantity === null ? 'Write a whole number of shares, without commas, from 1 to 999999999.' : undefined;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();

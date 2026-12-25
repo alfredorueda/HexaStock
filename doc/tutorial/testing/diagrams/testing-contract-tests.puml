@@ -28,6 +28,7 @@ JpaTest -[hidden]right- MongoTest
 MongoTest -[hidden]right- MongoLock
 JpaTest -down-> Jpa : tests
 JpaLock -down-> JpaSpring : tests
+JpaLock -down-> Jpa : tests
 Jpa -left-> JpaSpring : uses
 MongoTest -down-> Mongo : tests
 MongoLock -down-> Mongo : tests

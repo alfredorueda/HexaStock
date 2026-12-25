@@ -43,7 +43,7 @@ To watch a rule fail on purpose, follow [Lesson: let the build guard the boundar
 
 There is one feature file per user story.
 
-A concrete gap illustrates why references need review: the transaction-history integration test supplies a `type` parameter and asserts that at least one record returns. It does not assert that all returned records have the requested type. `TransactionService` currently ignores that parameter. A passing annotated test therefore does not establish filtering support.
+A concrete example shows why references need review. The transaction-history integration test sends `type=PURCHASE` and expects both the deposit and the purchase, because `TransactionService` ignores that parameter. An earlier version only checked that at least one record came back. It carried the same `@SpecificationRef` and passed too, but it would have passed with a working filter as well. The annotation did not show the difference; the assertion does.
 
 When reviewing a scenario, compare its preconditions and every observable outcome with the test. Check values and state, not only that a response exists.
 

@@ -10,7 +10,7 @@
 '      <<port>>         inbound and outbound port interfaces        blue pill
 '      <<adapter_in>>   driving adapters: REST, scheduler, handlers amber
 '      <<adapter_out>>  driven adapters: JPA, MongoDB, quote APIs   violet
-'      <<external>>     databases, outside services, people         grey
+'      <<external>>     databases, outside services, people         gray
 '      <<feature>>      a whole feature seen from outside           steel
 '      <<bootstrap>>    composition root that wires adapters        slate
 '      <<test>>         tests and test doubles                      teal
