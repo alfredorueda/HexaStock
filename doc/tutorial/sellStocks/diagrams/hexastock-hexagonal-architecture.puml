@@ -108,7 +108,7 @@ legend bottom left
   | <$PORT_FILL> | Ports (interfaces) | portfolio.application.port.in / .out, marketdata.application.port.in / .out |
   | <$DOMAIN_FILL> | Domain Model | portfolio.domain, shared.domain |
   | <$OUT_FILL> | Driven Adapters | portfolio.adapter.out.persistence, marketdata.adapter.out.provider |
-  | <$FEATURE_FILL> | Another feature | marketdata (used only through GetStockPriceUseCase) |
+  | <$FEATURE_FILL> | Another feature | marketdata (the sale uses it only through GetStockPriceUseCase) |
   Packages are relative to cat.gencat.agaur.hexastock (one Maven module).
   All dependencies point **inward** toward the domain.
   The domain packages have no framework dependencies (checked by ArchUnit).

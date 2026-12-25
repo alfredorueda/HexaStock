@@ -27,7 +27,7 @@ The editable PlantUML sources load the shared HexaStock style, directly or throu
 
 ## Update a diagram
 
-Edit the source, render both formats, inspect the result, then synchronize the PNG used by GitBook. To draw a strip for a new stage, copy a `sell-path-N.puml` file and change `$STAGE`. Follow the [diagram maintenance commands](../../../diagrams/README.md). All diagrams were last rendered with PlantUML 1.2025.4 and Graphviz, with 180 DPI PNG output set in the shared style. Preserve relative includes when rendering. A shared-style change requires rerendering all diagrams that include it, including the architecture, reporting, rich/anemic, and watchlist figures.
+Edit the source, render both formats, inspect the result, then synchronize the PNG used by GitBook. To draw a strip for a new stage, copy a `sell-path-N.puml` file and change `$STAGE`. Follow the [diagram maintenance commands](../../../diagrams/README.md). All diagrams were last rendered with PlantUML 1.2025.4 and Graphviz, with 180 DPI PNG output set in the shared style. Preserve relative includes when rendering. A shared-style change requires rerendering all diagrams that include it, including the architecture, reporting, and watchlist figures.
 
 The book embeds PNGs from `.gitbook/assets` using relative paths and descriptive alt text. Each figure links to its SVG for zooming; the table above names its source. The “you are here” strips are the exception: they are navigation, so they have short alt text and no full-size link. Commit the source, both rendered formats and the GitBook PNG together; the two PNG copies must be identical.
 
