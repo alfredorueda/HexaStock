@@ -40,7 +40,7 @@ The [API reference](../stock-portfolio-api-specification.md) provides a separate
 
 ### 2. Gherkin Feature Files
 
-The [`doc/features/`](../features/) directory contains one `.feature` file per use case:
+The [`doc/features/`](https://github.com/alfredorueda/HexaStock/tree/main/doc/features) directory contains one `.feature` file per use case:
 
 | Feature File | Use Case | Scenarios |
 |---|---|---|
