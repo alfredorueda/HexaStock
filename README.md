@@ -135,13 +135,11 @@ The implemented baseline supports portfolios, cash movements, purchases, FIFO sa
 
 ## Acknowledgments
 
-The pedagogical idea behind HexaStock — building a financial portfolio system as a Project-Based Learning experience — was first encountered during software engineering training engagements delivered in collaboration with [Neueda](https://neueda.com/), where the author works as an instructor for major international financial institutions. That experience inspired the later creation and expansion of HexaStock as a dedicated open-source project focused on Hexagonal Architecture and Domain-Driven Design.
+HexaStock is a personal project I developed in my own time. My use of it has always been academic and has so far been limited to teaching at [TecnoCampus](https://www.tecnocampus.cat/).
 
-A special acknowledgment goes to [Agència de Gestió d'Ajuts Universitaris i de Recerca (AGAUR)](https://agaur.gencat.cat/ca/inici), part of the Public Administration of Catalonia, where HexaStock was first formally adopted for institutional training.
+The idea of using a stock portfolio to teach software design came from my experience as an instructor with [Neueda](https://neueda.com/). In HexaStock, students can follow the same sale through two architectures and see how each design affects the code they write and test.
 
-Particular thanks to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/), whose initiative led to that first organizational implementation.
-
-The project was later open-sourced and continues to evolve. Until December 2026, its Java packages carried the prefix `cat.gencat.agaur.hexastock`, which reflected that early institutional context.
+I am grateful to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/) and to [AGAUR](https://agaur.gencat.cat/ca/inici). The [book acknowledgments](doc/ACKNOWLEDGEMENTS.md) also recognise the colleagues and students who helped shape the project.
 
 ## License
 
@@ -169,8 +167,6 @@ For commercial use, including commercial training, paid courses, corporate progr
 - **Book and editorial written content** are licensed under CC BY-NC 4.0.
 
 This dual-license approach is intentional: the software remains open source under Apache 2.0, while the book is shared openly for learning and non-commercial educational use under Creative Commons.
-
-> If you use HexaStock in a university course, a corporate training programme, a consulting engagement, or as the foundation for your own project, the author would genuinely appreciate hearing about it. A quick note — an issue, a discussion, or a message — goes a long way and helps the project grow in the right directions. **This is a courtesy invitation, not a legal requirement.**
 
 ## Using HexaStock? Let us know
 
