@@ -127,7 +127,7 @@ Start with [session 1: test rules and orchestration](testing/01-RULES-AND-ORCHES
 - [Sell Stock Tutorial](sellStocks/SELL-STOCK-TUTORIAL.md) — end-to-end use case traced through every code layer
 - [Tutorial README — Traceability Chain](README.md) — `@SpecificationRef` architecture and identifier conventions
 - [Stock Portfolio API Specification](../stock-portfolio-api-specification.md) — every use case with its acceptance criteria
-- [Gherkin Feature Files](../features/) — one `.feature` file per use case, describing its behavior; they are not executed, and JUnit tests point to their scenario IDs with `@SpecificationRef`
+- [Gherkin Feature Files](https://github.com/alfredorueda/HexaStock/tree/main/doc/features) — one `.feature` file per use case, describing its behavior; they are not executed, and JUnit tests point to their scenario IDs with `@SpecificationRef`
 - [Concurrency Control: Pessimistic Locking and Optimistic Concurrency](CONCURRENCY-PESSIMISTIC-LOCKING.md) — race-condition demonstrations with real tests
 - [Architecture map](../architecture/ARCHITECTURE-MAP.md) — the feature packages and the architecture rules the ArchUnit tests check
 
