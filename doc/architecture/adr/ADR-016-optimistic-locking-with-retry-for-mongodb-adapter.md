@@ -36,7 +36,7 @@ The broad retry policy and any future non-transactional side effects deserve rev
 
 `PortfolioDocument`, `MongoPortfolioRepository`, the repository’s transaction-scoped version map, `RetryOnWriteConflict`, `RetryOnWriteConflictAspect`, and MongoDB transaction configuration define the mechanism. Shared port tests verify selected common behavior; `MongoOptimisticLockingTest` exercises version conflicts.
 
-Since issue #50, [`RetryOnWriteConflictAspect`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) (package `bootstrap`) runs the attempts with the retry support built into Spring Framework 7 (`org.springframework.core.retry`) instead of Spring Retry. The policy is unchanged. The `@RetryOnWriteConflict` annotation lives in `shared.application`. `RetryOnWriteConflictAspectTest` checks the policy without Docker.
+Since issue #50, [`RetryOnWriteConflictAspect`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/RetryOnWriteConflictAspect.java) (package `bootstrap`) runs the attempts with the retry support built into Spring Framework 7 (`org.springframework.core.retry`) instead of Spring Retry. The policy is unchanged. The `@RetryOnWriteConflict` annotation lives in `shared.application`. `RetryOnWriteConflictAspectTest` checks the policy without Docker.
 
 ## Relation to other specifications
 

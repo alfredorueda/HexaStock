@@ -40,7 +40,7 @@ The import is `jakarta.transaction.Transactional`. Spring applies it only to the
 
 ## JPA: serialize access to the portfolio
 
-The JPA lookup in [JpaPortfolioSpringDataRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) uses:
+The JPA lookup in [JpaPortfolioSpringDataRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/springdatarepository/JpaPortfolioSpringDataRepository.java) uses:
 
 ```java
 @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -62,7 +62,7 @@ The quote is fetched while the lock is held, so a slow provider holds the lock l
 
 The MongoDB adapter uses `@Version` on `PortfolioDocument` and remembers the version it loaded, so a stale write fails instead of silently replacing newer state. `MongoPersistenceConfig` supplies a `MongoTransactionManager`.
 
-`@RetryOnWriteConflict` (a plain annotation in `shared.application`) marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save. It makes **3 total attempts** by default, 50 ms apart; if all fail, the last exception is thrown.
+`@RetryOnWriteConflict` (a plain annotation in `shared.application`) marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save. It makes **3 total attempts** by default, 50 ms apart; if all fail, the last exception is thrown.
 
 A retry may use a different market price. Sending the same request again after a commit can sell again.
 

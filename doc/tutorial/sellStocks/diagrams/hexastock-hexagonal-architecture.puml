@@ -109,7 +109,7 @@ legend bottom left
   | <$DOMAIN_FILL> | Domain Model | portfolio.domain, shared.domain |
   | <$OUT_FILL> | Driven Adapters | portfolio.adapter.out.persistence, marketdata.adapter.out.provider |
   | <$FEATURE_FILL> | Another feature | marketdata (the sale uses it only through GetStockPriceUseCase) |
-  Packages are relative to cat.gencat.agaur.hexastock (one Maven module).
+  Packages are relative to io.github.alfredorueda.hexastock (one Maven module).
   All dependencies point **inward** toward the domain.
   The domain packages have no framework dependencies (checked by ArchUnit).
   PortfolioRestController: POST /api/portfolios/{id}/sales

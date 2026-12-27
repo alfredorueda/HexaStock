@@ -18,7 +18,7 @@ The build was also heavier than needed: sibling modules had to be installed befo
 ## Decision
 
 1. **One Maven module.** A single `pom.xml` with `src/main/java`, `src/main/resources`, `src/test/java` and `src/test/resources`. The artifact is an executable Spring Boot **JAR** (`target/hexastock-0.0.1-SNAPSHOT.jar`).
-2. **Features first.** The first package level below `cat.gencat.agaur.hexastock` names business capabilities:
+2. **Features first.** The first package level below `io.github.alfredorueda.hexastock` names business capabilities:
    * `portfolio`: portfolios, cash, buying and selling, history and performance. They share the `Portfolio` aggregate and its consistency rules, so they stay together.
    * `marketdata`: stock quotes from external providers.
    * `shared`: a small shared kernel (`Money`, `Price`, `ShareQuantity`, `Ticker`, their exceptions, the `@RetryOnWriteConflict` marker and the HTTP mapping of their errors).
@@ -55,8 +55,8 @@ We named the inbound adapter package `adapter.in.web` (not `rest`) so that it li
 ## Repository evidence
 
 * `pom.xml`: single module, `<artifactId>hexastock</artifactId>`, jar packaging.
-* `src/main/java/cat/gencat/agaur/hexastock/{portfolio,marketdata,identity,shared,bootstrap}`.
-* `src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java`: the rules.
+* `src/main/java/io/github/alfredorueda/hexastock/{portfolio,marketdata,identity,shared,bootstrap}`.
+* `src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java`: the rules.
 * `ArchitectureRulesCatchViolationsTest` and `architecture/forbidden/`: deliberately broken classes (test tree only) that prove most of the rules fail.
 * `.github/workflows/build.yml`: "Architecture rules" step.
 

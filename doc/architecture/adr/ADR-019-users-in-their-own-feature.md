@@ -43,9 +43,9 @@ See [signing in, step by step](../../frontend/02-SIGNING-IN.md).
 
 ## Repository evidence
 
-* `src/main/java/cat/gencat/agaur/hexastock/identity`: the feature. `Session` holds the rotation rule; `RefreshCookie` builds the cookie.
-* [`SecurityConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SecurityConfig.java) and `SecurityProblems` in `bootstrap`: which requests need a token, and the 401 answer.
-* [`OwnedPortfolios`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/OwnedPortfolios.java): the check of the owner.
+* `src/main/java/io/github/alfredorueda/hexastock/identity`: the feature. `Session` holds the rotation rule; `RefreshCookie` builds the cookie.
+* [`SecurityConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/SecurityConfig.java) and `SecurityProblems` in `bootstrap`: which requests need a token, and the 401 answer.
+* [`OwnedPortfolios`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/service/OwnedPortfolios.java): the check of the owner.
 * Tests: `SessionTest`, `SessionServiceTest`, `AccessTokenTest`, `AuthRestIntegrationTest`, `PortfolioOwnershipTest`.
 
 ## Relation to other specifications

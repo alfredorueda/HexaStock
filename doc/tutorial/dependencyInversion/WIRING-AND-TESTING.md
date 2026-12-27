@@ -15,7 +15,7 @@ public PortfolioStockOperationsService(
         TransactionPort transactionPort)
 ```
 
-This signature is an excerpt, not a complete class. The full implementation is in [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java).
+This signature is an excerpt, not a complete class. The full implementation is in [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/service/PortfolioStockOperationsService.java).
 
 `PortfolioPort` and `TransactionPort` are portfolio's outbound ports. `GetStockPriceUseCase` is market data's public contract.
 

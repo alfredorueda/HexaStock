@@ -106,15 +106,15 @@ This runs all the tests (about 500), including Spring tests and real MySQL and M
 
 A *portfolio* owns cash and holdings. A holding groups purchase lots for one ticker. A sale consumes the oldest remaining lots first: First In, First Out (FIFO).
 
-The code is **one Maven module**, organized **by feature first** and **hexagonal inside each feature**. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
+The code is **one Maven module**, organized **by feature first** and **hexagonal inside each feature**. Everything lives under `src/main/java/io/github/alfredorueda/hexastock`:
 
 | Package | Responsibility |
 |---|---|
-| [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history, and reports of holdings and of value over time. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
-| [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock prices from Finnhub, Alpha Vantage or one of two demonstration adapters. Other features use it only through `GetStockPriceUseCase` and `GetClosingPricesUseCase`. |
-| [`identity`](src/main/java/cat/gencat/agaur/hexastock/identity) | User accounts, sessions, and the tokens that prove who is calling. |
-| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`, `UserId`. |
-| [`bootstrap`](src/main/java/cat/gencat/agaur/hexastock/bootstrap) | Wires services and adapters together (the composition root). |
+| [`portfolio`](src/main/java/io/github/alfredorueda/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history, and reports of holdings and of value over time. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
+| [`marketdata`](src/main/java/io/github/alfredorueda/hexastock/marketdata) | Stock prices from Finnhub, Alpha Vantage or one of two demonstration adapters. Other features use it only through `GetStockPriceUseCase` and `GetClosingPricesUseCase`. |
+| [`identity`](src/main/java/io/github/alfredorueda/hexastock/identity) | User accounts, sessions, and the tokens that prove who is calling. |
+| [`shared`](src/main/java/io/github/alfredorueda/hexastock/shared) | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`, `UserId`. |
+| [`bootstrap`](src/main/java/io/github/alfredorueda/hexastock/bootstrap) | Wires services and adapters together (the composition root). |
 
 Inside each feature: `domain` (business rules, plain Java), `application` (use cases and the ports they need) and `adapter` (web, persistence, providers, security). Tests sit in the same packages under `src/test/java`.
 
@@ -142,7 +142,7 @@ A special acknowledgment goes to [Agència de Gestió d'Ajuts Universitaris i de
 
 Particular thanks to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/), whose initiative led to that first organizational implementation.
 
-The original Java package prefix `cat.gencat.agaur.hexastock` reflects this early institutional context. The project was later open-sourced and continues to evolve.
+The project was later open-sourced and continues to evolve. Until December 2026, its Java packages carried the prefix `cat.gencat.agaur.hexastock`, which reflected that early institutional context.
 
 ## License
 

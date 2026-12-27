@@ -116,7 +116,7 @@ Write at least some tests proving:
 
 More test ideas, with a holding of 30 shares: selling 10 succeeds, selling 15 succeeds, and selling 16 fails without changing cash or lots. Also test a sale of more shares than the holding has, and a sale of zero shares. Start each test from a fresh portfolio, so that an earlier sale does not change the starting point of the next example.
 
-Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` and tag the class with `@Tag("fast")`, like `PortfolioTest`. Then run `./mvnw test -Dgroups=fast` (no Docker needed).
+Put the tests in `src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/` and tag the class with `@Tag("fast")`, like `PortfolioTest`. Then run `./mvnw test -Dgroups=fast` (no Docker needed).
 
 ### 4. Reflection (written)
 

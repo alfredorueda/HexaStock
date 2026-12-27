@@ -462,7 +462,7 @@ Two people sell 10 of Alice's 15 AAPL shares at the same moment. Each loads its 
 ## Where this is in HexaStock
 
 ::: note
-HexaStock has the same aggregate. `Portfolio`, `Holding`, `Lot` and `SellResult` are in [`portfolio.domain`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java), and the value objects are in `shared.domain`. Its ArchUnit Rule 1 is the same as your first rule in Step 5 ([`ArchitectureRules.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java)). Read next:
+HexaStock has the same aggregate. `Portfolio`, `Holding`, `Lot` and `SellResult` are in [`portfolio.domain`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Portfolio.java), and the value objects are in `shared.domain`. Its ArchUnit Rule 1 is the same as your first rule in Step 5 ([`ArchitectureRules.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java)). Read next:
 
 - [Stage 2 of the sell tutorial: model and test the aggregate](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md)
 - [Stage 3: follow the FIFO algorithm](https://github.com/alfredorueda/HexaStock/blob/main/doc/tutorial/sellStocks/SELL-STOCK-03-FIFO.md)

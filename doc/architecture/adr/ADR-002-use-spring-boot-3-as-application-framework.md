@@ -38,7 +38,7 @@ Use Spring Boot 3.5.0 (with Spring Framework 6.x) as the application framework. 
 - `adapters-outbound-persistence-jpa/pom.xml`: `spring-boot-starter-data-jpa`
 - `adapters-outbound-market/pom.xml`: `spring-boot-starter-web`, `spring-boot-starter-cache`
 - `bootstrap/pom.xml`: `spring-boot-starter`, `spring-boot-maven-plugin`
-- `HexaStockApplication.java`: `@SpringBootApplication(scanBasePackages = "cat.gencat.agaur.hexastock")`
+- `HexaStockApplication.java`: `@SpringBootApplication(scanBasePackages = "io.github.alfredorueda.hexastock")`
 - `application/pom.xml`: `jakarta.transaction-api` dependency (standard API for `@Transactional`; zero Spring compile-time dependencies)
 - `AbstractPortfolioRestIntegrationTest.java`: `@SpringBootTest(webEnvironment = RANDOM_PORT)`
 
