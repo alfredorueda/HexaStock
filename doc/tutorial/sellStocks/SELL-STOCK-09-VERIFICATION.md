@@ -18,7 +18,7 @@ Each test is evidence for its own assertions, not proof of every input, failure 
 
 ## Make the price sequence deterministic
 
-The [trading integration test](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java) imports a `@TestConfiguration` with a `@Primary` price adapter. Its constructor needs a fallback price:
+The [trading integration test](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java) imports a `@TestConfiguration` with a `@Primary` price adapter. Its constructor needs a fallback price:
 
 ```java
 @Bean

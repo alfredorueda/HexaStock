@@ -25,7 +25,7 @@ Some companion studies introduce extensions or alternative implementations. Use 
 
 ## Source map
 
-All links below target `main`. The code is one Maven module, organized by feature first (`portfolio`, `marketdata`, `identity`), plus the `shared` kernel and the `bootstrap` wiring package. Package names are relative to `cat.gencat.agaur.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
+All links below target `main`. The code is one Maven module, organized by feature first (`portfolio`, `marketdata`, `identity`), plus the `shared` kernel and the `bootstrap` wiring package. Package names are relative to `io.github.alfredorueda.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
 
 | Concern | Package |
 | --- | --- |
@@ -42,13 +42,13 @@ All links below target `main`. The code is one Maven module, organized by featur
 | Users and sessions | `identity` |
 | Application wiring, security and retry aspect | `bootstrap` |
 
-* [Domain scenario tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java)
-* [Holding algorithm tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/HoldingTest.java)
-* [Domain traceability annotation](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java)
-* [HTTP test base](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/AbstractPortfolioRestIntegrationTest.java)
-* [Trading integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java)
-* [Missing-portfolio integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioErrorHandlingRestIntegrationTest.java)
-* [Architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java)
+* [Domain scenario tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java)
+* [Holding algorithm tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/HoldingTest.java)
+* [Domain traceability annotation](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/SpecificationRef.java)
+* [HTTP test base](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/AbstractPortfolioRestIntegrationTest.java)
+* [Trading integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java)
+* [Missing-portfolio integration tests](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioErrorHandlingRestIntegrationTest.java)
+* [Architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java)
 
 ## Toolchain in context
 

@@ -12,7 +12,7 @@ The project follows a specification-first workflow where Gherkin scenarios defin
 
 > **Update (issue #50):** The annotation used to live in the `domain` module's test-jar, so that other modules could see it. With one Maven module the test-jar is gone. The annotation now sits in the root test package, and every test can use it directly.
 
-Define a custom `@SpecificationRef` annotation in the root test package (`cat.gencat.agaur.hexastock` under `src/test/java`) that allows tests to declare which Gherkin scenario they verify:
+Define a custom `@SpecificationRef` annotation in the root test package (`io.github.alfredorueda.hexastock` under `src/test/java`) that allows tests to declare which Gherkin scenario they verify:
 
 ```java
 @Retention(RUNTIME)
@@ -52,9 +52,9 @@ Gherkin scenario identifiers follow the convention `US-XX.AC-N` or `US-XX.FIFO-N
 
 ## Repository evidence
 
-- [`src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/SpecificationRef.java): annotation definition with `value`, `level`, `feature` elements
-- [`SpecificationRefs.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/SpecificationRefs.java): container annotation for `@Repeatable`
-- [`TestLevel.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/TestLevel.java): enum `DOMAIN`, `INTEGRATION`
+- [`src/test/java/io/github/alfredorueda/hexastock/SpecificationRef.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/SpecificationRef.java): annotation definition with `value`, `level`, `feature` elements
+- [`SpecificationRefs.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/SpecificationRefs.java): container annotation for `@Repeatable`
+- [`TestLevel.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/TestLevel.java): enum `DOMAIN`, `INTEGRATION`
 - `PortfolioTradingRestIntegrationTest.java`: `@SpecificationRef(value = "US-07.FIFO-1", level = TestLevel.INTEGRATION, feature = "sell-stocks.feature")`
 - `PortfolioLifecycleRestIntegrationTest.java`: Multiple `@SpecificationRef` annotations on test methods
 - `PortfolioTest.java`: `@SpecificationRef(value = "US-01.AC-1", level = TestLevel.DOMAIN, feature = "create-portfolio.feature")` and similar annotations on domain tests

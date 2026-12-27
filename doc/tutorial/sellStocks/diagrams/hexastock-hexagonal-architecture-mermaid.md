@@ -92,7 +92,7 @@ flowchart LR
 | **Market Data Feature** | Purple | Its own small hexagon: the quote use case, its service, the provider port and the provider adapters | `marketdata.application`, `marketdata.adapter.out.provider` |
 | **Driven Adapters** | Red | JPA persistence and external API clients | `portfolio.adapter.out.persistence.jpa`, `marketdata.adapter.out.provider` |
 
-Packages are relative to `cat.gencat.agaur.hexastock`. Everything lives in one Maven module, so a wrong import still compiles. ArchUnit tests guard these borders when you run `./mvnw test` (see the [architecture map](../../../architecture/ARCHITECTURE-MAP.md)).
+Packages are relative to `io.github.alfredorueda.hexastock`. Everything lives in one Maven module, so a wrong import still compiles. ArchUnit tests guard these borders when you run `./mvnw test` (see the [architecture map](../../../architecture/ARCHITECTURE-MAP.md)).
 
 **Arrow conventions:**
 

@@ -34,7 +34,7 @@ The numbers 1 to 5 are the same steps on both branches.
 
 On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
 
-The loop is the same, line for line ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it; in production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
+The loop is the same, line for line ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it; in production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
 
 ## The service owns the transaction
 
@@ -44,8 +44,8 @@ One sale is one database transaction on both branches: lock the portfolio, sell,
 
 The annotation is different:
 
-* **`main`:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java) has `jakarta.transaction.Transactional` on the class and no Spring annotation. [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) creates the bean, and Spring applies the transaction.
-* **Teaching:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/PortfolioStockOperationsService.java) is a `@Service`, and each method has Spring's `@Transactional`, as in IAL.
+* **`main`:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/service/PortfolioStockOperationsService.java) has `jakarta.transaction.Transactional` on the class and no Spring annotation. [`SpringAppConfig`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/SpringAppConfig.java) creates the bean, and Spring applies the transaction.
+* **Teaching:** [`PortfolioStockOperationsService`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/PortfolioStockOperationsService.java) is a `@Service`, and each method has Spring's `@Transactional`, as in IAL.
 
 Both also retry the sale after a write conflict. See [Stage 7: protect consistency](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md).
 
@@ -66,17 +66,17 @@ SellResult result = portfolio.sell(ticker, quantity, price);
 // no save: JPA writes the changes at commit
 ```
 
-On `main`, `load` gets the portfolio from [`PortfolioPort`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/out/PortfolioPort.java), an interface the core owns, and checks that it belongs to the user. [`JpaPortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it. It locks the row, then [`PortfolioMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) copies the JPA entity into a new domain `Portfolio`. JPA does not track that copy. So the service must call `savePortfolio`, which maps it back and calls Spring Data `save`.
+On `main`, `load` gets the portfolio from [`PortfolioPort`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/port/out/PortfolioPort.java), an interface the core owns, and checks that it belongs to the user. [`JpaPortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it. It locks the row, then [`PortfolioMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) copies the JPA entity into a new domain `Portfolio`. JPA does not track that copy. So the service must call `savePortfolio`, which maps it back and calls Spring Data `save`.
 
-On the teaching branch, [`PortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/cat/gencat/agaur/hexastock/portfolio/persistence/PortfolioRepository.java) is a Spring Data interface on the `Portfolio` entity itself, with the same row lock. JPA tracks the entity it returned. At commit, Hibernate sees what changed (dirty checking): it updates the balance and lot 2, and deletes the empty lot 1.
+On the teaching branch, [`PortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/persistence/PortfolioRepository.java) is a Spring Data interface on the `Portfolio` entity itself, with the same row lock. JPA tracks the entity it returned. At commit, Hibernate sees what changed (dirty checking): it updates the balance and lot 2, and deletes the empty lot 1.
 
 The history row is saved with an explicit call on both branches.
 
 ## Lots come back oldest first
 
-FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("purchasedAt ASC")` on a JPA mapping: on [`HoldingJpaEntity`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/entity/HoldingJpaEntity.java) on `main`, on `Holding` itself on the teaching branch.
+FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("purchasedAt ASC")` on a JPA mapping: on [`HoldingJpaEntity`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/entity/HoldingJpaEntity.java) on `main`, on `Holding` itself on the teaching branch.
 
-`main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. The domain does not trust the adapter, and the [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
+`main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. The domain does not trust the adapter, and the [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
 
 The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) does it another way: its JPA entities use `@OrderColumn`, so the table stores each lot's position.
 
@@ -86,7 +86,7 @@ The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) doe
 
 **It buys:**
 
-* **A plain Java domain.** Rule 1 in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java) keeps JPA and Spring out, so the business shapes the model, not the tables.
+* **A plain Java domain.** Rule 1 in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java) keeps JPA and Spring out, so the business shapes the model, not the tables.
 * **Swappable storage.** MongoDB is a second adapter behind `PortfolioPort`. Start with the `mongodb` profile and no service changes.
 * **Dependency inversion.** The database code depends on the core's interface, not the other way round.
 

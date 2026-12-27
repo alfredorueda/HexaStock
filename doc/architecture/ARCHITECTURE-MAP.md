@@ -4,7 +4,7 @@
 
 ## 1. First level: features
 
-Open `src/main/java/cat/gencat/agaur/hexastock`. The folders are business capabilities, not technologies.
+Open `src/main/java/io/github/alfredorueda/hexastock`. The folders are business capabilities, not technologies.
 
 ![Top-level packages: bootstrap wires identity, portfolio and marketdata; portfolio uses marketdata only through GetStockPriceUseCase and GetClosingPricesUseCase; the three features use shared](../../.gitbook/assets/feature-first-overview.png)
 
@@ -91,7 +91,7 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 10. Inside a feature, only the application layer uses other features; domain and adapters never do.
 11. `shared` depends on no feature and not on `bootstrap`. 11b: no cycles between the features, `shared` and `bootstrap`.
 
-A new feature such as `watchlist` is checked automatically: rules 9 and 10 spot features by their layers. Rules only look under `cat.gencat.agaur.hexastock`, so Spring Data's `org.springframework.data.domain` is not a HexaStock `domain`.
+A new feature such as `watchlist` is checked automatically: rules 9 and 10 spot features by their layers. Rules only look under `io.github.alfredorueda.hexastock`, so Spring Data's `org.springframework.data.domain` is not a HexaStock `domain`.
 
 **Coverage** (`ArchitectureCoverageTest`):
 
@@ -121,6 +121,6 @@ In `marketdata/adapter/out/provider`, implementing `StockPriceProviderPort`. The
 
 </details>
 
-**Source:** [pom.xml](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml), [wiring](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java), [architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java).
+**Source:** [pom.xml](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml), [wiring](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/SpringAppConfig.java), [architecture rules](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java).
 
 Next: [runtime and verification](RUNTIME-AND-VERIFICATION.md).

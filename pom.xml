@@ -8,7 +8,7 @@
         <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>cat.gencat.agaur</groupId>
+    <groupId>io.github.alfredorueda</groupId>
     <artifactId>hexastock</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>HexaStock</name>

@@ -83,7 +83,7 @@ To see the use cases in a browser, start the [front end](../frontend/FRONTEND.md
 
 ## Find your way in the code
 
-The code is organized **by feature first**. Open `src/main/java/cat/gencat/agaur/hexastock`:
+The code is organized **by feature first**. Open `src/main/java/io/github/alfredorueda/hexastock`:
 
 ```text
 portfolio/    portfolios, cash, buy and sell, history, reports

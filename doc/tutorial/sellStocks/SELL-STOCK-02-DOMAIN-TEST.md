@@ -37,18 +37,18 @@ For what `SellResult` does *not* check, see [invariants and their limits](../../
 
 ## Turn the scenario into a test
 
-The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with [`US-07.FIFO-2`](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature#L73-L87), the Gherkin scenario it checks. Read that method first.
+The existing [PortfolioTest.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java) contains `shouldSellSharesUsingFIFOThroughPortfolioAggregateRoot_GherkinScenario`, annotated with [`US-07.FIFO-2`](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature#L73-L87), the Gherkin scenario it checks. Read that method first.
 
-For a standalone version without hidden test fixtures, you can put this complete class in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/SellStockTutorialTest.java` in a practice checkout, next to `PortfolioTest`:
+For a standalone version without hidden test fixtures, you can put this complete class in `src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/SellStockTutorialTest.java` in a practice checkout, next to `PortfolioTest`:
 
 ```java
-package cat.gencat.agaur.hexastock.portfolio.domain;
+package io.github.alfredorueda.hexastock.portfolio.domain;
 
-import cat.gencat.agaur.hexastock.shared.domain.Money;
-import cat.gencat.agaur.hexastock.shared.domain.Price;
-import cat.gencat.agaur.hexastock.shared.domain.ShareQuantity;
-import cat.gencat.agaur.hexastock.shared.domain.Ticker;
-import cat.gencat.agaur.hexastock.shared.domain.UserId;
+import io.github.alfredorueda.hexastock.shared.domain.Money;
+import io.github.alfredorueda.hexastock.shared.domain.Price;
+import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
+import io.github.alfredorueda.hexastock.shared.domain.Ticker;
+import io.github.alfredorueda.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -94,7 +94,7 @@ If you created the standalone class, run `./mvnw test -Dtest=SellStockTutorialTe
 
 The aggregate test checks cash and lots together; `HoldingTest` checks lot consumption alone. Neither needs a database.
 
-**Source to inspect:** [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java).
+**Source to inspect:** [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Portfolio.java).
 
 ## Checkpoint
 

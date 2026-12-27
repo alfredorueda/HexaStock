@@ -26,7 +26,7 @@ All code is in one Maven module, so Java **will compile** the shortcut. The guar
 
 ```java
 // Shortened: the real rule also explains itself with .because(...)
-// ROOT is "cat.gencat.agaur.hexastock", so library packages never count.
+// ROOT is "io.github.alfredorueda.hexastock", so library packages never count.
 static final ArchRule RULE_05_INBOUND_ADAPTERS_CALL_USE_CASES =
         noClasses().that().resideInAPackage(ROOT + "..adapter.in..")
                 .should().dependOnClassesThat().resideInAnyPackage(
@@ -48,10 +48,10 @@ Rule 5 only knows HexaStock's own packages. It does not see a controller that op
 
    **Expected:** `Failures: 0` and `BUILD SUCCESS`.
 
-2. Open `src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioRestController.java`. Add this field below the class line:
+2. Open `src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioRestController.java`. Add this field below the class line:
 
    ```java
-   private cat.gencat.agaur.hexastock.portfolio.adapter.out.persistence.jpa.springdatarepository
+   private io.github.alfredorueda.hexastock.portfolio.adapter.out.persistence.jpa.springdatarepository
            .JpaPortfolioSpringDataRepository shortcut;
    ```
 

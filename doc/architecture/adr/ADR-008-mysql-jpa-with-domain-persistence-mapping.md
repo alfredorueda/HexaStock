@@ -48,7 +48,7 @@ Key implementation decisions:
 - Version history: the project started on MySQL 8.0.32. It moved to the 8.4 long-term-support line in December 2026, because MySQL 8.0 reached end of life in April 2026. No schema or query change was needed.
 - `application.properties`: `spring.datasource.url=jdbc:mysql://localhost:3307/hexaStock?createDatabaseIfNotExist=true`
 - Root `pom.xml`: `spring-boot-starter-data-jpa`, `mysql-connector-j` (runtime scope, version managed by Spring Boot)
-- [`JpaPortfolioRepository.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java): implements `PortfolioPort`, annotated `@Component @Profile("jpa")`
+- [`JpaPortfolioRepository.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java): implements `PortfolioPort`, annotated `@Component @Profile("jpa")`
 - `PortfolioJpaEntity.java`: `@Entity @Table(name = "portfolio")`, `@OneToMany(cascade = ALL, orphanRemoval = true)`
 - `PortfolioMapper.java`: static `toModelEntity()` and `toJpaEntity()` methods
 - `JpaPortfolioSpringDataRepository.java`: extends `JpaRepository<PortfolioJpaEntity, String>`

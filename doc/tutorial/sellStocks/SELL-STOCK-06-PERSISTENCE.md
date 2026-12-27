@@ -10,7 +10,7 @@ description: Explain mapping, identity, FIFO order and query costs.
 
 ## Follow the JPA adapter
 
-`PortfolioPort` lives in `portfolio.application.port.out`, not in the domain. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates to `JpaPortfolioSpringDataRepository`.
+`PortfolioPort` lives in `portfolio.application.port.out`, not in the domain. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates to `JpaPortfolioSpringDataRepository`.
 
 The save method is short:
 
@@ -37,7 +37,7 @@ The adapter maps the domain object into a separate JPA object graph. Domain clas
 | Holdings indexed by `Ticker` | Collection of `HoldingJpaEntity` |
 | `LotId`, quantities and `Price` | `LotJpaEntity` identity and scalar fields |
 
-Loading reverses this translation. [PortfolioMapper.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) rebuilds the aggregate:
+Loading reverses this translation. [PortfolioMapper.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) rebuilds the aggregate:
 
 ```java
 public static Portfolio toModelEntity(PortfolioJpaEntity jpaEntity) {

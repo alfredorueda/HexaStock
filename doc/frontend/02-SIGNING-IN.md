@@ -46,7 +46,7 @@ Portfolio load(UserId user, PortfolioId portfolioId) {
 
 `Portfolio.sell(...)` takes no part in this. It knows nothing about tokens or users who sign in.
 
-**Source to inspect:** [OwnedPortfolios.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/OwnedPortfolios.java) and [SecurityConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SecurityConfig.java).
+**Source to inspect:** [OwnedPortfolios.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/service/OwnedPortfolios.java) and [SecurityConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/SecurityConfig.java).
 
 ## Users have a hexagon of their own
 
