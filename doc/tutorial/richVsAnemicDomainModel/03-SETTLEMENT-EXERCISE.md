@@ -63,7 +63,7 @@ Sub-packages inside a known layer are fine, for example `portfolio.domain.settle
 
 ## Scenario sources
 
-The five extension feature files are proposed specifications, not executable Cucumber tests or proof of existing Java coverage: [settlement](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/settlement-aware-selling.feature), [reservations](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/reserved-lot-handling.feature), [fees](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/settlement-fees.feature), [FIFO eligibility](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/fifo-settlement-selling.feature), and [cross-path consistency](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/rule-consistency.feature).
+The five extension feature files are proposed specifications, not executable Cucumber tests or proof of existing Java coverage: [settlement](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/doc/features/settlement-aware-selling.feature), [reservations](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/doc/features/reserved-lot-handling.feature), [fees](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/doc/features/settlement-fees.feature), [FIFO eligibility](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/doc/features/fifo-settlement-selling.feature), and [cross-path consistency](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/doc/features/rule-consistency.feature).
 
 **Checkpoint:** list the decisions still needed to turn this teaching calendar and fee assumption into a real product requirement.
 

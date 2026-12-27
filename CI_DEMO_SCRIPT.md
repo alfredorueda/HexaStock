@@ -23,7 +23,7 @@ Expected baseline: the fast tests pass, without Docker. Record the current count
 
 ## 2. Introduce one controlled regression
 
-In `src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java`, temporarily comment out this line inside `buy`:
+In `src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Portfolio.java`, temporarily comment out this line inside `buy`:
 
 ```java
 balance = balance.subtract(totalCost);
@@ -40,7 +40,7 @@ Tests checking the purchase balance should fail, for example in `PortfolioTest`.
 Stage only the intended file and push the exercise branch:
 
 ```bash
-git add src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java
+git add src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Portfolio.java
 git commit -m "Demo: omit purchase cash deduction"
 git push -u origin demo/ci-regression
 ```
@@ -59,7 +59,7 @@ Uncomment the cash-deduction line, then run the fast tests again. Inspect the di
 
 ```bash
 ./mvnw test -Dgroups=fast
-git add src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Portfolio.java
+git add src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Portfolio.java
 git commit -m "Demo: restore purchase cash deduction"
 git push
 ```

@@ -10,7 +10,7 @@ Ports sit on the edge of the hexagon. The REST adapter is on the left; persisten
 
 ![Original HexaStock hexagonal architecture: application core, inbound and outbound ports, domain model and external adapters](../../../.gitbook/assets/hexastock-hexagonal-code-dependencies.png)
 
-[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
+[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
 
 *Original diagram developed with the collaboration of Víctor García.*
 
@@ -21,7 +21,7 @@ Some labels are older than the current code:
 
 ## Map the packages to responsibilities
 
-The sale uses these packages under `cat.gencat.agaur.hexastock` (full tree: [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
+The sale uses these packages under `io.github.alfredorueda.hexastock` (full tree: [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
 
 | Package | Responsibility in the sale |
 | --- | --- |
@@ -50,7 +50,7 @@ Endpoint: **`POST /api/portfolios/{id}/sales`**. Assume the portfolio holds our 
 }
 ```
 
-The sell endpoint in [PortfolioRestController.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioRestController.java):
+The sell endpoint in [PortfolioRestController.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioRestController.java):
 
 ```java
 @PostMapping("/{id}/sales")
@@ -88,7 +88,7 @@ The controller depends on `PortfolioStockOperationsUseCase`, the **inbound port*
 
 `example-portfolio-id` stands for the real ID. These numbers need the stated lots and a fixed price; the `mockfinhub` provider returns random prices.
 
-**Source to inspect:** [SaleResponseDTO.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/SaleResponseDTO.java).
+**Source to inspect:** [SaleResponseDTO.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/SaleResponseDTO.java).
 
 ## Checkpoint
 

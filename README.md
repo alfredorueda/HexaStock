@@ -104,18 +104,18 @@ This runs all the tests (about 330), including Spring tests and a real MySQL dat
 
 A *portfolio* owns cash and holdings. A holding groups purchase lots for one ticker. A sale consumes the oldest remaining lots first: First In, First Out (FIFO).
 
-The code is **one Maven module**, organized **by feature first** and **in layers inside each feature**, as in IAL. Everything lives under `src/main/java/cat/gencat/agaur/hexastock`:
+The code is **one Maven module**, organized **by feature first** and **in layers inside each feature**, as in IAL. Everything lives under `src/main/java/io/github/alfredorueda/hexastock`:
 
 | Package | Responsibility |
 |---|---|
-| [`portfolio`](src/main/java/cat/gencat/agaur/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
-| [`marketdata`](src/main/java/cat/gencat/agaur/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration provider. Other features use it only through `StockPriceService`. |
-| [`shared`](src/main/java/cat/gencat/agaur/hexastock/shared) | Small values any feature can use (`Money`, `Price`, `ShareQuantity`, `Ticker`), the JPA converters that store them, and the shared error handling. |
-| [`configuration`](src/main/java/cat/gencat/agaur/hexastock/configuration) | Spring setup, as in IAL's `configuration` package: switches on the quote cache and retries a write that hit a database conflict. |
+| [`portfolio`](src/main/java/io/github/alfredorueda/hexastock/portfolio) | Portfolios, cash, buying and selling, transaction history and holdings reports. `Portfolio` is the aggregate root; `Holding` and `Lot` are child entities. |
+| [`marketdata`](src/main/java/io/github/alfredorueda/hexastock/marketdata) | Stock quotes from Finnhub, Alpha Vantage or a demonstration provider. Other features use it only through `StockPriceService`. |
+| [`shared`](src/main/java/io/github/alfredorueda/hexastock/shared) | Small values any feature can use (`Money`, `Price`, `ShareQuantity`, `Ticker`), the JPA converters that store them, and the shared error handling. |
+| [`configuration`](src/main/java/io/github/alfredorueda/hexastock/configuration) | Spring setup, as in IAL's `configuration` package: switches on the quote cache and retries a write that hit a database conflict. |
 
 Inside each feature: `web` (controllers and request records), `application` (services that coordinate a use case and own its transaction, plus response records), `domain` (rich JPA entities that enforce the business rules) and `persistence` (Spring Data repositories). `marketdata` has `infrastructure` in place of `persistence`, because its prices come from an HTTP API, not from our database. IAL uses the same name for that kind of code (`account/infrastructure`), and `StockPriceProvider` follows the shape of IAL's `PaymentProvider` and `RestPaymentProvider`. Tests sit in the same packages under `src/test/java`.
 
-ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from IAL? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From IAL to ISD](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) (ISD: Information Systems Design).
+ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=architecture`); they are listed in [`ArchitectureRules`](src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java). A forbidden import still compiles, because everything shares one classpath; the tests catch it and fail the build. They help preserve the design; they do not prove every business rule. Coming from IAL? Read [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to see how this code maps to the hexagonal version, then [From IAL to ISD](https://github.com/alfredorueda/HexaStock/blob/main/doc/architecture/LAI-TO-DSI.md) (ISD: Information Systems Design).
 
 ## Continue reading
 
@@ -141,7 +141,7 @@ A special acknowledgment goes to [Agència de Gestió d'Ajuts Universitaris i de
 
 Particular thanks to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/), whose initiative led to that first organizational implementation.
 
-The original Java package prefix `cat.gencat.agaur.hexastock` reflects this early institutional context. The project was later open-sourced and continues to evolve.
+The project was later open-sourced and continues to evolve. Until December 2026, its Java packages carried the prefix `cat.gencat.agaur.hexastock`, which reflected that early institutional context.
 
 ## License
 

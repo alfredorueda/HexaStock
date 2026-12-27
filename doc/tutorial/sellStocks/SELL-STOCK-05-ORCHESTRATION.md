@@ -6,13 +6,13 @@
 
 ## Read the use-case contract
 
-The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/port/in/PortfolioStockOperationsUseCase.java) is:
+The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/port/in/PortfolioStockOperationsUseCase.java) is:
 
 ```java
 SellResult sellStock(PortfolioId portfolioId, Ticker ticker, ShareQuantity quantity);
 ```
 
-The contract uses domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three collaborators:
+The contract uses domain types. Its implementation, [PortfolioStockOperationsService.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/service/PortfolioStockOperationsService.java), coordinates three collaborators:
 
 | Collaborator | Kind | What the use case needs |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Use the single call `portfolio.sell(ticker, quantity, price)`: it keeps both upd
 
 `SellResult` is an immutable value returned to the caller. `Transaction.createSale(...)` creates a separate historical entity with its own lifecycle; the service saves it through `TransactionPort`.
 
-**Wiring:** [SpringAppConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java) builds the service bean with the selected persistence adapters and `getStockPriceUseCase()`.
+**Wiring:** [SpringAppConfig.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/SpringAppConfig.java) builds the service bean with the selected persistence adapters and `getStockPriceUseCase()`.
 
 ## Checkpoint
 

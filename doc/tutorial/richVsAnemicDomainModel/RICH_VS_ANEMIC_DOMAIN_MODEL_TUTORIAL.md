@@ -26,4 +26,4 @@ Keep the same requirements and meaningful observations when comparing designs. D
 - Martin Fowler, [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html), and *Patterns of Enterprise Application Architecture*, 2002, for the distinction between Domain Model and Transaction Script.
 - Eric Evans, *Domain-Driven Design*, 2003, and Vaughn Vernon, *Implementing Domain-Driven Design*, 2013, for invariants and aggregate boundaries.
 - [HexaStock architecture comparison](../../architecture/DDD-HEXAGONAL-ONION-CLEAN-COMPARATIVE-STUDY.md), for separating modeling choices from dependency structure.
-- [Diagram sources](https://github.com/alfredorueda/HexaStock/tree/main/doc/tutorial/richVsAnemicDomainModel/diagrams). Captions distinguish current code from hypothetical designs.
+- [Diagram sources](https://github.com/alfredorueda/HexaStock/tree/teaching/lai-to-dsi-layered/doc/tutorial/richVsAnemicDomainModel/diagrams). Captions distinguish current code from hypothetical designs.

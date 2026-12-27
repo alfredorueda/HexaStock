@@ -4,7 +4,7 @@
 
 ![Current aggregate and result](../../../.gitbook/assets/domain-model.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/domain-model.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/domain-model.svg)
 
 ## Assign each responsibility
 
@@ -21,13 +21,13 @@ To reach storage and quotes, the service uses only interfaces: `PortfolioPort` a
 
 ![Current responsibility map](../../../.gitbook/assets/rich-architecture.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/rich-architecture.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/rich-architecture.svg)
 
 A sale of 12 shares after buying 10 at $100 and 5 at $120, at a sale price of $130, consumes the first lot and two shares of the second. Cost basis is $1,240; proceeds are $1,560; profit is $320. The portfolio credits proceeds and retains three shares at a $120 purchase price.
 
 ![Current domain call sequence](../../../.gitbook/assets/rich-sell-sequence.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/rich-sell-sequence.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/richVsAnemicDomainModel/diagrams/Rendered/rich-sell-sequence.svg)
 
 ## Rich does not mean completely protected
 
@@ -39,7 +39,7 @@ This is why behavior tests and API review remain useful even with a rich model. 
 
 ## Checkpoint
 
-Locate the FIFO loop in [Holding](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/domain/Holding.java), then the call in [the application service](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/application/service/PortfolioStockOperationsService.java). Explain why recording a completed sale is application coordination while selecting lots is a business rule.
+Locate the FIFO loop in [Holding](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), then the call in [the application service](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/service/PortfolioStockOperationsService.java). Explain why recording a completed sale is application coordination while selecting lots is a business rule.
 
 For the full walkthrough, use [the domain lessons](../sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md).
 

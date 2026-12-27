@@ -58,7 +58,7 @@ All rules operate on package patterns matching the project's naming convention (
 > **Update (issue #50):** The first two bullets below describe the old layout. Today:
 >
 > - root [`pom.xml`](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml): `com.tngtech.archunit:archunit` version `1.5.1` (test scope);
-> - [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java): every rule, defined once; every package pattern starts at the HexaStock root, so library packages such as `org.springframework.data.domain` are never taken for HexaStock layers;
+> - [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java): every rule, defined once; every package pattern starts at the HexaStock root, so library packages such as `org.springframework.data.domain` are never taken for HexaStock layers;
 > - `HexagonalArchitectureTest` (rules 1–7 and 6b), `FeatureBoundariesTest` (rules 8–11b) and `ArchitectureCoverageTest` (rule 12) run the rules on the production classes;
 > - `ArchitectureRulesCatchViolationsTest` runs rules 1, 3, 5, 6b, 8, 9, 10 and 11 on deliberately broken classes in `architecture/forbidden/` (test tree only) to prove they fail;
 > - all 43 architecture tests are tagged `architecture` and `fast`;
@@ -69,7 +69,7 @@ All rules operate on package patterns matching the project's naming convention (
   - `@Nested class DomainLayer` (3 tests)
   - `@Nested class ApplicationLayer` (2 tests)
   - `@Nested class AdapterIsolation` (2 tests)
-  - Class import scoped to `cat.gencat.agaur.hexastock`
+  - Class import scoped to `io.github.alfredorueda.hexastock`
 - `CONTRIBUTING.md`: References architecture tests as a mandatory quality gate
 
 ## Relation to other specifications

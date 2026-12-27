@@ -190,7 +190,7 @@ Write at least some tests proving:
 * Selling **more than 10** shares and **exceeding 50%** fails with `ExcessiveSaleException`
 * Tests run **without infrastructure** (pure domain unit tests using `ShareQuantity`, `Price`, etc.)
 
-Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` and tag the class with `@Tag("fast")`, like `PortfolioTest`. Then run `./mvnw test -Dgroups=fast` (no Docker needed).
+Put the tests in `src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/` and tag the class with `@Tag("fast")`, like `PortfolioTest`. Then run `./mvnw test -Dgroups=fast` (no Docker needed).
 
 ---
 
@@ -222,7 +222,7 @@ Put the tests in `src/test/java/cat/gencat/agaur/hexastock/portfolio/domain/` an
 
 **Goal:** Implement a **new outbound adapter** for market data that plugs into the existing port:
 
-* `src/main/java/cat/gencat/agaur/hexastock/marketdata/application/port/out/StockPriceProviderPort.java`
+* `src/main/java/io/github/alfredorueda/hexastock/marketdata/application/port/out/StockPriceProviderPort.java`
 
 …and demonstrate that the **domain and application core, as well as the existing REST controllers** remain unchanged.
 
@@ -258,9 +258,9 @@ The selected provider must meet these criteria:
 
 #### 1) Implement the new adapter class (and its package)
 
-The adapter belongs to the `marketdata` feature, next to the existing adapters in `src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/out/provider/`. You can put it in that package or in a sub-package of it, for example:
+The adapter belongs to the `marketdata` feature, next to the existing adapters in `src/main/java/io/github/alfredorueda/hexastock/marketdata/adapter/out/provider/`. You can put it in that package or in a sub-package of it, for example:
 
-* `cat.gencat.agaur.hexastock.marketdata.adapter.out.provider.twelvedata`
+* `io.github.alfredorueda.hexastock.marketdata.adapter.out.provider.twelvedata`
 * or `...marketdata.adapter.out.provider.marketstack`
 * or `...marketdata.adapter.out.provider.fmp`
 
@@ -269,12 +269,12 @@ Stay inside `marketdata.adapter.out.provider`. A package such as `marketdata.ada
 Then implement the port:
 
 ```java
-package cat.gencat.agaur.hexastock.marketdata.adapter.out.provider.twelvedata;
+package io.github.alfredorueda.hexastock.marketdata.adapter.out.provider.twelvedata;
 
-import cat.gencat.agaur.hexastock.marketdata.application.port.out.StockPriceProviderPort;
-import cat.gencat.agaur.hexastock.marketdata.domain.StockPrice;
-import cat.gencat.agaur.hexastock.shared.domain.Price;
-import cat.gencat.agaur.hexastock.shared.domain.Ticker;
+import io.github.alfredorueda.hexastock.marketdata.application.port.out.StockPriceProviderPort;
+import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
+import io.github.alfredorueda.hexastock.shared.domain.Price;
+import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import java.time.Instant;
 
 public class TwelveDataStockPriceProviderAdapter implements StockPriceProviderPort {

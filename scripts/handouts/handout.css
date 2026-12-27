@@ -46,6 +46,8 @@ li > ul { margin-top: 1mm; list-style: circle; }
 code {
   font-family: Menlo, Consolas, monospace; font-size: 0.82em;
   background: #f1ece0; border-radius: 2px; padding: 0.3px 2.5px;
+  /* Never draw a hyphen inside a path or a command; break it anywhere instead. */
+  hyphens: manual; -webkit-hyphens: manual; overflow-wrap: anywhere;
 }
 
 /* Dark "copy this block" boxes */
@@ -56,7 +58,7 @@ pre {
 }
 /* Long prompts may continue on the next page instead of leaving half a page empty. */
 pre.long { break-inside: auto; }
-pre code { background: none; padding: 0; font-size: 9.5pt; line-height: 1.45; color: inherit; }
+pre code { background: none; padding: 0; font-size: 8.7pt; line-height: 1.45; color: inherit; }
 pre[data-label]::before {
   content: attr(data-label); display: block; margin-bottom: 2.4mm;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.6pt;
