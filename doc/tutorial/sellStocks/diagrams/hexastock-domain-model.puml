@@ -9,7 +9,7 @@ skinparam class {
 }
 
 ' Packages (feature first: portfolio, shared kernel, market data)
-package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain {
+package "io.github.alfredorueda.hexastock.portfolio.domain" as portfolioDomain {
 
   ' Core Entities
   class Portfolio {
@@ -188,7 +188,7 @@ package "cat.gencat.agaur.hexastock.portfolio.domain" as portfolioDomain {
 }
 
 ' Shared kernel: value objects and exceptions used by every feature
-package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain {
+package "io.github.alfredorueda.hexastock.shared.domain" as sharedDomain {
   class Money <<record>> {
     -amount: BigDecimal
     +{static} ZERO: Money
@@ -250,7 +250,7 @@ package "cat.gencat.agaur.hexastock.shared.domain" as sharedDomain {
 }
 
 ' Market data feature: quotes (portfolio.domain works only with Price values)
-package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain {
+package "io.github.alfredorueda.hexastock.marketdata.domain" as marketDomain {
   class StockPrice <<record>> {
     -ticker: Ticker
     -price: Price
@@ -260,7 +260,7 @@ package "cat.gencat.agaur.hexastock.marketdata.domain" as marketDomain {
 }
 
 ' Application-layer exception (not part of the domain model)
-package "cat.gencat.agaur.hexastock.portfolio.application.exception" as appexceptions {
+package "io.github.alfredorueda.hexastock.portfolio.application.exception" as appexceptions {
   class PortfolioNotFoundException {
   }
 }

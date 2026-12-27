@@ -60,7 +60,7 @@ For HTTP and databases, see the repository [setup instructions](https://github.c
 
 ## Find your way in the code
 
-The code is organized **by feature first**. Open `src/main/java/cat/gencat/agaur/hexastock`:
+The code is organized **by feature first**. Open `src/main/java/io/github/alfredorueda/hexastock`:
 
 ```text
 portfolio/    portfolios, cash, buy and sell, history, reports

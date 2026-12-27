@@ -47,7 +47,7 @@ Six bean methods expose use cases; a seventh supplies `HoldingPerformanceCalcula
 
 ## Repository evidence
 
-- [`src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/bootstrap/SpringAppConfig.java): 6 `@Bean` methods wiring use cases to service implementations (plus one for `HoldingPerformanceCalculator`)
+- [`src/main/java/io/github/alfredorueda/hexastock/bootstrap/SpringAppConfig.java`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/SpringAppConfig.java): 6 `@Bean` methods wiring use cases to service implementations (plus one for `HoldingPerformanceCalculator`)
 - `PortfolioLifecycleService.java`: annotated `@Transactional`, no `@Service` annotation
 - `CashManagementService.java`: annotated `@Transactional`, no `@Service` annotation
 - `PortfolioStockOperationsService.java`: annotated `@Transactional`, no `@Service` annotation

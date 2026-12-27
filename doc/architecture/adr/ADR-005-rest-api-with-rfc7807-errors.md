@@ -45,9 +45,9 @@ Key design decisions within the API:
 - `PortfolioRestController.java`: `@RestController`, constructor injects `*UseCase` interfaces
 - `StockRestController.java`: `@RestController` for stock price lookup
 - Three `@ControllerAdvice` classes map 8 exception types to `ProblemDetail` responses:
-  - [`PortfolioExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java): 404 and 409
-  - [`MarketDataExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java): 503
-  - [`SharedExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/cat/gencat/agaur/hexastock/shared/adapter/in/web/SharedExceptionHandler.java): 400
+  - [`PortfolioExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java): 404 and 409
+  - [`MarketDataExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java): 503
+  - [`SharedExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/shared/adapter/in/web/SharedExceptionHandler.java): 400
 - Root `pom.xml`: `spring-boot-starter-webmvc`, `springdoc-openapi-starter-webmvc-ui`
 - `application.properties`: `springdoc.api-docs.path=/api-docs`, `springdoc.swagger-ui.path=/swagger-ui.html`
 - `doc/openapi.yaml`: Maintained API description with a `ProblemDetail` schema; it is not generated from or enforced against controllers automatically

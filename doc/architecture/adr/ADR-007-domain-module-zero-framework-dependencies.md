@@ -31,7 +31,7 @@ Maven no longer separates the domain from the frameworks; ArchUnit does. Rule 1 
 ## Repository evidence
 
 - Root `pom.xml`: one module; production and test-scope dependencies for all packages.
-- [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/cat/gencat/agaur/hexastock/architecture/ArchitectureRules.java): rules 1 and 2 for every domain package, run by `HexagonalArchitectureTest`.
+- [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java): rules 1 and 2 for every domain package, run by `HexagonalArchitectureTest`.
 - `ArchitectureRulesCatchViolationsTest`: shows that rule 1 rejects a deliberately broken domain class that uses Spring (test tree only).
 - `Money`, `Price`, `Ticker`, `ShareQuantity`: explicit validation with different permitted values.
 

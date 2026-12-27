@@ -20,7 +20,7 @@ Domain-Driven Design (DDD) helps name and model the business concepts. Hexagonal
 
 ## Features first, a hexagon inside
 
-The code is one Maven module. Under `cat.gencat.agaur.hexastock`, the first-level packages are business features (`portfolio`, `marketdata`), plus `shared` and `bootstrap`. Each feature has a small hexagon inside.
+The code is one Maven module. Under `io.github.alfredorueda.hexastock`, the first-level packages are business features (`portfolio`, `marketdata`), plus `shared` and `bootstrap`. Each feature has a small hexagon inside.
 
 | Package | Responsibility | Start by locating |
 |---|---|---|
