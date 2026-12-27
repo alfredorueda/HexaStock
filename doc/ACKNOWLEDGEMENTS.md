@@ -1,12 +1,10 @@
 # Acknowledgments
 
-The pedagogical idea behind HexaStock — building a financial portfolio system as a Project-Based Learning experience — was first encountered during software engineering training engagements delivered in collaboration with [Neueda](https://neueda.com/), where the author works as an instructor for major international financial institutions. That experience, working at the intersection of financial domain complexity and engineering education, inspired the later creation and expansion of HexaStock as a dedicated open-source project focused on Hexagonal Architecture and Domain-Driven Design.
+I first encountered the idea of teaching software design through a stock portfolio while working as an instructor with [Neueda](https://neueda.com/). That experience inspired me to develop HexaStock independently, in my own time, as a way to explore Domain-Driven Design and hexagonal architecture.
 
-A special acknowledgment is owed to the [Agència de Gestió d'Ajuts Universitaris i de Recerca (AGAUR)](https://agaur.gencat.cat/ca/inici), part of the Public Administration of Catalonia (Generalitat de Catalunya), where HexaStock was first formally adopted for institutional training. Until December 2026, the Java packages carried the prefix `cat.gencat.agaur.hexastock`, which reflected this early institutional context. AGAUR's adoption confirmed the value of teaching architecture through realistic, domain-rich systems.
+I have always used HexaStock for academic purposes. So far, I have used it only in my university teaching at [TecnoCampus](https://www.tecnocampus.cat/).
 
-Particular thanks go to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/), whose initiative led to the first organizational implementation of HexaStock within AGAUR.
-
-The project was later open-sourced under the Apache License, Version 2.0, and continues to evolve as a teaching, consulting, and architectural reference.
+My thanks also go to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/) and to the [Agència de Gestió d'Ajuts Universitaris i de Recerca (AGAUR)](https://agaur.gencat.cat/ca/inici).
 
 Special thanks also to [Josep Roure](https://www.tecnocampus.cat/), my colleague professor at Tecnocampus, with whom I share software engineering and software architecture subjects. Josep is a great friend, a valued colleague, and a constant source of inspiration. Our ongoing conversations about architecture, design, and engineering education have shaped many of the ideas that found their way into this project.
 
@@ -14,6 +12,6 @@ Special thanks also to [Josep Roure](https://www.tecnocampus.cat/), my colleague
 
 I am equally grateful to [Nick Todd](https://www.linkedin.com/in/nicktodd/), my manager and coordinator at Neueda's Graduate Programmes, who has been a steady source of ambition and direction throughout my work there. Nick's experience leading large-scale educational programs for top-tier global financial institutions set a standard I have tried to live up to. The learning experiences he coordinated exposed me to levels of rigor and scale that shaped my own expectations for what a teaching project could become. Without that exposure, HexaStock might have remained a classroom exercise rather than growing into the architectural reference it is today.
 
-No book about teaching can be honest without acknowledging the people who were in the room. Over the years, I have had the privilege of working with a great many students at TecnoCampus and participants in corporate training programs, and their contribution to this project is more substantial than any of them probably realize. Some of the most important improvements in this book began not as planned revisions, but as responses to a question that caught me off guard — the kind of question that reveals a gap in an explanation you thought was complete, or that opens a line of reasoning you had not fully explored yourself.
+I am grateful to my students at TecnoCampus. Some of the most important revisions to this book began with a question in class that caught me off guard. Their questions helped me see where an explanation I thought was clear still left a gap.
 
 Finally, and most personally, I want to thank my wife, my children, and my wider family. The hours required to build, document, and refine this project have been many, often borrowed from evenings, weekends, and holidays. The work has been deeply meaningful and genuinely exciting, but it has also been demanding. Their patience, their encouragement, and their quiet presence in the background made it possible to sustain the effort. This book exists because they allowed it to.
