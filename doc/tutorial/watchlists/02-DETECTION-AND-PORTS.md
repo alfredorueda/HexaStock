@@ -34,7 +34,7 @@ Place projection and signal transport records with application contracts. If `Bu
 
 ![Proposed detection cycle](../../../.gitbook/assets/market-sentinel-detection-flow.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
 ## A deterministic service test
 

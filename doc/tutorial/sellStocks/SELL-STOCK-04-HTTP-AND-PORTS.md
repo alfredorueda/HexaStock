@@ -10,7 +10,7 @@ Ports sit on the edge of the hexagon. The REST adapter is on the left; persisten
 
 ![Original HexaStock hexagonal architecture: application core, inbound and outbound ports, domain model and external adapters](../../../.gitbook/assets/hexastock-hexagonal-code-dependencies.png)
 
-[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
+[Open the original diagram at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/sellStocks/diagrams/Rendered/HexaStock_Hexagonal_Diagram_Code_Dependencies.png)
 
 *Original diagram developed with the collaboration of Víctor García.*
 

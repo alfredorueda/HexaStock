@@ -49,7 +49,7 @@ A MongoDB implementation is optional. It must pass equivalent contracts; an exis
 
 ![Proposed command and detection paths](../../../.gitbook/assets/cqrs-read-vs-write-overview.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/teaching/lai-to-dsi-layered/doc/tutorial/watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
 
 ## Measure before scaling
 
