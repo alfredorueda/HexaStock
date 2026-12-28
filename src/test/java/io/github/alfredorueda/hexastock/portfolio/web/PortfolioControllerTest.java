@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -442,5 +443,15 @@ class PortfolioControllerTest {
                     .andExpect(jsonPath("$[0].currentPrice").value(175.00))
                     .andExpect(jsonPath("$[0].unrealizedGain").value(250.00));
         }
+    }
+
+    @Test
+    void exhaustedWriteConflictReturns409() throws Exception {
+        doThrow(new OptimisticLockingFailureException("conflict"))
+                .when(cashManagementService).deposit(any(), any());
+        mockMvc.perform(post("/api/portfolios/{id}/deposits", PORTFOLIO_ID)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"amount\":10}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.title").value("Concurrent Update"));
     }
 }

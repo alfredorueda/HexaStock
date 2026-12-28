@@ -2,6 +2,7 @@ package io.github.alfredorueda.hexastock.marketdata.infrastructure;
 
 import io.github.alfredorueda.hexastock.marketdata.domain.ExternalApiException;
 import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
+import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
 import io.github.alfredorueda.hexastock.shared.domain.Price;
 import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import org.springframework.beans.factory.annotation.Value;
@@ -82,10 +83,15 @@ public class FinhubStockPriceProvider implements StockPriceProvider {
             throw new ExternalApiException("Error communicating with Finnhub API. Please check the value for finhubApiKey in application.properties", e);
         }
 
-        double currentPrice = quoteJson.get("c").asDouble();
+        Price price;
+        try {
+            price = Price.of(quoteJson.get("c").decimalValue());
+        } catch (NumberFormatException | InvalidAmountException e) {
+            throw new ExternalApiException("Could not parse price from Finnhub response", e);
+        }
         return new StockPrice(
                 ticker,
-                Price.of(currentPrice),
+                price,
                 LocalDateTime.now().atZone(ZoneId.of("Europe/Madrid")).toInstant()
         );
     }

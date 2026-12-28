@@ -54,7 +54,7 @@ The difference is how the lots arrive in order:
 
 Try `PortfolioRepositoryTest.sameTimePurchasesKeepTheirOrderAcrossSeparateSaves`. Both purchases have the same stored timestamp. Selling 12 still costs 1240 and leaves three shares at 120. The teaching database is recreated on startup. A retained schema needs a migration for the purchase order and the next number per holding. A timestamp alone cannot recover lost order.
 
-Both HTTP adapters return 400 for fractional share quantities and for a missing or null cash amount. In each branch, the REST tests check the balance and history after rejection.
+Both HTTP adapters return 400 for fractional share quantities and for a missing or null cash amount. In each branch, REST tests check the balance and history after rejection. A portfolio UUID uses lowercase in both stores. Invalid provider quotes return 503. Both branches use up to 32 whole digits and two decimals for money.
 
 ## Who owns the transaction
 

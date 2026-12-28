@@ -4,6 +4,7 @@ import io.github.alfredorueda.hexastock.portfolio.application.PortfolioNotFoundE
 import io.github.alfredorueda.hexastock.portfolio.domain.ConflictQuantityException;
 import io.github.alfredorueda.hexastock.portfolio.domain.HoldingNotFoundException;
 import io.github.alfredorueda.hexastock.portfolio.domain.InsufficientFundsException;
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -61,5 +62,15 @@ public class PortfolioExceptionHandler {
         pd.setTitle("Insufficient Funds");
         pd.setDetail(ex.getMessage());
         return pd;
+    }
+
+    @ExceptionHandler(ConcurrencyFailureException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ResponseBody
+    public ProblemDetail concurrentEdit() {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setTitle("Concurrent Update");
+        problem.setDetail("Another update conflicted with this operation. Reload the portfolio and try again.");
+        return problem;
     }
 }

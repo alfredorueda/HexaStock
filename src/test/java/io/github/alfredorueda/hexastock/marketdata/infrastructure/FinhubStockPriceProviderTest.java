@@ -108,4 +108,13 @@ class FinhubStockPriceProviderTest {
                 .isInstanceOf(ExternalApiException.class)
                 .hasMessage(INVALID_RESPONSE);
     }
+
+    @Test
+    void unusableQuoteIsAProviderFailure() {
+        stubFor(get(urlPathEqualTo("/quote")).willReturn(okJson("""
+                {"c":0}
+                """)));
+        assertThatThrownBy(() -> provider.fetchStockPrice(AAPL))
+                .isInstanceOf(ExternalApiException.class);
+    }
 }

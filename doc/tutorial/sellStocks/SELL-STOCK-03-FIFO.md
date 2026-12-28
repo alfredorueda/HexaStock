@@ -22,14 +22,15 @@ public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
     }
 
     Holding holding = holdings.get(ticker);
+    Money balanceAfterSale = balance.add(price.multiply(quantity));
     SellResult result = holding.sell(quantity, price);
-    balance = balance.add(result.proceeds());
+    balance = balanceAfterSale;
 
     return result;
 }
 ```
 
-The order matters: reject an invalid quantity, locate the holding, execute the sale, then credit proceeds. If the holding rejects an oversized request, the balance update is never reached.
+The order matters: reject an invalid quantity, locate the holding, check that the resulting balance fits, execute the sale, then credit the proceeds. If the holding rejects an oversized request, the balance update is never reached.
 
 ## Trace Holding one iteration at a time
 

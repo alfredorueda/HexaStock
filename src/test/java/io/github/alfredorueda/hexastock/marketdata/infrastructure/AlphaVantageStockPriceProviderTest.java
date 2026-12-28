@@ -121,4 +121,13 @@ class AlphaVantageStockPriceProviderTest {
                 .isInstanceOf(ExternalApiException.class)
                 .hasMessage(UNPARSABLE_PRICE);
     }
+
+    @Test
+    void unusableQuoteIsAProviderFailure() {
+        stubFor(get(urlPathEqualTo("/")).willReturn(okJson("""
+                {"Global Quote":{"05. price":"0.004"}}
+                """)));
+        assertThatThrownBy(() -> provider.fetchStockPrice(AAPL))
+                .isInstanceOf(ExternalApiException.class);
+    }
 }

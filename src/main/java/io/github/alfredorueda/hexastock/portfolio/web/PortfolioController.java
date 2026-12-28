@@ -14,6 +14,7 @@ import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
 import io.github.alfredorueda.hexastock.shared.domain.Money;
 import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
 import io.github.alfredorueda.hexastock.shared.domain.Ticker;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,11 +23,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.math.BigDecimal;
 import java.net.URI;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -89,7 +92,7 @@ public class PortfolioController {
     /** {@code GET /api/portfolios/{id}}: 200, or 404 if there is no such portfolio. */
     @GetMapping("/{id}")
     public ResponseEntity<PortfolioResponse> getPortfolio(@PathVariable String id) {
-        return ResponseEntity.ok(portfolioLifecycleService.getPortfolio(id));
+        return ResponseEntity.ok(portfolioLifecycleService.getPortfolio(checkedId(id)));
     }
 
     /** {@code GET /api/portfolios}: every portfolio. */
@@ -101,21 +104,21 @@ public class PortfolioController {
     /** {@code POST /api/portfolios/{id}/deposits}: 200 with an empty body. */
     @PostMapping("/{id}/deposits")
     public ResponseEntity<Void> deposit(@PathVariable String id, @RequestBody DepositRequest request) {
-        cashManagementService.deposit(id, requiredAmount(request.amount()));
+        cashManagementService.deposit(checkedId(id), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
 
     /** {@code POST /api/portfolios/{id}/withdrawals}: 200 with an empty body. */
     @PostMapping("/{id}/withdrawals")
     public ResponseEntity<Void> withdraw(@PathVariable String id, @RequestBody WithdrawalRequest request) {
-        cashManagementService.withdraw(id, requiredAmount(request.amount()));
+        cashManagementService.withdraw(checkedId(id), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
 
     /** {@code POST /api/portfolios/{id}/purchases}: buys at the current price; 200 with an empty body. */
     @PostMapping("/{id}/purchases")
     public ResponseEntity<Void> buyStock(@PathVariable String id, @RequestBody PurchaseRequest request) {
-        stockOperationsService.buyStock(id, Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+        stockOperationsService.buyStock(checkedId(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok().build();
     }
 
@@ -123,7 +126,7 @@ public class PortfolioController {
     @PostMapping("/{id}/sales")
     public ResponseEntity<SaleResponse> sellStock(@PathVariable String id, @RequestBody SaleRequest request) {
         SaleResponse sale = stockOperationsService.sellStock(
-                id, Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+                checkedId(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok(sale);
     }
 
@@ -135,13 +138,22 @@ public class PortfolioController {
     public ResponseEntity<List<TransactionResponse>> getTransactions(
             @PathVariable String id,
             @RequestParam(required = false) String type) {
-        return ResponseEntity.ok(transactionService.getTransactions(id, Optional.ofNullable(type)));
+        return ResponseEntity.ok(transactionService.getTransactions(checkedId(id), Optional.ofNullable(type)));
     }
 
     /** {@code GET /api/portfolios/{id}/holdings}: the holdings performance report. */
     @GetMapping("/{id}/holdings")
     public ResponseEntity<List<HoldingPerformanceResponse>> getHoldings(@PathVariable String id) {
-        return ResponseEntity.ok(reportingService.getHoldingsPerformance(id));
+        return ResponseEntity.ok(reportingService.getHoldingsPerformance(checkedId(id)));
+    }
+
+    private static String checkedId(String id) {
+        if (id.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A portfolio ID is required");
+        }
+        // Both stores receive the same canonical spelling, including in the trade history.
+        return id.matches("(?i)[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+                ? id.toLowerCase(Locale.ROOT) : id;
     }
 
     private static Money requiredAmount(BigDecimal amount) {
