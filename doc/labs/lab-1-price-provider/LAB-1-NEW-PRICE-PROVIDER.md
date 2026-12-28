@@ -4,7 +4,9 @@ description: Add an adapter for another stock price provider and prove that the 
 
 # Lab 1 · A new price provider
 
-**IntelliJ IDEA** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) first. Then select **01 - Lab 1 - Price provider** and click ▶ **Run**. The reference adapter passes all eight checks. For test option B ([section 5](#5-tests-prove-the-adapter-works-without-breaking-the-hexagon)), copy `Lab1Checks` and adapt the provider setup.
+**Setup only** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) in IntelliJ IDEA. **10/10 green? You are ready. Stop here until class.**
+
+**During class** · Select **01 - Lab 1 - Price provider** and click ▶ **Run**. The reference adapter passes all eight checks. For test option B ([section 5](#5-tests-prove-the-adapter-works-without-breaking-the-hexagon)), copy `Lab1Checks` and adapt the provider setup.
 
 <!-- handout: omit -->
 

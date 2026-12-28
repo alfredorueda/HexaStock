@@ -4,9 +4,13 @@ description: Let each portfolio choose how a sale picks its lots (FIFO, LIFO or 
 
 # Lab 2 · Lot selection policies
 
-**IntelliJ IDEA** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) first. Then select **02 - Lab 2 - Lot selection** and click ▶ **Run**. Two FIFO checks already pass. Use the other nine to guide the implementation.
+**Setup only** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) in IntelliJ IDEA. **10/10 green? You are ready. Stop here until class.**
+
+**During class** · Select **02 - Lab 2 - Lot selection** and click ▶ **Run**. On the starter, **BUILD FAILURE** with 2 passes and 9 failures is expected. Only FIFO works. Aim for **11/11**.
 
 <!-- handout: omit -->
+
+[What the nine failures mean and where to start](../LABS.md#during-class-run-just-your-assigned-lab)
 
 <details>
 

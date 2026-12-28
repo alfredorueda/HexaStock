@@ -4,9 +4,13 @@ description: The main lab of the first part of the course. Teams of 4 build a wa
 
 # Lab 3 · Watchlists and Market Sentinel
 
-**IntelliJ IDEA** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) first. Then select **03 - Lab 3 - Watchlists** and click ▶ **Run**. The sign-in check already passes. The other nine need your routes. Use [Lab3CycleContract.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/Lab3CycleContract.java) for the sentinel.
+**Setup only** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) in IntelliJ IDEA. **10/10 green? You are ready. Stop here until class.**
+
+**During class** · Select **03 - Lab 3 - Watchlists** and click ▶ **Run**. On the starter, **BUILD FAILURE** with 1 pass and 9 failures is expected. Sign-in works. The missing creation route explains all nine 404s. Aim for **10/10** with the example API. Use [Lab3CycleContract.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/Lab3CycleContract.java) for the sentinel.
 
 <!-- handout: omit -->
+
+[What the nine failures mean and where to start](../LABS.md#during-class-run-just-your-assigned-lab)
 
 <details>
 
