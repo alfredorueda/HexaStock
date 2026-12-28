@@ -9,6 +9,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
@@ -83,11 +85,10 @@ class FinhubStockPriceAdapterTest {
                 .hasMessageContaining("missing or malformed price data");
     }
 
-    @Test
-    void unusableQuoteIsAProviderFailure() {
-        stubFor(get(urlPathEqualTo("/quote")).willReturn(okJson("""
-                {"c":0}
-                """)));
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "1e400"})
+    void unusableQuoteIsAProviderFailure(String price) {
+        stubFor(get(urlPathEqualTo("/quote")).willReturn(okJson("{\"c\":" + price + "}")));
         assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
                 .isInstanceOf(ExternalApiException.class);
     }
