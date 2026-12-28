@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 
 import java.time.LocalDateTime;
@@ -86,7 +87,7 @@ public class FinhubStockPriceProvider implements StockPriceProvider {
         Price price;
         try {
             price = Price.of(quoteJson.get("c").decimalValue());
-        } catch (NumberFormatException | InvalidAmountException e) {
+        } catch (JacksonException | NumberFormatException | InvalidAmountException e) {
             throw new ExternalApiException("Could not parse price from Finnhub response", e);
         }
         return new StockPrice(
