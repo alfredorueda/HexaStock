@@ -4,7 +4,7 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 
 **[One sale, two architectures](learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both versions use DDD. Follow Alice’s sale to see the business rules in a JPA entity and in a domain model independent of persistence.
 
-**[Starting a lab?](labs/LABS.md#public-checks)** Run the ten public starting checks first. Then use the examples for your lab to see what to build next.
+**[Starting a lab?](labs/LABS.md#public-checks)** In IntelliJ IDEA, run **00 - Check my environment** with Docker running. All ten checks should pass.
 
 ![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../.gitbook/assets/hexastock-at-a-glance.png)
 

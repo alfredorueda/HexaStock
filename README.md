@@ -15,6 +15,8 @@ You need basic Java and unit-testing knowledge to begin. You do not need prior e
 
 **[One sale, two architectures](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
 
+**[Starting a lab in IntelliJ IDEA?](doc/labs/LABS.md#public-checks)** Open this folder with JDK 25, start Docker and run **00 - Check my environment**. All ten checks should pass.
+
 ## First run: business rules only
 
 Install **JDK 25** and Git. Use the included Maven wrapper; a separate Maven installation and a paid IDE are unnecessary.
