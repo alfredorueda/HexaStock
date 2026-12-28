@@ -69,6 +69,14 @@ class Lab1Checks extends AbstractPortfolioRestIntegrationTest {
         getPortfolio(id).body("balance", is(10200f));
         getHoldings(id).body("[0].remaining", is(3));
         getTransactions(id).body("$", hasSize(4));
+
+        // The next sale cannot obtain a quote. Restore the provider before reading holdings.
+        respond(503, "{}");
+        sell(id, "AAPL", 1).statusCode(503);
+        respond(200, "{\"c\":150}");
+        getTransactions(id).body("$", hasSize(4));
+        getPortfolio(id).body("balance", is(10200f));
+        getHoldings(id).body("[0].remaining", is(3));
     }
 
     @ParameterizedTest
