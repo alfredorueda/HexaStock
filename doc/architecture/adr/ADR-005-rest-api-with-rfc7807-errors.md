@@ -54,7 +54,7 @@ Key design decisions within the API:
   - [`SharedExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/shared/adapter/in/web/SharedExceptionHandler.java): 400
 - Root `pom.xml`: `spring-boot-starter-webmvc`, `springdoc-openapi-starter-webmvc-ui`
 - `application.properties`: `springdoc.api-docs.path=/api-docs`, `springdoc.swagger-ui.path=/swagger-ui.html`
-- `doc/openapi.yaml`: Maintained API description with a `ProblemDetail` schema. It is not generated from the controllers; `OpenApiContractTest` compares its paths and response codes with the running application
+- `doc/openapi.yaml`: Maintained API description with a `ProblemDetail` schema. It is not generated from the controllers; `OpenApiContractTest` compares its paths and response codes with the generated `/api-docs`
 - DTOs in `portfolio.adapter.in.web` (`CreatePortfolioDTO`, `PurchaseDTO`, `SaleResponseDTO`, etc.) and `marketdata.adapter.in.web` (`StockPriceDTO`)
 - `doc/calls.http`: Pre-built HTTP requests for manual API testing
 - Integration tests: REST-Assured assertions verifying status codes, `ProblemDetail` fields (`title`, `status`, `detail`)

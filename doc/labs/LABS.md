@@ -30,7 +30,7 @@ Use these tests as feedback while you work. **They help you; they are not your g
 ./mvnw test '-Dtest=Lab1Checks,Lab2Checks#existingClientsUseFifo,Lab3Checks#anonymousRequestsNeedSignIn'
 ```
 
-All **10 starting checks** should pass. If they fail, check Java, Docker and the first error in `target/surefire-reports` before changing your code. The same command runs in continuous integration. Then choose your lab below. No other command runs the `Checks` classes, so `./mvnw clean verify` stays green while your lab is incomplete. Run both before you hand in.
+All **10 starting checks** should pass. If they fail, check Java, Docker and the first error in `target/surefire-reports` before changing your code. The same command runs in continuous integration. Then choose your lab below. Commands without `-Dtest` skip the `Checks` classes, so `./mvnw clean verify` stays green while your lab is incomplete. Before you hand in, run the command of your lab and `./mvnw clean verify`.
 
 | Lab and source | Command | What to expect on the starting revision |
 |---|---|---|
@@ -44,7 +44,7 @@ A failure is a starting point. Run one method with `./mvnw test '-Dtest=Lab2Chec
 * **Lab 2.** Check the second sale after reload, the rejected sale and the history. Also run `./mvnw test -Dtest=JpaPortfolioRepositoryContractTest,MongoPortfolioRepositoryContractTest`. Add your own checks of lot identities, ties and old records as described in section 3. The supplied HTTP suite uses MySQL. The required storage demonstration can still use either database.
 * **Lab 3.** Check the eight routes, rounding, duplicates, repeated activation and simultaneous edits. Align names with your documented API if necessary. Two HTTP requests may run sequentially, so also coordinate two database transactions. For the sentinel, implement [Lab3CycleContract.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/Lab3CycleContract.java) in a test class called `SentinelTest`, connect `runCycles` to your service and recording fakes, then run `./mvnw test -Dtest=SentinelTest`. Its ten cases check your service. Your own fakes decide which alerts fire, so test equality and the active filter again on [MySQL](lab-3-watchlists/03-PERSISTENCE-AND-TESTS.md#adapter-contract-tests). Check the full signal and both channels separately.
 
-**Green does not mean finished.** These checks cannot see everything: a wrong solution can pass them all. Your teacher also reads your code, your own tests and your explanations, and can check the same rules with other data. If you adapt a check, explain why. Add a case of your own that would catch a plausible mistake.
+**Green does not mean finished.** These checks cannot see everything: a wrong solution can pass them all. Your teacher also reads your code, your own tests and your explanations, and can check the same rules with other data. If you adapt a check, explain why and do not make it weaker. Add a case of your own that would catch a plausible mistake.
 
 {% hint style="info" %}
 

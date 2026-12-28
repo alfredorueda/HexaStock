@@ -12,7 +12,7 @@ A test encodes an expectation. The CI workflow runs those expectations for a pro
 flowchart TD
     A[Focused change] --> B[Run relevant local tests]
     B --> C[Push and open a pull request]
-    C --> D[CI runs its checks, the fastest first]
+    C --> D[CI runs its five test steps]
     D --> E{Required checks pass?}
     E -->|No| F[Inspect failure and correct change]
     F --> B
@@ -37,7 +37,7 @@ HexaStock is one Maven module. The job `build-and-test` runs five test steps (a 
 
 The job stops at the first failing step. So an arithmetic regression in the domain fails in step 2, before any database container starts. A defect at a database boundary only shows up in step 3. Step 5 can find what no Java test sees: a page that no longer understands the API.
 
-Timings depend on dependencies, image downloads, runners and workload. In December 2026 this job took between four and five minutes, and its first two steps less than one minute. Treat that as an observation, not a guaranteed duration.
+Timings depend on dependencies, image downloads, runners and workload. In December 2026 this job took between three and a half and five minutes, and its first two steps less than one minute. Treat that as an observation, not a guaranteed duration.
 
 The workflow triggers on pushes to `main` and pull requests targeting `main`. It does not run for every arbitrary branch push before a pull request exists.
 
