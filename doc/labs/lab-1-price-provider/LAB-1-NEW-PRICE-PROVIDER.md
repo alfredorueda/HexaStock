@@ -29,9 +29,9 @@ HexaStock already has **two** implementations of the same outbound port (`StockP
 
 They are both **driven adapters** (outbound): the application calls them through the port, and the adapter calls an external HTTP API.
 
-![The new adapter implements StockPriceProviderPort. Configuration selects the provider.](../../../.gitbook/assets/read-lab-1-new-price-provider.png)
+![A new adapter implements StockPriceProviderPort next to the Finnhub and Alpha Vantage adapters; portfolio and marketdata's service stay unchanged](../../../.gitbook/assets/lab-1-new-price-provider.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-1-price-provider/diagrams/Rendered/lab-1-new-price-provider.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-1-price-provider/diagrams/Rendered/lab-1-new-price-provider.svg)
 
 Your task is to add **another real-provider adapter**, using a different provider, with the same contract and behavior.
 

@@ -6,9 +6,9 @@
 
 Open `src/main/java/io/github/alfredorueda/hexastock`. The folders are business capabilities, not technologies.
 
-![Bootstrap connects identity, portfolio and marketdata. Portfolio depends on the public price contract.](../../.gitbook/assets/read-feature-first-overview.png)
+![Top-level packages: bootstrap wires identity, portfolio and marketdata; portfolio uses marketdata only through GetStockPriceUseCase and GetClosingPricesUseCase; the three features use shared](../../.gitbook/assets/feature-first-overview.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/feature-first-overview.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/feature-first-overview.svg)
 
 | Package | What lives there |
 |---|---|
@@ -22,9 +22,9 @@ Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](a
 
 ## 2. Second level: a hexagon inside each feature
 
-![Inside portfolio: the web adapter calls port.in; the service implements port.in, uses the domain and calls port.out; the persistence adapter implements port.out](../../.gitbook/assets/read-hexagon-inside-a-feature.png)
+![Inside portfolio: the web adapter calls port.in; the service implements port.in, uses the domain and calls port.out; the persistence adapter implements port.out](../../.gitbook/assets/hexagon-inside-a-feature.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexagon-inside-a-feature.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexagon-inside-a-feature.svg)
 
 ```text
 portfolio/
@@ -68,9 +68,9 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 
 **Inside every feature** (`HexagonalArchitectureTest`):
 
-![Within a feature the controller depends on an input port. A direct dependency on persistence fails the rules.](../../.gitbook/assets/read-arch-rules-inside-a-feature.png)
+![Rules 1–7 as allowed and forbidden arrows](../../.gitbook/assets/arch-rules-inside-a-feature.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-rules-inside-a-feature.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-rules-inside-a-feature.svg)
 
 1. The domain is plain Java.
 2. The domain does not know the application, adapters or bootstrap.
@@ -82,9 +82,9 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 
 **Between features** (`FeatureBoundariesTest`):
 
-![Between features the application may use a public contract. Imports of internal adapters fail the rules.](../../.gitbook/assets/read-arch-rules-between-features.png)
+![Rules 8–11 as allowed and forbidden arrows](../../.gitbook/assets/arch-rules-between-features.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-rules-between-features.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-rules-between-features.svg)
 
 8. `marketdata` does not depend on `portfolio`.
 9. A feature uses another feature only through its public contract: `application.port.in` and `domain`.

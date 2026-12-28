@@ -2,9 +2,9 @@
 
 **Goal:** distinguish an expected business rejection from an infrastructure failure.
 
-![The API checks authentication before the trade or cash use case handles input and business rules.](../../.gitbook/assets/read-api-validation-gates.png)
+![Each request stops at the first gate that fails: first the access token, then the input, the portfolio, the quote and the domain rule](../../.gitbook/assets/api-validation-gates.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-validation-gates.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-validation-gates.svg)
 
 ## Without a valid access token
 

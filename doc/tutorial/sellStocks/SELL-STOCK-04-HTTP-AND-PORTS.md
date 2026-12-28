@@ -4,7 +4,7 @@ description: Map a request onto the ports and feature packages.
 
 # 4. Cross the HTTP boundary
 
-![Stage 4 of 9](../../../.gitbook/assets/read-sell-path-4.png)
+![Stage 4 of 9](../../../.gitbook/assets/sell-path-4.png)
 
 **Time:** 10–15 min.
 

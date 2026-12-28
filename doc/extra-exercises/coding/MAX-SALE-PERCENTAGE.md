@@ -36,9 +36,9 @@ The percentage is calculated using the number of shares **held before the sale**
 > - If `sharesToSell.value() > 10` -> must satisfy: 
 >   sharesToSell.value() <= holdingSharesBefore.value() * 0.50
 
-![In the proposed rule, 11 of 22 is allowed, but 11 of 20 and 12 of 15 exceed the limit.](../../../.gitbook/assets/read-sell-max-sale-rule.png)
+![Allowed and forbidden sales by shares held and shares to sell, with Examples 1 to 4 plotted; FIFO-2 (12 of 15) falls in the forbidden region](../../../.gitbook/assets/sell-max-sale-rule.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-max-sale-rule.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-max-sale-rule.svg)
 
 ## Clarifications
 

@@ -14,9 +14,9 @@
 
 {% endhint %}
 
-![Sixteen endpoints. Four handle authentication, ten handle portfolios and two handle market data.](../.gitbook/assets/read-api-endpoint-map.png)
+![Sixteen endpoints: four on AuthRestController, ten on PortfolioRestController, two on StockRestController](../.gitbook/assets/api-endpoint-map.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-endpoint-map.svg)
+[Open the full-size API map (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-endpoint-map.svg)
 
 The local base URL is `http://localhost:8081`. [OpenAPI](https://github.com/alfredorueda/HexaStock/blob/main/doc/openapi.yaml) supplies the machine-readable shapes; the pages below explain behavior and limitations. `OpenApiContractTest` compares the response codes of each documented operation with the running `/api-docs`. Gherkin examples remain in their canonical feature files and are not executed by Cucumber.
 
@@ -92,9 +92,9 @@ Read [API errors and validation order](api/ERRORS.md) for the handled exception/
 
 Use [doc/calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http). It registers Alice, signs in, creates a portfolio, and reuses the access token and the portfolio ID in the requests that follow.
 
-![One calls.http run: register, sign in, create, deposit, buy, sell, withdraw, then inspect](../.gitbook/assets/read-api-request-walk.png)
+![One calls.http run: register, sign in, create, deposit, buy, sell, withdraw, then inspect](../.gitbook/assets/api-request-walk.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-request-walk.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-request-walk.svg)
 
 The random demonstration provider means sale amounts vary; use controlled quotes in automated tests for exact FIFO expectations.
 

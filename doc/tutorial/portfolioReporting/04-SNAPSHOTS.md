@@ -4,9 +4,9 @@
 
 A projection stores data shaped for a query. For example, one row per portfolio and ticker could hold total purchased quantity and cost, remaining quantity and realized gain. Reading those rows avoids re-aggregating all historical transactions, but the system must keep them correct.
 
-![Two distinct projection update strategies](../../../.gitbook/assets/read-snapshot-architecture.png)
+![Two distinct projection update strategies](../../../.gitbook/assets/snapshot-architecture.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/snapshot-architecture.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/snapshot-architecture.svg)
 
 ## Option 1: update within the command transaction
 

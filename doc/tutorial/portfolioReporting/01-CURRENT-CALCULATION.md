@@ -16,15 +16,15 @@ A portfolio buys 10 shares at $100, then 5 at $120. It sells 12 shares at $130 u
 
 Average historical purchase price is **not** the cost basis per remaining share. The three remaining shares belong to the second lot at $120. Multiplying the rounded historical average by the remaining quantity would therefore give the wrong unrealized gain.
 
-![The last three shares cost 120.00 each. A price of 125.00 gives an unrealized gain of 15.00.](../../../.gitbook/assets/read-reporting-remaining-cost.png)
+![The 3 shares left cost $120, not the $106.67 average: unrealized gain $15.00, not $54.99](../../../.gitbook/assets/reporting-remaining-cost.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/reporting-remaining-cost.svg)
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/reporting-remaining-cost.svg)
 
 ## Follow the current implementation
 
-![Current report: load, quote, calculate](../../../.gitbook/assets/read-approachA-sequence.png)
+![Current report: load, quote, calculate](../../../.gitbook/assets/approachA-sequence.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/approachA-sequence.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/approachA-sequence.svg)
 
 `ReportingService.getHoldingsPerformance()` performs these steps inside its application transaction:
 

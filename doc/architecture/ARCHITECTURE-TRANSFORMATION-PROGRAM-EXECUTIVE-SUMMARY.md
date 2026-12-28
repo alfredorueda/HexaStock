@@ -13,9 +13,9 @@ Participants should know basic Java, unit tests and HTTP. They can begin with th
 - A small extension with an explicit port contract and verification evidence, such as [Lab 1 · A new price provider](../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) or [Lab 2 · Lot selection policies](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md).
 - A short design decision explaining benefits, costs and limits.
 
-![Six sessions from a FIFO sale on paper to a review of design alternatives.](../../.gitbook/assets/read-arch-program-roadmap.png)
+![Six sessions: describe a rule, test it, trace a use case, compare persistence, extend behavior, review a trade-off; each ends with something to hand in](../../.gitbook/assets/arch-program-roadmap.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-program-roadmap.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-program-roadmap.svg)
 
 The sequence starts with one domain rule, then crosses HTTP and persistence boundaries. Concurrency and reporting projections come later. Instructors can select sessions independently once prerequisites are met.
 

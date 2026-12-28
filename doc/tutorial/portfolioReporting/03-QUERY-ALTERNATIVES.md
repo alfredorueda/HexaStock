@@ -6,9 +6,9 @@
 
 Instead of hydrating every transaction, a query can return one row per historical stock ticker. This reduces transaction-result transfer and JVM retention from O(T) to O(K), where K is the number of distinct tickers. It is not O(1) memory, and loading the full portfolio can still add substantial work.
 
-![Proposed database reporting path](../../../.gitbook/assets/read-approachB-sequence.png)
+![Proposed database reporting path](../../../.gitbook/assets/approachB-sequence.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/approachB-sequence.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/approachB-sequence.svg)
 
 A starting SQL sketch is:
 
@@ -32,9 +32,9 @@ A full query-side design must also supply remaining quantity and remaining cost 
 
 A hybrid query returns purchased quantity, purchased cost and realized gain. Java combines those values with remaining holdings and quotes, and performs defined division and rounding.
 
-![Proposed hybrid reporting path](../../../.gitbook/assets/read-approachC-sequence.png)
+![Proposed hybrid reporting path](../../../.gitbook/assets/approachC-sequence.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/approachC-sequence.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/portfolioReporting/diagrams/Rendered/approachC-sequence.svg)
 
 One possible new port contract is:
 

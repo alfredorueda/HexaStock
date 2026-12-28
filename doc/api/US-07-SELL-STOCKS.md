@@ -44,9 +44,9 @@ The existing criterion identifiers remain stable. Read these alongside the [erro
 
 The example response assumes two lots of 10 at 100.00 and 5 at 120.00, and a sale quote of 150.00. It matches `US-07.FIFO-2`: consume 10 from the first lot and 2 from the second; 3 remain. `US-07.FIFO-1` is the single-lot case in AC-2.
 
-![US-07.FIFO-2: sell 12 at 150.00 from lots of 10 and 5](../../.gitbook/assets/read-sell-domain-fifo.png)
+![US-07.FIFO-2: sell 12 at 150.00 from lots of 10 and 5](../../.gitbook/assets/sell-domain-fifo.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
 
 {% hint style="info" %}
 

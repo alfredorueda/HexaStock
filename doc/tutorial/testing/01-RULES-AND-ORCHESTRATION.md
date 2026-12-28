@@ -2,9 +2,9 @@
 
 **Goal:** write assertions that explain the behavior being checked.
 
-![Three tests, three questions: domain, service and REST web slice](../../../.gitbook/assets/read-testing-three-questions.png)
+![Three tests, three questions: domain, service and REST web slice](../../../.gitbook/assets/testing-three-questions.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-three-questions.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-three-questions.svg)
 
 ## Domain: use real business objects
 

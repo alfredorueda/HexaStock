@@ -34,9 +34,9 @@ Use representative and deliberately adverse data, including uneven lot distribut
 * **Allocation volume/rate:** all new objects created over an operation or interval, including temporary objects.
 * **Process memory:** includes more than Java heap, such as thread stacks and native buffers.
 
-![Shallow, retained and reachable sizes of one Portfolio graph](../../.gitbook/assets/read-review-memory-sizes.png)
+![Shallow, retained and reachable sizes of one Portfolio graph](../../.gitbook/assets/review-memory-sizes.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-memory-sizes.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-memory-sizes.svg)
 
 Domain objects, managed JPA entities, detached mapping objects, and Hibernate bookkeeping can coexist. Multiplying a guessed object size by a lot count does not measure the request's peak live memory. Object headers, reference compression, alignment, collection capacity, and sharing depend on the runtime; they are not fixed by the Java language specification.
 
