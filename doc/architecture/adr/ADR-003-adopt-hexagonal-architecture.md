@@ -22,7 +22,7 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 
 ## Alternatives considered
 
-- **Layered architecture (traditional 3-tier):** Simpler to set up but allows infrastructure leakage into business logic. Does not enforce inward dependency direction. Standard alternative.
+- **Layered architecture with Spring Data repositories.** In the [teaching version](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md), application services depend on the persistence layer. Rich JPA entities apply the same trading rules. Choosing ports on `main` lets the application own the persistence interface while retaining the [domain model decision](ADR-004-rich-domain-model-with-ddd.md).
 - **Clean Architecture (Uncle Bob):** Similar intent with concentric circles. The difference is largely terminological; the project uses Hexagonal Architecture terminology (ports, adapters, driving, driven). Standard alternative.
 - **Modular monolith without explicit ports:** Would still benefit from module separation but without the formal port/adapter contract. Loses the ability to swap adapters cleanly.
 
@@ -36,7 +36,7 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 
 **Negative:**
 - More packages and more files than a flat structure (before issue #50, also more Maven modules).
-- Mapping between domain objects and adapter objects (DTOs, JPA entities) requires explicit mappers.
+- Our separate HTTP, domain and JPA representations require translation code. This cost follows from our choice of representations.
 - Contributors must understand the architectural constraints before contributing.
 
 ## Repository evidence

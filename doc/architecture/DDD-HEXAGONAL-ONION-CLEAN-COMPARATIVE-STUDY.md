@@ -17,6 +17,18 @@ A **bounded context** is a boundary within which a model and its language have a
 
 A **port** describes an interaction. A **source dependency** means one piece of code refers to another. A runtime call can go outward to a database adapter while the adapter's source depends inward on a core-owned interface. That distinction explains [dependency inversion](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md).
 
+### Can a layered application use DDD?
+
+Yes. [Compare the two HexaStock sales](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Both versions model the portfolio as an aggregate. To tell which design you are looking at, ask three questions.
+
+| Question | Layered HexaStock | Hexagonal HexaStock |
+|---|---|---|
+| Who decides which lots to consume? | `Holding.sell` | `Holding.sell` |
+| Which contract does the application service use? | A Spring Data repository in the persistence layer | A port defined by the application |
+| Which classes carry the JPA mappings? | The domain entities themselves | Separate entities in the JPA adapter |
+
+The first row tells you where the behavior lives. The other two describe dependencies and persistence. Even a hexagonal application can have an [anemic domain model](https://martinfowler.com/bliki/AnemicDomainModel.html) if services make all the decisions and entities just carry data.
+
 ## 2. Trace the same sale through four perspectives
 
 ![The same classes seen four ways: DDD aggregate, hexagonal ports and adapters, onion rings and Clean Architecture circles](../../.gitbook/assets/arch-four-lenses.png)
