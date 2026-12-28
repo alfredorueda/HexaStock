@@ -19,6 +19,8 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 - **Domain exceptions:** Typed exceptions (`InsufficientFundsException`, `InvalidAmountException`, etc.) express business rule violations.
 - **Application services:** Orchestrate use cases by coordinating ports and delegating to the domain; they do not contain business logic.
 
+The [layered teaching version](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) applies the same modeling decision to the sale. Its JPA entities enforce the rules directly. We chose [ports and adapters](ADR-003-adopt-hexagonal-architecture.md) and a [framework-free domain](ADR-007-domain-module-zero-framework-dependencies.md) separately on `main`. Those choices explain the separate JPA classes and mappers here.
+
 ## Alternatives considered
 
 - **Anemic domain model:** Entities as data carriers with business logic in application services. Rejected: the rules would spread across services, and nothing would stop a caller from breaking them.
@@ -35,8 +37,7 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 - Domain tests verify business logic in isolation.
 
 **Negative:**
-- More classes than an anemic model (separate value objects for each concept).
-- Persistence requires explicit mapping between domain objects and JPA entities.
+- Using separate value types for prices, amounts and quantities adds classes to learn.
 - Contributors must understand DDD patterns to contribute effectively.
 
 ## Repository evidence

@@ -285,17 +285,25 @@ class PortfolioTest {
         }
 
         @Test
-        @DisplayName("Should throw exception when selling more shares than owned")
+        @DisplayName("Rejecting a sale leaves cash and both FIFO lots unchanged")
         @SpecificationRef(value = "US-07.AC-3", level = TestLevel.DOMAIN)
         void shouldThrowExceptionWhenSellingMoreSharesThanOwned() {
-            portfolio.buy(APPLE, ShareQuantity.of(10), Price.of("50.00"));
+            Portfolio alice = Portfolio.create(ALICE, "Savings");
+            alice.deposit(Money.of("10000.00"));
+            alice.buy(APPLE, ShareQuantity.of(10), Price.of("100.00"));
+            alice.buy(APPLE, ShareQuantity.of(5), Price.of("120.00"));
+            Money balance = alice.getBalance();
+            var originalLots = alice.getHolding(APPLE).getLots();
 
             assertThrows(ConflictQuantityException.class,
-                    () -> portfolio.sell(APPLE, ShareQuantity.of(15), Price.of("60.00")));
+                    () -> alice.sell(APPLE, ShareQuantity.of(16), Price.of("150.00")));
 
-            // A rejected sale changes nothing
-            assertEquals(Money.of("500.00"), portfolio.getBalance());
-            assertEquals(ShareQuantity.of(10), portfolio.getHolding(APPLE).getTotalShares());
+            // No transaction or rollback here. The aggregate itself protects the state.
+            assertEquals(balance, alice.getBalance());
+            var lots = alice.getHolding(APPLE).getLots();
+            assertEquals(originalLots, lots);
+            assertEquals(ShareQuantity.of(10), lots.getFirst().getRemainingShares());
+            assertEquals(ShareQuantity.of(5), lots.getLast().getRemainingShares());
         }
 
         // Link to Gherkin scenario:

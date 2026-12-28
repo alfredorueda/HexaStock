@@ -6,7 +6,7 @@ Accepted; dependency scope clarified against `main`.
 
 ## Context
 
-A FIFO rule should be testable without a web server or database. Importing JPA or Spring into the domain would couple that rule to an infrastructure choice.
+Both [versions of the sale](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) can test FIFO without a web server or database. On `main` we also want the domain classes to compile without JPA or Spring. That keeps the choice of persistence technology outside the domain.
 
 ## Decision
 

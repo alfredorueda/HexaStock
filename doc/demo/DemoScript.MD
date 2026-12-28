@@ -1,180 +1,53 @@
-# Meeting Purpose
+# Instructor guide for one sale in two architectures
 
-To introduce **Domain-Driven Design (DDD)** and **Hexagonal Architecture**.
+Use this with the [classroom agenda](Agenda.md) and [the two sale diagrams](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Open the [layered version](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) alongside `main`. Keep the sale and the prices fixed while you change branches.
 
-# Key Takeaways
+## Start with the decision
 
-## 1. DDD restores OOP
+Alice bought 10 AAPL at 100.00 each, then 5 at 120.00. She sells 12 at 150.00. Ask the class which lots she draws from and how much she paid for the shares she sells.
 
-DDD counters *anemic* entities, which are data-only objects with no real behavior, by embedding business logic directly into domain objects. This makes them **rich domain objects** and creates a **single source of truth** for business behavior.
+Under first in, first out (FIFO), all ten shares from the first lot go first. The next two cost 120.00 each. The cost basis is 1240.00, proceeds are 1800.00 and profit is 560.00. Three shares from the second lot remain.
 
-## 2. Hexagonal Architecture protects the core
+## Show the layered version first
 
-Hexagonal Architecture isolates the domain from infrastructure concerns such as databases and external APIs through **Input Ports** and **Output Ports**. This prevents technical dependencies from leaking into the domain and keeps the core **technology-agnostic**.
+Open `PortfolioStockOperationsService.sellStock`. Stop at `portfolio.sell(...)`. Ask students to find the loop that consumes the lots.
 
-## 3. Decoupling enables rapid testing
+1. `Portfolio.sell` checks the quantity, finds the holding and credits the proceeds after a successful sale.
+2. `Holding.sell` checks that Alice has enough shares before changing any lot. It walks the lots in order, adds up their cost and removes empty lots.
+3. `Lot.reduce` protects the remaining quantity. `SellResult.of` derives the profit.
 
-Because the domain is isolated, it can be tested without a database or network. This enables **very fast unit tests** (around **150 ms**) and greatly improves the development feedback loop.
+Now point to `@Entity` on all three entities. Ask what would happen if Alice tried to sell 16. The holding rejects the sale. The JPA annotations tell Hibernate how to store the objects. The objects themselves make the decision.
 
-## 4. Ports require explicit mapping
+## Switch to the hexagonal version
 
-A critical step in this architecture is mapping infrastructure-specific objects, such as JPA entities, to pure domain objects when they cross a port boundary. This preserves the independence and purity of the domain core.
+Find the same call to `portfolio.sell(...)` and the same loop in `Holding.sell`. Then compare how the service gets and saves the portfolio.
 
-# Topics
+| Step | Layered branch | Hexagonal branch with JPA |
+|---|---|---|
+| Enter the use case | The controller calls the service class. | The controller calls the service through `PortfolioStockOperationsUseCase`. |
+| Load the portfolio | A Spring Data repository returns a managed entity. | The application owns `PortfolioPort`. The JPA adapter maps stored data to a separate domain object. |
+| Get a price | The service calls `StockPriceService`. | The service calls the market-data feature through `GetStockPriceUseCase`. |
+| Apply the sale | `Portfolio`, `Holding` and `Lot` enforce the rules. | The same objects enforce the same rules. |
+| Store the result | JPA tracks changes to the managed portfolio. | The service calls `savePortfolio` to persist the domain copy. |
 
-## The Problem: Anemic Entities and Infrastructure Coupling
+Both services explicitly record the sale in the history. The service owns the database transaction on both branches.
 
-Traditional layered architectures such as:
+## Test the claim
 
-`Controller → Service → DAO`
+Run this in each checkout with JDK 25.
 
-often lead to **anemic entities**, which are simple data containers with no behavior.
+```bash
+./mvnw test -Dtest=PortfolioTest,AggregateRootOnlyTest
+```
 
-This has several consequences:
+Ask students to find two tests in `PortfolioTest`. The successful sale checks the remaining lot and its price. The rejected sale checks cash and both lot quantities. The tests call the aggregate directly, so a database rollback cannot explain why the rejected sale leaves the state intact. `AggregateRootOnlyTest` checks the visibility of the methods that change holdings and lots.
 
-- Business logic ends up concentrated in service classes.
-- Services become a single point of failure.
-- The system becomes fragile and harder to maintain.
-- Testing becomes more difficult.
-- The business core becomes tightly coupled to infrastructure concerns, such as a specific database.
+For the next step, start Docker and run `./mvnw test -Dtest=PortfolioTradingRestIntegrationTest`. Find the sale of 12 shares with a fixed price. The HTTP response and a subsequent holdings request also exercise the persistence path. A domain test alone cannot check how Hibernate reloads the lots.
 
-As a result, changing technology later becomes expensive and risky.
+## Close with two questions
 
-## The Solution: DDD and Hexagonal Architecture
+**Could we practice Domain-Driven Design (DDD) in a layered application?** Yes. Both versions use tactical DDD patterns. The portfolio is an aggregate root, holdings and lots have identity, and value objects express prices, quantities and money. These patterns illustrate one part of DDD. Choosing the language and boundaries of a business model also involves learning from domain experts.
 
-### Domain-Driven Design (DDD)
+**Could a hexagonal application have an anemic model?** Yes. Imagine keeping every port but moving all the rules into the service and leaving the entities with only data accessors. The arrows in the architecture diagram could stay the same while responsibility for the sale changed completely.
 
-DDD focuses on modeling the business domain through **rich entities** that contain both:
-
-- data
-- behavior
-
-This helps create a **single source of truth** for business rules and makes the code more robust, expressive, and easier to understand.
-
-### Hexagonal Architecture (Ports and Adapters)
-
-Hexagonal Architecture is a structural pattern that protects the domain by isolating it from external systems and technical concerns.
-
-#### Ports
-
-Ports define **contracts**, usually as Java interfaces, for how the domain interacts with the outside world.
-
-##### Input Ports
-
-Input Ports define the functionality that the domain exposes to external actors.
-
-Example:
-
-- `sellStock(...)`
-
-##### Output Ports
-
-Output Ports define the functionality that the domain needs from external systems.
-
-Example:
-
-- `fetchStockPrice(...)`
-
-#### Adapters
-
-Adapters implement the ports using concrete technologies.
-
-Examples:
-
-- a **REST controller** implementing access through an Input Port
-- a **JPA repository adapter** implementing a Persistence Output Port
-- an **external API adapter** implementing a stock price provider
-
-# Demo: Selling Stocks with FIFO Logic
-
-The demo presented a financial portfolio application built using **DDD** and **Hexagonal Architecture**.
-
-## Use Case
-
-Selling **15 Apple shares** using a **First-In, First-Out (FIFO)** strategy.
-
-## Execution Flow
-
-### 1. Web Adapter (`PortfolioRestController`)
-
-The web adapter performs basic input validation, for example:
-
-- quantity must be greater than zero
-
-This allows the system to **fail fast** and avoids wasting domain resources on invalid requests.
-
-### 2. Input Port (`PortfolioStockOperationsUseCase`)
-
-The controller invokes the domain through this interface.
-
-### 3. Application Service
-
-The application service orchestrates the use case.
-
-Its responsibilities include:
-
-- retrieving the `Portfolio` from the database through a **Persistence Output Port**
-- retrieving the current stock price from the `marketdata` feature through its **`GetStockPriceUseCase`** input port (market data then calls the external API through its own `StockPriceProviderPort` output port)
-- delegating the actual business logic to the domain model
-
-### 4. Domain Entities (`Portfolio`, `Holding`, `Lot`)
-
-The complex FIFO selling logic is delegated to the domain itself, specifically to the `sell(...)` method on `Holding`.
-
-This follows the **Tell, Don’t Ask** principle:
-
-- instead of extracting data and making decisions outside the entity,
-- the application tells the entity what business operation to perform.
-
-The `Holding` then:
-
-- consumes shares from its `Lot` objects in purchase order
-- updates `remainingShares`
-- removes empty lots when necessary
-
-# Testing Strategy: Rapid Feedback Loop
-
-## Domain Tests
-
-Domain tests run in complete isolation, without infrastructure.
-
-This means:
-
-- no database
-- no network
-- no web server
-
-### Benefits
-
-- extremely fast execution
-- immediate feedback during development
-- easier validation of business rules
-
-In this case, domain tests run in about **150 ms**.
-
-They are often written in **Given-When-Then** style and may map directly to **Gherkin feature files**, which improves clarity and communication with business stakeholders.
-
-## Integration Tests
-
-Integration tests validate the full stack working together, including:
-
-- database
-- web server
-- adapters
-- application services
-
-These tests are slower, for example **4+ seconds**, but they are essential to verify that all components collaborate correctly in a real execution flow.
-
-# Summary
-
-DDD and Hexagonal Architecture work especially well together:
-
-- **DDD** gives us a rich, expressive, behavior-centered domain model.
-- **Hexagonal Architecture** protects that model from infrastructure concerns.
-- The result is a system that is:
-    - easier to understand
-    - easier to test
-    - easier to maintain
-    - easier to evolve over time
-
-The stock-selling demo illustrated this clearly by showing how FIFO business logic can remain inside the domain while the surrounding infrastructure is kept separate through ports and adapters.
+Leave students with three questions they can use on another project. Who makes the business decision? Who owns the persistence interface? Which classes describe the stored data?

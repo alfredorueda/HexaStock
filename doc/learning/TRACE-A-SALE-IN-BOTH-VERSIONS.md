@@ -4,11 +4,15 @@ description: Follow Alice's sale through the hexagonal version and the layered v
 
 # Trace a sale through both versions
 
-**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can follow one request through both versions and say what the hexagon adds.
+**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can follow one request through both versions and explain who decides which shares to sell and who saves the result.
 
 HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both sell with the same business rules. Only `main` has [users who sign in](../frontend/02-SIGNING-IN.md).
 
 We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds lot 1 (10 at 100.00) and lot 2 (5 at 120.00).
+
+**Both architectures support Domain-Driven Design (DDD).** Both versions use the same tactical DDD patterns for this sale. `Portfolio` is the entry point for changing cash and shares (the **aggregate root**). `Holding` and `Lot` are entities with their own rules. Values such as `Money` and `ShareQuantity` keep amounts and share counts distinct.
+
+A **rich domain model** puts decisions like “Can Alice sell this many shares?” in the objects that own the data. A model becomes **anemic** when those objects merely hold data and services make the decisions for them. Either can happen with layers or with ports and adapters. Look at step 3 in each diagram before looking at the database calls.
 
 ## The picture
 
@@ -24,6 +28,7 @@ The numbers 1 to 5 are the same steps on both branches.
 
 | Question | `main` (hexagonal) | Teaching branch (layered) |
 | --- | --- | --- |
+| Who rejects a sale of 16 shares? | `Holding.sell` | `Holding.sell` |
 | Where is FIFO? | `Holding.sell`, plain Java | `Holding.sell`, inside a JPA entity |
 | Who owns the transaction? | The service: Jakarta `@Transactional` on the class | The service: Spring `@Transactional` on each method |
 | How is the portfolio loaded? | Port → adapter → mapper | Spring Data returns the entity |
@@ -34,11 +39,20 @@ The numbers 1 to 5 are the same steps on both branches.
 
 On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
 
-The loop is the same, line for line ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it; in production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
+The loop executes the same instructions ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it; in production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
+
+### Try the sale without a database
+
+Run `./mvnw test -Dtest=PortfolioTest,AggregateRootOnlyTest` on either branch. Compare `PortfolioTest` on [main](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java) and [the teaching branch](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java).
+
+* Sell **12** shares. The cost of 1240.00 and the three shares left at 120.00 tell you which lot was consumed first.
+* Start again with the same two lots and try to sell **16** shares. The domain rejects the sale. Cash and both lot quantities stay unchanged. There is no transaction to roll back in this test.
+
+The teaching version needs the mapping annotations on the classpath. Neither test starts Hibernate, Spring or a database. `AggregateRootOnlyTest` checks that callers outside the domain package cannot change shares directly through `Holding.buy`, `Holding.sell` or `Lot.reduce`.
 
 ## The service owns the transaction
 
-A word first: HexaStock also writes each buy and sell to a history, and those classes are called `Transaction` (`SaleTransaction`, `PurchaseTransaction`). They are business records, not database transactions. This section is about database transactions.
+Both versions record each trade in the history. On `main`, purchases and sales have separate record types. The teaching branch uses a single `Transaction` entity with a type field. Here we are looking at the database transaction that makes the updates succeed or fail together.
 
 One sale is one database transaction on both branches: lock the portfolio, sell, write the history. If the price provider fails or a rule is broken, nothing is saved. The controllers have no `@Transactional`.
 
@@ -82,19 +96,21 @@ The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) doe
 
 ## What the hexagon buys, and what it costs
 
+Read these trade-offs as choices made in HexaStock. Ports change who owns the persistence contract. A separate decision on `main` keeps JPA annotations out of the domain by mapping two sets of classes. A layered application could also use separate persistence classes. A port alone requires neither a mapper nor an explicit save.
+
 {% hint style="info" %}
 
-**It buys:**
+**What this implementation gains**
 
-* **A plain Java domain.** Rule 1 in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java) keeps JPA and Spring out, so the business shapes the model, not the tables.
+* **A plain Java domain.** Rule 1 in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java) keeps JPA and Spring out. The domain classes can evolve without meeting JPA constructor and mapping requirements.
 * **Swappable storage.** MongoDB is a second adapter behind `PortfolioPort`. Start with the `mongodb` profile and no service changes.
-* **Dependency inversion.** The database code depends on the core's interface, not the other way round.
+* **Dependency inversion.** The database adapters implement an interface owned by the application.
 
 {% endhint %}
 
 {% hint style="warning" %}
 
-**It costs:**
+**What this implementation costs**
 
 * **More classes.** Storing portfolios and history in MySQL takes 14 classes on `main` (2 ports, 2 adapters, 4 mappers, 4 JPA entities, 2 Spring Data repositories). The teaching branch needs 6 (2 repositories, 4 JPA `AttributeConverter`s for value objects).
 * **Mapping code.** A new field goes into the domain class, the JPA entity and the mapper.
@@ -107,6 +123,7 @@ The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) doe
 1. On `main`, a teammate deletes `portfolioPort.savePortfolio(portfolio)` from `sellStock`. Alice sells 12 AAPL. What is in MySQL afterwards?
 2. Someone deletes `@OrderBy("purchasedAt ASC")` on both branches. Where is Alice's sale still FIFO?
 3. Why does the `main` service use Jakarta's `@Transactional` and not Spring's?
+4. Imagine keeping every port on `main` but moving all sale decisions into the service. Would the sale still have a rich domain model? What if you kept the decisions in `Holding` and added `@Entity`?
 
 <details>
 
@@ -115,6 +132,7 @@ The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) doe
 1. A SALE row in the history, but the portfolio has not changed: the old balance and all 15 shares. The domain copy was never mapped back. `PortfolioStockOperationsServiceTest` fails, because it checks that `savePortfolio` is called.
 2. On `main`: `addLotFromPersistence` still sorts the lots. On the teaching branch the order is whatever the database returns. If lot 2 came first, the cost basis would be 5 × 120.00 + 7 × 100.00 = 1300.00, and the profit 500.00 instead of 560.00.
 3. HexaStock's Rule 3 (Rule 4 in the kata) lets the application layer depend only on Java, the core and `jakarta.transaction`. With Spring's annotation, the core would depend on Spring.
+4. Moving the decisions out would leave an anemic sale model even with all the ports. Adding `@Entity` would preserve the behavior and violate the framework rule on `main`. The layered branch permits that annotation alongside the rest of the mapping.
 
 </details>
 

@@ -13,7 +13,7 @@ HexaStock is the project of the course Information Systems Design (ISD in Englis
 | Inside each feature | **Layers** | **Hexagon** (ports and adapters) |
 | Platform | Java 25, Spring Boot 4.1, Maven | Java 25, Spring Boot 4.2, Maven |
 
-Only the **architecture style** carries over.
+To compare architectures while keeping the business problem fixed, use the [two versions of the same HexaStock sale](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Both use tactical patterns from Domain-Driven Design (DDD). The portfolio and its holdings enforce the rules in both versions, including when those objects are JPA entities.
 
 ## The picture
 
@@ -34,19 +34,19 @@ Only the **architecture style** carries over.
 
 ## The one big change: the persistence arrow turns around
 
-In IAL, the service imports the repository, so business code depends on database code.
+In the IAL style, the application service imports the repository from the persistence layer. In layered HexaStock, `PortfolioStockOperationsService` uses a Spring Data repository to load the portfolio. The domain objects have JPA mappings, but `Holding.sell` needs no repository to decide which lots to consume.
 
 {% hint style="info" %}
 
-In HexaStock, the service imports `PortfolioPort`, an interface that lives **in the core**. The JPA and MongoDB classes implement it, so now the database code depends on the business code. This is **dependency inversion**.
+On `main`, the application defines the interface it needs, `PortfolioPort`. The service uses that interface and the JPA and MongoDB adapters implement it. The persistence code now depends on a contract owned by the application. This is **dependency inversion**.
 
 {% endhint %}
 
-Why it matters:
+### What you can check in HexaStock
 
-* You can test `PortfolioStockOperationsService` with a fake `PortfolioPort`. No database, no Spring.
+* Both versions test `PortfolioStockOperationsService` without a database. The layered test substitutes the Spring Data repositories. On `main` the test substitutes the application’s ports.
 * You can switch from MySQL to MongoDB with a profile; the service does not change.
-* The domain has no JPA annotations; a mapper converts to and from JPA entities.
+* Both branches run `PortfolioTest` without a database. On `main` we also keep the domain free of JPA annotations. That choice adds a mapper between domain objects and JPA entities.
 
 ## Two smaller changes
 

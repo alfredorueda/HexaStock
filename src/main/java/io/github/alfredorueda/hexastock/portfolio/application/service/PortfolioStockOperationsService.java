@@ -20,29 +20,14 @@ import io.github.alfredorueda.hexastock.shared.domain.UserId;
 import jakarta.transaction.Transactional;
 
 /**
- * PortfolioStockOperationsService implements the core use cases for stock trading operations.
- * 
- * <p>In hexagonal architecture terms, this is an <strong>application service</strong> that:
- * <ul>
- *   <li>Implements a primary port ({@link PortfolioStockOperationsUseCase}) to be used by driving adapters</li>
- *   <li>Uses secondary ports ({@link PortfolioPort}, {@link TransactionPort}) and the market-data contract ({@link GetStockPriceUseCase}) 
- *       to communicate with driven adapters</li>
- * </ul>
- * </p>
- * 
- * <p>This service orchestrates stock trading operations by:
- * <ul>
- *   <li>Retrieving current stock prices from the market-data feature</li>
- *   <li>Executing buy and sell operations on portfolios</li>
- *   <li>Recording transactions for auditing and tracking purposes</li>
- *   <li>Calculating profits/losses for sell operations using FIFO accounting</li>
- * </ul>
- * </p>
- * 
- * <p>The service ensures that all operations are transactional, maintaining data consistency
- * between the portfolio state, stock prices, and transaction records.</p>
+ * Coordinates the trades requested through {@link PortfolioStockOperationsUseCase}.
+ * The service loads the portfolio through {@link PortfolioPort}, gets a quote through
+ * {@link GetStockPriceUseCase} and asks {@link Portfolio} to buy or sell.
+ *
+ * <p>On a sale, the aggregate consumes lots in purchase order and returns a
+ * {@link SellResult}. The service saves the portfolio and records the result through
+ * {@link TransactionPort} in the same database transaction.</p>
  */
-
 @Transactional
 public class PortfolioStockOperationsService implements PortfolioStockOperationsUseCase {
 

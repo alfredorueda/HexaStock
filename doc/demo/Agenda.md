@@ -21,6 +21,8 @@
 
 {% endhint %}
 
+For a comparison with layers, open the [instructor guide](https://github.com/alfredorueda/HexaStock/blob/main/doc/demo/DemoScript.MD) during the FIFO and persistence steps. Ask which object rejects a sale of 16 shares and which interface loads the portfolio on each branch.
+
 For an optional adapter comparison, explain the `finhub`, `alphaVantage`, `mockfinhub`, and `demomarket` profiles. Real providers need their own configuration and can fail or return cached observations. Keep credentials outside the demonstration material.
 
 Use the current [API reference](../stock-portfolio-api-specification.md) and [`doc/calls.http`](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http) for request examples; `calls.http` [signs in](../frontend/02-SIGNING-IN.md) for you. To show the use cases in a browser, start the [front end](../frontend/FRONTEND.md). Run destructive database initialization only in a disposable teaching environment; the default JPA `create-drop` setting recreates the schema.
