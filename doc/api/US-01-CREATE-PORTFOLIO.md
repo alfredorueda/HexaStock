@@ -14,7 +14,7 @@
 
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-01.AC-1:** Given the name `Savings`, creating a portfolio returns **201 Created**, a generated ID and a `Location` header pointing to its URI. The body has `id`, `name`, `cashBalance: 0.00` and `currency: "USD"`.
 

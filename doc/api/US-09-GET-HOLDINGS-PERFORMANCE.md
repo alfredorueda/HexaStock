@@ -6,7 +6,7 @@
 
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-09.AC-1:** A portfolio with stock transactions returns **200 OK** with per-ticker performance objects when quote retrieval succeeds.
 - **US-09.AC-2:** A newly created portfolio returns **200 OK** with `[]`.

@@ -12,9 +12,11 @@
 }
 ```
 
+A missing or null `amount` returns **400** with the title `Invalid Amount`. The balance and transaction history stay unchanged.
+
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-05.AC-1:** Starting with 5000.00, withdrawing 2000.00 returns **200 OK** with an empty body and leaves 3000.00. A WITHDRAWAL record is saved.
 - **US-05.AC-2:** Withdrawing zero from an existing portfolio returns **400**, title `Invalid Amount`.

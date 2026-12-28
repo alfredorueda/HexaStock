@@ -10,9 +10,13 @@ import io.github.alfredorueda.hexastock.identity.domain.Password;
 import io.github.alfredorueda.hexastock.identity.domain.RefreshToken;
 import io.github.alfredorueda.hexastock.identity.domain.User;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,6 +47,10 @@ public class AuthRestController {
     }
 
     /** POST /api/auth/register: creates an account. The user signs in afterwards. */
+    @ApiResponse(responseCode = "400", description = "Invalid request",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Email already registered",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UserDTO> register(@RequestBody RegisterDTO request) {
@@ -54,13 +62,21 @@ public class AuthRestController {
     }
 
     /** POST /api/auth/sign-in: starts a session. */
+    @ApiResponse(responseCode = "400", description = "Invalid request",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "401", description = "Invalid credentials or expired session",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/sign-in")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<SignedInDTO> signIn(@RequestBody SignInDTO request) {
         return answer(sessionUseCase.signIn(EmailAddress.of(request.email()), request.password()));
     }
 
     /** POST /api/auth/refresh: gives a new access token to a browser that is still signed in. */
+    @ApiResponse(responseCode = "401", description = "Invalid credentials or expired session",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/refresh")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<SignedInDTO> refresh(@Parameter(hidden = true) @CookieValue(name = RefreshCookie.NAME, required = false) String cookie) {
         RefreshToken token = RefreshToken.parse(cookie).orElseThrow(SessionEndedException::new);
         return answer(sessionUseCase.refresh(token));

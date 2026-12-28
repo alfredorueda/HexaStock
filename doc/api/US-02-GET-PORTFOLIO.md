@@ -6,7 +6,7 @@
 
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-02.AC-1:** An existing ID returns **200 OK** with `id`, `name`, `balance` and `createdAt`.
 - **US-02.AC-2:** An unknown non-blank ID returns **404**, title `Portfolio Not Found`. So does the ID of a portfolio that belongs to somebody else.

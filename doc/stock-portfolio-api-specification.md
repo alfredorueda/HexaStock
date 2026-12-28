@@ -18,7 +18,7 @@
 
 [Open the full-size API map (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-endpoint-map.svg)
 
-The local base URL is `http://localhost:8081`. [OpenAPI](https://github.com/alfredorueda/HexaStock/blob/main/doc/openapi.yaml) supplies the machine-readable shapes; the pages below explain behavior and limitations. Gherkin examples remain in their canonical feature files and are not executed by Cucumber.
+The local base URL is `http://localhost:8081`. [OpenAPI](https://github.com/alfredorueda/HexaStock/blob/main/doc/openapi.yaml) supplies the machine-readable shapes; the pages below explain behavior and limitations. `OpenApiContractTest` compares the response codes of each documented operation with the running `/api-docs`. Gherkin examples remain in their canonical feature files and are not executed by Cucumber.
 
 ## 1. Global Error Contract
 

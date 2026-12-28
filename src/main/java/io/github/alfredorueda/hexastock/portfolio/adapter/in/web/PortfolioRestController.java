@@ -1,5 +1,6 @@
 package io.github.alfredorueda.hexastock.portfolio.adapter.in.web;
 
+import io.github.alfredorueda.hexastock.portfolio.application.exception.PortfolioNotFoundException;
 import io.github.alfredorueda.hexastock.portfolio.application.port.in.CashManagementUseCase;
 import io.github.alfredorueda.hexastock.portfolio.application.port.in.PortfolioLifecycleUseCase;
 import io.github.alfredorueda.hexastock.portfolio.application.port.in.PortfolioStockOperationsUseCase;
@@ -12,16 +13,20 @@ import io.github.alfredorueda.hexastock.portfolio.domain.PortfolioId;
 import io.github.alfredorueda.hexastock.portfolio.domain.SellResult;
 import io.github.alfredorueda.hexastock.portfolio.domain.reporting.ClosingValue;
 import io.github.alfredorueda.hexastock.portfolio.domain.transaction.Transaction;
-import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
 import io.github.alfredorueda.hexastock.shared.domain.InvalidQuantityException;
 import io.github.alfredorueda.hexastock.shared.domain.Money;
 import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
-import io.github.alfredorueda.hexastock.portfolio.application.exception.PortfolioNotFoundException;
+import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import io.github.alfredorueda.hexastock.shared.domain.UserId;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.math.BigDecimal;
@@ -57,6 +62,8 @@ import java.util.Optional;
  * </p>
  */
 @RestController
+@ApiResponse(responseCode = "401", description = "Sign in required",
+        content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
 @RequestMapping("/api/portfolios")
 public class PortfolioRestController {
     
@@ -102,6 +109,8 @@ public class PortfolioRestController {
      * @return The newly created portfolio representation with HTTP 201 Created status
      *         and Location header
      */
+    @ApiResponse(responseCode = "400", description = "Invalid request",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<CreatePortfolioResponseDTO> createPortfolio(Principal principal, @RequestBody CreatePortfolioDTO request) {
@@ -126,7 +135,10 @@ public class PortfolioRestController {
      * @return The requested portfolio with HTTP 200 OK status
      * @throws PortfolioNotFoundException if the user has no such portfolio
      */
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<PortfolioResponseDTO> getPortfolio(Principal principal, @PathVariable String id) {
         Portfolio portfolio = portfolioLifecycleUseCase.getPortfolio(userOf(principal), PortfolioId.of(id));
         return ResponseEntity.ok(PortfolioResponseDTO.from(portfolio));
@@ -140,6 +152,7 @@ public class PortfolioRestController {
      * @return List of PortfolioResponseDTOs for the user's portfolios
      */
     @GetMapping
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<PortfolioResponseDTO>> getPortfolios(Principal principal) {
         List<Portfolio> portfolios = portfolioLifecycleUseCase.getPortfolios(userOf(principal));
         List<PortfolioResponseDTO> dtos = portfolios.stream()
@@ -159,7 +172,12 @@ public class PortfolioRestController {
      * @throws PortfolioNotFoundException if the user has no such portfolio
      * @throws io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException if the deposit amount is not positive
      */
+    @ApiResponse(responseCode = "400", description = "An amount is required and must be positive",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/{id}/deposits")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Void> deposit(Principal principal, @PathVariable String id, @RequestBody DepositRequestDTO request) {
         cashManagementUseCase.deposit(userOf(principal), PortfolioId.of(id), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
@@ -177,7 +195,14 @@ public class PortfolioRestController {
      * @throws InvalidAmountException if the withdrawal amount is not positive
      * @throws io.github.alfredorueda.hexastock.portfolio.domain.InsufficientFundsException if there are insufficient funds
      */
+    @ApiResponse(responseCode = "400", description = "An amount is required and must be positive",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Conflict with current state",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/{id}/withdrawals")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Void> withdraw(Principal principal, @PathVariable String id, @RequestBody WithdrawalRequestDTO request) {
         cashManagementUseCase.withdraw(userOf(principal), PortfolioId.of(id), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
@@ -203,7 +228,16 @@ public class PortfolioRestController {
      * @throws InvalidQuantityException if the quantity is not positive
      * @throws io.github.alfredorueda.hexastock.portfolio.domain.InsufficientFundsException if there are insufficient funds
      */
+    @ApiResponse(responseCode = "400", description = "Invalid ticker, quantity or price",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Conflict with current state",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "503", description = "Market data unavailable",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/{id}/purchases")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Void> buyStock(Principal principal, @PathVariable String id, @RequestBody PurchaseDTO request) {
         portfolioStockOperationsUseCase.buyStock(userOf(principal), PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok().build();
@@ -231,7 +265,16 @@ public class PortfolioRestController {
      * @throws io.github.alfredorueda.hexastock.portfolio.domain.HoldingNotFoundException if the ticker is not found in holdings
      * @throws ConflictQuantityException if trying to sell more shares than owned
      */
+    @ApiResponse(responseCode = "400", description = "Invalid ticker, quantity or price",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Conflict with current state",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "503", description = "Market data unavailable",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/{id}/sales")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<SaleResponseDTO> sellStock(Principal principal, @PathVariable String id, @RequestBody SaleRequestDTO request) {
         SellResult result = portfolioStockOperationsUseCase.sellStock(userOf(principal), PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok(new SaleResponseDTO(id, request.ticker(), request.quantity(), result));
@@ -247,7 +290,10 @@ public class PortfolioRestController {
      * @return A list of transactions with HTTP 200 OK status
      * @throws PortfolioNotFoundException if the user has no such portfolio
      */
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}/transactions")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<TransactionDTO>> getTransactions(
             Principal principal,
             @PathVariable String id,
@@ -263,7 +309,12 @@ public class PortfolioRestController {
         return ResponseEntity.ok(transactions.stream().map(TransactionDTO::from).toList());
     }
 
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "503", description = "Market data unavailable",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}/holdings")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<HoldingDTO>> getHoldings(Principal principal, @PathVariable String id) {
 
         List<HoldingDTO> lHoldings = reportingUseCase.getHoldingsPerformance(userOf(principal), id).stream()
@@ -285,7 +336,14 @@ public class PortfolioRestController {
      * @return One value per day from the first transaction to yesterday, with HTTP 200 OK status
      * @throws PortfolioNotFoundException if the user has no such portfolio
      */
+    @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "501", description = "Historical prices unavailable for this provider",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "503", description = "Market data unavailable",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}/value-history")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<ClosingValueDTO>> getValueHistory(Principal principal, @PathVariable String id) {
         List<ClosingValue> history = valueHistoryUseCase.getValueHistory(userOf(principal), PortfolioId.of(id));
         return ResponseEntity.ok(history.stream().map(ClosingValueDTO::from).toList());

@@ -877,7 +877,7 @@ components:
       properties:
         amount:
           type: number
-          description: Monetary amount; rounded to two decimals with HALF_UP before the positive-amount business check. A missing amount is not handled yet and ends in 500
+          description: Monetary amount; rounded to two decimals with HALF_UP before the positive-amount business check. A missing or null amount returns 400 (Invalid Amount)
           example: 10000.00
 
     TradeRequest:

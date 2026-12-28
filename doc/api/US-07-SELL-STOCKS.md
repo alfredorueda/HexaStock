@@ -13,9 +13,11 @@
 }
 ```
 
+The quantity must be a whole number. JSON decoding rejects `1.9` with **400** before it can become a trade of one share. Cash, lots and history stay unchanged.
+
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-07.AC-1:** From a holding of 5 shares, selling 3 returns **200 OK** with sale details and leaves 2 shares.
 - **US-07.AC-2:** For lots of 10 at 100.00 and 5 at 120.00, selling 8 at 150.00 consumes the oldest lot first: proceeds 1200.00, cost basis 800.00 and profit 400.00.
