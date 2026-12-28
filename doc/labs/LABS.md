@@ -38,42 +38,9 @@ You need JDK 25 and Docker running. Testcontainers starts the databases. You do 
 
 | Select and run | On a fresh clone | Goal for this suite |
 | --- | --- | --- |
-| **01 - Lab 1 - Price provider** | [Lab1Checks](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab1Checks.java) passes all 8 against Finnhub. | Keep 8/8 and test your new provider separately. |
-| **02 - Lab 2 - Lot selection** | [Lab2Checks](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab2Checks.java) passes 2 FIFO checks and reports 9 failures. | 11/11 green |
-| **03 - Lab 3 - Watchlists** | [Lab3Checks](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab3Checks.java) passes the sign-in check. The other 9 fail with HTTP 404. | 10/10 green for the example API |
-
-<details>
-
-<summary>Lab 2 · What do the nine failures mean?</summary>
-
-| Failing method | Cases | What to check |
-| --- | --- | --- |
-| `saleAndNextSale` | 2 | LIFO and HIFO still give the FIFO cost. Start with one domain test for LIFO. |
-| `policySurvivesCreationAndReads` | 3 | Can the client see each policy after creating and reloading the portfolio? |
-| `omittedPolicyIsVisibleAsFifo` | 1 | Does the response show FIFO when the client omits the policy? |
-| `invalidPolicyCreatesNothing` | 3 | Reject null, unknown and empty values without creating a portfolio. |
-
-If only the two sales stay red, check whether the sale actually uses the saved policy.
-
-</details>
-
-<details>
-
-<summary>Lab 3 · Why do nine tests report 404?</summary>
-
-All nine first call `POST /api/watchlists`. The starter has no such route. One missing endpoint explains all nine failures. Start with creation and validation, then rerun the suite.
-
-| Method | Cases | What it checks once creation works |
-| --- | --- | --- |
-| `invalidNames` | 4 | Missing or blank names must return 400. |
-| `lifecycleAndIdempotentActivation` | 1 | Read, deactivate, reactivate and delete a watchlist. |
-| `uniquenessAndBothRemovalRoutes` | 1 | Reject duplicate alerts and support both ways to remove them. |
-| `validationAndRounding` | 1 | Validate the ticker and round the threshold. |
-| `twoEdits` | 2 | Preserve distinct alerts and reject a concurrent duplicate. |
-
-If your team uses different routes or field names, adapt the examples to your documented API and keep the same checks.
-
-</details>
+| [**01 - Lab 1 - Price provider**](lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) | [Lab1Checks](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab1Checks.java) passes all 8 against Finnhub. | Keep 8/8 and test your new provider separately. |
+| [**02 - Lab 2 - Lot selection**](lab-2-lot-selection/LAB-2-LOT-SELECTION.md) | [Lab2Checks](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab2Checks.java) passes 2 FIFO checks and reports 9 failures. | 11/11 green |
+| [**03 - Lab 3 - Watchlists**](lab-3-watchlists/LAB-3-WATCHLISTS.md) | [Lab3Checks](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab3Checks.java) passes the sign-in check. The other 9 fail with HTTP 404. | 10/10 green for the example API |
 
 **Work on one failure.** Open a test class and use the green arrow beside a method to **Run** or **Debug** just that method. For example, in `Lab2Checks.saleAndNextSale`, compare the expected cost with the actual cost. Find the first place the chosen policy should have changed the result.
 
