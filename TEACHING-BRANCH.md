@@ -1,10 +1,12 @@
 # The layered teaching branch
 
-This branch, `teaching/lai-to-dsi-layered`, is HexaStock written in the **layered style you learned in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. It has the same business rules for portfolios and sales as [`main`](https://github.com/alfredorueda/HexaStock), which holds the **hexagonal** version and the book.
+This branch, `teaching/lai-to-dsi-layered`, is HexaStock written in the **layered style you learned in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. It shares its trading rules with [`main`](https://github.com/alfredorueda/HexaStock), which holds the **hexagonal** version and the book.
 
 `main` has grown since: it also has users who sign in, the value of a portfolio day by day, past prices and a front end. This branch stops before them, so its requests need no access token. Compare what both have: portfolios, cash, purchases, sales, the history and the holdings.
 
-Keep both branches open side by side. Pick one use case, find it on each branch, and ask two questions: what does the hexagon add, and what does it cost?
+**You can use Domain-Driven Design (DDD) with either architecture.** In both versions Alice sells shares through `Portfolio`, the aggregate root. The holding chooses the lots, each lot protects its remaining quantity and value objects such as `Money` express the result. Here the same objects that enforce those rules also carry the JPA mappings.
+
+[Trace Alice’s sale in both versions](https://github.com/alfredorueda/HexaStock/blob/main/doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Look for two things as you read. Who decides whether she can sell? Which interface does the service use to load her portfolio? Only the second answer changes.
 
 ## Same features, different inside
 
@@ -48,7 +50,7 @@ In the same method on both branches: **`Holding.sell`** ([main](https://github.c
 The difference is how the lots arrive in order:
 
 - **On `main`**, `Holding` is plain Java. When the mapper rebuilds a portfolio from the database, `Holding.addLotFromPersistence` inserts each lot in purchase-time order.
-- **Here**, `Holding` is the JPA entity. `@OrderBy("purchasedAt ASC")` on its `lots` list makes Hibernate load them oldest first. `Holding.buy` and `Holding.sell` are package-private, so only `Portfolio` can call them.
+- **Here**, `Holding` is the JPA entity. `@OrderBy("purchasedAt ASC")` on its `lots` list makes Hibernate load them oldest first. `Holding.buy` and `Holding.sell` are package-private, so callers outside the domain package go through `Portfolio`.
 
 ## Who owns the transaction
 
@@ -90,21 +92,24 @@ Three things changed:
 
 ## What you lose and what you gain
 
-**You lose:**
+These trade-offs follow from the way we map the two models in HexaStock. You could also separate persistence classes in a layered application.
 
-- **Swapping the database.** On `main`, MongoDB is a second adapter behind the same port: start with the `mongodb` profile and no service or domain class changes. Here the entities *are* the MySQL mapping, so moving to MongoDB means rewriting the domain classes and the repositories.
-- **Testing the domain without JPA.** On `main`, `portfolio.domain` compiles with nothing but Java, and ArchUnit keeps it that way. Here `Portfolio`, `Holding`, `Lot` and `Transaction` import `jakarta.persistence`, so the domain cannot be compiled or tested without JPA on the classpath. The domain tests still need no database, but the table now shapes the model: a protected no-argument constructor for Hibernate, one `Transaction` class with empty fields instead of four types, `String` ids instead of `PortfolioId`.
+**What takes more work here**
 
-**You gain:**
+- **Changing databases.** On `main` a profile selects an existing MongoDB adapter behind the same port. Here the service uses Spring Data JPA directly. Moving to MongoDB would require a new persistence implementation and changes to how the service accesses it. The FIFO calculation can stay in `Holding`.
+- **Compiling without a persistence library.** The mapped classes import JPA annotations and some use Hibernate’s `@BatchSize`. The domain tests still run without starting Hibernate, Spring or a database. The protected no-argument constructors support JPA. The use of string identifiers and a single transaction class are separate design choices.
+
+**What gets simpler here**
 
 - **Fewer classes.** 58 production classes here. When both branches did exactly the same, `main` had 94 (81 without the MongoDB adapter). Storing portfolios and their history in MySQL takes 6 classes here (2 repositories and 4 converters), against 14 on `main` (2 ports, 2 adapters, 4 mappers, 4 JPA entities and 2 Spring Data repositories).
-- **No mapping code.** A new field is added once, not in the domain class, the JPA entity and the mapper.
+- **One class per entity.** There is no second portfolio model to keep in sync. JPA annotations and converters describe how to store its fields.
 - **A shape you already know.** It is the IAL structure, so you can focus on the business rules first.
 
 ## How we know both branches agree
 
-- **Same API acceptance tests.** The 39 REST scenarios here were written for `main` before it had users, and `main` still runs them, now with a signed-in user and a portfolio name. The assertions about money and shares are the same. What else changed is the package line, the Spring profiles (no `jpa`) and the fixed-price test provider of the trading test: it implements `StockPriceProvider`, it is called `FixedPriceStockPriceProvider` (`FixedPriceStockPriceAdapter` on `main`), and its comments say "provider" and explain the swap without hexagonal terms. Compare [`PortfolioTradingRestIntegrationTest` on main](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java) with [the one here](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/web/PortfolioTradingRestIntegrationTest.java). The same goes for the lifecycle, error-handling, transaction-history and stock-price tests.
-- **Architecture rules for each style.** `main` keeps its hexagonal ArchUnit rules. Here the rules allow JPA mapping annotations on the domain entities, and still check that dependencies only go down (`web` → `application` → `persistence`, all of them → `domain`), that `portfolio` uses only `marketdata`'s `application` and `domain`, that only the price providers call Finnhub or Alpha Vantage, and that `marketdata` never uses `portfolio`.
+- **Start with the model.** Run `./mvnw test -Dtest=PortfolioTest,AggregateRootOnlyTest` on either branch. [PortfolioTest](src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java) checks the cost and remaining lot after selling 12 of 15 shares. Trying to sell 16 leaves cash and both lots untouched, even without a database transaction. A purchase that would exceed the share count limit also leaves the holding and cash unchanged. [AggregateRootOnlyTest](src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/AggregateRootOnlyTest.java) checks that the operations on holdings and lots stay package-private.
+- **Shared trading scenarios.** The 39 REST scenarios here were written for `main` before it had users, and `main` still runs them, now with a signed-in user and a portfolio name. The assertions about money and shares are the same. What else changed is the package line, the Spring profiles (no `jpa`) and the fixed-price test provider of the trading test: it implements `StockPriceProvider`, it is called `FixedPriceStockPriceProvider` (`FixedPriceStockPriceAdapter` on `main`), and its comments say "provider" and explain the swap without hexagonal terms. Compare [`PortfolioTradingRestIntegrationTest` on main](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioTradingRestIntegrationTest.java) with [the one here](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/web/PortfolioTradingRestIntegrationTest.java). The same goes for the lifecycle, error-handling, transaction-history and stock-price tests.
+- **Architecture rules for each style.** `main` keeps its hexagonal ArchUnit rules. Here rule 5 allows JPA and Hibernate mapping annotations and their enum values in the domain while rejecting `EntityManager`. The rules also check that dependencies only go down (`web` → `application` → `persistence`, all of them → `domain`), that `portfolio` uses only `marketdata`'s `application` and `domain`, that only the price providers call Finnhub or Alpha Vantage, and that `marketdata` never uses `portfolio`.
 
 ## The book describes `main`
 
