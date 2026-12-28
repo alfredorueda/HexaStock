@@ -34,7 +34,7 @@ after a restart.
 Two environment variables of the backend, both optional:
 
 - `HEXASTOCK_SIGNING_KEY` signs the access tokens. Without it, each run makes its own key. Create one with
-  `openssl rand -base64 48`.
+  `openssl rand -base64 48` (on Windows, in Git Bash).
 - `HEXASTOCK_SECURE_COOKIE=false` is for Safari on `http://localhost`, which may refuse a `Secure` cookie there and sign you
   out when you reload the page. Chrome, Edge and Firefox keep it. Never use it where the application is served over HTTPS.
 
