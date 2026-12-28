@@ -22,23 +22,37 @@ A **rich domain model** puts decisions like â€œCan Alice sell this many shares?â
 
 The same request starts both paths. Alice sends `POST /api/portfolios/{id}/sales` with `{"ticker":"AAPL","quantity":12}`. The controller calls `PortfolioStockOperationsService.sellStock` through the use-case interface on `main` and directly on the teaching branch. Steps 1 to 5 run in one transaction on each branch.
 
-### 1. Load and lock the portfolio
+<details>
+
+<summary>Read the sale step by step in large print</summary>
+
+**1. Load and lock the portfolio**
 
 ![Hexagonal. The JPA adapter locks the row, maps it to a plain Java portfolio and returns it through PortfolioPort.](../../.gitbook/assets/read-trace-sale-hexagonal.png)
 
 ![Layered. Spring Data locks the row and returns a managed Portfolio entity.](../../.gitbook/assets/read-trace-sale-layered.png)
 
-### 2 and 3. Get the quote and sell the shares
+**2 and 3. Get the quote and sell the shares**
 
 ![Both versions. At 150.00 per share, Holding.sell takes ten shares from the first lot and two from the second. Profit is 560.00.](../../.gitbook/assets/read-trace-sale-domain.png)
 
-### 4 and 5. Persist the changes and record the sale
+**4 and 5. Persist the changes and record the sale**
 
 ![Hexagonal. The service explicitly saves the portfolio and the sale through two outbound ports.](../../.gitbook/assets/read-trace-save-hexagonal.png)
 
 ![Layered. JPA tracks the portfolio. The service explicitly saves only the sale record.](../../.gitbook/assets/read-trace-save-layered.png)
 
-After a successful commit, both controllers return `200 OK`. For every class and call in a single sequence, open the [hexagonal SVG](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-hexagonal.svg) or the [layered SVG](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-layered.svg). You can zoom into either file.
+</details>
+
+![Hexagonal version: the service loads and saves the portfolio through PortfolioPort, a JPA adapter and a mapper](../../.gitbook/assets/trace-sale-hexagonal.png)
+
+[Open the full sequence (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-hexagonal.svg)
+
+![Layered version: the service loads the Portfolio entity from a Spring Data repository and never calls save on it](../../.gitbook/assets/trace-sale-layered.png)
+
+[Open the full sequence (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-layered.svg)
+
+After a successful commit, both controllers return `200 OK`.
 
 | Question | `main` (hexagonal) | Teaching branch (layered) |
 | --- | --- | --- |

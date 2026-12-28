@@ -37,9 +37,9 @@ A successful unit test demonstrates the assertions made for its inputs. It does 
 
 Read [Stage 3: follow the FIFO algorithm](SELL-STOCK-03-FIFO.md). Use the diagram to predict the remaining quantity after each iteration, then compare your prediction with the code.
 
-![FIFO sale of 12 shares: check availability, consume 10 from Lot 1 and 2 from Lot 2, leaving 3 shares](../../../.gitbook/assets/read-sell-domain-fifo.png)
+![FIFO sale of 12 shares: check availability, consume 10 from Lot 1 and 2 from Lot 2, leaving 3 shares](../../../.gitbook/assets/sell-domain-fifo.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
 
 Depleted lots are removed during the loop. The empty holding itself remains in the portfolio after a complete sale. When two stored purchase times match, the lot bought first still comes first. JPA keeps that order in `purchaseOrder`.
 

@@ -16,9 +16,9 @@ For the version option, prove that a stale edit is detected even if only child r
 
 Coordinate two independent transactions with a bounded wait. Commit the successful changes. For two simultaneous additions of the same alert, expect one creation (201) and one duplicate response (409), with one stored alert. For two distinct alerts, both must survive. Read back the committed result in a fresh transaction.
 
-![The parent ID and child foreign key use VARCHAR(36). The combination of list, ticker and threshold must be unique](../../../.gitbook/assets/read-watchlist-schema.png)
+![The parent ID and child foreign key use VARCHAR(36). The combination of list, ticker and threshold must be unique](../../../.gitbook/assets/watchlist-schema.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-schema.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-schema.svg)
 
 The repository adapter saves and loads whole aggregates. The query adapter answers two questions, and neither builds a `Watchlist`:
 
@@ -53,9 +53,9 @@ In the JPA subclass, override every inherited test, as the portfolio class does.
 
 Finally, check that every new `watchlist` package is in rule 12 and in `ArchitectureCoverageTest`, and keep `./mvnw test -Dgroups=architecture` green.
 
-![The write side edits aggregates and the read side queries active alerts in the same store.](../../../.gitbook/assets/read-cqrs-read-vs-write-overview.png)
+![Proposed command and detection paths](../../../.gitbook/assets/cqrs-read-vs-write-overview.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
 
 ## MongoDB adapters
 

@@ -39,9 +39,9 @@ Each part takes about 8–10 minutes. Complete the checkpoint before continuing.
 
 ## Current implementation at a glance
 
-![Cash, holdings and lots belong to Portfolio. The transaction history is stored separately.](../.gitbook/assets/read-arch-aggregate-boundary.png)
+![Portfolio, Holding and Lot inside the aggregate; transaction records outside it, keeping only a PortfolioId; the service saves both in one database transaction](../.gitbook/assets/arch-aggregate-boundary.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-aggregate-boundary.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-aggregate-boundary.svg)
 
 `Portfolio` owns cash and a map of `Holding` objects keyed by `Ticker`. Each holding contains purchase lots. Financial transactions are separate immutable domain records associated by `PortfolioId`; they are not a collection inside `Portfolio`.
 
