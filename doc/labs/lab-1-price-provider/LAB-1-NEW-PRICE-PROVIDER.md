@@ -4,6 +4,8 @@ description: Add an adapter for another stock price provider and prove that the 
 
 # Lab 1 · A new price provider
 
+**[Public checks](../LABS.md#public-checks)** · [Lab1Checks.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab1Checks.java) · `./mvnw test -Dtest=Lab1Checks`. The reference adapter passes all eight checks. Copy and adapt the provider setup for option B.
+
 **About 3 hours**, plus about an hour and a half of reading: [stages 4 to 9](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) of the Sell Stock Deep Dive show the ports and adapters this lab uses.
 
 {% hint style="info" %}
@@ -48,7 +50,7 @@ The selected provider must meet these criteria:
 
 {% hint style="warning" %}
 
-**Check which markets the free plan covers.** Free plans often quote US stocks only. Twelve Data's free plan, for example, has no European stocks, Spanish ones included: the API answers with an error instead of a price. Test your adapter with US tickers such as `AAPL` or `MSFT`.
+**A local demonstration is enough.** Choose a real provider and model its documented JSON in a local HTTP stub. You can complete this lab without a subscription or a real key. If you also try a live request, check the current plan and supported symbols first.
 
 {% endhint %}
 
@@ -113,7 +115,7 @@ Make it possible to switch providers without touching the core code. Use one of 
 * `application-alphaVantage.properties` (match the existing `alphaVantage` profile)
 * `application-twelvedata.properties`
 
-Put them in `src/main/resources`. Only the third file is required: the Finnhub and Alpha Vantage settings live in `application.properties` today, and they can stay there. Each adapter class is switched on by its `@Component` and `@Profile`. Yours needs the same two annotations, with your own profile name.
+Put them in `src/main/resources`. Only the third file is required: the Finnhub and Alpha Vantage settings live in `application.properties` today, and they can stay there. Each adapter class is switched on by its `@Component` and `@Profile`. For this profile option, use both annotations with your own profile name. The property option below uses a different condition.
 
 Then activate via:
 
@@ -149,7 +151,7 @@ Your final result must allow:
 ### 3) API key management (free-tier ready)
 
 * Store the API key in an environment variable or an untracked local configuration file. Committed properties should contain placeholders, not credentials.
-* If the key is missing, fail fast with a clear error message. The existing adapters do not check it, so there is no example to copy. Do not copy their default value `your_key_here` either: with it, a missing key looks like a real one.
+* When your adapter is selected, reject a missing or blank key at startup with a clear message. Verify that `jpa,mockfinhub` starts without that key and that each configuration activates exactly one `StockPriceProviderPort`. The existing adapters do not check it, so there is no example to copy. Do not copy their default value `your_key_here` either: with it, a missing key looks like a real one.
 
 To set the variable, write `export TWELVE_DATA_API_KEY=your_key` before you start the application. In Windows PowerShell: `$env:TWELVE_DATA_API_KEY = "your_key"`.
 
@@ -157,19 +159,19 @@ To set the variable, write `export TWELVE_DATA_API_KEY=your_key` before you star
 
 Your adapter must handle, at minimum:
 
-* invalid ticker / symbol not found,
+* a well-formed ticker that the provider does not recognise, including an error encoded in a successful HTTP response,
 * rate limit exceeded (HTTP 429 or provider-specific message),
-* provider downtime or network error.
+* provider downtime or a network timeout.
 
 **Deliverable:** a short note, in a file `LAB-1-NOTES.md` at the root of your copy, describing how your adapter translates those cases into exceptions used by the application (or a consistent exception strategy already present in the codebase).
 
-Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503. Some providers answer an unknown symbol with a price of 0. `Price.of` rejects it with another exception (HTTP 400), so check the price before you build it.
+Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503. The Finnhub and Alpha Vantage adapters translate unusable prices, including zero, into this provider error. Compare that with a malformed ticker rejected locally with 400.
 
 ### 5) Tests (prove the adapter works without breaking the hexagon)
 
-Write one of these. With either one, also test the three cases of [section 4](#4-error-handling-contract-keep-behavior-consistent): each must end in the exception you chose.
+Write one of these. With either one, also test the three error cases in section 4 just above: each must end in the exception you chose.
 
-**Option A (strongly recommended): Adapter unit test with mocked HTTP**
+**Option A · Adapter unit test with mocked HTTP**
 
 * Use WireMock / MockWebServer. `FinhubStockPriceAdapterTest` (WireMock, tagged `fast`) is a good model.
 * Run it alone with `./mvnw test -Dtest=<YourAdapterTest>`.
@@ -188,9 +190,11 @@ Write one of these. With either one, also test the three cases of [section 4](#4
 * If you copied `@Cacheable` from the other adapters, clear the cache `stockPrices` before you quote the same ticker at a new price. Otherwise the second quote returns the first price.
 * Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
 
+Either test option earns the same credit. Use a local HTTP stub and a fictional key for the assessed run. Include a realistic success response and an error response in the format of your chosen provider. A live subscription is optional. Distinguish invalid input rejected before the provider call from a well-formed ticker that the provider cannot price. Record the expected error for each. If your adapter caches quotes, clear the cache between price changes.
+
 ## See your prices in the running application
 
-Start the application with your profile. You need your key for this part, or a local HTTP stub such as WireMock with your adapter's base URL pointing at it. Every request about prices or portfolios needs a [signed-in user](../../frontend/02-SIGNING-IN.md). Choose one way:
+Start the application with the chosen profile or property. For the local run, set the base URL to the stub and supply a fictional key accepted by that stub. Every request about prices or portfolios needs a [signed-in user](../../frontend/02-SIGNING-IN.md). Choose one way:
 
 * **Swagger UI**, at `http://localhost:8081/swagger-ui.html`. Send `POST /api/auth/register` and then `POST /api/auth/sign-in` with [your e-mail and password](../../api/US-13-REGISTER-AND-SIGN-IN.md#request-example). Copy the `accessToken` of the answer, press **Authorize** and paste it. `GET /api/stocks/AAPL` now answers with the price from your adapter.
 * **[calls.http](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http)**, with the HTTP Client of IntelliJ IDEA. Run the requests from top to bottom: the first two register and sign in, and the others create a portfolio, buy and sell.
@@ -204,6 +208,12 @@ The access token lasts 10 minutes. If a request answers 401, sign in again. If y
 
 {% endhint %}
 
+## Check one sale with known prices
+
+For either option, demonstrate the following sale through your adapter. With A, a short manual record in `LAB-1-NOTES.md` is enough. With B, point to the automated assertions. Start with a deposit of 10,000. Buy 10 AAPL at 100 and 5 at 120, then sell 12 at 150. Expect proceeds of 1,800, cost of 1,240, profit of 560, a balance of 10,200 and three shares left at 120. Check the three quote requests at the stub before loading the holdings. Inspect the remaining quantity and history after the sale. Reading holdings can fetch another quote, so keep the last stub response available.
+
+Clear any cached quote and make the next quote fail. Show that the rejected sale creates no new movement. A malformed ticker rejected locally should never reach the provider. Include these observations alongside your error mapping.
+
 ## Proof of Hexagonal Architecture (mandatory explanation)
 
 Write a short explanation (8–12 lines) in `LAB-1-NOTES.md`, answering:
@@ -214,9 +224,7 @@ Write a short explanation (8–12 lines) in `LAB-1-NOTES.md`, answering:
 
 Also run `./mvnw test -Dgroups=architecture` and show that all architecture rules still pass.
 
-**Expected conclusion:**
-
-> We replaced a driven adapter (infrastructure) while keeping the domain and application core intact, proving that Hexagonal Architecture isolates the core from external dependencies.
+Support your answer with a test that would fail if your adapter were bypassed. What does the architecture check establish and what does it leave to your HTTP test?
 
 ## Success criteria
 

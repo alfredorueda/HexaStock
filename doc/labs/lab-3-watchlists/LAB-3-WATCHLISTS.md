@@ -4,6 +4,8 @@ description: The main lab of the first part of the course. Teams of 4 build a wa
 
 # Lab 3 · Watchlists and Market Sentinel
 
+**[Public checks](../LABS.md#public-checks)** · [Lab3Checks.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab3Checks.java) · `./mvnw test -Dtest=Lab3Checks`. The sign-in check already passes. The other nine need your routes. Use [Lab3CycleContract.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/Lab3CycleContract.java) for the sentinel.
+
 <!-- Teachers: to move an item between Required and Optional, edit its label line
      ("> **Required** · R3" or "> **Optional** · O1") and its row in the table below. -->
 
@@ -14,6 +16,8 @@ This is the third lab, and the main software architecture lab of the first part 
 **Status: lab statement.** `main` does not contain a watchlist feature: your team builds it. Class and port names on these pages are suggestions that keep teams comparable. The behavior and the tests are what count.
 
 {% endhint %}
+
+**Use fictional data.** The owner name is a label. Any signed-in user who knows the list ID can edit it in this simulation. Use only local notification recipients. No real account, mail service or paid provider is required.
 
 Prerequisites: the [sell-stock tutorial](../../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md), the [architecture map](../../architecture/ARCHITECTURE-MAP.md), [dependency inversion](../../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md), [adapter contract tests](../../tutorial/testing/02-ADAPTER-CONTRACTS.md) and basic SQL joins.
 
@@ -36,7 +40,7 @@ Every section starts with a label line, for example **Required · R3**. Required
 | O3 | MongoDB adapters | **Optional** | about 12 h | [3](03-PERSISTENCE-AND-TESTS.md) |
 | O4 | Query plans with EXPLAIN | **Optional** | about 4 h | [3](03-PERSISTENCE-AND-TESTS.md) |
 
-Efforts are rough person-hours for the whole team. The required core is about 65 hours: roughly 16 hours per student. Start with the [team plan](TEAM-PLAN-AND-HAND-IN.md).
+Efforts are rough person-hours for the whole team. The required core is about 66 hours for the team, or 16 to 17 hours per student. Start with the [team plan](TEAM-PLAN-AND-HAND-IN.md).
 
 ## Learning objectives
 

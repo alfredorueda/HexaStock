@@ -6,16 +6,17 @@
 
 > **Required** · R5
 
-Use a `watchlist` table and child `alert_entry` rows. The watchlist ID and the child's foreign key must have the same type: if the domain uses UUID text, both columns are UUID text. Store the ticker as text and the threshold as a decimal. A unique constraint on watchlist, ticker and threshold is a second line of defense behind the aggregate. It can also reject a correct edit: if you save the alerts as new entities, JPA inserts the new rows before it deletes the old ones. So also test the second save of a list that keeps some of its alerts. Two users editing the same list at once need optimistic versioning or a lock: choose one and test a conflict.
+Use a `watchlist` table and child `alert_entry` rows. Match the watchlist ID and foreign key types. For UUID strings use `VARCHAR(36)` on both sides. Use a bounded ticker and a decimal threshold with scale two. Choose a precision that covers your documented range and validate it before storage.
 
-With a version, the second save must fail, and the use case must run again on fresh data, as `@RetryOnWriteConflict` does in [Stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md#mongodb-detect-conflicts-and-retry). Otherwise that user gets a 500. A `@Version` field alone is not enough:
+Enforce `UNIQUE(watchlist_id, ticker, threshold_price)` in addition to the aggregate check. Test a second save that retains existing alerts. Replacing all children can schedule inserts before deletes and cause a false duplicate. Choose one of the following strategies and justify it.
 
-* JPA inserts the new alert rows before it checks the version. Two users who add the same alert meet the unique constraint first, and that error is not retried.
-* If the alerts are mapped with `mappedBy`, a new alert does not even change the version.
+For the locking option, acquire a write lock (`PESSIMISTIC_WRITE`) on the parent before reading the state used to decide the edit. Keep the read, business decision and save in one transaction. Follow the same protocol for every writer.
 
-So start every save of a stored list by increasing its version: load the entity and call `EntityManager.lock` with `LockModeType.PESSIMISTIC_FORCE_INCREMENT`. If that throws JPA's `OptimisticLockException`, throw Spring's `ObjectOptimisticLockingFailureException` instead: only Spring's exception is retried.
+For the version option, prove that a stale edit is detected even if only child rows change. Retry a transient conflict by starting a new transaction, reading fresh data and applying the command again with a bounded retry policy. Check which exceptions your adapter actually produces. A unique constraint can reject a duplicate before a version check. Handle that duplicate as a business conflict. `PESSIMISTIC_FORCE_INCREMENT` takes a pessimistic lock on a versioned entity.
 
-![Proposed tables: watchlist has many alert_entry rows; both ID columns are UUID text](../../../.gitbook/assets/watchlist-schema.png)
+Coordinate two independent transactions with a bounded wait. Commit the successful changes. For two simultaneous additions of the same alert, expect one creation (201) and one duplicate response (409), with one stored alert. For two distinct alerts, both must survive. Read back the committed result in a fresh transaction.
+
+![The parent ID and child foreign key use VARCHAR(36). The combination of list, ticker and threshold must be unique](../../../.gitbook/assets/watchlist-schema.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-schema.svg)
 

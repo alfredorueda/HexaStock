@@ -81,6 +81,10 @@ jobs:
       - name: Full build and tests
         run: ./mvnw -B -ntp clean verify
 
+      # Only controls that already work before students implement the exercises.
+      - name: Student lab starting checks
+        run: ./mvnw -B -ntp test '-Dtest=Lab1Checks,Lab2Checks#existingClientsUseFifo,Lab3Checks#anonymousRequestsNeedSignIn'
+
       # Run one complete sale against the packaged application on this disposable runner.
       - name: Set up Node for the browser journey
         uses: actions/setup-node@v7
