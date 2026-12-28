@@ -9,6 +9,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
@@ -122,11 +124,10 @@ class AlphaVantageStockPriceProviderTest {
                 .hasMessage(UNPARSABLE_PRICE);
     }
 
-    @Test
-    void unusableQuoteIsAProviderFailure() {
-        stubFor(get(urlPathEqualTo("/")).willReturn(okJson("""
-                {"Global Quote":{"05. price":"0.004"}}
-                """)));
+    @ParameterizedTest
+    @ValueSource(strings = {"\"0.004\"", "{}", "[]"})
+    void unusableQuoteIsAProviderFailure(String price) {
+        stubFor(get(urlPathEqualTo("/")).willReturn(okJson("{\"Global Quote\":{\"05. price\":" + price + "}}")));
         assertThatThrownBy(() -> provider.fetchStockPrice(AAPL))
                 .isInstanceOf(ExternalApiException.class);
     }

@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 
 import java.math.BigDecimal;
@@ -90,7 +91,7 @@ public class AlphaVantageStockPriceProvider implements StockPriceProvider {
         Price price;
         try {
             price = Price.of(new BigDecimal(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asString()));
-        } catch (NumberFormatException | InvalidAmountException e) {
+        } catch (JacksonException | NumberFormatException | InvalidAmountException e) {
             throw new ExternalApiException("Could not parse price from Alpha Vantage response", e);
         }
         return new StockPrice(
