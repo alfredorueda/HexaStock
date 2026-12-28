@@ -4,7 +4,7 @@ description: Calculate the result before reading implementation code.
 
 # 1. Specify the sale
 
-![Stage 1 of 9](../../../.gitbook/assets/read-sell-path-1.png)
+![Stage 1 of 9](../../../.gitbook/assets/sell-path-1.png)
 
 **Time:** 10–15 min.
 
@@ -32,9 +32,9 @@ The same words appear in the specification, the Java methods and the JSON: that 
 
 Each scenario starts fresh from two lots, with a sale price of **150.00**. Here is `US-07.FIFO-2`, a sale of 12 shares:
 
-![Lot 1 (10 at 100.00) is sold out and Lot 2 (5 at 120.00) gives 2; proceeds 1800.00 = cost basis 1240.00 + profit 560.00](../../../.gitbook/assets/read-sell-alice-sale.png)
+![Lot 1 (10 at 100.00) is sold out and Lot 2 (5 at 120.00) gives 2; proceeds 1800.00 = cost basis 1240.00 + profit 560.00](../../../.gitbook/assets/sell-alice-sale.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-alice-sale.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-alice-sale.svg)
 
 | Scenario | Shares sold | Proceeds | Cost basis | Profit | Shares left |
 | --- | ---: | ---: | ---: | ---: | ---: |

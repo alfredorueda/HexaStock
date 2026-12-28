@@ -4,7 +4,7 @@ description: Locate each failure and explain its HTTP response.
 
 # 8. Trace failures
 
-![Stage 8 of 9](../../../.gitbook/assets/read-sell-path-8.png)
+![Stage 8 of 9](../../../.gitbook/assets/sell-path-8.png)
 
 **Time:** 10–15 min.
 
@@ -12,9 +12,9 @@ description: Locate each failure and explain its HTTP response.
 
 Error order matters. Without a valid access token the request never reaches the controller: Spring Security answers 401 `Sign In Required` ([signing in](../../frontend/02-SIGNING-IN.md)). After that, the controller builds value objects first; then the service loads the portfolio, fetches a price and calls the aggregate. The first failure stops the path.
 
-![Five checks in order; the first one that fails picks the HTTP error](../../../.gitbook/assets/read-sell-error-gates.png)
+![Five checks in order; the first one that fails picks the HTTP error](../../../.gitbook/assets/sell-error-gates.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-gates.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-gates.svg)
 
 Three `@ControllerAdvice` classes answer a failed sale, each in the web adapter of its owner. They return `ProblemDetail` responses (RFC 9457, which replaced RFC 7807): [SharedExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/shared/adapter/in/web/SharedExceptionHandler.java), [PortfolioExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java) and [MarketDataExceptionHandler.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java). Every `@ControllerAdvice` applies to all controllers, so a quote failure during a sale gets 503 from the market data handler.
 
@@ -42,9 +42,9 @@ A missing portfolio is an **application exception**: there is no aggregate to ca
 
 The lookup is empty, so the service throws `PortfolioNotFoundException` with detail `Portfolio not found with id: <id>`. There is no price lookup, domain sale or save.
 
-![A missing portfolio raises an application exception: HTTP 404, no price lookup](../../../.gitbook/assets/read-sell-error-portfolio-not-found.png)
+![A missing portfolio raises an application exception: HTTP 404, no price lookup](../../../.gitbook/assets/sell-error-portfolio-not-found.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-portfolio-not-found.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-portfolio-not-found.svg)
 
 ## Overselling: stop before mutation
 
@@ -58,9 +58,9 @@ Assume the portfolio owns **10 AAPL shares** and the request sells **100**. Afte
 }
 ```
 
-![Holding rejects 100 shares when 10 are available: nothing changes, HTTP 409](../../../.gitbook/assets/read-sell-error-sell-more-than-owned.png)
+![Holding rejects 100 shares when 10 are available: nothing changes, HTTP 409](../../../.gitbook/assets/sell-error-sell-more-than-owned.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-sell-more-than-owned.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-error-sell-more-than-owned.svg)
 
 `sellMoreThanOwned_returns409` in `PortfolioTradingRestIntegrationTest` buys 5 shares and requests 10: same exception, same contract.
 

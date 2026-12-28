@@ -18,9 +18,9 @@ Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) b
 
 ## Proposal A: shorten a trading transaction
 
-![Today the JPA row lock is held while the quote is fetched](../../.gitbook/assets/read-review-lock-window.png)
+![Today the JPA row lock is held while the quote is fetched](../../.gitbook/assets/review-lock-window.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-lock-window.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-lock-window.svg)
 
 Fetching a quote before opening the database transaction may reduce lock-held network time. It also changes quote age, retry semantics, and failure order: an unavailable provider could fail before an unknown portfolio is detected. Decide those contracts first.
 

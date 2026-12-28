@@ -7,9 +7,9 @@ icon: route
 
 The tutorial uses HexaStock's code to teach Domain-Driven Design, Hexagonal Architecture and requirements traceability. Each stage stops at one part of the hexagon:
 
-![Nine stages from the acceptance criteria and FIFO to the web adapter, storage, error handling and tests.](../../../.gitbook/assets/read-sell-journey-map.png)
+![The nine stages placed on the hexagon, with tests around it all](../../../.gitbook/assets/sell-journey-map.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-journey-map.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-journey-map.svg)
 
 ## How to use this tutorial
 

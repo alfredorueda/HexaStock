@@ -56,7 +56,7 @@ def rect(x, y, w, h, fill, stroke, rx=18, width=6, extra=""):
 def text(x, y, s, size=56, fill=INK, weight="bold", anchor="middle", family=FONT):
     return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" '
             f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}" '
-            f'dominant-baseline="alphabetic">{s}</text>')
+            f'dominant-baseline="central">{s}</text>')
 
 
 def arrow(x1, y1, x2, y2, color=BRAND, width=14, head=34):
@@ -93,14 +93,14 @@ def share_row(x, y, sold, kept, size=86, gap=14):
 
 def card_start_here():
     body = [
-        text(48, 265, "Lot 1", 98, INK, anchor="start"),
+        text(200, 245, "Lot 1", 46, INK, anchor="start"),
         share_row(340, 200, 10, 0),
-        text(48, 430, "Lot 2", 98, INK, anchor="start"),
+        text(200, 405, "Lot 2", 46, INK, anchor="start"),
         share_row(340, 360, 2, 3),
-        text(900, 430, "3 kept", 98, "#3F536A", weight="normal", anchor="start"),
+        text(860, 405, "3 kept", 42, "#3F536A", weight="normal", anchor="start"),
         arrow(800, 520, 800, 600, BRAND),
-        rect(240, 620, 1120, 174, KEY[0], KEY[1], rx=75, width=8),
-        text(800, 739, "Cash +1800.00", 110, INK),
+        rect(470, 620, 660, 150, KEY[0], KEY[1], rx=75, width=8),
+        text(800, 695, "cash +1800.00", 64, INK),
     ]
     return canvas(EXT[0], EXT[1], "".join(body))
 
@@ -110,12 +110,12 @@ def card_lai_to_dsi():
     body = []
     for i, (fill, stroke) in enumerate(layers):
         body.append(rect(170, 210 + i * 130, 440, 104, fill, stroke, rx=20, width=7))
-    body.append(text(390, 130, "Layers", 108, INK))
+    body.append(text(390, 130, "IAL: layers", 50, INK))
     body.append(arrow(680, 450, 900, 450, BRAND, width=18, head=46))
     body.append(hexagon(1200, 450, 300, OUT[0], OUT[1], width=8, squash=0.78))
     body.append(hexagon(1200, 450, 205, APP[0], APP[1], width=8, squash=0.78))
     body.append(hexagon(1200, 450, 110, DOMAIN[0], DOMAIN[1], width=8, squash=0.78))
-    body.append(text(1200, 130, "Hexagon", 108, INK))
+    body.append(text(1200, 130, "ISD: a hexagon", 50, INK))
     return canvas(APP[0], APP[1], "".join(body))
 
 
@@ -127,9 +127,9 @@ def card_sell_path():
             f'stroke-linejoin="round"/>']
     for i, (x, y) in enumerate(zip(xs, ys), start=1):
         fill, stroke = (DOMAIN if i <= 3 else APP)
-        body.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="66" fill="{fill}" stroke="{stroke}" stroke-width="8"/>')
-        body.append(text(x, y + 29, str(i), 94, INK))
-    body.append(text(800, 192, "One sale, nine stages", 106, INK))
+        body.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="56" fill="{fill}" stroke="{stroke}" stroke-width="8"/>')
+        body.append(text(x, y + 2, str(i), 54, INK))
+    body.append(text(800, 175, "one sale, nine stages", 56, INK))
     return canvas(DOMAIN[0], DOMAIN[1], "".join(body))
 
 
@@ -144,9 +144,14 @@ def card_architecture():
         rect(440, 365, 120, 70, PORT[0], PORT[1], rx=35, width=8),
         rect(980, 365, 120, 70, PORT[0], PORT[1], rx=35, width=8),
         arrow(1108, 400, 1182, 400, BRAND, width=14, head=34),
-        text(800, 130, "Three features", 106, INK),
-        rect(170, 704, 1260, 143, DOMAIN[0], DOMAIN[1], rx=24, width=7),
-        text(800, 808, "Shared kernel", 100, INK),
+        text(245, 400, "core", 38, INK),
+        text(770, 400, "core", 46, INK),
+        text(1355, 400, "core", 38, INK),
+        text(245, 680, "identity", 46, INK),
+        text(770, 680, "portfolio", 46, INK),
+        text(1355, 680, "marketdata", 46, INK),
+        rect(170, 750, 1260, 84, DOMAIN[0], DOMAIN[1], rx=24, width=7),
+        text(800, 792, "shared kernel", 44, INK),
     ]
     return canvas(FEATURE[0], FEATURE[1], "".join(body))
 
@@ -163,19 +168,22 @@ def card_labs():
                         f'stroke="#23884F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>')
         else:
             body.append(rect(560, y - 50, 100, 100, "#FFFFFF", LINE, rx=18, width=7))
-        body.append(text(713, y+34, label, 102, INK, anchor="start"))
+        body.append(text(700, y, label, 48, INK, anchor="start"))
+        body.append(rect(840, y - 16, 200, 32, SOFT, SOFT, rx=16, width=1))
     return canvas(IN[0], IN[1], "".join(body))
 
 
 def card_api():
+    rows = [("POST", "/api/portfolios", OUT), ("POST", "/{id}/sales", OUT), ("GET", "/{id}/holdings", APP),
+            ("GET", "/api/stocks/{symbol}", APP)]
     body = []
-    for i, (verb, path, (fill, stroke)) in enumerate([
-        ("POST", "/api/portfolios", OUT), ("GET", "/api/portfolios", APP)
-    ]):
-        y = 187 + i * 294
-        body.append(rect(54, y, 398, 200, fill, stroke, rx=98, width=8))
-        body.append(text(253, y + 136, verb, 112, INK))
-        body.append(text(502, y + 136, path, 116, INK, anchor="start"))
+    for i, (verb, path, (fill, stroke)) in enumerate(rows):
+        y = 150 + i * 160
+        body.append(rect(260, y, 230, 110, fill, stroke, rx=55, width=8))
+        body.append(text(375, y + 55, verb, 52, INK))
+        body.append(rect(520, y, 820, 110, "#FFFFFF", "#B4C2D0", rx=22, width=5))
+        body.append(text(560, y + 55, path, 50, INK, weight="normal", anchor="start",
+                         family="Menlo, Courier New, monospace"))
     return canvas(OUT[0], OUT[1], "".join(body))
 
 
