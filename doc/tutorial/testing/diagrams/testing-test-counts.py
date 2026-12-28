@@ -104,7 +104,7 @@ COUNTED_ON = "28 December 2026"
 ROWS = [  # label, tool, tests (as counted by Surefire), in the fast group?, note on what it starts
     ("Domain", "JUnit", 168, True, ""),
     ("Services and bootstrap", "Mockito", 79, True, ""),
-    ("Mappers, market-data adapters", "JUnit, WireMock", 56, True, ""),
+    ("Mappers, market-data adapters", "JUnit, WireMock", 59, True, ""),
     ("Architecture rules", "ArchUnit", 60, True, ""),
     ("REST web slices", "@WebMvcTest", 40, False, "starts Spring MVC, no Docker"),
     ("Database adapters", "Testcontainers", 40, False, "needs Docker"),
