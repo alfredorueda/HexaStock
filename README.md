@@ -7,6 +7,12 @@
 
 # HexaStock
 
+> **First class? Start here in IntelliJ IDEA.** Open this folder with JDK 25, wait for Maven to finish loading and start Docker. Beside the green ▶ select **00 - Check my environment** and click **Run**. [Show me the menu](doc/labs/LABS.md#public-checks).
+>
+> **10 tests, 0 failures, 0 errors, 0 skipped? You are ready. Stop here.** If 00 fails, check Docker and the JDK before editing any Java files.
+>
+> **In class, choose only your lab.** Run 01 tests the existing provider (8/8). Runs 02 and 03 each show **BUILD FAILURE** with nine failures on a fresh clone. Those tests describe features you will build. [See which tests fail, why and where to start](doc/labs/LABS.md#during-class-run-just-your-assigned-lab).
+
 Learn to separate business rules from databases and HTTP by building a stock portfolio application. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
 You need basic Java and unit-testing knowledge to begin. You do not need prior experience with Domain-Driven Design (DDD) or hexagonal architecture.
@@ -14,8 +20,6 @@ You need basic Java and unit-testing knowledge to begin. You do not need prior e
 **[Start the learning path](doc/learning/START-HERE.md)** · **[Read the book](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs)** · **[Follow a sale in nine stages](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)**
 
 **[One sale, two architectures](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
-
-**[Starting a lab in IntelliJ IDEA?](doc/labs/LABS.md#public-checks)** Open this folder with JDK 25, start Docker and run **00 - Check my environment**. All ten checks should pass.
 
 ## First run: business rules only
 
