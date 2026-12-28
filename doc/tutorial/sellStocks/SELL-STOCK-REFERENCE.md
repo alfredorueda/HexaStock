@@ -96,7 +96,7 @@ The API behavior is specified in project documents; SpringDoc generates the runt
 ### Framework and Platform References
 
 * Bauer, Christian, King, Gavin, and Gregory, Gary. _Java Persistence with Hibernate._ 2nd ed., Manning, 2015.
-* _Hibernate ORM User Guide._ Red Hat. <https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html> (cited for batch fetching and fetching strategies).
+* _Hibernate ORM User Guide._ Red Hat. <https://hibernate.org/orm/documentation/7.4/> (cited for batch fetching and fetching strategies).
 * _MySQL 8.4 Reference Manual._ Oracle. <https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html> (cited for InnoDB transaction isolation levels).
 * _Spring Framework Reference Documentation — Data Access._ Pivotal/VMware. <https://docs.spring.io/spring-framework/reference/data-access/transaction.html> (cited for declarative transaction management).
 

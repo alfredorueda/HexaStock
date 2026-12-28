@@ -4,7 +4,7 @@ I first encountered the idea of teaching software design through a stock portfol
 
 I have always used HexaStock for academic purposes. So far, I have used it only in my university teaching at [TecnoCampus](https://www.tecnocampus.cat/).
 
-My thanks also go to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/) and to the [Agència de Gestió d'Ajuts Universitaris i de Recerca (AGAUR)](https://agaur.gencat.cat/ca/inici).
+My thanks also go to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/) and to the [Agència de Gestió d'Ajuts Universitaris i de Recerca (AGAUR)](https://agaur.gencat.cat/ca/inici/).
 
 Special thanks also to [Josep Roure](https://www.tecnocampus.cat/), my colleague professor at Tecnocampus, with whom I share software engineering and software architecture subjects. Josep is a great friend, a valued colleague, and a constant source of inspiration. Our ongoing conversations about architecture, design, and engineering education have shaped many of the ideas that found their way into this project.
 

@@ -12,7 +12,7 @@
 | Purchases require enough cash | `Portfolio.buy` | The reconstruction constructor accepts a negative balance; outside the domain, only persistence may call it (rule 13) |
 | Sell quantity is positive | `Portfolio.sell` | `ShareQuantity.of(0)` is valid state; `Holding.sell` accepts zero, but only `portfolio.domain` can call it |
 | Shares sold cannot exceed shares held | `Holding.sell` | Concurrent requests also need persistence coordination |
-| Lots are consumed FIFO | Insertion traversal; rehydration inserts by `purchasedAt` | Equal timestamps have no explicit secondary tie-breaker |
+| Lots are consumed FIFO | Traversal in purchase order. JPA breaks timestamp ties by `purchaseOrder` | Local timestamps can run backwards when the clock changes |
 | Depleted lots leave current state | Iterator removal during sale | Empty holdings remain; transactions are separate history |
 | Profit follows selected cost basis | `SellResult.of` computes proceeds minus cost | Public record construction can supply an independent profit |
 

@@ -37,7 +37,8 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 **Negative:**
 - Only one lot selection policy is supported. Adding alternatives would require refactoring to a strategy pattern.
-- Lot order must survive persistence. JPA uses `@OrderBy("purchasedAt ASC")`; domain rehydration inserts by purchase timestamp. Equal timestamps have no explicit cross-storage tie-breaker. The timestamp has no time zone, so in the hour that is repeated when summer time ends, two lots can end up in the wrong order.
+- Lot order must survive persistence. JPA uses `@OrderBy("purchasedAt ASC, purchaseOrder ASC")`. The JPA adapter records the relative position within the holding on each save. MongoDB uses array order. The domain keeps this order for tied timestamps. The timestamp has no time zone, so in the hour that is repeated when summer time ends, two lots can end up in the wrong order.
+- The example recreates its MySQL schema. A retained database needs a migration before deploying this mapping. Populate `purchase_order` per holding from recorded purchase order. Where that evidence is absent, document a fallback for old ties. Sorting random IDs cannot recover the original order.
 
 ## Repository evidence
 

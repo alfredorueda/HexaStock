@@ -10,7 +10,7 @@ description: Calculate the result before reading implementation code.
 
 ## Start with observable behavior
 
-A sale changes both shares and cash, so specify what a successful sale must produce before choosing controllers or repositories. The canonical source is [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../stock-portfolio-api-specification.md#27-us-07--sell-stocks).
+A sale changes both shares and cash, so specify what a successful sale must produce before choosing controllers or repositories. The canonical source is [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../api/US-07-SELL-STOCKS.md).
 
 The feature file is a readable specification, written in Gherkin (Given/When/Then). **No tool runs it here.** JUnit tests are the executable checks, and `@SpecificationRef` names the scenario a test covers.
 

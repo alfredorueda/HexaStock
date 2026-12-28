@@ -88,9 +88,11 @@ The history row is saved with an explicit call on both branches.
 
 ## Lots come back oldest first
 
-FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("purchasedAt ASC")` on a JPA mapping: on [`HoldingJpaEntity`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/entity/HoldingJpaEntity.java) on `main`, on `Holding` itself on the teaching branch.
+FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("purchasedAt ASC, purchaseOrder ASC")` on a JPA mapping: on [`HoldingJpaEntity`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/entity/HoldingJpaEntity.java) on `main`, on `Holding` itself on the teaching branch.
 
 `main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. The domain does not trust the adapter, and the [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
+
+If purchase times tie, JPA preserves purchase order and MongoDB keeps the array order. The shared repository tests verify FIFO after reload. [Lab 2](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) builds on this rule.
 
 The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) does it another way: its JPA entities use `@OrderColumn`, so the table stores each lot's position.
 
@@ -121,7 +123,7 @@ Read these trade-offs as choices made in HexaStock. Ports change who owns the pe
 ## Check your answer
 
 1. On `main`, a teammate deletes `portfolioPort.savePortfolio(portfolio)` from `sellStock`. Alice sells 12 AAPL. What is in MySQL afterwards?
-2. Someone deletes `@OrderBy("purchasedAt ASC")` on both branches. Where is Alice's sale still FIFO?
+2. Someone deletes `@OrderBy("purchasedAt ASC, purchaseOrder ASC")` on both branches. Assume distinct purchase times. Where is Alice’s sale still FIFO? What changes if the times tie?
 3. Why does the `main` service use Jakarta's `@Transactional` and not Spring's?
 4. Imagine keeping every port on `main` but moving all sale decisions into the service. Would the sale still have a rich domain model? What if you kept the decisions in `Holding` and added `@Entity`?
 
@@ -130,7 +132,7 @@ Read these trade-offs as choices made in HexaStock. Ports change who owns the pe
 <summary>Check your answer</summary>
 
 1. A SALE row in the history, but the portfolio has not changed: the old balance and all 15 shares. The domain copy was never mapped back. `PortfolioStockOperationsServiceTest` fails, because it checks that `savePortfolio` is called.
-2. On `main`: `addLotFromPersistence` still sorts the lots. On the teaching branch the order is whatever the database returns. If lot 2 came first, the cost basis would be 5 × 120.00 + 7 × 100.00 = 1300.00, and the profit 500.00 instead of 560.00.
+2. On `main`: `addLotFromPersistence` still sorts the lots. On the teaching branch the order is whatever the database returns. When two timestamps tie, both JPA mappings need the purchase order to break the tie.
 3. HexaStock's Rule 3 (Rule 4 in the kata) lets the application layer depend only on Java, the core and `jakarta.transaction`. With Spring's annotation, the core would depend on Spring.
 4. Moving the decisions out would leave an anemic sale model even with all the ports. Adding `@Entity` would preserve the behavior and violate the framework rule on `main`. The layered branch permits that annotation alongside the rest of the mapping.
 

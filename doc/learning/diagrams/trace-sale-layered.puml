@@ -16,7 +16,7 @@ group Transaction: Spring @Transactional on the method
 S -> R : <b>1</b> findByIdForUpdate(id)
 R -> DB : SELECT ... FOR UPDATE
 DB --> R : rows
-R -[$KEY_COLOR]-> S : Portfolio entity, managed by JPA\n@OrderBy("purchasedAt ASC") loads\nthe lots oldest first
+R -[$KEY_COLOR]-> S : Portfolio entity, managed by JPA\n@OrderBy: purchase time first,\nthen purchase order for ties
 
 S -> S : <b>2</b> price 150.00 from marketdata
 
