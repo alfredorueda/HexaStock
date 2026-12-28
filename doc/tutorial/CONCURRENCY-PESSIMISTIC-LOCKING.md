@@ -95,7 +95,7 @@ No. That balance was calculated from old state. Reload the portfolio and rerun t
 
 ### Framework and platform references
 
-* _Hibernate ORM User Guide_ — § "Locking". <https://hibernate.org/orm/documentation/7.4/>
+* _Hibernate ORM User Guide_ — § "Locking". [Hibernate 7.4 · Locking](https://github.com/hibernate/hibernate-orm/blob/7.4/documentation/src/main/asciidoc/userguide/chapters/locking/Locking.adoc)
 * _Jakarta Persistence (JPA) Specification_ — § "Lock Modes". <https://jakarta.ee/specifications/persistence/>
 * _MySQL 8.4 Reference Manual_ — §§ "Transaction Isolation Levels" and "Locking Reads". <https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html>, <https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html>
 * _Spring Data MongoDB Reference Documentation_ — § "Optimistic Locking". <https://docs.spring.io/spring-data/mongodb/reference/mongodb/template-crud-operations.html>
