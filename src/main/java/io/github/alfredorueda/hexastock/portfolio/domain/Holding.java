@@ -37,18 +37,20 @@ public class Holding {
     private String id;
 
     private Ticker ticker;
+    // Assign once per purchase under the portfolio lock. Sales never reuse an ordinal.
+    private long nextPurchaseOrder;
 
     /**
      * The purchases of this stock that still have shares, oldest first.
      *
      * <p>FIFO depends on this order. New lots are appended at the end, and
-     * {@code @OrderBy} loads the lots from the database by purchase time.</p>
+     * {@code @OrderBy} loads the lots by purchase time, then by purchase order within this holding.</p>
      */
     // @BatchSize: when several holdings are in the persistence context, Hibernate
     // loads up to 30 lots collections with one IN query instead of one SELECT each.
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "holding_id")
-    @OrderBy("purchasedAt ASC")
+    @OrderBy("purchasedAt ASC, purchaseOrder ASC")
     @BatchSize(size = 30)
     private List<Lot> lots = new ArrayList<>();
 
@@ -77,7 +79,8 @@ public class Holding {
      */
     void buy(ShareQuantity quantity, Price unitPrice) {
         getTotalShares().add(quantity); // check the total before changing any lots
-        lots.add(Lot.create(quantity, unitPrice));
+        lots.add(Lot.create(quantity, unitPrice, nextPurchaseOrder));
+        nextPurchaseOrder++;
     }
 
     /**

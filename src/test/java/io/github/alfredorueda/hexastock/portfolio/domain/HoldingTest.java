@@ -123,7 +123,7 @@ class HoldingTest {
         void shouldReturnReadOnlyLots() {
             holding.buy(ShareQuantity.of(10), PRICE_100);
             List<Lot> lots = holding.getLots();
-            Lot extraLot = Lot.create(ShareQuantity.of(1), PRICE_100);
+            Lot extraLot = Lot.create(ShareQuantity.of(1), PRICE_100, 0);
 
             assertThrows(UnsupportedOperationException.class, () -> lots.add(extraLot));
             assertEquals(1, holding.getLots().size());

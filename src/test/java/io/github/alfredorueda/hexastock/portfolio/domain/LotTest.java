@@ -54,7 +54,7 @@ class LotTest {
         void shouldCreateLotWithFactoryMethod() {
             ShareQuantity quantity = ShareQuantity.of(10);
 
-            Lot lot = Lot.create(quantity, VALID_PRICE);
+            Lot lot = Lot.create(quantity, VALID_PRICE, 0);
 
             assertNotNull(lot.getId());
             assertEquals(quantity, lot.getInitialShares());
@@ -69,7 +69,7 @@ class LotTest {
         void shouldRecordPurchaseTime() {
             LocalDateTime before = LocalDateTime.now();
 
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
 
             assertFalse(lot.getPurchasedAt().isBefore(before));
             assertFalse(lot.getPurchasedAt().isAfter(LocalDateTime.now()));
@@ -79,7 +79,7 @@ class LotTest {
         @DisplayName("Should throw exception when creating with zero quantity")
         void shouldThrowExceptionWhenCreatingWithZeroQuantity() {
             assertThrows(InvalidQuantityException.class,
-                    () -> Lot.create(ShareQuantity.ZERO, VALID_PRICE));
+                    () -> Lot.create(ShareQuantity.ZERO, VALID_PRICE, 0));
         }
     }
 
@@ -90,7 +90,7 @@ class LotTest {
         @Test
         @DisplayName("Should reduce remaining quantity")
         void shouldReduceRemainingQuantity() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
 
             lot.reduce(ShareQuantity.of(3));
 
@@ -101,7 +101,7 @@ class LotTest {
         @Test
         @DisplayName("Should reduce to zero")
         void shouldReduceToZero() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
 
             lot.reduce(ShareQuantity.of(10));
 
@@ -113,7 +113,7 @@ class LotTest {
         @Test
         @DisplayName("Should throw exception when reducing by more than remaining")
         void shouldThrowExceptionWhenReducingByMoreThanRemaining() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             ShareQuantity excessive = ShareQuantity.of(15);
 
             assertThrows(ConflictQuantityException.class, () -> lot.reduce(excessive));
@@ -122,7 +122,7 @@ class LotTest {
         @Test
         @DisplayName("Should throw exception when reducing already depleted lot")
         void shouldThrowExceptionWhenReducingDepletedLot() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             lot.reduce(ShareQuantity.of(10));
             ShareQuantity one = ShareQuantity.of(1);
 
@@ -132,7 +132,7 @@ class LotTest {
         @Test
         @DisplayName("Should handle multiple reductions")
         void shouldHandleMultipleReductions() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
 
             lot.reduce(ShareQuantity.of(3));
             lot.reduce(ShareQuantity.of(2));
@@ -145,7 +145,7 @@ class LotTest {
         @Test
         @DisplayName("Should calculate cost basis correctly")
         void shouldCalculateCostBasisCorrectly() {
-            Lot lot = Lot.create(ShareQuantity.of(10), Price.of("50.00"));
+            Lot lot = Lot.create(ShareQuantity.of(10), Price.of("50.00"), 0);
 
             Money costBasis = lot.calculateCostBasis(ShareQuantity.of(5));
 
@@ -160,7 +160,7 @@ class LotTest {
         @Test
         @DisplayName("Should be equal when IDs are the same")
         void shouldBeEqualWhenIdsAreSame() {
-            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             Lot lot2 = loadedCopyOf(lot1, 20, 15, Price.of("200.00"), NOW.plusDays(1));
 
             assertEquals(lot1, lot2);
@@ -170,8 +170,8 @@ class LotTest {
         @Test
         @DisplayName("Should not be equal when IDs are different")
         void shouldNotBeEqualWhenIdsAreDifferent() {
-            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE);
-            Lot lot2 = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
+            Lot lot2 = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
 
             assertNotEquals(lot1, lot2);
             assertNotEquals(lot2, lot1);
@@ -180,21 +180,21 @@ class LotTest {
         @Test
         @DisplayName("Should be equal to itself (reflexive)")
         void shouldBeEqualToItself() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             assertEquals(lot, lot);
         }
 
         @Test
         @DisplayName("Should not be equal to null")
         void shouldNotBeEqualToNull() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             assertNotEquals(null, lot);
         }
 
         @Test
         @DisplayName("Should not be equal to different type")
         void shouldNotBeEqualToDifferentType() {
-            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             String notALot = "not a lot";
             assertNotEquals(lot, notALot);
         }
@@ -202,7 +202,7 @@ class LotTest {
         @Test
         @DisplayName("Should have same hashCode when equal")
         void shouldHaveSameHashCodeWhenEqual() {
-            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             Lot lot2 = loadedCopyOf(lot1, 20, 15, Price.of("200.00"), NOW.plusDays(1));
 
             assertEquals(lot1.hashCode(), lot2.hashCode());
@@ -211,7 +211,7 @@ class LotTest {
         @Test
         @DisplayName("Should maintain equality after state changes")
         void shouldMaintainEqualityAfterStateChanges() {
-            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             Lot lot2 = loadedCopyOf(lot1, 10, 10, VALID_PRICE, lot1.getPurchasedAt());
 
             lot1.reduce(ShareQuantity.of(5));
@@ -223,7 +223,7 @@ class LotTest {
         @Test
         @DisplayName("Should work correctly in HashSet")
         void shouldWorkCorrectlyInHashSet() {
-            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE);
+            Lot lot1 = Lot.create(ShareQuantity.of(10), VALID_PRICE, 0);
             Lot lot2 = loadedCopyOf(lot1, 20, 15, Price.of("200.00"), NOW.plusDays(1));
             Set<Lot> lotSet = new HashSet<>();
 
