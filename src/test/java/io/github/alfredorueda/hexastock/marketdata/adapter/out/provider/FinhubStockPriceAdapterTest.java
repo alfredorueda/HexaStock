@@ -82,4 +82,13 @@ class FinhubStockPriceAdapterTest {
                 .isInstanceOf(ExternalApiException.class)
                 .hasMessageContaining("missing or malformed price data");
     }
+
+    @Test
+    void unusableQuoteIsAProviderFailure() {
+        stubFor(get(urlPathEqualTo("/quote")).willReturn(okJson("""
+                {"c":0}
+                """)));
+        assertThatThrownBy(() -> adapter.fetchStockPrice(AAPL))
+                .isInstanceOf(ExternalApiException.class);
+    }
 }

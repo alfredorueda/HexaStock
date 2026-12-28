@@ -29,7 +29,7 @@ Then sign in with the same `email` and `password`.
 
 ## Acceptance criteria
 
-The criterion identifiers are stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The criterion identifiers are stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-13.AC-1:** Registering returns **201 Created** with `id`, `email` and `displayName`, and never the password.
 - **US-13.AC-2:** Registering an e-mail address that already has an account returns **409**, title `Email Already Registered`. Capital letters make no difference.

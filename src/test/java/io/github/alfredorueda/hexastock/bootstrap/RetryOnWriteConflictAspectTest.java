@@ -1,11 +1,13 @@
 package io.github.alfredorueda.hexastock.bootstrap;
 
+import com.mongodb.MongoException;
 import io.github.alfredorueda.hexastock.shared.application.RetryOnWriteConflict;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.OptimisticLockingFailureException;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -64,7 +66,28 @@ class RetryOnWriteConflictAspectTest {
         assertThat(probeService.attempts()).isEqualTo(1);
     }
 
+    @Test
+    void exhaustedMongoWriteConflictIsReportedAsConcurrencyFailure() {
+        assertThatThrownBy(() -> probeService.mongoFailure(112))
+                .isInstanceOf(ConcurrencyFailureException.class)
+                .hasRootCauseInstanceOf(MongoException.class);
+        assertThat(probeService.attempts()).isEqualTo(3);
+    }
+
+    @Test
+    void aDifferentMongoFailureIsNeverReportedAsAWriteConflict() {
+        assertThatThrownBy(() -> probeService.mongoFailure(11000))
+                .isInstanceOf(IllegalStateException.class)
+                .hasRootCauseInstanceOf(MongoException.class);
+    }
+
     static class RetryProbeService {
+
+        @RetryOnWriteConflict
+        void mongoFailure(int code) {
+            attempts.incrementAndGet();
+            throw new IllegalStateException("transaction", new MongoException(code, "driver failure"));
+        }
 
         private final AtomicInteger attempts = new AtomicInteger();
 

@@ -12,7 +12,7 @@ GET /api/stocks/AAPL/closing-prices?from=2026-01-02&to=2026-01-05
 
 ## Acceptance criteria
 
-The criterion identifiers are stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The criterion identifiers are stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-12.AC-1:** A valid symbol and period return **200 OK** with one entry per trading day, oldest first. Each entry has `date` and `price`. The days `from` and `to` are included.
 - **US-12.AC-2:** When `from` is a day without trading, the first entry is the last close before it. From Sunday, January 4, 2026, the first price is the one of Friday, January 2.

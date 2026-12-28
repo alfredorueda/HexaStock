@@ -6,7 +6,7 @@
 
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-10.AC-1:** A valid supported symbol with an available provider returns **200 OK** with `symbol`, `price`, `time` and `currency`.
 - **US-10.AC-2:** An invalid ticker format returns **400**, title `Invalid Ticker`.

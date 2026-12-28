@@ -222,8 +222,10 @@ public class Portfolio {
         }
 
         Holding holding = holdings.get(ticker);
+        // Validate the resulting balance before any lot can be reduced.
+        Money balanceAfterSale = balance.add(price.multiply(quantity));
         SellResult result = holding.sell(quantity, price);
-        balance = balance.add(result.proceeds());
+        balance = balanceAfterSale;
 
         return result;
     }

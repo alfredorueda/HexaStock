@@ -13,9 +13,11 @@
 }
 ```
 
+The quantity must be a whole number. JSON decoding rejects `1.9` with **400** before it can become a trade of one share. Cash, lots and history stay unchanged.
+
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-06.AC-1:** With sufficient cash, buying 5 AAPL shares returns **200 OK** with an empty body, reduces cash by `5 × quote`, and adds 5 remaining shares.
 - **US-06.AC-2:** Buying more of an already-held ticker adds a new lot to the existing holding.

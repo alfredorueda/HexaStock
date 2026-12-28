@@ -43,6 +43,10 @@ public record Money(BigDecimal amount) {
             throw new InvalidAmountException("The amount has too many digits");
         }
         amount = amount.setScale(SCALE, ROUNDING_MODE);
+        // Keep the same two-decimal range in both examples, including MongoDB Decimal128.
+        if (amount.precision() > 34) {
+            throw new InvalidAmountException("The amount exceeds 32 whole digits and two decimals");
+        }
     }
 
     /**

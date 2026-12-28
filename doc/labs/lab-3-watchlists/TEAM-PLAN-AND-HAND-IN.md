@@ -11,12 +11,12 @@ A hexagon has natural seams: the ports. Agree on the port interfaces first, then
 | Part | Owns | Main pages |
 |---|---|---|
 | Domain and commands | `Watchlist`, `AlertEntry`, command use cases, domain tests | [1](01-WATCHLIST-COMMANDS.md) |
-| REST | Controller, request and response bodies, ProblemDetail errors, REST tests | [1](01-WATCHLIST-COMMANDS.md) |
+| REST | Controller, request and response bodies, ProblemDetail errors, REST tests and the local second notification channel | [1](01-WATCHLIST-COMMANDS.md) and [2](02-DETECTION-AND-PORTS.md) |
 | Persistence and queries | JPA mapping, repository adapter, query adapter, indexes, contract tests | [3](03-PERSISTENCE-AND-TESTS.md) |
-| Sentinel and notifications | `MarketSentinelUseCase`, scheduler, both notification adapters, service test | [2](02-DETECTION-AND-PORTS.md) |
+| Sentinel and notifications | `MarketSentinelUseCase`, scheduler, log adapter, channel selection and service test | [2](02-DETECTION-AND-PORTS.md) |
 | Tests and architecture (shared) | Shared test fixtures, architecture rules, profiles, the README | [3](03-PERSISTENCE-AND-TESTS.md), [Review](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) |
 
-Each of the first four parts has one owner. The last part is shared: each person keeps the architecture tests green for their own code, and one person edits the README.
+Each of the first four parts has one owner. The two people handling HTTP and notifications agree on the notification port on day one and test channel failure together. Rebalance after the first working cycle if one part is taking longer. The last part is shared: each person keeps the architecture tests green for their own code, and one person edits the README.
 
 {% hint style="info" %}
 
@@ -34,7 +34,7 @@ Write the ports **on day one**, together, with the types they name (`WatchlistId
 | 2 | Persistence and both queries pass their contract tests; the sentinel runs one full cycle against MySQL; the second channel works |
 | 3 | Optional items, the README justification, clean-up and hand-in |
 
-In a two-week lab, week 3 disappears: keep the optional items small and write the README during week 2.
+In a two-week lab, use week 2 for integration, tests, the README and the tagged hand-in. Finish R1–R8 before considering any extension. A complete core is a valid submission on its own.
 
 ## Work in git so that everyone's part is visible
 
@@ -55,7 +55,7 @@ Grading looks at the **git history of each member**. Make that history honest an
 
 ### Check the build
 
-`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`). You have [seen a signal arrive](02-DETECTION-AND-PORTS.md#see-a-signal-arrive) in both channels.
+`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`). Without O3, demonstrate a signed-in 404 for watchlists and no scheduler under `mongodb`. With O3, run both storage contracts. Under `jpa` you have [seen a signal arrive](02-DETECTION-AND-PORTS.md#see-a-signal-arrive) in both channels.
 
 {% endstep %}
 {% step %}

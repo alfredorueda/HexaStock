@@ -21,7 +21,7 @@ public class HoldingJpaEntity {
     // IN-clause query instead of issuing one SELECT per holding (N+1 → ⌈N/30⌉).
     @OneToMany(cascade = ALL, orphanRemoval = true)
     @JoinColumn(name = "holding_id")
-    @OrderBy("purchasedAt ASC")
+    @OrderBy("purchasedAt ASC, purchaseOrder ASC")
     @BatchSize(size = 30)
     private List<LotJpaEntity> lots = new ArrayList<>();
 
@@ -45,6 +45,9 @@ public class HoldingJpaEntity {
     }
 
     public void setLots(List<LotJpaEntity> lots) {
+        for (int i = 0; i < lots.size(); i++) {
+            lots.get(i).setPurchaseOrder(i);
+        }
         this.lots = lots;
     }
 }

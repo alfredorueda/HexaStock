@@ -6,6 +6,8 @@ description: See the use cases at work in the browser.
 
 HexaStock also has a front end, made with React. Create an account, open a portfolio, buy and sell shares, and watch what happens.
 
+**[One sale, two architectures](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
+
 ![The home page of HexaStock on a computer, with the value of two portfolios, and one of the portfolios on a phone](../../.gitbook/assets/frontend-hero.png)
 
 This book is about the backend, so the chapter is short. Use the front end to **see the use cases working**. You can follow the rest of the book without it.

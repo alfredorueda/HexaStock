@@ -17,6 +17,9 @@ info:
     `/api/auth` work without it. In Swagger UI, press **Authorize** and paste the token.
 
     ## Error Contract
+    A blank portfolio ID returns 400. Concurrent updates can return 409 (Concurrent Update)
+    for deposits, withdrawals, purchases and sales after bounded retries.
+
     The application exceptions handled by `PortfolioExceptionHandler`,
     `MarketDataExceptionHandler`, `IdentityExceptionHandler` and
     `SharedExceptionHandler` use
@@ -248,6 +251,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PortfolioResponse'
+        '400':
+          description: A portfolio ID is required
         '401':
           $ref: '#/components/responses/SignInRequired'
         '404':
@@ -282,6 +287,12 @@ paths:
           $ref: '#/components/responses/SignInRequired'
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
+        '409':
+          description: Concurrent update after retries
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
 
   # ── Withdrawals ────────────────────────────────────────────────────
   /api/portfolios/{id}/withdrawals:
@@ -420,7 +431,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProblemDetail'
         '409':
-          description: Not enough shares to sell
+          description: Not enough shares to sell or concurrent update after retries
           content:
             application/problem+json:
               schema:
@@ -465,6 +476,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/TransactionDTO'
+        '400':
+          description: A portfolio ID is required
         '401':
           $ref: '#/components/responses/SignInRequired'
         '404':
@@ -499,6 +512,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/HoldingDTO'
+        '400':
+          description: A portfolio ID is required
         '401':
           $ref: '#/components/responses/SignInRequired'
         '404':
@@ -529,6 +544,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ClosingValueDTO'
+        '400':
+          description: A portfolio ID is required
         '401':
           $ref: '#/components/responses/SignInRequired'
         '404':
@@ -650,7 +667,7 @@ components:
       name: id
       in: path
       required: true
-      description: Portfolio identifier; generated IDs are UUIDs, but input validation only requires a non-blank string. A blank ID is not handled yet and ends in 500
+      description: Portfolio identifier. UUIDs are normalized to lowercase. A blank ID returns 400.
       schema:
         type: string
         example: 550e8400-e29b-41d4-a716-446655440000
@@ -877,7 +894,7 @@ components:
       properties:
         amount:
           type: number
-          description: Monetary amount; rounded to two decimals with HALF_UP before the positive-amount business check. A missing amount is not handled yet and ends in 500
+          description: Monetary amount; rounded to two decimals with HALF_UP before the positive-amount business check. A missing, null or oversized amount returns 400 (Invalid Amount). Up to 32 whole digits and two decimal places after rounding.
           example: 10000.00
 
     TradeRequest:

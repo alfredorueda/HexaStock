@@ -104,8 +104,8 @@ public class Holding {
      * Persistence-only hook used to reconstitute the aggregate from storage.
      *
      * <p>Inserts the lot in chronological (FIFO) order by {@code purchasedAt},
-     * so that FIFO correctness does not silently depend on persistence ordering
-     * conventions alone.</p>
+     * preserving the adapter's purchase order for equal timestamps. JPA stores
+     * the relative position, while MongoDB keeps the array order.</p>
      *
      * <p>Not a business operation: the lot arrives without any cash leaving the portfolio.
      * Only the persistence adapters may call it (ArchUnit rule 13).</p>

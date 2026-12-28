@@ -29,7 +29,7 @@ The two query methods only read. The sentinel use case as a whole has an effect:
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
-The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring scheduling annotations. Read its interval from a property such as `watchlist.sentinel.interval`, and switch it off in tests.
+The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring scheduling annotations. Read its interval from a property such as `watchlist.sentinel.interval`, and switch it off in tests. Enable scheduling explicitly with `@EnableScheduling` on a configuration class in `bootstrap`. For example, use `@Scheduled(fixedDelayString = "${watchlist.sentinel.interval}")` on the inbound adapter and configure `watchlist.sentinel.interval=5s` for a demonstration. Make scheduler registration conditional on `watchlist.sentinel.enabled=true` and keep it off in automated tests. Without O3, disable the entire feature under `mongodb`. Prove a cycle runs in the enabled application. Test cycle logic directly with a fixed clock and fakes, without waiting for wall time.
 
 {% hint style="info" %}
 
@@ -60,7 +60,8 @@ Test one cycle with fakes for the query port, the price use case and the notific
 * The second query receives the observed price 145.
 * Exactly the 150 alert is notified, with the right ticker, price and observation time.
 * A second cycle sends the same notification again: the core detects a condition, not a crossing.
-* A price failure sends no notification.
+* A price failure sends no notification. Also simulate two active tickers where the second lookup fails. Check that the first produces no partial notification.
+* A list deactivated between the two queries contributes no signal. Test log only, the second channel only and both together, including one unavailable channel.
 
 Also test a price equal to the threshold, no active alerts (no price call at all) and a price that fires every alert.
 
@@ -78,6 +79,6 @@ The tests switch the scheduler off, so look at it once in the running applicatio
 
 1. Start with `jpa,mockfinhub`, both channels on and a short interval, for example five seconds.
 2. Create a watchlist and add an alert for AAPL at 1001. The prices of `mockfinhub` stay between 10 and 1000, so this alert fires in every cycle.
-3. Find the signal in the log and in your second channel. Deactivate the watchlist and see the signals stop.
+3. Find the signal in the log and in the local second channel. Deactivate the watchlist and check that no new signals start on the next full cycle. Set a time limit so a missing scheduler is visible.
 
 [Previous: commands and API](01-WATCHLIST-COMMANDS.md) · Next: [persist, query and verify](03-PERSISTENCE-AND-TESTS.md).

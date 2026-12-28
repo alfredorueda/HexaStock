@@ -6,7 +6,7 @@
 
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-08.AC-1:** Return **200 OK** with a JSON array of flat transaction objects for the portfolio.
 - **US-08.AC-2:** The optional `type` parameter is accepted but ignored; requesting `?type=PURCHASE` still returns all recorded types.

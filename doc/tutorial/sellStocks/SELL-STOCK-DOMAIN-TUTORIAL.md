@@ -41,7 +41,7 @@ Read [Stage 3: follow the FIFO algorithm](SELL-STOCK-03-FIFO.md). Use the diagra
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.svg)
 
-Depleted lots are removed during the loop. The empty holding itself remains in the portfolio after a complete sale. Rehydration inserts lots by purchase time; equal timestamps do not have an explicit secondary ordering rule.
+Depleted lots are removed during the loop. The empty holding itself remains in the portfolio after a complete sale. When two stored purchase times match, the lot bought first still comes first. JPA keeps that order in `purchaseOrder`.
 
 {% hint style="success" %}
 

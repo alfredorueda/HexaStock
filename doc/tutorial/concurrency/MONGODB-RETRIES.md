@@ -26,7 +26,7 @@ The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framewo
 | Delay | Fixed 50 ms between retry attempts. |
 | Exceptions | `OptimisticLockingFailureException`, `ConcurrencyFailureException` and `MongoException`, also when one is the cause of another exception. |
 | Ordering | Highest precedence, outside the transaction interceptor. |
-| Attempts used up | The last exception is rethrown unchanged. |
+| Attempts used up | A MongoDB write conflict (112) becomes a Spring concurrency failure. Other errors retain their type. Portfolio conflicts return 409. |
 
 The exception policy is broader than write conflicts: it includes all `MongoException` instances. It does not inspect only retryable labels or particular conflict codes. Document this behavior accurately before proposing a narrower policy.
 

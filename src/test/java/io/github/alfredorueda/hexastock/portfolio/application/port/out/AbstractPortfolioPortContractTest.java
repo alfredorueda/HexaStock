@@ -134,4 +134,34 @@ public abstract class AbstractPortfolioPortContractTest {
         assertThat(foundLot.getUnitPrice()).isEqualTo(Price.of(150));
         assertThat(foundLot.getPurchasedAt()).isEqualTo(NOW);
     }
+
+    @Test
+    protected void fifoSurvivesTimestampTiesAndPrecisionLoss() {
+        // MongoDB keeps milliseconds. The second pair collapses to a tie there.
+        for (int nanos : new int[]{0, 100_000}) {
+            Portfolio portfolio = new Portfolio(PortfolioId.of("p" + nanos), ALICE, "FIFO", Money.of(8400), NOW);
+            Ticker ticker = Ticker.of("AAPL");
+            Holding holding = new Holding(HoldingId.of("h" + nanos), ticker);
+            LotId first = LotId.of("z" + nanos);
+            LotId second = LotId.of("a" + nanos);
+            holding.addLotFromPersistence(new Lot(first, ShareQuantity.of(10), ShareQuantity.of(10), Price.of(100), NOW));
+            holding.addLotFromPersistence(new Lot(second, ShareQuantity.of(5), ShareQuantity.of(5), Price.of(120), NOW.plusNanos(nanos)));
+            portfolio.addHolding(holding);
+            port().createPortfolio(portfolio);
+
+            Portfolio loaded = port().getPortfolioById(portfolio.getId()).orElseThrow();
+            assertThat(loaded.getHolding(ticker).getLots()).extracting(Lot::getId).containsExactly(first, second);
+            var result = loaded.sell(ticker, ShareQuantity.of(12), Price.of(150));
+            assertThat(result.costBasis()).isEqualTo(Money.of("1240.00"));
+            assertThat(result.profit()).isEqualTo(Money.of("560.00"));
+            port().savePortfolio(loaded);
+
+            Portfolio afterSale = port().getPortfolioById(portfolio.getId()).orElseThrow();
+            assertThat(afterSale.getBalance()).isEqualTo(Money.of(10200));
+            assertThat(afterSale.getHolding(ticker).getLots()).singleElement().satisfies(lot -> {
+                assertThat(lot.getId()).isEqualTo(second);
+                assertThat(lot.getRemainingShares()).isEqualTo(ShareQuantity.of(3));
+            });
+        }
+    }
 }

@@ -16,6 +16,12 @@ public class LotJpaEntity {
     private int remaining;
     private BigDecimal unitPrice;
     private LocalDateTime purchasedAt;
+    // Position in this holding at save time. Break timestamp ties without sorting by a UUID.
+    private int purchaseOrder;
+
+    void setPurchaseOrder(int purchaseOrder) {
+        this.purchaseOrder = purchaseOrder;
+    }
 
     protected LotJpaEntity() {}
 

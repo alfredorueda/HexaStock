@@ -1,17 +1,18 @@
 package io.github.alfredorueda.hexastock.marketdata.adapter.out.provider;
 
 import io.github.alfredorueda.hexastock.marketdata.application.port.out.StockPriceProviderPort;
-import io.github.alfredorueda.hexastock.shared.domain.Price;
-import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
-import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import io.github.alfredorueda.hexastock.marketdata.domain.ExternalApiException;
-import tools.jackson.databind.JsonNode;
+import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
+import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
+import io.github.alfredorueda.hexastock.shared.domain.Price;
+import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.JsonNode;
 
 import java.time.Instant;
 
@@ -89,10 +90,15 @@ public class FinhubStockPriceAdapter implements StockPriceProviderPort {
             throw new ExternalApiException("Error communicating with Finnhub API. Check the environment variable FINNHUB_API_KEY", e);
         }
 
-        double currentPrice = quoteJson.get("c").asDouble();
+        Price price;
+        try {
+            price = Price.of(quoteJson.get("c").decimalValue());
+        } catch (NumberFormatException | InvalidAmountException e) {
+            throw new ExternalApiException("Could not parse price from Finnhub response", e);
+        }
         return new StockPrice(
                 ticker,
-                Price.of(currentPrice),
+                price,
                 Instant.now()
         );
     }

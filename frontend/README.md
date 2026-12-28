@@ -96,3 +96,7 @@ Three decisions worth knowing:
 - **The value over time is worked out, not stored.** The transactions say how much cash and how many shares there were
   on any day, and the price provider says how each day closed (`GET /api/portfolios/{id}/value-history`). The last point
   is the total on the page, so the two always agree.
+
+## The sale checked in CI
+
+After Maven verification, the build starts the packaged application with MySQL and `jpa,demomarket`. It runs the desktop journey in Chrome with `npm run e2e -- --project=desktop-light`. That journey registers a user, buys and sells shares, checks the receipt and signs in again. The history chart uses simulated past data. Run `npm run e2e` locally for all screen sizes, themes and session tests.

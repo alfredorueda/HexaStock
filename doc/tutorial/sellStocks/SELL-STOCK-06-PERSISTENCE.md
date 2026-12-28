@@ -8,6 +8,8 @@ description: Explain mapping, identity, FIFO order and query costs.
 
 **Time:** 15–20 min.
 
+**[One sale, two architectures](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
+
 ## Follow the JPA adapter
 
 `PortfolioPort` lives in `portfolio.application.port.out`, not in the domain. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates to `JpaPortfolioSpringDataRepository`.
@@ -55,7 +57,7 @@ public static Portfolio toModelEntity(PortfolioJpaEntity jpaEntity) {
 }
 ```
 
-`HoldingMapper` adds the lots back through `addLotFromPersistence(...)`, which restores purchase order ([Stage 3](SELL-STOCK-03-FIFO.md#where-does-fifo-order-come-from)). Identity values must survive the round trip: a loaded lot is the same purchase batch, not a new purchase.
+`HoldingMapper` adds the lots back through `addLotFromPersistence(...)`, which restores purchase order ([Stage 3](SELL-STOCK-03-FIFO.md#where-does-fifo-order-come-from)). When timestamps tie, the adapter must also supply the original relative order. In JPA, `HoldingJpaEntity.setLots` stores each position as `purchaseOrder`. In MongoDB, the array carries that information. Identity values must survive the round trip: a loaded lot is the same purchase batch, not a new purchase.
 
 The constructors that take an id, `addHolding(...)` and `addLotFromPersistence(...)` are public because the mappers live in `portfolio.adapter.out.persistence`. They skip the business rules: `addLotFromPersistence(...)` adds shares without taking any cash. So ArchUnit rule 13 fails the build if any production class outside `portfolio.domain` and the persistence adapters calls them; tests may still build portfolios with them (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
 

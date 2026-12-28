@@ -62,7 +62,25 @@ A controller in `watchlist/adapter/in/web` calls the inbound use cases, never th
 | Activate | `PUT /api/watchlists/{id}/activation` | 204 |
 | Deactivate | `DELETE /api/watchlists/{id}/activation` | 204 |
 
-If you change a route, write the reason in your team README.
+If you change a route, write the reason in your team README. A 204 response has no body.
+
+### A complete example
+
+Create a list with `POST /api/watchlists` and `{"ownerName":"Alice","name":"Savings"}`. A 201 response could be `{"id":"d8216567-43cb-4afe-bcc6-8a26b12dc624"}`. Use the actual ID in the following requests. Send `{"ticker":"AAPL","threshold":150.00}` to `POST /api/watchlists/{id}/alerts`. Read the list with `GET /api/watchlists/{id}` and expect a 200 response such as
+
+```json
+{
+  "id": "d8216567-43cb-4afe-bcc6-8a26b12dc624",
+  "ownerName": "Alice",
+  "name": "Savings",
+  "active": true,
+  "alerts": [{"ticker": "AAPL", "threshold": 150.00}]
+}
+```
+
+Repeat the addition with 150 and expect 409. Add 140 for the same ticker and expect 201. Removing the 150 alert leaves 140. Repeat that removal and expect 404. After deleting the list, a read returns 404. State any different field names in your README.
+
+### Error responses
 
 Errors use `ProblemDetail`, like the rest of HexaStock (see [API errors](../../api/ERRORS.md)). Invalid tickers and amounts already map to 400 through the shared handler. Add a watchlist handler for the rest:
 
@@ -70,8 +88,11 @@ Errors use `ProblemDetail`, like the rest of HexaStock (see [API errors](../../a
 |---|---|---|
 | Watchlist not found | 404 | Watchlist Not Found |
 | Alert to remove not found | 404 | Alert Not Found |
-| Blank owner or list name | 400 | Invalid Watchlist |
+| Blank, missing or null owner or list name | 400 | Invalid Watchlist |
+| Missing, null or nonpositive threshold after rounding | 400 | Invalid Amount |
 | Exact duplicate alert | 409 | Duplicate Alert |
+
+Check missing values before constructing `Money`. After `HALF_UP` rounding, 0.004 becomes zero and is rejected, while 0.005 becomes 0.01. Ensure the stored decimal and domain agree. Test both outcomes and verify that rejection leaves the list unchanged.
 
 ### Call your routes
 
@@ -81,7 +102,7 @@ Every request needs an access token, and you have nothing to build for that: Hex
 
 > **Required** · R6
 
-Test every route and every error row; grouped scenarios are fine. Follow the portfolio REST tests and check the status, the `title` and the body. Two helpers in `src/test` give your tests a signed-in user:
+Test every route and every error row. Include a request without a token and assert 401. Grouped scenarios are fine. Follow the portfolio REST tests and check the status, the `title` and the body. Two helpers in `src/test` give your tests a signed-in user:
 
 | Test | Model | Signed-in user |
 |---|---|---|

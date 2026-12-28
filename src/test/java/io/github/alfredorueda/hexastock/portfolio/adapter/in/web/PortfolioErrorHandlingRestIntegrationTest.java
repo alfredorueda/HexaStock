@@ -15,6 +15,23 @@ import static org.hamcrest.Matchers.*;
  */
 class PortfolioErrorHandlingRestIntegrationTest extends AbstractPortfolioRestIntegrationTest {
 
+    @Test
+    void missingAndNullAmountsAreRejectedBeforeAnyCashMovement() {
+        String id = createPortfolio("Alice");
+        for (String operation : new String[]{"deposits", "withdrawals"}) {
+            for (String body : new String[]{"{}", "{\"amount\":null}"}) {
+                RestAssured.given().contentType(ContentType.JSON)
+                        .body(body)
+                        .post("/api/portfolios/" + id + "/" + operation)
+                        .then().statusCode(400)
+                        .body("title", equalTo("Invalid Amount"))
+                        .body("detail", equalTo("An amount is required"));
+            }
+        }
+        getPortfolio(id).body("balance", equalTo(0.0f));
+        getTransactions(id).body("$", empty());
+    }
+
     @Nested
     class WhenPortfolioDoesNotExist {
 
@@ -100,5 +117,24 @@ class PortfolioErrorHandlingRestIntegrationTest extends AbstractPortfolioRestInt
                     .body("detail", containsString(FAKE_ID))
                     .body("status", equalTo(404));
         }
+    }
+
+    @Test
+    void blankIdAndOversizedAmountAreClientErrors() {
+        String id = createPortfolio("Alice");
+        RestAssured.given().get("/api/portfolios/{id}", " ").then().statusCode(400);
+        RestAssured.given().contentType(ContentType.JSON)
+                .body("{\"amount\":1e40}").post("/api/portfolios/" + id + "/deposits")
+                .then().statusCode(400).body("title", equalTo("Invalid Amount"));
+        getPortfolio(id).body("balance", equalTo(0.0f));
+        getTransactions(id).body("$", empty());
+    }
+
+    @Test
+    void uppercaseUuidUsesTheOriginalIdentityInCashAndHistory() {
+        String id = createPortfolio("Alice");
+        deposit(id.toUpperCase(java.util.Locale.ROOT), 100);
+        getPortfolio(id).body("balance", equalTo(100.0f));
+        getTransactions(id).body("[0].portfolioId", equalTo(id));
     }
 }

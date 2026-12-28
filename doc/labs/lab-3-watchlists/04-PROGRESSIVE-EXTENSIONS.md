@@ -21,7 +21,7 @@ Rules to enforce and test:
 * The reference is positive; the percentage is above 0 and below 100.
 * The drop is computed **exactly, without rounding**: an alert exactly at the boundary fires. A division can produce endless decimals (try reference 30.00 and price 27.01), so find a comparison that needs no rounding.
 * An exact duplicate is the same ticker, reference and percentage.
-* Test just above, at and just below the boundary.
+* Test just above, at and just below the boundary. For a reference of 200 and a drop of 5%, 190.01 is above the trigger price, 190.00 is exactly on it and 189.99 is below it.
 
 You can model the two kinds as one alert type with optional fields, validated for allowed combinations, or as separate condition types that make invalid combinations hard to write. Either way, more than the domain changes: the mapping, the REST body, the route that removes one alert, the error table and the signal. Decide each one and write it in the README.
 
@@ -40,7 +40,7 @@ In the core, an alert fires again in every cycle while the price stays low. A **
 
 **Keep delivery state apart from the aggregate**, for example in its own table keyed by alert ID. Saving a watchlist writes the whole aggregate, so a time stored inside it could be erased by any user edit. Reserving and recording a delivery are commands: put them behind their own delivery-state port, not inside the query port.
 
-**Claim atomically.** Two sentinel workers must never send the same alert twice. Reading "not sent yet" and then writing "sent" lets both workers pass the check; the claim must succeed for exactly one of them. Test it with two workers.
+**Claim atomically.** For the same alert and cooldown window, only one of two concurrent workers may reserve the delivery. This is a guarantee about concurrent claims. A crash during external delivery is a separate failure case. Reading "not sent yet" and then writing "sent" lets both workers pass the check; the claim must succeed for exactly one of them. Test it with two workers.
 
 The order of "send" and "record" decides which failure you accept:
 

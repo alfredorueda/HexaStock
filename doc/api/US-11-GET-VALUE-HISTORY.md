@@ -12,7 +12,7 @@ GET /api/portfolios/550e8400-e29b-41d4-a716-446655440000/value-history
 
 ## Acceptance criteria
 
-The criterion identifiers are stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The criterion identifiers are stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-11.AC-1:** A portfolio with transactions returns **200 OK** with one entry per calendar day, oldest first, from the first transaction to yesterday. Each entry has `date`, `value` and `netDeposits`.
 - **US-11.AC-2:** Deposit 1000.00 on Thursday and buy 5 shares at 100.00 on Friday. If the share closes at 100.00 on Friday and at 112.00 on Monday, `value` is 1000.00 until Sunday and 1060.00 on Monday.

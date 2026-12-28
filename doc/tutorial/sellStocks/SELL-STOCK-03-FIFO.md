@@ -26,14 +26,15 @@ public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
     }
 
     Holding holding = holdings.get(ticker);
+    Money balanceAfterSale = balance.add(price.multiply(quantity));
     SellResult result = holding.sell(quantity, price);
-    balance = balance.add(result.proceeds());
+    balance = balanceAfterSale;
 
     return result;
 }
 ```
 
-The order matters: reject an invalid quantity, locate the holding, execute the sale, then credit proceeds. If the holding rejects an oversized request, the balance update is never reached.
+The order matters: reject an invalid quantity, locate the holding, check that the resulting balance fits, execute the sale, then credit the proceeds. If the holding rejects an oversized request, the balance update is never reached.
 
 ## Trace Holding one iteration at a time
 
@@ -83,7 +84,7 @@ When the last lot is sold, the loop removes the lot. `Portfolio.sell(...)` does 
 
 ## Where does FIFO order come from?
 
-The loop follows the list order; it does not sort during a sale. Ordinary purchases append lots. When rebuilding a holding from persistence, `addLotFromPersistence(...)` inserts each lot in `purchasedAt` order, whatever order the adapter supplies. Equal timestamps have no tie-breaker; see [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
+The sale walks the list in order. A purchase appends its lot. JPA loads lots by `purchasedAt`, then by `purchaseOrder` for equal times. MongoDB preserves their order in the array. When the domain rebuilds the list, `addLotFromPersistence(...)` inserts by purchase time and keeps the supplied order for ties. See [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
 
 ## Let the compiler guard the root
 

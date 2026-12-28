@@ -4,7 +4,13 @@ import io.github.alfredorueda.hexastock.marketdata.application.port.in.GetClosin
 import io.github.alfredorueda.hexastock.marketdata.application.port.in.GetStockPriceUseCase;
 import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
 import io.github.alfredorueda.hexastock.shared.domain.Ticker;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -24,6 +30,8 @@ import java.util.List;
  * </ul>
  */
 @RestController
+@ApiResponse(responseCode = "401", description = "Sign in required",
+        content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
 @RequestMapping("/api/stocks")
 public class StockRestController {
 
@@ -67,7 +75,12 @@ public class StockRestController {
      * @throws io.github.alfredorueda.hexastock.shared.domain.InvalidTickerException if the ticker symbol is invalid
      * @throws io.github.alfredorueda.hexastock.marketdata.domain.ExternalApiException if the price cannot be retrieved
      */
+    @ApiResponse(responseCode = "400", description = "Invalid request",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "503", description = "Market data unavailable",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{symbol}")
+    @ResponseStatus(HttpStatus.OK)
     public StockPriceDTO getStockPrice(@PathVariable String symbol) {
         StockPrice sp = getStockPriceUseCase.getPrice(Ticker.of(symbol));
         return StockPriceDTO.fromDomainModel(sp);
@@ -85,7 +98,14 @@ public class StockRestController {
      * @param from First day, included
      * @param to Last day, included
      */
+    @ApiResponse(responseCode = "400", description = "Invalid request",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "501", description = "Historical prices unavailable for this provider",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "503", description = "Market data unavailable",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{symbol}/closing-prices")
+    @ResponseStatus(HttpStatus.OK)
     public List<ClosingPriceDTO> getClosingPrices(@PathVariable String symbol,
                                                   @RequestParam LocalDate from,
                                                   @RequestParam LocalDate to) {

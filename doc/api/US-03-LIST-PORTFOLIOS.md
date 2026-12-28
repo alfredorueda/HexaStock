@@ -6,7 +6,7 @@
 
 ## Acceptance criteria
 
-The existing criterion identifiers remain stable. Read these alongside the [error contract](../stock-portfolio-api-specification.md#1-global-error-contract).
+The existing criterion identifiers remain stable. Read these alongside the [error contract](ERRORS.md).
 
 - **US-03.AC-1:** When the user has portfolios, return **200 OK** with an array of their lookup representations. For `Savings`, `Trading` and `Travel` with balances 1000.00, 2500.00 and 0.00, those values appear in the corresponding entries.
 - **US-03.AC-2:** When the user has no portfolios, return **200 OK** with `[]`.
