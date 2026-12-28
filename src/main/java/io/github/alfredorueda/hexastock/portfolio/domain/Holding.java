@@ -73,8 +73,10 @@ public class Holding {
      *
      * @param quantity the number of shares bought
      * @param unitPrice the price paid per share
+     * @throws io.github.alfredorueda.hexastock.shared.domain.InvalidQuantityException if the total would exceed the share limit
      */
     void buy(ShareQuantity quantity, Price unitPrice) {
+        getTotalShares().add(quantity); // check the total before changing any lots
         lots.add(Lot.create(quantity, unitPrice));
     }
 

@@ -1,6 +1,6 @@
 ## This is the layered teaching branch
 
-Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. The business rules are the same as on `main`. `main` has grown since: it also has users who sign in, past prices and a front end, so its requests carry an access token. This branch stops before them.
+Welcome! This branch, `teaching/lai-to-dsi-layered`, is **the same HexaStock written in the layered style you used in the Internet Applications Laboratory course (IAL in English, LAI in Catalan)**. Inside each feature you will find `web`, `application`, `domain` and `persistence`, and the domain classes are rich JPA entities. Both branches use tactical patterns from Domain-Driven Design (DDD). In both, `Holding.sell` enforces FIFO. `main` has grown since: it also has users who sign in, past prices and a front end, so its requests carry an access token. This branch stops before them.
 
 The hexagonal version, and the book that explains it, live on **[`main`](https://github.com/alfredorueda/HexaStock)**. Open both and compare the same use case: [TEACHING-BRANCH.md](TEACHING-BRANCH.md) maps every class on `main` to its counterpart here.
 
@@ -129,7 +129,7 @@ ArchUnit rules check these boundaries on every build (`./mvnw test -Dgroups=arch
 | Where is the rest of the book? | [Table of contents](https://github.com/alfredorueda/HexaStock/blob/main/SUMMARY.md) |
 | How does this branch differ from `main`? | [The layered teaching branch](TEACHING-BRANCH.md) |
 
-The book describes the hexagonal version on `main`, so the links above open it there. The business rules and the HTTP API are the same here, but class and package names differ; use [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to translate. The copy under `doc/` on this branch is not kept up to date.
+The book describes the hexagonal version on `main`, so the links above open it there. The trading rules carry over, while authentication, request fields and package names differ; use [TEACHING-BRANCH.md](TEACHING-BRANCH.md) to translate. The copy under `doc/` on this branch is not kept up to date.
 
 The implemented baseline supports portfolios, cash movements, purchases, FIFO sales, transaction history and holdings reports. Watchlists, settlement, fees and alternative lot-selection rules appear in advanced design material or exercises; they are not all implemented features of `main` or of this branch.
 

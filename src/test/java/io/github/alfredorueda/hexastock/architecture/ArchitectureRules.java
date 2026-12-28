@@ -40,8 +40,8 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  * {@code marketdata} it holds the price providers that call Finnhub or Alpha Vantage,
  * as {@code account.infrastructure} holds the password hasher in the project of the
  * Internet Applications Laboratory course (IAL in English, LAI in Catalan). The domain
- * classes are also the JPA entities, so the domain may use JPA annotations, but
- * nothing else from a framework. {@code shared}
+ * entities carry their own mappings, so the domain may use persistence annotations
+ * and enums. Persistence operations belong in repositories. {@code shared}
  * holds what every feature uses and {@code configuration} holds the technical setup
  * (cache, retry), as in IAL.</p>
  *
@@ -109,15 +109,20 @@ final class ArchitectureRules {
                     .because("the entities hold the business rules; they must work the same "
                             + "whoever calls them and wherever they are stored");
 
+    // A package check alone would also admit EntityManager and Query.
+    // Mapping annotations use enum values such as CascadeType.ALL.
+    private static final DescribedPredicate<JavaClass> MAPPING_TYPES =
+            resideInAnyPackage("jakarta.persistence..", "org.hibernate.annotations..")
+                    .and(DescribedPredicate.describe("annotations or enum values",
+                            type -> type.isAnnotation() || type.isEnum()));
+
     static final ArchRule RULE_05_DOMAIN_USES_ONLY_JAVA_AND_JPA =
             classes().that().resideInAPackage(ROOT + "..domain..")
-                    .should().onlyDependOnClassesThat().resideInAnyPackage(
-                            "java..", "jakarta.persistence..", "org.hibernate.annotations..",
-                            ROOT + "..domain..")
-                    .as("Rule 5: the domain uses only Java and the JPA mapping annotations")
-                    .because("in this design the entities are also the database mapping, so JPA "
-                            + "annotations are allowed; Spring, Spring Data and the web are not, so "
-                            + "the business rules can be tested with plain JUnit");
+                    .should().onlyDependOnClassesThat(
+                            resideInAnyPackage("java..", ROOT + "..domain..").or(MAPPING_TYPES))
+                    .as("Rule 5: the domain uses only Java, domain types and persistence mapping metadata")
+                    .because("entities describe their mapping with annotations and enums, "
+                            + "while repositories handle persistence operations");
 
     // ── Where each framework may be used ─────────────────────────────────────
 

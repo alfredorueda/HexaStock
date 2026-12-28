@@ -197,6 +197,22 @@ class PortfolioTest {
             assertThrows(InvalidQuantityException.class, () -> portfolio.buy(APPLE, zeroQuantity, price));
         }
 
+        @Test
+        @DisplayName("Should reject a purchase that gives more shares than can be counted, and move no cash")
+        void shouldRejectMoreSharesThanCanBeCounted() {
+            ShareQuantity most = ShareQuantity.of(Integer.MAX_VALUE);
+            ShareQuantity one = ShareQuantity.of(1);
+            Price price = Price.of("0.01");
+            portfolio.deposit(Money.of("50000000.00"));
+            portfolio.buy(APPLE, most, price);
+            Money balance = portfolio.getBalance();
+
+            assertThrows(InvalidQuantityException.class, () -> portfolio.buy(APPLE, one, price));
+
+            assertEquals(balance, portfolio.getBalance());
+            assertEquals(most, portfolio.getHolding(APPLE).getTotalShares());
+        }
+
         // Traceability: US-07.AC-1 = happy-path sell (acceptance criterion #1 in the API spec)
         @Test
         @DisplayName("Should increase balance and update holding when selling stock")
@@ -232,17 +248,29 @@ class PortfolioTest {
         }
 
         @Test
-        @DisplayName("Should throw exception when selling more shares than owned")
+        @DisplayName("Rejecting a sale leaves cash and both FIFO lots unchanged")
         @SpecificationRef(value = "US-07.AC-3", level = TestLevel.DOMAIN)
         void shouldThrowExceptionWhenSellingMoreSharesThanOwned() {
-            portfolio.buy(APPLE, ShareQuantity.of(10), Price.of("50.00"));
+            Portfolio alice = Portfolio.create("Alice");
+            alice.deposit(Money.of("10000.00"));
+            alice.buy(APPLE, ShareQuantity.of(10), Price.of("100.00"));
+            alice.buy(APPLE, ShareQuantity.of(5), Price.of("120.00"));
+            Money balance = alice.getBalance();
+            var originalLots = alice.getHolding(APPLE).getLots();
 
             assertThrows(ConflictQuantityException.class,
-                    () -> portfolio.sell(APPLE, ShareQuantity.of(15), Price.of("60.00")));
+                    () -> alice.sell(APPLE, ShareQuantity.of(16), Price.of("150.00")));
+
+            // No transaction or rollback here. The aggregate itself protects the state.
+            assertEquals(balance, alice.getBalance());
+            var lots = alice.getHolding(APPLE).getLots();
+            assertEquals(originalLots, lots);
+            assertEquals(ShareQuantity.of(10), lots.getFirst().getRemainingShares());
+            assertEquals(ShareQuantity.of(5), lots.getLast().getRemainingShares());
         }
 
         // Link to Gherkin scenario:
-        // https://github.com/alfredorueda/HexaStock/blob/main/doc/stock-portfolio-api-specification.md#27-us-07--sell-stocks
+        // https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature
         // Traceability: US-07.FIFO-2 corresponds to the Gherkin scenario
         // "Selling shares consumed across multiple lots" in sell-stocks.feature
         @Test

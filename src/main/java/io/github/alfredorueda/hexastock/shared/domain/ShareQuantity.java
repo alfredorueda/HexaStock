@@ -96,9 +96,14 @@ public record ShareQuantity(int value) {
      *
      * @param other The ShareQuantity to add
      * @return A new ShareQuantity with the sum
+     * @throws InvalidQuantityException if the sum does not fit in an {@code int}
      */
     public ShareQuantity add(ShareQuantity other) {
-        return new ShareQuantity(this.value + other.value);
+        long sum = (long) this.value + other.value;
+        if (sum > Integer.MAX_VALUE) {
+            throw new InvalidQuantityException("Too many shares: " + sum + ". The maximum is " + Integer.MAX_VALUE);
+        }
+        return new ShareQuantity((int) sum);
     }
 
     /**

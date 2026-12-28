@@ -79,6 +79,12 @@ class ArchitectureRulesCatchViolationsTest {
         }
 
         @Test
+        @DisplayName("Rule 5 rejects a domain entity that uses the JPA EntityManager")
+        void rule05RejectsEntityManagerInTheDomain() {
+            assertViolation(ArchitectureRules.RULE_05_DOMAIN_USES_ONLY_JAVA_AND_JPA, "PortfolioThatUsesEntityManager");
+        }
+
+        @Test
         @DisplayName("Rule 5 accepts JPA mapping annotations in the domain")
         void rule05AcceptsJpaAnnotationsInTheDomain() {
             assertNoViolationFor(ArchitectureRules.RULE_05_DOMAIN_USES_ONLY_JAVA_AND_JPA, "LotWithAColumnMapping");
