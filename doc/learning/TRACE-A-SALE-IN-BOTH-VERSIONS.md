@@ -1,10 +1,14 @@
 ---
-description: Follow Alice's sale through the hexagonal version and the layered version of HexaStock.
+description: Test the same sale in two rich domain models, remove persistence libraries and decide when ports and adapters earn their cost.
 ---
 
 # Trace a sale through both versions
 
-**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can follow one request through both versions and explain who decides which shares to sell and who saves the result.
+**If both versions can test a sale without a database, why introduce ports and adapters?** Imagine the team has to support a second database while you change the rules for selling shares. Which parts of the code could you keep? Which tests would still tell you something useful?
+
+Follow Alice’s sale, [run the experiment](#try-the-sale-without-a-database) or [jump to the design decision](#when-is-hexagonal-architecture-worth-it).
+
+**Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can explain who makes the decision, who stores the result and which dependencies you would accept.
 
 HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both sell with the same business rules. Only `main` has [users who sign in](../frontend/02-SIGNING-IN.md).
 
@@ -12,7 +16,7 @@ We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds l
 
 **Both architectures support Domain-Driven Design (DDD).** Both versions use the same tactical DDD patterns for this sale. `Portfolio` is the entry point for changing cash and shares (the **aggregate root**). `Holding` and `Lot` are entities with their own rules. Values such as `Money` and `ShareQuantity` keep amounts and share counts distinct.
 
-A **rich domain model** puts decisions like “Can Alice sell this many shares?” in the objects that own the data. A model becomes **anemic** when those objects merely hold data and services make the decisions for them. Either can happen with layers or with ports and adapters. Compare step 3 with step 4. Which decision belongs to the domain, and which one depends on persistence?
+A **rich domain model** puts decisions like “Can Alice sell this many shares?” in the objects that own the data. In an **anemic model**, the objects hold data and the services make those decisions. Either can happen with layers or with ports and adapters. Compare step 3 with step 4. Which decision belongs to the domain, and which one depends on persistence?
 
 ## The picture
 
@@ -38,6 +42,8 @@ After a successful commit, both controllers return `200 OK`. For every class and
 
 | Question | `main` (hexagonal) | Teaching branch (layered) |
 | --- | --- | --- |
+| Can we test a sale in memory? | Yes, with JUnit | Yes, with JUnit |
+| Can we compile the portfolio domain with just the JDK? | Yes | The compiler needs JPA and Hibernate types |
 | Who rejects a sale of 16 shares? | `Holding.sell` | `Holding.sell` |
 | Where is FIFO? | `Holding.sell`, plain Java | `Holding.sell`, inside a JPA entity |
 | Who owns the transaction? | The service: Jakarta `@Transactional` on the class | The service: Spring `@Transactional` on each method |
@@ -49,16 +55,53 @@ After a successful commit, both controllers return `200 OK`. For every class and
 
 On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
 
-The loop executes the same instructions ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it; in production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
+The loop follows the same FIFO rule ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it. In production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
 
 ### Try the sale without a database
 
-Run `./mvnw test -Dtest=PortfolioTest,AggregateRootOnlyTest` on either branch. Compare `PortfolioTest` on [main](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java) and [the teaching branch](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java).
+**First, test the business rule.** On either branch, run `./mvnw test -Dtest=PortfolioTest`. The tests create real domain objects and supply the price directly. The tests run without starting Spring, a database or Docker, and without contacting a price provider.
+
+Find these two cases in [the hexagonal PortfolioTest](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java) and [the layered PortfolioTest](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java).
 
 * Sell **12** shares. The cost of 1240.00 and the three shares left at 120.00 tell you which lot was consumed first.
-* Start again with the same two lots and try to sell **16** shares. The domain rejects the sale. Cash and both lot quantities stay unchanged. There is no transaction to roll back in this test.
+* Start again and try to sell **16** shares. The domain rejects the sale. Cash and both lots stay unchanged. There is no database transaction to undo a mistake.
 
-The teaching version needs the mapping annotations on the classpath. Neither test starts Hibernate, Spring or a database. `AggregateRootOnlyTest` checks that callers outside the domain package cannot change shares directly through `Holding.buy`, `Holding.sell` or `Lot.reduce`.
+The separate `AggregateRootOnlyTest` checks that callers outside the domain package cannot change shares directly through `Holding.buy`, `Holding.sell` or `Lot.reduce`.
+
+**Now remove the persistence libraries.** Maven normally puts the project’s dependencies on the classpath even when a test never calls them. Predict what happens if you take those libraries away **before compiling** the domain. Would taking them away **after compiling** give the same result?
+
+From the root of a full Git clone on `main`, run this command with Bash, Git, `tar` and JDK 25. The Maven wrapper downloads the required jars on first use.
+
+```bash
+bash scripts/compare-sale-domains.sh
+```
+
+The [experiment script](https://github.com/alfredorueda/HexaStock/blob/main/scripts/compare-sale-domains.sh) extracts two fixed revisions into temporary directories. It leaves your checkout untouched. It compiles the production sources in `portfolio.domain` and `shared.domain`, including their subpackages, with an empty classpath. If the teaching sources need mapping libraries, the script retries with just those two jars. It then runs each branch’s own `PortfolioTest` with only the compiled classes and JUnit.
+
+| Step | [Hexagonal snapshot](https://github.com/alfredorueda/HexaStock/commit/ceec5aec18dd8d3bb3e279580a581dfb169c75dc) | [Layered snapshot](https://github.com/alfredorueda/HexaStock/commit/1e6e52cc6478c8504025db1faa42fe75371d2427) |
+| --- | --- | --- |
+| Compile the domain with the JDK alone | Compiles | Missing JPA and Hibernate types |
+| Add the mapping jars for compilation | Unnecessary | Compiles |
+| Run `PortfolioTest` without either mapping jar | 24 passed | 22 passed |
+
+The first compilation failure on the teaching branch is **expected**. Look at [Holding](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java). The compiler must resolve `@Entity` and Hibernate’s `@BatchSize`. Once compiled, the operations exercised here never ask a persistence provider to interpret those annotations. The test counts differ because the suites differ. Both cover Alice’s successful and rejected sales.
+
+**What did we learn?** Both models let you test FIFO in memory. On `main` you can also build the model before choosing an ORM. That independence comes from keeping the mapping outside the domain. A layered design can make the same choice. The experiment covers the domain only. The application service on `main` still uses Jakarta Transactions.
+
+### What changes in a use-case test?
+
+Run `./mvnw test -Dtest=PortfolioStockOperationsServiceTest` on either branch. Both tests use real portfolios and Mockito doubles. Look at what each test replaces.
+
+* [On main](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/application/service/PortfolioStockOperationsServiceTest.java), the test supplies doubles for `PortfolioPort`, `TransactionPort` and `GetStockPriceUseCase`. It checks the order of the calls to load, quote, save and record the sale. The same test applies whether the storage adapter uses MySQL or MongoDB.
+* [On the teaching branch](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/application/PortfolioStockOperationsServiceTest.java), the test replaces two Spring Data repositories and `StockPriceService`. It verifies the locking lookup and checks that the service never calls `save` on the managed portfolio.
+
+A mock can confirm that a call happened. It cannot tell you whether the lots come back in the right order. The [shared repository contract](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/application/port/out/AbstractPortfolioPortContractTest.java) exercises both real adapters. Look for `fifoSurvivesTimestampTiesAndPrecisionLoss`. It reloads the portfolio, sells 12 shares and reloads again to check the identity and quantity of the surviving lot.
+
+To run this last check on `main`, start Docker and use the following command. Testcontainers supplies MySQL and MongoDB.
+
+```bash
+./mvnw test -Dtest=JpaPortfolioRepositoryContractTest,MongoPortfolioRepositoryContractTest
+```
 
 ## The service owns the transaction
 
@@ -108,27 +151,33 @@ The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) doe
 
 ## What the hexagon buys, and what it costs
 
-Read these trade-offs as choices made in HexaStock. Ports change who owns the persistence contract. A separate decision on `main` keeps JPA annotations out of the domain by mapping two sets of classes. A layered application could also use separate persistence classes. A port alone requires neither a mapper nor an explicit save.
+The experiment shows one benefit of a separate domain model. **Who defines the storage contract?** On `main` the application specifies what it needs from storage. Each adapter has to meet those needs. In the teaching version the service uses the operations that a Spring Data repository exposes. Turning that dependency around is **dependency inversion**.
 
-{% hint style="info" %}
+### What this implementation gains
 
-**What this implementation gains**
+* **An independent domain.** You can change FIFO and run its tests with the JDK and JUnit. [Architecture rule 1](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java) guards that boundary. Constructors and collection mappings required by JPA belong to the adapter.
+* **A use case you can build from the inside out.** Start with `Portfolio.sell`. Give the service an in-memory implementation of each storage port and a fixed quote. You can demonstrate a sale while a teammate builds the adapters. The [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md) follows this sequence.
+* **Replaceable adapters.** The `jpa` and `mongodb` profiles use the same sale service. Row locking and version checks differ. The adapters and their integration tests carry that difference. [Lab 1](../labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md) applies the same idea to a price provider.
 
-* **A plain Java domain.** Rule 1 in [`ArchitectureRules`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java) keeps JPA and Spring out. The domain classes can evolve without meeting JPA constructor and mapping requirements.
-* **Swappable storage.** MongoDB is a second adapter behind `PortfolioPort`. Start with the `mongodb` profile and no service changes.
-* **Dependency inversion.** The database adapters implement an interface owned by the application.
+### What this implementation costs
 
-{% endhint %}
+* **More types to maintain.** Beyond the domain model, the MySQL path for portfolios and history adds 14 types on `main` (2 ports, 2 adapters, 4 mappers, 4 JPA entities and 2 Spring Data repositories). The teaching branch maps the domain entities directly and adds 6 types (2 repositories and 4 JPA converters).
+* **More places to change a stored field.** Update the domain class, persistence representation and mapper. Test the round trip through each supported adapter.
+* **An explicit save.** The JPA adapter maps the aggregate in both directions. Forget `savePortfolio` and the domain copy changes while the stored portfolio stays the same.
 
-{% hint style="warning" %}
+These costs reflect HexaStock’s choices. You can use ports with JPA entities, or keep separate persistence classes in a layered application. A port alone requires neither a mapper nor an explicit save.
 
-**What this implementation costs**
+## When is hexagonal architecture worth it?
 
-* **More classes.** Storing portfolios and history in MySQL takes 14 classes on `main` (2 ports, 2 adapters, 4 mappers, 4 JPA entities, 2 Spring Data repositories). The teaching branch needs 6 (2 repositories, 4 JPA `AttributeConverter`s for value objects).
-* **Mapping code.** A new field goes into the domain class, the JPA entity and the mapper.
-* **An explicit save.** The whole aggregate is copied on every load and save, and a missing `savePortfolio` loses the change.
+**In HexaStock the ports earn their cost.** The application already supports two storage engines and several price providers. A student can add a provider without touching FIFO, and another can change the lot selection rule without learning a provider’s HTTP format. Both can keep the same sale service.
 
-{% endhint %}
+| If your next change is… | A reasonable choice |
+| --- | --- |
+| A new sale rule in a small application with one stable JPA store | Keep the rich layered model. Both versions already test that rule in memory. |
+| A second quote provider with different error responses | Introduce a port for prices first. The portfolio can stay mapped with JPA. |
+| A long-lived trading model shared by several clients and storage adapters that evolve independently | Put the use cases behind input ports and define the external services they need through output ports. Test each adapter against the contract. |
+
+Before adding a port, name a change you expect and a business test you want to keep unchanged when it happens. If the team cannot give an example, start with the simpler design and revisit the boundary when the need appears.
 
 ## Check your answer
 
@@ -136,6 +185,7 @@ Read these trade-offs as choices made in HexaStock. Ports change who owns the pe
 2. Someone deletes `@OrderBy("purchasedAt ASC, purchaseOrder ASC")` on both branches. Assume distinct purchase times. Where is Alice’s sale still FIFO? What changes if the times tie?
 3. Why does the `main` service use Jakarta's `@Transactional` and not Spring's?
 4. Imagine keeping every port on `main` but moving all sale decisions into the service. Would the sale still have a rich domain model? What if you kept the decisions in `Holding` and added `@Entity`?
+5. Both versions pass the sale tests in memory. Does that prove that both can compile without persistence libraries, or that both store the lots in FIFO order?
 
 <details>
 
@@ -145,6 +195,7 @@ Read these trade-offs as choices made in HexaStock. Ports change who owns the pe
 2. On `main`: `addLotFromPersistence` still sorts the lots. On the teaching branch the order is whatever the database returns. When two timestamps tie, both JPA mappings need the purchase order to break the tie.
 3. HexaStock's Rule 3 (Rule 4 in the kata) lets the application layer depend only on Java, the core and `jakarta.transaction`. With Spring's annotation, the core would depend on Spring.
 4. Moving the decisions out would leave an anemic sale model even with all the ports. Adding `@Entity` would preserve the behavior and violate the framework rule on `main`. The layered branch permits that annotation alongside the rest of the mapping.
+5. Neither conclusion follows. Compile with an empty classpath to check the dependencies. Save and reload with each real adapter to check the order.
 
 </details>
 
