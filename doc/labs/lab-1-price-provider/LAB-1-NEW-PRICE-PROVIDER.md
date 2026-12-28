@@ -10,6 +10,23 @@ description: Add an adapter for another stock price provider and prove that the 
 
 <!-- handout: omit -->
 
+**Where to start.** Configuration 01 tests the existing Finnhub adapter. Keep those eight tests green. For option A, write one adapter test with a fixed price. For option B, run `threeQuotesReachTheSale` in your adapted `MyProviderTest`. Check that your new provider receives the requests.
+
+**When to ask for help.** If 00 fails, check JDK 25 and Docker. If you are stuck, show your teacher the first error and the **Results** line. A compilation error means the tests could not start.
+
+<details>
+
+<summary>Lab 1 · What do the eight green tests actually check?</summary>
+
+| Method | Cases | What it checks with the existing provider |
+| --- | --- | --- |
+| `threeQuotesReachTheSale` | 1 | Two purchases and a sale use the three quotes. A failed sale leaves the portfolio unchanged. |
+| `providerUnavailable` | 2 | HTTP 429 or 503 prevents the purchase. |
+| `unusableQuote` | 4 | A missing, zero, too small or unreadable price prevents the purchase. |
+| `badTickerStaysLocal` | 1 | Reject an invalid ticker before contacting the provider. |
+
+</details>
+
 <details>
 
 <summary>Where is the Run selector? See the IntelliJ screenshot</summary>

@@ -10,7 +10,25 @@ description: The main lab of the first part of the course. Teams of 4 build a wa
 
 <!-- handout: omit -->
 
-[What the nine failures mean and where to start](../LABS.md#during-class-run-just-your-assigned-lab)
+**Where to start.** All nine failing tests start with `POST /api/watchlists`. One missing endpoint explains all nine failures. Start with one domain test for a blank name. Once the creation endpoint validates names, rerun `invalidNames`. Those four cases should now pass.
+
+**When to ask for help.** If 00 fails, check JDK 25 and Docker. If you are stuck, show your teacher the first error and the **Results** line. A compilation error means the tests could not start.
+
+<details>
+
+<summary>Lab 3 · Why do nine tests report 404?</summary>
+
+| Method | Cases | What it checks once creation works |
+| --- | --- | --- |
+| `invalidNames` | 4 | Missing or blank names must return 400. |
+| `lifecycleAndIdempotentActivation` | 1 | Read, deactivate, reactivate and delete a watchlist. |
+| `uniquenessAndBothRemovalRoutes` | 1 | Reject duplicate alerts and support both ways to remove them. |
+| `validationAndRounding` | 1 | Validate the ticker and round the threshold. |
+| `twoEdits` | 2 | Preserve distinct alerts and reject a concurrent duplicate. |
+
+If your team uses different routes or field names, adapt the examples to your documented API and keep the same checks.
+
+</details>
 
 <details>
 

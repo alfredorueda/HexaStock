@@ -10,7 +10,24 @@ description: Let each portfolio choose how a sale picks its lots (FIFO, LIFO or 
 
 <!-- handout: omit -->
 
-[What the nine failures mean and where to start](../LABS.md#during-class-run-just-your-assigned-lab)
+**Where to start.** The nine failures describe three tasks. Choose the right lots (2), return the policy (4) and reject invalid input (3). Start with one LIFO sale in a domain test. For the example in section 2, the cost should change from 1,260 to 1,460. You can try that without a database.
+
+**When to ask for help.** If 00 fails, check JDK 25 and Docker. If you are stuck, show your teacher the first error and the **Results** line. A compilation error means the tests could not start.
+
+<details>
+
+<summary>Lab 2 · What do the nine failures mean?</summary>
+
+| Failing method | Cases | What to check |
+| --- | --- | --- |
+| `saleAndNextSale` | 2 | LIFO and HIFO still give the FIFO cost. Start with one domain test for LIFO. |
+| `policySurvivesCreationAndReads` | 3 | Can the client see each policy after creating and reloading the portfolio? |
+| `omittedPolicyIsVisibleAsFifo` | 1 | Does the response show FIFO when the client omits the policy? |
+| `invalidPolicyCreatesNothing` | 3 | Reject null, unknown and empty values without creating a portfolio. |
+
+If only the two sales stay red, check whether the sale actually uses the saved policy.
+
+</details>
 
 <details>
 
