@@ -554,6 +554,8 @@ class PortfolioRestControllerTest {
         mockMvc.perform(post("/api/portfolios/{id}/deposits", PORTFOLIO_ID)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"amount\":10}"))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.title").value("Concurrent Update"));
+                .andExpect(jsonPath("$.title").value("Concurrent Update"))
+                // Spring uses this handler for every feature, so the text names no portfolio.
+                .andExpect(jsonPath("$.detail").value("Another request changed the same data. Load it again and try again."));
     }
 }

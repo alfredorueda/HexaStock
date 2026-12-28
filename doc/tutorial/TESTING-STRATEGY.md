@@ -76,7 +76,7 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 | `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
 | `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
-![Tests per boundary, as counted by Surefire: 363 of 526 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
+![Tests per boundary, as counted by Surefire: 366 of 529 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-test-counts.svg)
 

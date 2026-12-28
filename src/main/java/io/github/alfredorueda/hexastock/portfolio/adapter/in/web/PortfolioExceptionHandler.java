@@ -82,7 +82,7 @@ public class PortfolioExceptionHandler {
     public ProblemDetail concurrentEdit() {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
         problem.setTitle("Concurrent Update");
-        problem.setDetail("Another update conflicted with this operation. Reload the portfolio and try again.");
+        problem.setDetail("Another request changed the same data. Load it again and try again.");
         return problem;
     }
 }
