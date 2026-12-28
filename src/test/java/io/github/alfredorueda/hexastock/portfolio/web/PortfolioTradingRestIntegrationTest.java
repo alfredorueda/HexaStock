@@ -41,6 +41,26 @@ class PortfolioTradingRestIntegrationTest extends AbstractPortfolioRestIntegrati
     @org.springframework.beans.factory.annotation.Autowired
     FixedPriceStockPriceProvider fixedPriceProvider;
 
+    @Test
+    void fractionalOrdersCannotChangeCashSharesOrHistory() {
+        String id = createPortfolio("Alice");
+        deposit(id, 1000);
+        buy(id, "AAPL", 1);
+
+        for (String operation : new String[]{"purchases", "sales"}) {
+            RestAssured.given().contentType(ContentType.JSON)
+                    .body("{\"ticker\":\"AAPL\",\"quantity\":1.9}")
+                    .post("/api/portfolios/" + id + "/" + operation)
+                    .then().statusCode(400);
+            getPortfolio(id).body("balance", equalTo(850.0f));
+            getHoldings(id).body("[0].remaining", equalTo(1));
+            getTransactions(id).body("$", hasSize(2));
+        }
+        sell(id, "AAPL", 1).statusCode(200);
+        getPortfolio(id).body("balance", equalTo(1000.0f));
+        getTransactions(id).body("$", hasSize(3));
+    }
+
     @Nested
     class WhenPortfolioExists {
 

@@ -20,7 +20,7 @@ Mandatory requirements:
 | LIFO | Newest purchase first |
 | HIFO | Highest unit purchase price first |
 
-Specify a deterministic secondary order for ties. For example, HIFO can break equal prices by purchase timestamp and then lot ID. Document the chosen ordering and preserve it across save/reload. The current timestamp ordering does not itself define a stable tie-breaker across storage implementations.
+Specify a deterministic secondary order for ties. For example, HIFO can break equal prices by purchase timestamp and then lot ID. Document the chosen ordering and preserve it across save/reload. The baseline already retains purchase order for equal timestamps. Preserve that order for FIFO and define how the other policies handle ties.
 
 **Checkpoint:** explain why merely sorting by price is insufficient for two lots with the same price.
 

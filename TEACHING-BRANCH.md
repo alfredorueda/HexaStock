@@ -49,8 +49,12 @@ In the same method on both branches: **`Holding.sell`** ([main](https://github.c
 
 The difference is how the lots arrive in order:
 
-- **On `main`**, `Holding` is plain Java. When the mapper rebuilds a portfolio from the database, `Holding.addLotFromPersistence` inserts each lot in purchase-time order.
-- **Here**, `Holding` is the JPA entity. `@OrderBy("purchasedAt ASC")` on its `lots` list makes Hibernate load them oldest first. `Holding.buy` and `Holding.sell` are package-private, so callers outside the domain package go through `Portfolio`.
+- **On `main`**, `Holding` is plain Java. When the mapper rebuilds a portfolio from the database, `Holding.addLotFromPersistence` inserts each lot in purchase-time order, preserving the adapter’s order for ties. The JPA adapter records the position in the holding. MongoDB keeps the array order.
+- **Here**, `Holding` is the JPA entity. `@OrderBy("purchasedAt ASC, purchaseOrder ASC")` loads the oldest lots first. The holding assigns an increasing number to each purchase. That number settles ties even when a sale removed an earlier lot. `Holding.buy` and `Holding.sell` are package-private, so callers outside the domain package go through `Portfolio`.
+
+Try `PortfolioRepositoryTest.sameTimePurchasesKeepTheirOrderAcrossSeparateSaves`. Both purchases have the same stored timestamp. Selling 12 still costs 1240 and leaves three shares at 120. The teaching database is recreated on startup. A retained schema needs a migration for the purchase order and the next number per holding. A timestamp alone cannot recover lost order.
+
+Both HTTP adapters return 400 for fractional share quantities and for a missing or null cash amount. In each branch, the REST tests check the balance and history after rejection.
 
 ## Who owns the transaction
 

@@ -10,6 +10,7 @@ import io.github.alfredorueda.hexastock.portfolio.application.ReportingService;
 import io.github.alfredorueda.hexastock.portfolio.application.SaleResponse;
 import io.github.alfredorueda.hexastock.portfolio.application.TransactionResponse;
 import io.github.alfredorueda.hexastock.portfolio.application.TransactionService;
+import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
 import io.github.alfredorueda.hexastock.shared.domain.Money;
 import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
 import io.github.alfredorueda.hexastock.shared.domain.Ticker;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
@@ -99,14 +101,14 @@ public class PortfolioController {
     /** {@code POST /api/portfolios/{id}/deposits}: 200 with an empty body. */
     @PostMapping("/{id}/deposits")
     public ResponseEntity<Void> deposit(@PathVariable String id, @RequestBody DepositRequest request) {
-        cashManagementService.deposit(id, Money.of(request.amount()));
+        cashManagementService.deposit(id, requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
 
     /** {@code POST /api/portfolios/{id}/withdrawals}: 200 with an empty body. */
     @PostMapping("/{id}/withdrawals")
     public ResponseEntity<Void> withdraw(@PathVariable String id, @RequestBody WithdrawalRequest request) {
-        cashManagementService.withdraw(id, Money.of(request.amount()));
+        cashManagementService.withdraw(id, requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
 
@@ -140,5 +142,12 @@ public class PortfolioController {
     @GetMapping("/{id}/holdings")
     public ResponseEntity<List<HoldingPerformanceResponse>> getHoldings(@PathVariable String id) {
         return ResponseEntity.ok(reportingService.getHoldingsPerformance(id));
+    }
+
+    private static Money requiredAmount(BigDecimal amount) {
+        if (amount == null) {
+            throw new InvalidAmountException("An amount is required");
+        }
+        return Money.of(amount);
     }
 }

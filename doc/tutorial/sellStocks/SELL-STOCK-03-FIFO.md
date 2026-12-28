@@ -80,7 +80,7 @@ For the 12-share example:
 
 ## Where does FIFO order come from?
 
-The loop follows the list order; it does not sort during a sale. Ordinary purchases append lots. When rebuilding a holding from persistence, `addLotFromPersistence(...)` inserts each lot in `purchasedAt` order, whatever order the adapter supplies. Equal timestamps have no tie-breaker; see [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
+The sale walks the list in order. A purchase appends its lot. JPA loads lots by `purchasedAt`, then by `purchaseOrder` for equal times. The holding assigns each purchase its next number while the portfolio is locked. See [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
 
 ## Understand the boundary's limits
 

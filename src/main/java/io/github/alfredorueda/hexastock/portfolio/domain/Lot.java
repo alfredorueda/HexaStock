@@ -32,7 +32,8 @@ public class Lot {
 
     private Price unitPrice;
 
-    /** Purchase time; it decides the FIFO order of the lots. */
+    /** The holding assigns an ordinal to break ties in the stored purchase time. */
+    private long purchaseOrder;
     private LocalDateTime purchasedAt;
 
     protected Lot() {
@@ -40,7 +41,8 @@ public class Lot {
     }
 
     private Lot(String id, ShareQuantity initialShares, ShareQuantity remainingShares,
-                Price unitPrice, LocalDateTime purchasedAt) {
+                Price unitPrice, LocalDateTime purchasedAt, long purchaseOrder) {
+        this.purchaseOrder = purchaseOrder;
         this.id = Objects.requireNonNull(id, "Lot id must not be null");
         this.initialShares = Objects.requireNonNull(initialShares, "Initial shares must not be null");
         this.remainingShares = Objects.requireNonNull(remainingShares, "Remaining shares must not be null");
@@ -51,15 +53,16 @@ public class Lot {
     /**
      * Creates the lot of a new purchase, bought now.
      *
+     * @param purchaseOrder the next purchase ordinal within the holding
      * @param quantity the number of shares bought
      * @param unitPrice the price paid per share
      * @throws InvalidQuantityException if the quantity is not positive
      */
-    static Lot create(ShareQuantity quantity, Price unitPrice) {
+    static Lot create(ShareQuantity quantity, Price unitPrice, long purchaseOrder) {
         if (!quantity.isPositive()) {
             throw new InvalidQuantityException("Quantity must be positive");
         }
-        return new Lot(UUID.randomUUID().toString(), quantity, quantity, unitPrice, LocalDateTime.now());
+        return new Lot(UUID.randomUUID().toString(), quantity, quantity, unitPrice, LocalDateTime.now(), purchaseOrder);
     }
 
     /**

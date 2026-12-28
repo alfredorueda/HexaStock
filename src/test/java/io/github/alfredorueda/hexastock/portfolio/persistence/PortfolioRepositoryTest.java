@@ -14,6 +14,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
@@ -212,7 +213,7 @@ class PortfolioRepositoryTest extends AbstractRepositoryTest {
     //
     // The domain always adds a new lot at the end, so lots in memory are in FIFO order.
     // A database, however, returns rows in no particular order unless the query says
-    // so. Holding.lots has @OrderBy("purchasedAt ASC") for that. To prove it, these
+    // so. Holding.lots has @OrderBy("purchasedAt ASC, purchaseOrder ASC") for that. To prove it, these
     // tests change the purchase times in the database so that the oldest lot is no
     // longer the first one that was saved.
 
@@ -270,5 +271,32 @@ class PortfolioRepositoryTest extends AbstractRepositoryTest {
         assertThat(result.proceeds()).isEqualTo(Money.of("1200.00"));
         // Profit: 1200 - 800 = 400
         assertThat(result.profit()).isEqualTo(Money.of("400.00"));
+    }
+
+    @Test
+    void sameTimePurchasesKeepTheirOrderAcrossSeparateSaves() {
+        var time = LocalDateTime.of(2025, 6, 15, 10, 0);
+        Portfolio portfolio = portfolioWithCash("Alice", 10000);
+        portfolio.buy(AAPL, ShareQuantity.of(10), Price.of(100));
+        // Reverse lexical order makes a mistaken ID tie-breaker observable.
+        ReflectionTestUtils.setField(portfolio.getHolding(AAPL).getLots().getFirst(), "id", "z-first");
+        repository.save(portfolio);
+        Portfolio afterFirst = reload(portfolio);
+        afterFirst.buy(AAPL, ShareQuantity.of(5), Price.of(120));
+        ReflectionTestUtils.setField(afterFirst.getHolding(AAPL).getLots().getLast(), "id", "a-second");
+        entityManager.flush();
+        for (Lot lot : afterFirst.getHolding(AAPL).getLots()) {
+            movePurchaseTime(lot, time);
+        }
+
+        Portfolio loaded = reload(afterFirst);
+        SellResult result = loaded.sell(AAPL, ShareQuantity.of(12), Price.of(150));
+        assertThat(result.costBasis()).isEqualTo(Money.of("1240.00"));
+        assertThat(result.profit()).isEqualTo(Money.of("560.00"));
+        assertThat(reload(loaded).getHolding(AAPL).getLots()).singleElement().satisfies(lot -> {
+            assertThat(lot.getId()).isEqualTo("a-second");
+            assertThat(lot.getRemainingShares()).isEqualTo(ShareQuantity.of(3));
+            assertThat(lot.getUnitPrice()).isEqualTo(Price.of(120));
+        });
     }
 }
