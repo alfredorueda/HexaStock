@@ -8,9 +8,9 @@
 
 A watchlist is a named list of alerts. An alert is a ticker plus a threshold price, and it **fires** when an observed price is **at or below** its threshold. A watchlist may hold several alerts for the same ticker. For AAPL thresholds 150, 140 and 130, a price of 145 fires only the 150 alert; a price of 128 fires all three.
 
-![Price 145 matches only the 150 alert; price 128 matches all three](../../../.gitbook/assets/watchlist-threshold-matches.png)
+![Price 145 matches only the 150 alert; price 128 matches all three](../../../.gitbook/assets/read-watchlist-threshold-matches.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-threshold-matches.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-threshold-matches.svg)
 
 Put these types in the new `watchlist/domain` package ([where the code goes](LAB-3-WATCHLISTS.md#where-the-code-goes)):
 
@@ -35,9 +35,9 @@ Choose a collection that allows several alerts per ticker. A map from ticker to 
 
 An application service loads the aggregate, calls one of its methods and saves it through `WatchlistRepositoryPort`. `SpringAppConfig` wires the service, following [ADR-015](../../architecture/adr/ADR-015-explicit-bean-wiring-via-configuration.md).
 
-![Proposed watchlist command flow](../../../.gitbook/assets/watchlist-command-flow.png)
+![An edit validates the request, checks the watchlist rules and commits before returning success.](../../../.gitbook/assets/read-watchlist-command-flow.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-command-flow.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-command-flow.svg)
 
 ### Domain tests
 

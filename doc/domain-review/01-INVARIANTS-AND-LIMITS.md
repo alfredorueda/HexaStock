@@ -27,9 +27,9 @@ Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src
 
 So every business change goes through `Portfolio`, and the build checks it.
 
-![Selling through Portfolio moves cash; a service that sells on a fetched Holding does not compile, and a service that adds a stored lot fails rule 13](../../.gitbook/assets/review-leaky-boundary.png)
+![Selling through Portfolio moves cash; a service that sells on a fetched Holding does not compile, and a service that adds a stored lot fails rule 13](../../.gitbook/assets/read-review-leaky-boundary.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-leaky-boundary.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-leaky-boundary.svg)
 
 **Try it: explain the guard.** Work on a practice branch and undo each change afterwards.
 

@@ -23,9 +23,9 @@ Documents embed holdings and lots; financial transactions use their own represen
 
 In the normal transactional read-modify-write path, the adapter remembers each version in a map bound to `TransactionSynchronizationManager`:
 
-![The adapter remembers version 4 on read and saves only if the version is still 4](../.gitbook/assets/mongodb-version-tracking.png)
+![The adapter remembers version 4 on read and saves only if the version is still 4](../.gitbook/assets/read-mongodb-version-tracking.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/mongodb-version-tracking.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/mongodb-version-tracking.svg)
 
 Keeping the version that was read is essential. Looking up the newest version immediately before saving an old calculation would not make that calculation correct.
 

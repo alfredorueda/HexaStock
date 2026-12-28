@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="403" viewBox="0 0 640 403" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="403" fill="white"/>
+<title>Domain   /   FIFO · Can we sell 12 of the 15 shares?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">DOMAIN   /   FIFO</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Can we sell 12 of the 15 shares?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<path d="M34 117 L34 141" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="100" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="124" font-size="19" fill="white" font-weight="bold" text-anchor="middle">1</text>
+<rect x="64" y="93" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="93" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="152" y="124" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Check first</text>
+<text x="256" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">15 ≥ 12. The sale can proceed.</text>
+<path d="M34 141 L34 187" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 187 L34 223" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="170" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="194" font-size="19" fill="white" font-weight="bold" text-anchor="middle">2</text>
+<rect x="64" y="151" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="151" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="152" y="194" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">First lot</text>
+<text x="256" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Take all 10 at 100.00. Remove the lot.</text>
+<text x="256" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Cost so far = 1000.00</text>
+<path d="M34 223 L34 269" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 269 L34 305" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="252" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="276" font-size="19" fill="white" font-weight="bold" text-anchor="middle">3</text>
+<rect x="64" y="233" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="233" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="152" y="276" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Second lot</text>
+<text x="256" y="264" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Take 2 at 120.00. Leave 3 shares.</text>
+<text x="256" y="288" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Cost so far = 1240.00</text>
+<path d="M34 305 L34 351" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="334" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="358" font-size="19" fill="white" font-weight="bold" text-anchor="middle">4</text>
+<rect x="64" y="315" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="315" width="176" height="72" rx="8" fill="#FFF6B5"/>
+<text x="152" y="358" font-size="19" fill="#665000" font-weight="bold" text-anchor="middle">Result</text>
+<text x="256" y="346" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Credit 1800.00 to the portfolio.</text>
+<text x="256" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Profit = 1800.00 − 1240.00 = 560.00</text>
+</svg>

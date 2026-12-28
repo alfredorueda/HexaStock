@@ -4,7 +4,7 @@ description: Separate application orchestration from domain decisions.
 
 # 5. Coordinate the use case
 
-![Stage 5 of 9](../../../.gitbook/assets/sell-path-5.png)
+![Stage 5 of 9](../../../.gitbook/assets/read-sell-path-5.png)
 
 **Time:** 10–15 min.
 
@@ -54,9 +54,9 @@ public SellResult sellStock(UserId user, PortfolioId portfolioId, Ticker ticker,
 
 The service coordinates the use case, including what to do when a portfolio is missing. It does not calculate FIFO cost basis, choose lots or change the balance; the domain does.
 
-![Application service loads portfolio, obtains price, delegates the sale, saves portfolio and records the transaction](../../../.gitbook/assets/sell-application-service.png)
+![Application service loads portfolio, obtains price, delegates the sale, saves portfolio and records the transaction](../../../.gitbook/assets/read-sell-application-service.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-application-service.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-application-service.svg)
 
 ## Keep orchestration out of the algorithm
 
@@ -68,9 +68,9 @@ The service coordinates the use case, including what to do when a portfolio is m
 
 Use the single call `portfolio.sell(ticker, quantity, price)`: it keeps both updates in one domain operation.
 
-![Responsibility split: service coordinates ports; Portfolio credits cash; Holding chooses FIFO lots; Lot checks and reduces its quantity](../../../.gitbook/assets/sell-orchestrator-vs-aggregate.png)
+![Responsibility split: service coordinates ports; Portfolio credits cash; Holding chooses FIFO lots; Lot checks and reduces its quantity](../../../.gitbook/assets/read-sell-orchestrator-vs-aggregate.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-orchestrator-vs-aggregate.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-orchestrator-vs-aggregate.svg)
 
 ## Distinguish an outcome from a historical record
 

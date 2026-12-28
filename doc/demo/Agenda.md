@@ -2,9 +2,9 @@
 
 **Goal:** explain one complete sale and the boundaries that make it testable. Suggested duration: 30 minutes. Prepare Java 25; use the [start guide](../learning/START-HERE.md). Docker is needed for database integration tests, not the domain-only session.
 
-![Six stops in 30 minutes, from the hexagon to CI](../../.gitbook/assets/demo-timeline.png)
+![Six stops in 30 minutes, from the hexagon to CI](../../.gitbook/assets/read-demo-timeline.png)
 
-[Open the full-size timeline (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/demo/diagrams/Rendered/demo-timeline.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/demo/diagrams/Rendered/demo-timeline.svg)
 
 | Time | Demonstration | Ask learners to explain |
 |---|---|---|

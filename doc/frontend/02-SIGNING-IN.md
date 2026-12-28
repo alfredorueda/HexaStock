@@ -8,6 +8,8 @@ description: Follow the two tokens, and see who checks what.
 
 ![The sign-in page of HexaStock](../../.gitbook/assets/frontend-sign-in.png)
 
+[Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-sign-in.png)
+
 You know JSON Web Tokens (JWT) from IAL. Here you see where they fit in a hexagonal application.
 
 ## Two tokens, two jobs
@@ -19,9 +21,9 @@ You know JSON Web Tokens (JWT) from IAL. Here you see where they fit in a hexago
 | How long it lasts | 10 minutes | One use; the session ends after 7 days |
 | Where the browser keeps it | In memory, never on disk | In an `HttpOnly` cookie that no script can read |
 
-![Sign in and receive both tokens, send the access token with every request, and use the cookie to get a new pair](../../.gitbook/assets/frontend-two-tokens.png)
+![Sign in and receive both tokens, send the access token with every request, and use the cookie to get a new pair](../../.gitbook/assets/read-frontend-two-tokens.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/frontend/diagrams/Rendered/frontend-two-tokens.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/frontend/diagrams/Rendered/frontend-two-tokens.svg)
 
 Why two? The access token travels all the time, so it must expire soon. The refresh token lasts longer, so it travels little and works **once**. If an old one comes back, somebody has a copy, and the session ends for both. (The last one replaced still works for 10 seconds, because a page that reloads may repeat its request.)
 

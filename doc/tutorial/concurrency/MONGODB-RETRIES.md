@@ -14,9 +14,9 @@ Optimistic application concurrency does not mean that MongoDB has no internal lo
 
 Suppose two deposits read version 4 and balance 100.00. One succeeds with a balance of 150.00. The other must start a fresh attempt, read the updated state and calculate 200.00. Retrying only its old save would preserve the wrong calculation.
 
-![Two deposits under MongoDB: B's save is rejected at version 5, then B reruns the whole use case and stores 200.00](../../../.gitbook/assets/concurrency-mongo-retry.png)
+![Two deposits under MongoDB: B's save is rejected at version 5, then B reruns the whole use case and stores 200.00](../../../.gitbook/assets/read-concurrency-mongo-retry.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-mongo-retry.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-mongo-retry.svg)
 
 The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framework imports) marks `deposit`, `withdraw`, `buyStock` and `sellStock`. In `identity` it also marks `register`, `refresh` and `signOut`. The implementation of the annotation is `RetryOnWriteConflictAspect` in the `bootstrap` package. The aspect uses the retry support built into Spring Framework 7: `RetryPolicy` and `RetryTemplate` from `org.springframework.core.retry`.
 

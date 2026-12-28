@@ -50,9 +50,9 @@ Use three chronologically ordered lots and sell 12 shares at $150:
 | LIFO | 5 newest + 7 middle | $1,460 | $1,800 | $340 |
 | HIFO | 8 middle + 4 newest | $1,480 | $1,800 | $320 |
 
-![FIFO, LIFO and HIFO on the same three lots: cost basis $1,260, $1,460 and $1,480](../../../.gitbook/assets/lot-selection-policies.png)
+![FIFO, LIFO and HIFO on the same three lots: cost basis $1,260, $1,460 and $1,480](../../../.gitbook/assets/read-lot-selection-policies.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-2-lot-selection/diagrams/Rendered/lot-selection-policies.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-2-lot-selection/diagrams/Rendered/lot-selection-policies.svg)
 
 All three leave 11 shares and credit $1,800. Check the calculations before implementing a strategy. Also check the identities of the remaining lots. In purchase order, the balances are `0 / 6 / 5` for FIFO, `10 / 1 / 0` for LIFO and `10 / 0 / 1` for HIFO. Zero denotes a removed lot.
 

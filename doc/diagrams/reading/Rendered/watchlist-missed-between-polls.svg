@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="390" fill="white"/>
+<title>Lab 3   /   Sampling · A dip between polls goes unseen</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">LAB 3   /   SAMPLING</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">A dip between polls goes unseen</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<text x="22" y="296" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">135</text>
+<path d="M72 290 L600 290" stroke="#C7D3DE" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="22" y="236" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">140</text>
+<path d="M72 230 L600 230" stroke="#086F7D" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="22" y="176" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">145</text>
+<path d="M72 170 L600 170" stroke="#C7D3DE" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="22" y="116" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">150</text>
+<path d="M72 110 L600 110" stroke="#C7D3DE" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M80 170 L250 146" stroke="#325DA1" stroke-width="2"/>
+<path d="M250 146 L310 182" stroke="#325DA1" stroke-width="2"/>
+<path d="M310 182 L335 278" stroke="#325DA1" stroke-width="2"/>
+<path d="M335 278 L366 206" stroke="#325DA1" stroke-width="2"/>
+<path d="M366 206 L420 194" stroke="#325DA1" stroke-width="2"/>
+<path d="M420 194 L590 170" stroke="#325DA1" stroke-width="2"/>
+<rect x="74" y="164" width="12" height="12" rx="6" fill="#1B4A90"/>
+<text x="80" y="156" font-size="19" fill="#102A43" font-weight="bold" text-anchor="middle">145</text>
+<text x="80" y="326" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Poll 1</text>
+<rect x="244" y="140" width="12" height="12" rx="6" fill="#1B4A90"/>
+<text x="250" y="132" font-size="19" fill="#102A43" font-weight="bold" text-anchor="middle">147</text>
+<text x="250" y="326" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Poll 2</text>
+<rect x="414" y="188" width="12" height="12" rx="6" fill="#1B4A90"/>
+<text x="420" y="180" font-size="19" fill="#102A43" font-weight="bold" text-anchor="middle">143</text>
+<text x="420" y="326" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Poll 3</text>
+<rect x="584" y="164" width="12" height="12" rx="6" fill="#1B4A90"/>
+<text x="590" y="156" font-size="19" fill="#102A43" font-weight="bold" text-anchor="middle">145</text>
+<text x="590" y="326" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Poll 4</text>
+<text x="84" y="220" font-size="19" fill="#086F7D" font-weight="bold" text-anchor="start">Threshold 140</text>
+<text x="18" y="372" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">All four observed quotes exceed 140. No alert fires.</text>
+</svg>

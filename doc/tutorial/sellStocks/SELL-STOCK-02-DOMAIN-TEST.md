@@ -4,7 +4,7 @@ description: Express the sale as an observable domain behavior.
 
 # 2. Model and test the aggregate
 
-![Stage 2 of 9](../../../.gitbook/assets/sell-path-2.png)
+![Stage 2 of 9](../../../.gitbook/assets/read-sell-path-2.png)
 
 **Time:** 15–20 min.
 

@@ -25,9 +25,9 @@ A signal carries the watchlist ID, owner and list names, ticker, threshold, obse
 
 The two query methods only read. The sentinel use case as a whole has an effect: it sends notifications.
 
-![Proposed detection cycle](../../../.gitbook/assets/market-sentinel-detection-flow.png)
+![A cycle reads active tickers, fetches quotes and signals each matching alert.](../../../.gitbook/assets/read-market-sentinel-detection-flow.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
 The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring scheduling annotations. Read its interval from a property such as `watchlist.sentinel.interval`, and switch it off in tests. Enable scheduling explicitly with `@EnableScheduling` on a configuration class in `bootstrap`. For example, use `@Scheduled(fixedDelayString = "${watchlist.sentinel.interval}")` on the inbound adapter and configure `watchlist.sentinel.interval=5s` for a demonstration. Make scheduler registration conditional on `watchlist.sentinel.enabled=true` and keep it off in automated tests. Without O3, disable the entire feature under `mongodb`. Prove a cycle runs in the enabled application. Test cycle logic directly with a fixed clock and fakes, without waiting for wall time.
 
@@ -67,9 +67,9 @@ Also test a price equal to the threshold, no active alerts (no price call at all
 
 **Checkpoint:** a price dipped below the threshold between two polls but was above it at both. Can the sentinel see it?
 
-![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/watchlist-missed-between-polls.png)
+![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/read-watchlist-missed-between-polls.png)
 
-[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
 
 ## See a signal arrive
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="493" viewBox="0 0 640 493" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="493" fill="white"/>
+<title>Layered   /   Step 1 · Load a managed portfolio</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">LAYERED   /   STEP 1</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Load a managed portfolio</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="17" y="93" width="156" height="66" rx="8" fill="#E1ECFB"/>
+<text x="95" y="133" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Sale service</text>
+<rect x="467" y="93" width="156" height="66" rx="8" fill="#EEE6FC"/>
+<text x="545" y="133" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Spring Data</text>
+<rect x="18" y="169" width="604" height="42" rx="8" fill="#E4F3F3"/>
+<text x="320" y="197" font-size="19" fill="#086F7D" font-weight="bold" text-anchor="middle">The service uses PortfolioRepository.</text>
+<path d="M95 221 L95 277" stroke="#A9BDCB" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M545 221 L545 277" stroke="#A9BDCB" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="320" y="252" font-size="19" fill="#102A43" font-weight="normal" text-anchor="middle">findByIdForUpdate(id)</text>
+<path d="M95 268 L534 268" stroke="#086F7D" stroke-width="2"/>
+<path d="M545 268 l-11 -6 v12 Z" fill="#086F7D"/>
+<rect x="18" y="287" width="604" height="42" rx="8" fill="#E4F3F3"/>
+<text x="320" y="315" font-size="19" fill="#086F7D" font-weight="bold" text-anchor="middle">MySQL locks the row with SELECT … FOR UPDATE.</text>
+<path d="M95 339 L95 419" stroke="#A9BDCB" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M545 339 L545 419" stroke="#A9BDCB" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="320" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="middle">Spring Data returns the Portfolio entity</text>
+<text x="320" y="394" font-size="19" fill="#102A43" font-weight="normal" text-anchor="middle">that JPA is tracking.</text>
+<path d="M545 410 L106 410" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M95 410 l11 -6 v12 Z" fill="#3F536A"/>
+<rect x="18" y="429" width="604" height="42" rx="8" fill="#E4F3F3"/>
+<text x="320" y="457" font-size="19" fill="#086F7D" font-weight="bold" text-anchor="middle">The teaching branch has no sign-in step.</text>
+</svg>

@@ -29,9 +29,9 @@ PortfolioStockOperationsService → GetStockPriceUseCase   ← GetStockPriceServ
 GetStockPriceService            → StockPriceProviderPort ← FinhubStockPriceAdapter
 ```
 
-![Left: source-code imports point at interfaces, and the Finnhub adapter implements market data's port. Right: at run time the calls flow from the sale service out to the Finnhub API](../../.gitbook/assets/di-two-directions.png)
+![The HTTP adapter implements the price port. At runtime the price service calls the adapter, which calls Finnhub.](../../.gitbook/assets/read-di-two-directions.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/dependencyInversion/diagrams/Rendered/di-two-directions.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/dependencyInversion/diagrams/Rendered/di-two-directions.svg)
 
 Every arrow points at an interface owned by an application layer. No service imports an adapter. Market data owns `StockPriceProviderPort` and the provider adapters implement it. This is the dependency inversion that lets the core describe its needs while external code supplies the implementation.
 

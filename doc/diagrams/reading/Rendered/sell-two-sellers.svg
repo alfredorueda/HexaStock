@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="431" viewBox="0 0 640 431" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="431" fill="white"/>
+<title>Two sellers   /   Ten shares available · Both requests try to sell all ten</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">TWO SELLERS   /   TEN SHARES AVAILABLE</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Both requests try to sell all ten</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<text x="18" y="115" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">MySQL with JPA</text>
+<rect x="18" y="131" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="131" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="162" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Request A</text>
+<text x="210" y="162" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Lock → read 10 → sell 10 → commit</text>
+<rect x="18" y="189" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="189" width="176" height="48" rx="8" fill="#EEE6FC"/>
+<text x="106" y="220" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Request B</text>
+<text x="210" y="220" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Wait for A → read 0 → reject with 409</text>
+<text x="18" y="269" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">MongoDB with overlapping reads</text>
+<rect x="18" y="285" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="285" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="316" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Request A</text>
+<text x="210" y="316" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Read 10 → sell 10 → commit</text>
+<rect x="18" y="343" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="343" width="176" height="72" rx="8" fill="#EEE6FC"/>
+<text x="106" y="386" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Request B</text>
+<text x="210" y="374" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Stale write → retry the whole operation</text>
+<text x="210" y="398" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">→ see the new state → reject with 409</text>
+</svg>

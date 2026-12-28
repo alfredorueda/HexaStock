@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="389" viewBox="0 0 640 389" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="389" fill="white"/>
+<title>Application   /   One transaction · How the service coordinates a sale</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">APPLICATION   /   ONE TRANSACTION</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">How the service coordinates a sale</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<path d="M34 117 L34 141" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="100" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="124" font-size="19" fill="white" font-weight="bold" text-anchor="middle">1</text>
+<rect x="64" y="93" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="93" width="176" height="48" rx="8" fill="#F6F9FF"/>
+<text x="152" y="124" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">PortfolioPort</text>
+<text x="256" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">getPortfolioById(id) → portfolio</text>
+<path d="M34 141 L34 175" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 175 L34 199" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="158" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="182" font-size="19" fill="white" font-weight="bold" text-anchor="middle">2</text>
+<rect x="64" y="151" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="151" width="176" height="48" rx="8" fill="#F6F9FF"/>
+<text x="152" y="182" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Market data</text>
+<text x="256" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">getPrice(ticker) → price of 150.00</text>
+<path d="M34 199 L34 233" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 233 L34 257" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="216" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="240" font-size="19" fill="white" font-weight="bold" text-anchor="middle">3</text>
+<rect x="64" y="209" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="209" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="152" y="240" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Portfolio</text>
+<text x="256" y="240" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">sell(AAPL, 12, price) → SellResult</text>
+<path d="M34 257 L34 291" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 291 L34 315" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="274" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="298" font-size="19" fill="white" font-weight="bold" text-anchor="middle">4</text>
+<rect x="64" y="267" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="267" width="176" height="48" rx="8" fill="#F6F9FF"/>
+<text x="152" y="298" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">PortfolioPort</text>
+<text x="256" y="298" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">savePortfolio(portfolio)</text>
+<path d="M34 315 L34 349" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="332" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="356" font-size="19" fill="white" font-weight="bold" text-anchor="middle">5</text>
+<rect x="64" y="325" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="325" width="176" height="48" rx="8" fill="#F6F9FF"/>
+<text x="152" y="356" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">TransactionPort</text>
+<text x="256" y="356" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">save(transaction) → record the sale</text>
+</svg>

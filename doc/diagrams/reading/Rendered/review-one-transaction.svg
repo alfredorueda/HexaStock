@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="413" viewBox="0 0 640 413" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="413" fill="white"/>
+<title>Review 2   /   Current state and history · Two writes share one transaction</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">REVIEW 2   /   CURRENT STATE AND HISTORY</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Two writes share one transaction</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="124" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Sale service</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Ask Portfolio to sell.</text>
+<rect x="18" y="151" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="151" width="176" height="48" rx="8" fill="#F6F9FF"/>
+<text x="106" y="182" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">PortfolioPort</text>
+<text x="210" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">savePortfolio → cash and lots</text>
+<rect x="18" y="209" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="209" width="176" height="72" rx="8" fill="#F6F9FF"/>
+<text x="106" y="252" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">TransactionPort</text>
+<text x="210" y="240" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">save → separate SaleTransaction</text>
+<text x="210" y="264" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">linked by portfolio ID</text>
+<rect x="18" y="291" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="291" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="106" y="322" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">Success</text>
+<text x="210" y="322" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Both writes commit.</text>
+<rect x="18" y="349" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="349" width="176" height="48" rx="8" fill="#FCE4DE"/>
+<text x="106" y="380" font-size="19" fill="#9E2C1B" font-weight="bold" text-anchor="middle">Failure</text>
+<text x="210" y="380" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Both writes roll back.</text>
+</svg>

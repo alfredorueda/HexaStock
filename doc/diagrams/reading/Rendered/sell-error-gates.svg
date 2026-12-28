@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="447" viewBox="0 0 640 447" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="447" fill="white"/>
+<title>Sale errors   /   First failure wins · Where does the sale stop?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">SALE ERRORS   /   FIRST FAILURE WINS</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Where does the sale stop?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<path d="M34 117 L34 141" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="100" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="124" font-size="19" fill="white" font-weight="bold" text-anchor="middle">1</text>
+<rect x="64" y="93" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="93" width="176" height="48" rx="8" fill="#FFE8D0"/>
+<text x="152" y="124" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">Controller</text>
+<text x="256" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Invalid ticker or quantity → 400</text>
+<path d="M34 141 L34 175" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 175 L34 199" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="158" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="182" font-size="19" fill="white" font-weight="bold" text-anchor="middle">2</text>
+<rect x="64" y="151" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="151" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="152" y="182" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Service</text>
+<text x="256" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Portfolio missing → 404</text>
+<path d="M34 199 L34 233" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 233 L34 257" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="216" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="240" font-size="19" fill="white" font-weight="bold" text-anchor="middle">3</text>
+<rect x="64" y="209" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="209" width="176" height="48" rx="8" fill="#EEE6FC"/>
+<text x="152" y="240" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Market data</text>
+<text x="256" y="240" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Provider fails → 503</text>
+<path d="M34 257 L34 291" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 291 L34 315" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="274" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="298" font-size="19" fill="white" font-weight="bold" text-anchor="middle">4</text>
+<rect x="64" y="267" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="267" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="152" y="298" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Portfolio</text>
+<text x="256" y="298" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Ticker absent → 404</text>
+<path d="M34 315 L34 349" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 349 L34 373" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="332" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="356" font-size="19" fill="white" font-weight="bold" text-anchor="middle">5</text>
+<rect x="64" y="325" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="325" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="152" y="356" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Holding</text>
+<text x="256" y="356" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Insufficient shares → 409</text>
+<path d="M34 373 L34 407" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="390" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="414" font-size="19" fill="white" font-weight="bold" text-anchor="middle">6</text>
+<rect x="64" y="383" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="383" width="176" height="48" rx="8" fill="#FFF6B5"/>
+<text x="152" y="414" font-size="19" fill="#665000" font-weight="bold" text-anchor="middle">Success</text>
+<text x="256" y="414" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">200 → proceeds, cost basis and profit</text>
+</svg>

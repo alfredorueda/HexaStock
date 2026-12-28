@@ -1,0 +1,162 @@
+testing-three-questions|map|Testing   /   Session 1|One sale, three questions
+domain|Domain|Is the FIFO cost 1240.00?|Real objects, no Spring.
+app|Service|Load → quote → sell → save → record?|Real domain with mocked ports.
+in|REST slice|Right JSON and status code?|Real controller, mocked use case.
+
+testing-contract-tests|map|Testing   /   Session 2|One contract, two implementations
+=AbstractPortfolioPortContractTest defines shared behaviour.
+out|JPA|Repository contract → real MySQL
+out|MongoDB|Repository contract → real MongoDB
+=Separate tests exercise the concurrency mechanisms.
+test|JPA|Pessimistic lock → second writer waits.
+test|MongoDB|Stale version → write conflict.
+
+testing-integration-run|flow|Testing   /   Session 3|Exercise the application over HTTP
+test|RestAssured|Send a real request to Spring Boot.
+in|Controller|Translate HTTP into a use-case call.
+app|Service|Load the portfolio and request a price.
+test|Price adapter|Queue 100.00 → 120.00 → 150.00|with a fixed test provider.
+domain|Portfolio|Execute the real trade rules.
+out|JPA|Persist to MySQL in Testcontainers.
+
+frontend-two-tokens|sequence|Signing in   /   Browser session|One token for calls, one for renewal
+ext Browser|in Auth API
+>Sign in with email and password
+<Access token in JSON, refresh token|in an HttpOnly cookie
+=Send the access token with portfolio requests.
+>Refresh the session with the cookie
+<New access token and a replacement cookie
+
+lab-1-new-price-provider|flow|Lab 1   /   Proposed extension|Where does a new provider fit?
+app|Portfolio|Request a quote from the marketdata|feature through GetStockPriceUseCase.
+app|Price service|Ask StockPriceProviderPort for a price.
+port|Provider port|Keep this interface unchanged.
+out|New adapter|Translate the request and response|for the provider you chose.
+test|Verify|Select the adapter by configuration.|Exercise it with a local HTTP stub.
+
+watchlist-command-flow|flow|Lab 3   /   Proposed command|Add an alert for AAPL at 150.00
+in|Web adapter|Validate the request → inbound port
+app|Service|Load the watchlist for editing.
+domain|Watchlist|Require a positive threshold.|Reject duplicate ticker and threshold.
+out|Repository|Save with conflict protection.
+test|Response|Report success only after commit.
+
+market-sentinel-detection-flow|flow|Lab 3   /   Proposed Market Sentinel|One polling cycle
+in|Scheduler|Call the use case once.
+out|Query|Read distinct tickers in active lists.
+app|Market data|Get prices in one batch call.|One failed quote aborts the lookup.
+out|Per ticker|Find active alerts with a threshold|at least as high as the observed price.
+app|Per match|Send a signal with observation time.|Later cycles may repeat the signal.
+
+cqrs-read-vs-write-overview|map|Lab 3   /   Proposed watchlists|Two models share one database
+=Write path
+in|Command|User → REST adapter → service
+domain|Aggregate|Watchlist checks the edit rules.
+out|Repository|Save to the shared database.
+=Read path
+app|Detection|Scheduler → sentinel → query port
+out|Projection|Read active alerts from the same store.|Compare with market data.
+out|Channels|Send matches to the log and receiver.
+
+watchlist-schema|map|Lab 3   /   Proposed tables|One watchlist can own many alerts
+domain|watchlist|id · VARCHAR(36) · primary key|owner_name, list_name, active
+out|alert_entry|id · generated primary key|watchlist_id · VARCHAR(36)|ticker, threshold_price · scale 2
+port|Foreign key|alert_entry.watchlist_id → watchlist.id
+key|Unique tuple|watchlist_id + ticker + threshold_price
+=Index each table separately. Check the query plan.
+
+watchlist-delivery-failure-windows|map|Lab 3   /   Optional cooldown|What if the process crashes?
+=Order A
+app|Send first|Send → crash before recording success.
+error|After restart|The missing record allows a duplicate.
+=Order B
+app|Record first|Record → crash before sending.
+error|After restart|The record can suppress an alert|that never went out.
+
+comprehension-exercise-menu|map|Extra exercises   /   Prerequisites|When can I try each exercise?
+domain|After stage 3|1 · Aggregate boundaries|2 · Entities and value objects
+app|After stage 7|3 · Trace a purchase|4 · Transaction boundaries
+in|After stage 8|5 · Map exceptions to HTTP responses
+
+sell-max-sale-rule|flow|Extra exercise   /   Proposed policy|Can this holding cover the sale?
+domain|Check stock|Request exceeds shares held → 409.
+test|Up to 10|If available, allow the sale.
+app|Above 10|Allow at most half the shares held.
+test|At the limit|Sell 11 of 22 → allowed.
+error|Over the limit|Sell 11 of 20 → rejected.|Sell 12 of 15 → also rejected.
+
+kata-domain-class-diagram|map|Sell stocks kata   /   Class relationships|Enter the aggregate through Portfolio
+domain|Portfolio|+ sell(ticker, quantity, price)|Owns 0..* holdings keyed by Ticker.
+domain|Holding|~ sell(quantity, price)|Owns 0..* lots in purchase order.
+domain|Lot|~ reduce(quantity)|+ calculateCostBasis(quantity)
+key|SellResult|Money values for proceeds, cost basis|and profit travel back to the caller.
+=+ public       ~ package-private
+
+kata-four-exercises|flow|Sell stocks kata   /   Four submissions|Start with the model and build out
+domain|ex1 · Rules|Plain Java aggregate and tests|for the acceptance criteria
+port|ex2 · Ports|Use cases → service → outbound ports|with in-memory adapters
+out|ex3 · Adapters|Spring Boot, REST and JPA with H2
+test|ex4 · Race|Two threads, one portfolio.|Test the lock and transaction boundary.
+
+api-endpoint-map|map|HTTP API   /   16 endpoints|Which controller handles the request?
+in|Auth|4 POST operations · register, sign in,|refresh and sign out
+app|Portfolios|5 POST operations · create, deposit,|withdraw, buy and sell|5 GET operations · list, detail, history,|holdings and daily value history
+domain|Stocks|2 GET operations · stock price and|historical closing prices
+=Use a bearer token for portfolios and stocks.
+
+api-request-walk|sequence|HTTP API   /   calls.http|From registration to the first report
+ext HTTP client|in HexaStock
+>Register and sign in
+<Access token
+>Use the token to create a portfolio
+<Portfolio ID
+>Deposit 1000000.00. Buy 20 GOOGL,|then 10 AAPL and another 20 AAPL.
+>Sell 15 AAPL and withdraw 10000.00
+>Get transactions and holdings
+<Six records. 20 GOOGL and 15 AAPL remain.
+
+api-validation-gates|map|API errors   /   Portfolio requests|Which checks happen first?
+in|Access|Missing or invalid token → 401
+=Purchases and sales
+in|Input|Invalid ticker or quantity → 400
+app|Load and quote|Unknown portfolio → 404|Provider failure → 503
+domain|Trade rules|Missing holding → 404|Insufficient cash or shares → 409
+=Deposits and withdrawals
+app|Load|Unknown portfolio → 404
+domain|Cash rules|Invalid amount → 400|Insufficient cash → 409
+
+testing-traceability-chain|flow|Traceability   /   US-07.FIFO-2|From acceptance criteria to assertions
+ext|Specification|US-07 → sale acceptance criteria
+ext|Scenario|sell-stocks.feature describes the sale.|JUnit executes the test below.
+test|HoldingTest|@SpecificationRef links the example|to its test.
+domain|Holding.sell|Consume 10 shares and then 2 more.
+key|Assertions|1800.00 proceeds · 1240.00 cost|560.00 profit · 3 shares left at 120.00
+
+ci-pipeline|map|GitHub Actions   /   build.yml|Two jobs run on a push or pull request
+=Java job · JDK 25 and Docker
+test|Architecture|Check package dependencies.
+test|Fast|Run the tests tagged fast.
+app|Full build|clean verify → MySQL and MongoDB|→ test and coverage reports
+=Frontend job · Node.js
+in|React|Install → lint → test → build
+=The repository ruleset checks the required results on main.
+
+community-guide|map|Reading guide   /   Explicit Architecture|Follow one request through the rings
+in|Driving side|A UI or command starts a use case.
+port|Input port|The application exposes the operation.
+app|Application|The service coordinates the work.
+domain|Domain|Entities and rules decide the outcome.
+port|Output port|The core specifies an external need.
+out|Driven side|An adapter talks to infrastructure.
+
+frontend-alice-sale|sequence|Portfolio screen   /   AAPL at 150.00|From order to receipt
+ext Sell form|in Sales API
+>POST …/sales|12 shares of AAPL
+<200 OK|Proceeds 1800.00 · cost basis 1240.00|Profit 560.00
+=The screen displays the values returned by the API.
+
+frontend-domain-says-no|flow|Portfolio screen   /   Order rejected|Alice holds 15 and asks to sell 100
+in|Form|Request a sale of 100 AAPL shares.
+domain|Holding|Check 15 < 100 before changing lots.|Throw ConflictQuantityException.
+error|Web adapter|Map the error to 409 Conflict Quantity.
+ext|Screen|Show the title and detail from the API.

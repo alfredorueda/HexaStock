@@ -10,6 +10,8 @@ HexaStock also has a front end, made with React. Create an account, open a portf
 
 ![The home page of HexaStock on a computer, with the value of two portfolios, and one of the portfolios on a phone](../../.gitbook/assets/frontend-hero.png)
 
+[Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-hero.png)
+
 This book is about the backend, so the chapter is short. Use the front end to **see the use cases working**. You can follow the rest of the book without it.
 
 ## Start it
@@ -86,6 +88,8 @@ Try it: with a portfolio open in the browser, sign in to Swagger UI as the same 
 ## Have a look around
 
 ![The statistics, the activity list, the dark theme and the buying form on a phone](../../.gitbook/assets/frontend-gallery.png)
+
+[Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-gallery.png)
 
 The code is in the [`frontend`](https://github.com/alfredorueda/HexaStock/tree/main/frontend) folder. Its README explains how it is organized and how to test it.
 

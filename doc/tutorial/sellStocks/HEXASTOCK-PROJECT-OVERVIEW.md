@@ -29,9 +29,9 @@ Domain-Driven Design (DDD) helps name and model the business concepts. Hexagonal
 
 The code is one Maven module. Under `io.github.alfredorueda.hexastock`, the first-level packages are business features (`portfolio`, `marketdata`, `identity`), plus `shared` and `bootstrap`. Each feature has a small hexagon inside.
 
-![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../../../.gitbook/assets/hexastock-at-a-glance.png)
+![Identity and portfolio use storage adapters. Portfolio also gets quotes through the public market data contract.](../../../.gitbook/assets/read-hexastock-at-a-glance.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexastock-at-a-glance.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexastock-at-a-glance.svg)
 
 | Package | Responsibility | Start by locating |
 |---|---|---|

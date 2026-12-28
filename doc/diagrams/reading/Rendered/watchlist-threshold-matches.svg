@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="326" viewBox="0 0 640 326" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="326" fill="white"/>
+<title>Lab 3   /   AAPL alerts · Price at or below the threshold</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">LAB 3   /   AAPL ALERTS</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Price at or below the threshold</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<text x="92" y="115" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Price</text>
+<text x="250" y="115" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Limit 130</text>
+<text x="399" y="115" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Limit 140</text>
+<text x="548" y="115" font-size="19" fill="#3F536A" font-weight="bold" text-anchor="middle">Limit 150</text>
+<text x="92" y="170" font-size="23" fill="#102A43" font-weight="bold" text-anchor="middle">145</text>
+<rect x="184" y="132" width="132" height="60" rx="8" fill="#E9F0F7"/>
+<text x="250" y="169" font-size="20" fill="#30465C" font-weight="bold" text-anchor="middle">Skip</text>
+<rect x="333" y="132" width="132" height="60" rx="8" fill="#E9F0F7"/>
+<text x="399" y="169" font-size="20" fill="#30465C" font-weight="bold" text-anchor="middle">Skip</text>
+<rect x="482" y="132" width="132" height="60" rx="8" fill="#DFF3E5"/>
+<text x="548" y="169" font-size="20" fill="#155E35" font-weight="bold" text-anchor="middle">Match</text>
+<text x="92" y="244" font-size="23" fill="#102A43" font-weight="bold" text-anchor="middle">128</text>
+<rect x="184" y="206" width="132" height="60" rx="8" fill="#DFF3E5"/>
+<text x="250" y="243" font-size="20" fill="#155E35" font-weight="bold" text-anchor="middle">Match</text>
+<rect x="333" y="206" width="132" height="60" rx="8" fill="#DFF3E5"/>
+<text x="399" y="243" font-size="20" fill="#155E35" font-weight="bold" text-anchor="middle">Match</text>
+<rect x="482" y="206" width="132" height="60" rx="8" fill="#DFF3E5"/>
+<text x="548" y="243" font-size="20" fill="#155E35" font-weight="bold" text-anchor="middle">Match</text>
+<text x="18" y="306" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">At 140, both the 140 and the 150 alerts would match.</text>
+</svg>

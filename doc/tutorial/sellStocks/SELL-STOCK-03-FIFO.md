@@ -4,7 +4,7 @@ description: Trace every lot mutation and explain the invariants.
 
 # 3. Follow the FIFO algorithm
 
-![Stage 3 of 9](../../../.gitbook/assets/sell-path-3.png)
+![Stage 3 of 9](../../../.gitbook/assets/read-sell-path-3.png)
 
 **Time:** 15–20 min.
 
@@ -74,9 +74,9 @@ The availability check runs **before any mutation**, so a rejected sale changes 
 
 For the 12-share example, each iteration takes from one lot:
 
-![Iteration 1 takes all 10 shares of Lot 1 and removes it; iteration 2 takes 2 from Lot 2, leaving 3; cost basis 1240.00](../../../.gitbook/assets/sell-fifo-lot-by-lot.png)
+![Iteration 1 takes all 10 shares of Lot 1 and removes it; iteration 2 takes 2 from Lot 2, leaving 3; cost basis 1240.00](../../../.gitbook/assets/read-sell-fifo-lot-by-lot.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-fifo-lot-by-lot.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-fifo-lot-by-lot.svg)
 
 `iterator.remove()` safely removes the current depleted lot during traversal. `Lot.calculateCostBasis(take)` multiplies its purchase price by `take`; `Lot.reduce(take)` rejects a reduction greater than the remaining quantity and subtracts it. These methods live in [Lot.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Lot.java). `Lot.reduce` is package-private too.
 

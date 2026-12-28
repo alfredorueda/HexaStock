@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="621" viewBox="0 0 640 621" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="621" fill="white"/>
+<title>Sell stock   /   Nine stages · Follow the sale from rule to test</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">SELL STOCK   /   NINE STAGES</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Follow the sale from rule to test</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<path d="M34 117 L34 141" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="100" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="124" font-size="19" fill="white" font-weight="bold" text-anchor="middle">1</text>
+<rect x="64" y="93" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="93" width="176" height="48" rx="8" fill="#E9F0F7"/>
+<text x="152" y="124" font-size="19" fill="#30465C" font-weight="bold" text-anchor="middle">Specify</text>
+<text x="256" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Write the acceptance criteria for US-07.</text>
+<path d="M34 141 L34 175" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 175 L34 199" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="158" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="182" font-size="19" fill="white" font-weight="bold" text-anchor="middle">2</text>
+<rect x="64" y="151" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="151" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="152" y="182" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Domain test</text>
+<text x="256" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Check cash, shares and remaining lots.</text>
+<path d="M34 199 L34 233" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 233 L34 257" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="216" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="240" font-size="19" fill="white" font-weight="bold" text-anchor="middle">3</text>
+<rect x="64" y="209" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="209" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="152" y="240" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">FIFO</text>
+<text x="256" y="240" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Consume the oldest lots first.</text>
+<path d="M34 257 L34 291" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 291 L34 315" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="274" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="298" font-size="19" fill="white" font-weight="bold" text-anchor="middle">4</text>
+<rect x="64" y="267" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="267" width="176" height="48" rx="8" fill="#FFE8D0"/>
+<text x="152" y="298" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">HTTP</text>
+<text x="256" y="298" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Map the request to the inbound port.</text>
+<path d="M34 315 L34 349" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 349 L34 373" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="332" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="356" font-size="19" fill="white" font-weight="bold" text-anchor="middle">5</text>
+<rect x="64" y="325" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="325" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="152" y="356" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Service</text>
+<text x="256" y="356" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Load → quote → sell → save</text>
+<path d="M34 373 L34 407" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 407 L34 431" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="390" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="414" font-size="19" fill="white" font-weight="bold" text-anchor="middle">6</text>
+<rect x="64" y="383" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="383" width="176" height="48" rx="8" fill="#EEE6FC"/>
+<text x="152" y="414" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Persistence</text>
+<text x="256" y="414" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Write through JPA or MongoDB.</text>
+<path d="M34 431 L34 465" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 465 L34 489" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="448" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="472" font-size="19" fill="white" font-weight="bold" text-anchor="middle">7</text>
+<rect x="64" y="441" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="441" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="152" y="472" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Consistency</text>
+<text x="256" y="472" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Lock the row or retry the transaction.</text>
+<path d="M34 489 L34 523" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 523 L34 547" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="506" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="530" font-size="19" fill="white" font-weight="bold" text-anchor="middle">8</text>
+<rect x="64" y="499" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="499" width="176" height="48" rx="8" fill="#FCE4DE"/>
+<text x="152" y="530" font-size="19" fill="#9E2C1B" font-weight="bold" text-anchor="middle">Errors</text>
+<text x="256" y="530" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Map failures to 400, 404, 409 or 503.</text>
+<path d="M34 547 L34 581" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="564" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="588" font-size="19" fill="white" font-weight="bold" text-anchor="middle">9</text>
+<rect x="64" y="557" width="558" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="557" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="152" y="588" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">Verify</text>
+<text x="256" y="588" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Test the boundaries and the whole sale.</text>
+</svg>

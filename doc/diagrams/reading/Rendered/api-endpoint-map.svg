@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="431" viewBox="0 0 640 431" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="431" fill="white"/>
+<title>HTTP API   /   16 endpoints · Which controller handles the request?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">HTTP API   /   16 ENDPOINTS</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Which controller handles the request?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="72" rx="8" fill="#FFE8D0"/>
+<text x="106" y="136" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">Auth</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">4 POST operations · register, sign in,</text>
+<text x="210" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">refresh and sign out</text>
+<rect x="18" y="175" width="604" height="120" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="175" width="176" height="120" rx="8" fill="#E1ECFB"/>
+<text x="106" y="242" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Portfolios</text>
+<text x="210" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">5 POST operations · create, deposit,</text>
+<text x="210" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">withdraw, buy and sell</text>
+<text x="210" y="254" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">5 GET operations · list, detail, history,</text>
+<text x="210" y="278" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">holdings and daily value history</text>
+<rect x="18" y="305" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="305" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="348" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Stocks</text>
+<text x="210" y="336" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">2 GET operations · stock price and</text>
+<text x="210" y="360" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">historical closing prices</text>
+<text x="18" y="409" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Use a bearer token for portfolios and stocks.</text>
+</svg>

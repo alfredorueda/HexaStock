@@ -6,9 +6,9 @@
 
 The REST integration tests start Spring Boot, sign in a user, send HTTP requests with RestAssured and use a database created by Testcontainers. The trading scenarios check sale amounts and remaining holdings after purchases and sales.
 
-![The trading integration test: real HTTP, Spring and MySQL, with a fixed-price test adapter](../../../.gitbook/assets/testing-integration-run.png)
+![The trading integration test: real HTTP, Spring and MySQL, with a fixed-price test adapter](../../../.gitbook/assets/read-testing-integration-run.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-integration-run.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-integration-run.svg)
 
 The price provider is controlled rather than live. A full application test therefore exercises the selected assembly; it is not a test of every production service or every profile combination. Separate MongoDB concurrency integration tests exercise that adapter's transactional behavior.
 

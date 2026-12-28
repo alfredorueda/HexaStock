@@ -39,9 +39,11 @@ This widely cited diagram presents Cockburn's Ports and Adapters idea in a simpl
 
 ## Community Diagram: Expanded Architectural Interpretation (Herberto Graça)
 
-![Expanded architecture diagram by Herberto Graça showing application layers, ports and adapters](../../../.gitbook/assets/herberto-graca-explicit-architecture.png)
+![HexaStock reading guide for Graça’s model. A driving adapter enters through an input port and a driven adapter implements an output port.](../../../.gitbook/assets/read-community-guide.png)
 
-[Open the original image at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/herberto-graca-explicit-architecture.png)
+This reading guide follows one path through the original diagram. Open Graça’s full drawing below to explore the other adapters and buses.
+
+[Open Herberto Graça’s original image at full size](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/herberto-graca-explicit-architecture.png)
 
 > *Image credit:*
 > *Diagram by **Herberto Graça**, reproduced for educational purposes with proper attribution.*

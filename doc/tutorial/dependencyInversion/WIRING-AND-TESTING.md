@@ -19,9 +19,9 @@ This signature is an excerpt, not a complete class. The full implementation is i
 
 `PortfolioPort` and `TransactionPort` are portfolio's outbound ports. `GetStockPriceUseCase` is market data's public contract.
 
-![The same three interfaces get real adapters chosen by Spring profiles when the application runs, and Mockito doubles in PortfolioStockOperationsServiceTest](../../../.gitbook/assets/di-plugs-runtime-vs-test.png)
+![The same three interfaces get real adapters chosen by Spring profiles when the application runs, and Mockito doubles in PortfolioStockOperationsServiceTest](../../../.gitbook/assets/read-di-plugs-runtime-vs-test.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/dependencyInversion/diagrams/Rendered/di-plugs-runtime-vs-test.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/dependencyInversion/diagrams/Rendered/di-plugs-runtime-vs-test.svg)
 
 `SpringAppConfig`, in the `bootstrap` package, creates the services with `@Bean` methods. It builds `GetStockPriceService` from the selected `StockPriceProviderPort` adapter and passes that use case to the sale service. Profiles select the concrete adapters. Choose one persistence profile and one price profile:
 

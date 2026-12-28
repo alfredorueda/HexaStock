@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="427" viewBox="0 0 640 427" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="427" fill="white"/>
+<title>Sale   /   Responsibilities · Which object makes each decision?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">SALE   /   RESPONSIBILITIES</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Which object makes each decision?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<path d="M34 129 L34 165" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="112" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="136" font-size="19" fill="white" font-weight="bold" text-anchor="middle">1</text>
+<rect x="64" y="93" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="93" width="176" height="72" rx="8" fill="#E1ECFB"/>
+<text x="152" y="136" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Service</text>
+<text x="256" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Load and quote. Ask Portfolio to sell.</text>
+<text x="256" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Save current state and history.</text>
+<path d="M34 165 L34 211" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 211 L34 247" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="194" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="218" font-size="19" fill="white" font-weight="bold" text-anchor="middle">2</text>
+<rect x="64" y="175" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="175" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="152" y="218" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Portfolio</text>
+<text x="256" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Validate the command and holding.</text>
+<text x="256" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Credit cash with the proceeds.</text>
+<path d="M34 247 L34 293" stroke="#83A8B1" stroke-width="2"/>
+<path d="M34 293 L34 329" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="276" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="300" font-size="19" fill="white" font-weight="bold" text-anchor="middle">3</text>
+<rect x="64" y="257" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="257" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="152" y="300" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Holding</text>
+<text x="256" y="288" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Check availability and consume lots</text>
+<text x="256" y="312" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">in purchase order.</text>
+<path d="M34 329 L34 375" stroke="#83A8B1" stroke-width="2"/>
+<rect x="17" y="358" width="34" height="34" rx="17" fill="#086F7D"/>
+<text x="34" y="382" font-size="19" fill="white" font-weight="bold" text-anchor="middle">4</text>
+<rect x="64" y="339" width="558" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="64" y="339" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="152" y="382" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Lot</text>
+<text x="256" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Calculate cost for the shares taken.</text>
+<text x="256" y="394" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Reduce the remaining quantity.</text>
+</svg>

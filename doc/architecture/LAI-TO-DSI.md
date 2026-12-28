@@ -17,9 +17,9 @@ To compare architectures while keeping the business problem fixed, use the [two 
 
 ## The picture
 
-![IAL: the service imports the repository. ISD: the adapter implements a port the core owns](../../.gitbook/assets/lai-to-dsi.png)
+![IAL: the service imports the repository. ISD: the adapter implements a port the core owns](../../.gitbook/assets/read-lai-to-dsi.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/lai-to-dsi.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/lai-to-dsi.svg)
 
 ## Where each IAL layer went
 
