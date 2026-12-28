@@ -12,19 +12,29 @@ We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds l
 
 **Both architectures support Domain-Driven Design (DDD).** Both versions use the same tactical DDD patterns for this sale. `Portfolio` is the entry point for changing cash and shares (the **aggregate root**). `Holding` and `Lot` are entities with their own rules. Values such as `Money` and `ShareQuantity` keep amounts and share counts distinct.
 
-A **rich domain model** puts decisions like “Can Alice sell this many shares?” in the objects that own the data. A model becomes **anemic** when those objects merely hold data and services make the decisions for them. Either can happen with layers or with ports and adapters. Look at step 3 in each diagram before looking at the database calls.
+A **rich domain model** puts decisions like “Can Alice sell this many shares?” in the objects that own the data. A model becomes **anemic** when those objects merely hold data and services make the decisions for them. Either can happen with layers or with ports and adapters. Compare step 3 with step 4. Which decision belongs to the domain, and which one depends on persistence?
 
 ## The picture
 
-The numbers 1 to 5 are the same steps on both branches.
+The same request starts both paths. Alice sends `POST /api/portfolios/{id}/sales` with `{"ticker":"AAPL","quantity":12}`. The controller calls `PortfolioStockOperationsService.sellStock` through the use-case interface on `main` and directly on the teaching branch. Steps 1 to 5 run in one transaction on each branch.
 
-![Hexagonal version: the service loads and saves the portfolio through PortfolioPort, a JPA adapter and a mapper](../../.gitbook/assets/trace-sale-hexagonal.png)
+### 1. Load and lock the portfolio
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-hexagonal.svg)
+![Hexagonal. The JPA adapter locks the row, maps it to a plain Java portfolio and returns it through PortfolioPort.](../../.gitbook/assets/read-trace-sale-hexagonal.png)
 
-![Layered version: the service loads the Portfolio entity from a Spring Data repository and never calls save on it](../../.gitbook/assets/trace-sale-layered.png)
+![Layered. Spring Data locks the row and returns a managed Portfolio entity.](../../.gitbook/assets/read-trace-sale-layered.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-layered.svg)
+### 2 and 3. Get the quote and sell the shares
+
+![Both versions. At 150.00 per share, Holding.sell takes ten shares from the first lot and two from the second. Profit is 560.00.](../../.gitbook/assets/read-trace-sale-domain.png)
+
+### 4 and 5. Persist the changes and record the sale
+
+![Hexagonal. The service explicitly saves the portfolio and the sale through two outbound ports.](../../.gitbook/assets/read-trace-save-hexagonal.png)
+
+![Layered. JPA tracks the portfolio. The service explicitly saves only the sale record.](../../.gitbook/assets/read-trace-save-layered.png)
+
+After a successful commit, both controllers return `200 OK`. For every class and call in a single sequence, open the [hexagonal SVG](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-hexagonal.svg) or the [layered SVG](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/trace-sale-layered.svg). You can zoom into either file.
 
 | Question | `main` (hexagonal) | Teaching branch (layered) |
 | --- | --- | --- |

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="461" viewBox="0 0 640 461" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="461" fill="white"/>
+<title>One Maven module   /   Three features · Who needs whom?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">ONE MAVEN MODULE   /   THREE FEATURES</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Who needs whom?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="48" rx="8" fill="#E9F0F7"/>
+<text x="106" y="124" font-size="19" fill="#30465C" font-weight="bold" text-anchor="middle">Bootstrap</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Connects the adapters and services.</text>
+<rect x="18" y="151" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="151" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="182" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Identity</text>
+<text x="210" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Owns users, sessions and tokens.</text>
+<rect x="18" y="209" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="209" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="252" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Portfolio</text>
+<text x="210" y="240" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Trades and cash → marketdata’s</text>
+<text x="210" y="264" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">public contract for prices</text>
+<rect x="18" y="291" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="291" width="176" height="72" rx="8" fill="#EEE6FC"/>
+<text x="106" y="334" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Market data</text>
+<text x="210" y="322" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Quotes and closing prices.</text>
+<text x="210" y="346" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">No dependency on portfolio.</text>
+<rect x="18" y="373" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="373" width="176" height="72" rx="8" fill="#F6F9FF"/>
+<text x="106" y="416" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Shared kernel</text>
+<text x="210" y="404" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">All three can use shared values.</text>
+<text x="210" y="428" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Shared imports no feature.</text>
+</svg>

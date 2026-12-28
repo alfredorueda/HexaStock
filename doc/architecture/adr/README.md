@@ -8,9 +8,9 @@ Each ADR records one significant HexaStock decision: its context, rationale, alt
 
 {% endhint %}
 
-![The nineteen ADRs grouped into architecture, domain and API, platform, data and runtime, and testing; ADR-017 and ADR-018 replace older records](../../../.gitbook/assets/arch-adr-map.png)
+![Nineteen architecture decisions grouped by platform, architecture, domain, HTTP, data and tests.](../../../.gitbook/assets/read-arch-adr-map.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-adr-map.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-adr-map.svg)
 
 These records describe implemented choices; alternative comparisons are design analysis, not evidence that every alternative was prototyped or benchmarked.
 

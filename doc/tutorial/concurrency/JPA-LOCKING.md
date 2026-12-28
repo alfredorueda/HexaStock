@@ -18,9 +18,9 @@ The service's Jakarta `@Transactional` annotation is interpreted by Spring trans
 
 ## Follow two deposits
 
-![Two deposits under JPA: A locks the row, B waits until A commits, then reads 150.00 and stores 200.00](../../../.gitbook/assets/concurrency-jpa-lock-wait.png)
+![Two deposits under JPA: A locks the row, B waits until A commits, then reads 150.00 and stores 200.00](../../../.gitbook/assets/read-concurrency-jpa-lock-wait.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-jpa-lock-wait.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/concurrency/diagrams/Rendered/concurrency-jpa-lock-wait.svg)
 
 For an existing row located by a unique-key equality condition, InnoDB locks the index record rather than necessarily taking a next-key lock. Range searches and missing-key cases can have different locking behavior. See [MySQL's lock rules](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html).
 

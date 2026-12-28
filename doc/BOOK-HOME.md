@@ -6,9 +6,9 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 
 **[Starting a lab?](labs/LABS.md#public-checks)** Run the ten public starting checks first. Then use the examples for your lab to see what to build next.
 
-![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../.gitbook/assets/hexastock-at-a-glance.png)
+![Identity and portfolio use storage adapters. Portfolio also gets quotes through the public market data contract.](../.gitbook/assets/read-hexastock-at-a-glance.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexastock-at-a-glance.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/hexastock-at-a-glance.svg)
 
 ## Choose your starting point
 
@@ -63,9 +63,9 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 
 ## How to use this book
 
-![Seven core steps in order. Lab 1, a new price provider, and Lab 2, lot selection, after step 5; Lab 3, watchlists, after step 6. Two separate boxes hold the optional material: extra exercises and go deeper](../.gitbook/assets/book-route.png)
+![Start with the sale and the architecture rules. Labs 1 and 2 follow step 5. Lab 3 follows step 6.](../.gitbook/assets/read-book-route.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/book-route.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/book-route.svg)
 
 The course runs the three labs in number order. Each lab sits after the step that teaches its main idea; section 3 of Lab 2 also uses step 5, which you read for Lab 1. The extra exercises are optional: pick them up whenever you want more practice.
 
@@ -80,6 +80,8 @@ Step 7: [aggregates](DDD%20Portfolio%20and%20Transactions.md) and [concurrency](
 ## See it in your browser
 
 ![HexaStock on a computer and on a phone](../.gitbook/assets/frontend-hero.png)
+
+[Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-hero.png)
 
 HexaStock also has a front end, made with React. Create an account, buy and sell shares, and see the use cases at work: [start the front end](frontend/FRONTEND.md).
 

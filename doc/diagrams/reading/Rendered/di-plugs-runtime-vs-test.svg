@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="523" viewBox="0 0 640 523" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="523" fill="white"/>
+<title>Constructor injection   /   Sale service · Three dependencies, two contexts</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">CONSTRUCTOR INJECTION   /   SALE SERVICE</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Three dependencies, two contexts</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<text x="18" y="115" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">SpringAppConfig selects the runtime implementations.</text>
+<rect x="18" y="131" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="131" width="176" height="48" rx="8" fill="#EEE6FC"/>
+<text x="106" y="162" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">PortfolioPort</text>
+<text x="210" y="162" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">JPA or MongoDB repository</text>
+<rect x="18" y="189" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="189" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="220" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Price use case</text>
+<text x="210" y="220" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Price service → configured provider</text>
+<rect x="18" y="247" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="247" width="176" height="48" rx="8" fill="#EEE6FC"/>
+<text x="106" y="278" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">TransactionPort</text>
+<text x="210" y="278" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">JPA or MongoDB repository</text>
+<text x="18" y="327" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">The service test supplies three doubles instead.</text>
+<rect x="18" y="343" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="343" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="106" y="374" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">PortfolioPort</text>
+<text x="210" y="374" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Return a known portfolio.</text>
+<rect x="18" y="401" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="401" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="106" y="432" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">Price use case</text>
+<text x="210" y="432" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Return a fixed price.</text>
+<rect x="18" y="459" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="459" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="106" y="490" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">TransactionPort</text>
+<text x="210" y="490" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Capture the sale for assertions.</text>
+</svg>

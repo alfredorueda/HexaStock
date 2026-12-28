@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="321" viewBox="0 0 640 321" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="321" fill="white"/>
+<title>Extra exercises   /   Prerequisites · When can I try each exercise?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">EXTRA EXERCISES   /   PREREQUISITES</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">When can I try each exercise?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="136" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">After stage 3</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">1 · Aggregate boundaries</text>
+<text x="210" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">2 · Entities and value objects</text>
+<rect x="18" y="175" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="175" width="176" height="72" rx="8" fill="#E1ECFB"/>
+<text x="106" y="218" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">After stage 7</text>
+<text x="210" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">3 · Trace a purchase</text>
+<text x="210" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">4 · Transaction boundaries</text>
+<rect x="18" y="257" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="257" width="176" height="48" rx="8" fill="#FFE8D0"/>
+<text x="106" y="288" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">After stage 8</text>
+<text x="210" y="288" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">5 · Map exceptions to HTTP responses</text>
+</svg>

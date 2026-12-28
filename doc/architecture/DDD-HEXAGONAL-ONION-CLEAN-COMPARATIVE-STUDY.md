@@ -31,9 +31,9 @@ The first row tells you where the behavior lives. The other two describe depende
 
 ## 2. Trace the same sale through four perspectives
 
-![The same classes seen four ways: DDD aggregate, hexagonal ports and adapters, onion rings and Clean Architecture circles](../../.gitbook/assets/arch-four-lenses.png)
+![The same sale viewed through the aggregate, ports, inward dependencies and business policy.](../../.gitbook/assets/read-arch-four-lenses.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-four-lenses.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-four-lenses.svg)
 
 From a DDD perspective, `Portfolio`, `Holding` and `Lot` express ownership and FIFO accounting. `Money`, `Price`, `ShareQuantity` and `Ticker` distinguish concepts that primitive numbers and strings would blur. A lot has identity and mutable remaining quantity; it is not an immutable purchase record. Historical `Transaction` records are separate.
 

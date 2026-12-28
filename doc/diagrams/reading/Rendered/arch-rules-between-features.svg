@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="461" viewBox="0 0 640 461" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="461" fill="white"/>
+<title>ArchUnit   /   Rules 8–11b · Which dependencies cross a feature?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">ARCHUNIT   /   RULES 8–11B</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Which dependencies cross a feature?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="72" rx="8" fill="#D8F1F2"/>
+<text x="106" y="136" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">Allowed</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Portfolio application → marketdata’s</text>
+<text x="210" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">public price contract</text>
+<rect x="18" y="175" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="175" width="176" height="72" rx="8" fill="#FCE4DE"/>
+<text x="106" y="218" font-size="19" fill="#9E2C1B" font-weight="bold" text-anchor="middle">Forbidden</text>
+<text x="210" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Portfolio → provider adapter or</text>
+<text x="210" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">internal marketdata service</text>
+<rect x="18" y="257" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="257" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="300" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Shared kernel</text>
+<text x="210" y="288" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Features → shared values such as</text>
+<text x="210" y="312" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Money, Price, Ticker and UserId</text>
+<rect x="18" y="339" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="339" width="176" height="48" rx="8" fill="#FCE4DE"/>
+<text x="106" y="370" font-size="19" fill="#9E2C1B" font-weight="bold" text-anchor="middle">Forbidden</text>
+<text x="210" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Shared → a feature or bootstrap</text>
+<rect x="18" y="397" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="397" width="176" height="48" rx="8" fill="#FCE4DE"/>
+<text x="106" y="428" font-size="19" fill="#9E2C1B" font-weight="bold" text-anchor="middle">No cycles</text>
+<text x="210" y="428" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">A → B → A fails the build.</text>
+</svg>

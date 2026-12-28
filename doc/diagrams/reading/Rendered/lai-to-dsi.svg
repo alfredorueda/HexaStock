@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="507" viewBox="0 0 640 507" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="507" fill="white"/>
+<title>From IAL to ISD   /   Source dependencies · Who owns the storage interface?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">FROM IAL TO ISD   /   SOURCE DEPENDENCIES</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Who owns the storage interface?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<text x="18" y="112" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Layered · the service imports a Spring Data repository.</text>
+<rect x="18" y="132" width="174" height="76" rx="8" fill="#FFE8D0"/>
+<text x="105" y="165" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">Web</text>
+<text x="105" y="189" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">controller</text>
+<rect x="233" y="132" width="174" height="76" rx="8" fill="#E1ECFB"/>
+<text x="320" y="165" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Application</text>
+<text x="320" y="189" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">service</text>
+<rect x="448" y="132" width="174" height="76" rx="8" fill="#EEE6FC"/>
+<text x="535" y="165" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Spring Data</text>
+<text x="535" y="189" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">repository</text>
+<path d="M195 170 L219 170" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M230 170 l-11 -6 v12 Z" fill="#3F536A"/>
+<path d="M410 170 L434 170" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M445 170 l-11 -6 v12 Z" fill="#3F536A"/>
+<text x="18" y="251" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Hexagonal · the core owns both interfaces.</text>
+<rect x="18" y="271" width="174" height="76" rx="8" fill="#FFE8D0"/>
+<text x="105" y="304" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">Web</text>
+<text x="105" y="328" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">adapter</text>
+<rect x="233" y="271" width="174" height="76" rx="8" fill="#F6F9FF"/>
+<text x="320" y="316" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Input port</text>
+<rect x="448" y="271" width="174" height="76" rx="8" fill="#E1ECFB"/>
+<text x="535" y="304" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Application</text>
+<text x="535" y="328" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">service</text>
+<path d="M195 309 L219 309" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M230 309 l-11 -6 v12 Z" fill="#3F536A"/>
+<path d="M445 309 L421 309" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M410 309 l11 -6 v12 Z" fill="#3F536A"/>
+<rect x="18" y="368" width="174" height="76" rx="8" fill="#E1ECFB"/>
+<text x="105" y="401" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Application</text>
+<text x="105" y="425" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">service</text>
+<rect x="233" y="368" width="174" height="76" rx="8" fill="#F6F9FF"/>
+<text x="320" y="413" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">PortfolioPort</text>
+<rect x="448" y="368" width="174" height="76" rx="8" fill="#EEE6FC"/>
+<text x="535" y="413" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">JPA adapter</text>
+<path d="M195 406 L219 406" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M230 406 l-11 -6 v12 Z" fill="#3F536A"/>
+<path d="M445 406 L421 406" stroke="#3F536A" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M410 406 l11 -6 v12 Z" fill="#3F536A"/>
+<text x="18" y="487" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Each arrow points to the type the source code uses.</text>
+</svg>

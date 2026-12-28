@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="465" viewBox="0 0 640 465" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="465" fill="white"/>
+<title>Sell stocks kata   /   Class relationships · Enter the aggregate through Portfolio</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">SELL STOCKS KATA   /   CLASS RELATIONSHIPS</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Enter the aggregate through Portfolio</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="136" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Portfolio</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">+ sell(ticker, quantity, price)</text>
+<text x="210" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Owns 0..* holdings keyed by Ticker.</text>
+<rect x="18" y="175" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="175" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="218" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Holding</text>
+<text x="210" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">~ sell(quantity, price)</text>
+<text x="210" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Owns 0..* lots in purchase order.</text>
+<rect x="18" y="257" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="257" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="300" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Lot</text>
+<text x="210" y="288" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">~ reduce(quantity)</text>
+<text x="210" y="312" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">+ calculateCostBasis(quantity)</text>
+<rect x="18" y="339" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="339" width="176" height="72" rx="8" fill="#FFF6B5"/>
+<text x="106" y="382" font-size="19" fill="#665000" font-weight="bold" text-anchor="middle">SellResult</text>
+<text x="210" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Money values for proceeds, cost basis</text>
+<text x="210" y="394" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">and profit travel back to the caller.</text>
+<text x="18" y="443" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">+ public       ~ package-private</text>
+</svg>

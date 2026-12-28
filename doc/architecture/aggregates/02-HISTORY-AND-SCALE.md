@@ -10,9 +10,9 @@ This does not automatically bound the aggregate. Many purchases can create many 
 
 The current `TransactionPort` exposes `getTransactionsByPortfolioId` and `save`. `TransactionService` checks that the portfolio belongs to the user, then retrieves the full list. Its optional `type` argument is currently ignored. Pagination, ticker/date filtering and cursor ordering are **proposed extensions**, not existing behavior.
 
-![A sale loads the Portfolio aggregate through PortfolioPort; the history screen loads it only to check its owner, then reads transaction records by PortfolioId through TransactionPort](../../../.gitbook/assets/arch-history-two-reads.png)
+![Trading needs the current state. Transaction history is looked up separately by portfolio ID.](../../../.gitbook/assets/read-arch-history-two-reads.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-history-two-reads.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-history-two-reads.svg)
 
 ## Measure before choosing a loading strategy
 

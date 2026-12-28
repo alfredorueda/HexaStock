@@ -8,9 +8,9 @@ You need no experience with Domain-Driven Design (DDD), Hexagonal Architecture o
 
 Alice keeps track of cash and shares she owns. She buys 10 AAPL shares at 100.00 each, then another 5 at 120.00. Later she sells 12 at 150.00.
 
-![FIFO sells 10 shares from Lot 1, then 2 from Lot 2](../../.gitbook/assets/alice-sale-at-a-glance.png)
+![FIFO sells 10 shares from Lot 1, then 2 from Lot 2](../../.gitbook/assets/read-alice-sale-at-a-glance.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/alice-sale-at-a-glance.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/alice-sale-at-a-glance.svg)
 
 The application must answer three questions:
 

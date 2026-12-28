@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="441" viewBox="0 0 640 441" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="441" fill="white"/>
+<title>Lab 3   /   Proposed tables · One watchlist can own many alerts</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">LAB 3   /   PROPOSED TABLES</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">One watchlist can own many alerts</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="136" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">watchlist</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">id · VARCHAR(36) · primary key</text>
+<text x="210" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">owner_name, list_name, active</text>
+<rect x="18" y="175" width="604" height="96" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="175" width="176" height="96" rx="8" fill="#EEE6FC"/>
+<text x="106" y="230" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">alert_entry</text>
+<text x="210" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">id · generated primary key</text>
+<text x="210" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">watchlist_id · VARCHAR(36)</text>
+<text x="210" y="254" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">ticker, threshold_price · scale 2</text>
+<rect x="18" y="281" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="281" width="176" height="48" rx="8" fill="#F6F9FF"/>
+<text x="106" y="312" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Foreign key</text>
+<text x="210" y="312" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">alert_entry.watchlist_id → watchlist.id</text>
+<rect x="18" y="339" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="339" width="176" height="48" rx="8" fill="#FFF6B5"/>
+<text x="106" y="370" font-size="19" fill="#665000" font-weight="bold" text-anchor="middle">Unique tuple</text>
+<text x="210" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">watchlist_id + ticker + threshold_price</text>
+<text x="18" y="419" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Index each table separately. Check the query plan.</text>
+</svg>

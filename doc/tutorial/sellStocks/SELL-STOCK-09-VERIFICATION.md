@@ -4,15 +4,15 @@ description: Connect deterministic HTTP tests to the specification.
 
 # 9. Verify the complete flow
 
-![Stage 9 of 9](../../../.gitbook/assets/sell-path-9.png)
+![Stage 9 of 9](../../../.gitbook/assets/read-sell-path-9.png)
 
 **Time:** 15–20 min.
 
 ## Choose the test that answers the question
 
-![What each test covers, from HoldingTest (domain only) to the full HTTP-to-MySQL test](../../../.gitbook/assets/sell-test-scope.png)
+![Scope grows from domain tests to the full HTTP path. ArchUnit checks dependencies.](../../../.gitbook/assets/read-sell-test-scope.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-test-scope.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-test-scope.svg)
 
 Each test is evidence for its own assertions, not proof of every input, failure or concurrency schedule.
 

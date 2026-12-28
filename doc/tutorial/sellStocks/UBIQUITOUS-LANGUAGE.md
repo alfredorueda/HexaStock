@@ -10,9 +10,9 @@ description: Explain a sale using the same terms as the code.
 
 Suppose a portfolio buys 10 shares at 100.00 each, then 5 shares at 120.00 each. It later sells 12 shares at 150.00 each.
 
-![Selling 12 at 150.00: FIFO takes 10 shares from Lot 1 and 2 from Lot 2; proceeds 1800.00 = cost basis 1240.00 + profit 560.00](../../../.gitbook/assets/sell-alice-sale.png)
+![Selling 12 at 150.00: FIFO takes 10 shares from Lot 1 and 2 from Lot 2; proceeds 1800.00 = cost basis 1240.00 + profit 560.00](../../../.gitbook/assets/read-sell-alice-sale.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-alice-sale.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-alice-sale.svg)
 
 | Term | Meaning in this project | Example |
 |---|---|---|

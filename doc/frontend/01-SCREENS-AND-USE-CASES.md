@@ -10,6 +10,8 @@ description: Find the use case behind every button.
 
 ![A portfolio on the screen, with a number on each part that calls a use case](../../.gitbook/assets/frontend-screen-to-use-case.png)
 
+[Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-screen-to-use-case.png)
+
 | | On the screen | Request | Inbound port |
 |---|---|---|---|
 | 1 | Your portfolios, and the one you open | [`GET /api/portfolios`](../api/US-03-LIST-PORTFOLIOS.md), [`GET /api/portfolios/{id}`](../api/US-02-GET-PORTFOLIO.md) | `PortfolioLifecycleUseCase` |
@@ -32,13 +34,17 @@ Four more are on other screens: *New portfolio* ([US-01](../api/US-01-CREATE-POR
 
 Remember Alice from the [sale tutorial](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md)? She holds 10 shares bought at 100.00 and 5 bought at 120.00. She sells 12 at 150.00.
 
-![Alice's order, the request and its answer, and the receipt: proceeds 1800.00, cost basis 1240.00, profit 560.00](../../.gitbook/assets/frontend-alice-sale.png)
+![A sale of 12 AAPL returns proceeds of 1800.00, a cost basis of 1240.00 and profit of 560.00.](../../.gitbook/assets/read-frontend-alice-sale.png)
+
+[See the original screen and response](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-alice-sale.png)
 
 The front end does not calculate the profit. It shows the three numbers that `Portfolio.sell(...)` returned. For this picture the price provider was fixed; with `demomarket` you will get other prices.
 
 ## What if Alice asks for 100?
 
-![The form shows Conflict Quantity. The domain throws ConflictQuantityException, the REST adapter turns it into 409, and the front end shows its title and detail](../../.gitbook/assets/frontend-domain-says-no.png)
+![Holding rejects a sale of 100 when Alice owns 15. The API returns 409 and the screen shows the error.](../../.gitbook/assets/read-frontend-domain-says-no.png)
+
+[See the original screen and response](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-domain-says-no.png)
 
 The error on the screen was written in the domain. The full journey is in [Stage 8: trace failures](../tutorial/sellStocks/SELL-STOCK-08-ERRORS.md).
 

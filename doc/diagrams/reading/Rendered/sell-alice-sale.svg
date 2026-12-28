@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="389" viewBox="0 0 640 389" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="389" fill="white"/>
+<title>US-07   /   Sell 12 shares at 150.00 · How much cash comes in?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">US-07   /   SELL 12 SHARES AT 150.00</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">How much cash comes in?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="106" y="124" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Oldest lot</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">10 × 100.00 → sell 10, remove the lot</text>
+<rect x="18" y="151" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="151" width="176" height="48" rx="8" fill="#DFF3E5"/>
+<text x="106" y="182" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Newer lot</text>
+<text x="210" y="182" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">5 × 120.00 → sell 2, keep 3</text>
+<rect x="18" y="209" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="209" width="176" height="48" rx="8" fill="#FFF6B5"/>
+<text x="106" y="240" font-size="19" fill="#665000" font-weight="bold" text-anchor="middle">Proceeds</text>
+<text x="210" y="240" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">12 × 150.00 = 1800.00 added to cash</text>
+<rect x="18" y="267" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="267" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="298" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Cost basis</text>
+<text x="210" y="298" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">10 × 100.00 + 2 × 120.00 = 1240.00</text>
+<rect x="18" y="325" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="325" width="176" height="48" rx="8" fill="#E1ECFB"/>
+<text x="106" y="356" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Profit</text>
+<text x="210" y="356" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">1800.00 − 1240.00 = 560.00</text>
+</svg>

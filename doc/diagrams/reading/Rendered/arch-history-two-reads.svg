@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="427" viewBox="0 0 640 427" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="427" fill="white"/>
+<title>Current state and history · Which data does each operation read?</title>
+<text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">CURRENT STATE AND HISTORY</text>
+<text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Which data does each operation read?</text>
+<path d="M18 77 L622 77" stroke="#B4C2D0" stroke-width="2"/>
+<rect x="18" y="93" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="93" width="176" height="72" rx="8" fill="#DFF3E5"/>
+<text x="106" y="136" font-size="19" fill="#155E35" font-weight="bold" text-anchor="middle">Sell</text>
+<text x="210" y="124" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Load Portfolio → holdings → lots.</text>
+<text x="210" y="148" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Change cash and shares.</text>
+<rect x="18" y="175" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="175" width="176" height="72" rx="8" fill="#EEE6FC"/>
+<text x="106" y="218" font-size="19" fill="#55309A" font-weight="bold" text-anchor="middle">Record</text>
+<text x="210" y="206" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Save the portfolio and a separate</text>
+<text x="210" y="230" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">SaleTransaction in one transaction.</text>
+<rect x="18" y="257" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="257" width="176" height="72" rx="8" fill="#F6F9FF"/>
+<text x="106" y="300" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">View history</text>
+<text x="210" y="288" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Use PortfolioId to read the records</text>
+<text x="210" y="312" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">for this portfolio.</text>
+<rect x="18" y="339" width="604" height="72" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="339" width="176" height="72" rx="8" fill="#FFF6B5"/>
+<text x="106" y="382" font-size="19" fill="#665000" font-weight="bold" text-anchor="middle">Boundary</text>
+<text x="210" y="370" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">The aggregate can enforce FIFO</text>
+<text x="210" y="394" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">without loading every past trade.</text>
+</svg>

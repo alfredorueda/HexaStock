@@ -6,9 +6,9 @@
 
 Portfolio → Holding → Lot keeps cash and position changes visible together. A sale consumes lots, calculates proceeds/cost/profit, updates cash, and returns a result. The application persists current state and a financial transaction in one configured database transaction.
 
-![Portfolio state and the sale record are saved apart, in one transaction](../../.gitbook/assets/review-one-transaction.png)
+![Portfolio state and the sale record are saved apart, in one transaction](../../.gitbook/assets/read-review-one-transaction.png)
 
-[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-one-transaction.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/domain-review/diagrams/Rendered/review-one-transaction.svg)
 
 Separate history storage does not imply eventual consistency: two separate aggregate records can participate in one local transaction. Conversely, a domain event does not automatically create a durable, atomic history entry.
 

@@ -18,9 +18,9 @@ It would work. Why is it a bad idea?
 
 Inside every feature, dependencies point **towards the core**. The controller (an inbound adapter) may call a use-case interface in `application/port/in`.
 
-![Java compiles the shortcut; Rule 5 rejects it](../../.gitbook/assets/guard-the-boundaries.png)
+![Java compiles the shortcut; Rule 5 rejects it](../../.gitbook/assets/read-guard-the-boundaries.png)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/guard-the-boundaries.svg)
+[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/learning/diagrams/Rendered/guard-the-boundaries.svg)
 
 All code is in one Maven module, so Java **will compile** the shortcut. The guard is a test: rule 5 in `ArchitectureRules`.
 
