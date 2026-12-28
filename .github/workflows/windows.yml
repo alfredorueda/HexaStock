@@ -10,7 +10,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - .gitattributes
       - .github/workflows/windows.yml
       - .mvn/**
       - mvnw*
