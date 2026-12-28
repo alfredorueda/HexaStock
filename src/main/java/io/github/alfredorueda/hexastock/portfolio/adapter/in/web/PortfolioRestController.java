@@ -24,6 +24,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.security.Principal;
 import java.util.List;
@@ -160,7 +161,7 @@ public class PortfolioRestController {
      */
     @PostMapping("/{id}/deposits")
     public ResponseEntity<Void> deposit(Principal principal, @PathVariable String id, @RequestBody DepositRequestDTO request) {
-        cashManagementUseCase.deposit(userOf(principal), PortfolioId.of(id), Money.of(request.amount()));
+        cashManagementUseCase.deposit(userOf(principal), PortfolioId.of(id), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
 
@@ -178,7 +179,7 @@ public class PortfolioRestController {
      */
     @PostMapping("/{id}/withdrawals")
     public ResponseEntity<Void> withdraw(Principal principal, @PathVariable String id, @RequestBody WithdrawalRequestDTO request) {
-        cashManagementUseCase.withdraw(userOf(principal), PortfolioId.of(id), Money.of(request.amount()));
+        cashManagementUseCase.withdraw(userOf(principal), PortfolioId.of(id), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
     
@@ -296,5 +297,12 @@ public class PortfolioRestController {
      */
     private static UserId userOf(Principal principal) {
         return UserId.of(principal.getName());
+    }
+
+    private static Money requiredAmount(BigDecimal amount) {
+        if (amount == null) {
+            throw new InvalidAmountException("An amount is required");
+        }
+        return Money.of(amount);
     }
 }
