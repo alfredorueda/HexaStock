@@ -10,6 +10,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - .gitattributes
       - .github/workflows/windows.yml
       - .mvn/**
       - mvnw*
@@ -19,20 +20,21 @@ permissions:
   contents: read
 
 jobs:
-  project:
+  windows-java:
     runs-on: windows-latest
     timeout-minutes: 20
+    env:
+      # Numbers as on a computer in Catalan: 1.234,50
+      JAVA_TOOL_OPTIONS: -Duser.language=ca -Duser.country=ES
     defaults:
       run:
         shell: powershell   # Windows PowerShell 5.1, the one that Windows includes
         working-directory: Pràctiques DSI
 
     steps:
-      - name: Settings of a student's computer
+      - name: Line endings, as Git for Windows installs them
         working-directory: .
-        run: |
-          git config --global core.autocrlf true
-          Set-Culture ca-ES
+        run: git config --global core.autocrlf true
 
       - name: Checkout code
         uses: actions/checkout@v7
@@ -72,7 +74,7 @@ jobs:
           git fetch -q --depth=1 origin $(grep -oE '[0-9a-f]{40}' scripts/compare-sale-domains.sh)
           bash scripts/compare-sale-domains.sh
 
-  frontend:
+  windows-frontend:
     runs-on: windows-latest
     timeout-minutes: 15
     defaults:

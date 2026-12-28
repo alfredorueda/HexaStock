@@ -38,9 +38,9 @@ This job has a 20-minute timeout. A successful build is a test result, not a dep
 * in Git Bash, the [comparison of the two sales](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md);
 * the front end, with its tests and its development server.
 
-The project folder has a space and an accent in its name, like many home folders. The tests that need Docker are not here: GitHub's Windows machines cannot run the Linux containers of MySQL and MongoDB.
+The project folder has a space and an accent in its name, like many home folders, and Java uses Catalan number formats. The tests that need Docker are not here: GitHub's Windows machines cannot run the Linux containers of MySQL and MongoDB.
 
-To start it, open **Actions**, choose **Windows check** and press **Run workflow**. It also runs when a pull request changes the wrapper, the comparison script or the check itself.
+To start it, open **Actions**, choose **Windows check** and press **Run workflow**. It also runs when a pull request changes the wrapper, the line-ending rules, the comparison script or the check itself.
 
 ## Find the reports
 
