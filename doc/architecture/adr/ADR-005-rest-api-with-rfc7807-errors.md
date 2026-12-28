@@ -40,21 +40,21 @@ Key design decisions within the API:
 
 **Negative:**
 - DTO-to-domain mapping adds boilerplate.
-- The `openapi.yaml` must be manually kept in sync with controller changes (no code generation enforces alignment).
+- The `openapi.yaml` must be manually kept in sync with controller changes. `OpenApiContractTest` fails when a path or a response code differs; it does not compare the bodies.
 
 ## Repository evidence
 
 - `PortfolioRestController.java`: `@RestController`, constructor injects `*UseCase` interfaces
 - `StockRestController.java`: `@RestController` for stock price lookup
 - `AuthRestController.java`: `@RestController` for accounts and sessions
-- Four `@ControllerAdvice` classes map 15 exception types to `ProblemDetail` responses:
+- Four `@ControllerAdvice` classes map the known exceptions to `ProblemDetail` responses ([complete list](../../api/ERRORS.md#handled-application-exceptions)):
   - [`PortfolioExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioExceptionHandler.java): 400, 404 and 409
   - [`MarketDataExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/marketdata/adapter/in/web/MarketDataExceptionHandler.java): 400, 501 and 503
   - [`IdentityExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/identity/adapter/in/web/IdentityExceptionHandler.java): 400, 401 and 409
   - [`SharedExceptionHandler`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/shared/adapter/in/web/SharedExceptionHandler.java): 400
 - Root `pom.xml`: `spring-boot-starter-webmvc`, `springdoc-openapi-starter-webmvc-ui`
 - `application.properties`: `springdoc.api-docs.path=/api-docs`, `springdoc.swagger-ui.path=/swagger-ui.html`
-- `doc/openapi.yaml`: Maintained API description with a `ProblemDetail` schema; it is not generated from or enforced against controllers automatically
+- `doc/openapi.yaml`: Maintained API description with a `ProblemDetail` schema. It is not generated from the controllers; `OpenApiContractTest` compares its paths and response codes with the generated `/api-docs`
 - DTOs in `portfolio.adapter.in.web` (`CreatePortfolioDTO`, `PurchaseDTO`, `SaleResponseDTO`, etc.) and `marketdata.adapter.in.web` (`StockPriceDTO`)
 - `doc/calls.http`: Pre-built HTTP requests for manual API testing
 - Integration tests: REST-Assured assertions verifying status codes, `ProblemDetail` fields (`title`, `status`, `detail`)

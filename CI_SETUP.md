@@ -2,7 +2,7 @@
 
 **Goal:** understand which checks the repository runs and where their evidence is produced.
 
-![The job build-and-test runs three test steps, and the job frontend checks the React application; the ruleset and SonarCloud sit outside them](.gitbook/assets/ci-pipeline.png)
+![The job build-and-test runs five test steps in order: architecture rules, fast tests, full build, lab checks and one sale in Chrome. The job frontend checks the React application. The ruleset and SonarCloud sit outside them](.gitbook/assets/ci-pipeline.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/Rendered/ci-pipeline.svg)
 
@@ -10,17 +10,25 @@
 
 [build.yml](https://github.com/alfredorueda/HexaStock/blob/main/.github/workflows/build.yml) defines two jobs, `build-and-test` and `frontend`. They run at the same time, for pushes to `main` and pull requests targeting `main`.
 
-`build-and-test` checks the Java application. It checks out the repository, installs Temurin JDK 25 and prints Docker diagnostics. Then it runs three steps, cheapest first:
+`build-and-test` checks the Java application. It checks out the repository, installs Temurin JDK 25 and prints Docker diagnostics. Then it runs five steps:
 
 | Step | Command | Needs Docker? |
 |---|---|---|
 | Architecture rules | `./mvnw -B -U -ntp test -Dgroups=architecture` | No |
 | Fast tests | `./mvnw -B -ntp test -Dgroups=fast` | No |
 | Full build and tests | `./mvnw -B -ntp clean verify` | Yes |
+| Student lab starting checks | The command of the [public checks](doc/labs/LABS.md#public-checks) | Yes |
+| Buy and sell in Chrome | `npm run e2e --prefix frontend -- --project=desktop-light` | Yes |
 
-If a step fails, the later test steps do not run. Testcontainers supplies MySQL and MongoDB for the last step. This job has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
+If a step fails, the later test steps do not run.
 
-`frontend` checks the [React front end](doc/frontend/FRONTEND.md) with Node 24, in the `frontend/` folder: `npm ci`, `npm run lint`, `npm test` and `npm run build`. It needs neither Java nor Docker. The tests that drive a real browser (`npm run e2e`) need the running application, so you run them on your computer.
+* **Full build.** Testcontainers supplies MySQL and MongoDB.
+* **Lab checks.** Ten cases that pass before you start a lab. Most of the others fail until you write the solution, so CI does not run them.
+* **Chrome.** CI starts the packaged application with MySQL and simulated prices. In Chrome, a new user signs up, buys, sells and reads the receipt.
+
+This job has a 20-minute timeout. A successful build is a test result, not a deployment: this file defines CI, not an application release pipeline.
+
+`frontend` checks the [React front end](doc/frontend/FRONTEND.md) with Node 24, in the `frontend/` folder: `npm ci`, `npm run lint`, `npm test` and `npm run build`. It needs neither Java nor Docker. The complete set of browser tests (three screen sizes, two themes, several sessions) runs only on your computer: [how to run it](https://github.com/alfredorueda/HexaStock/blob/main/frontend/README.md).
 
 ## Find the reports
 
@@ -31,7 +39,7 @@ HexaStock is one Maven module, so every report is under the root `target/` folde
 | Surefire test results | `target/surefire-reports/` | `test-results` |
 | JaCoCo coverage | `target/site/jacoco/` | `jacoco-reports` |
 
-There is no Failsafe step. When `build-and-test` fails, a diagnostic step prints the Surefire `.txt` reports that mention a failure or an exception.
+There is no Failsafe step. When `build-and-test` fails, a diagnostic step prints the Surefire `.txt` reports that mention a failure or an exception. If the Chrome step fails, read its output in the job log: no artifact holds its evidence.
 
 The upload steps run even after a failure. A green upload step does not prove the report you need is inside, so open the artifact and check.
 
@@ -55,7 +63,7 @@ Forking the source does not reproduce the upstream repository's protection setti
 
 ## Verify a setup change
 
-1. Run the three Maven commands above locally with JDK 25 and Docker.
+1. Run the first three commands above locally with JDK 25 and Docker.
 2. Open a focused pull request and inspect the check for its latest commit.
 3. Read failed-test output or the reports in `target/` when the build fails.
 4. Confirm artifact contents rather than relying on the upload step's status.

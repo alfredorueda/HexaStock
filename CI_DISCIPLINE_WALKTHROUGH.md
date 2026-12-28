@@ -12,7 +12,7 @@ A test encodes an expectation. The CI workflow runs those expectations for a pro
 flowchart TD
     A[Focused change] --> B[Run relevant local tests]
     B --> C[Push and open a pull request]
-    C --> D[CI runs architecture, fast and full tests]
+    C --> D[CI runs its five test steps]
     D --> E{Required checks pass?}
     E -->|No| F[Inspect failure and correct change]
     F --> B
@@ -27,15 +27,17 @@ A green check is necessary when required by the ruleset, but other conditions ca
 
 ## Why the fast tests run first
 
-HexaStock is one Maven module. The job `build-and-test` runs three test steps, cheapest first (a second job, `frontend`, checks the React application at the same time):
+HexaStock is one Maven module. The job `build-and-test` runs five test steps (a second job, `frontend`, checks the React application at the same time):
 
 1. **Architecture rules:** the ArchUnit tests, in seconds.
 2. **Fast tests:** domain, services, mappers and provider adapters. No database, no Docker.
 3. **Full build and tests:** everything, including the Testcontainers database tests.
+4. **Starting checks of the labs:** the [public checks](doc/labs/LABS.md#public-checks) that must pass before a student writes any code.
+5. **One sale in Chrome:** a new user signs up, buys and sells in the packaged application, with MySQL.
 
-The job stops at the first failing step. So an arithmetic regression in the domain fails in step 2, before any database container starts. A defect at a database boundary only shows up in step 3.
+The job stops at the first failing step. So an arithmetic regression in the domain fails in step 2, before any database container starts. A defect at a database boundary only shows up in step 3. Step 5 can find what no Java test sees: a page that no longer understands the API.
 
-Timings depend on dependencies, image downloads, runners and workload. Earlier successful full runs, with the old multi-module build, took about two minutes; treat that as an observation, not a guaranteed duration.
+Timings depend on dependencies, image downloads, runners and workload. In December 2026 this job took between three and a half and five minutes, and its first two steps less than one minute. Treat that as an observation, not a guaranteed duration.
 
 The workflow triggers on pushes to `main` and pull requests targeting `main`. It does not run for every arbitrary branch push before a pull request exists.
 

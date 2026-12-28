@@ -1,9 +1,9 @@
 @startuml ci-pipeline
 !include style/hexastock-style.puml
-$title("CI / build.yml", "Two jobs; in the first, three test steps, cheapest first")
+$title("CI / build.yml", "Two jobs; the first has five test steps")
 top to bottom direction
-skinparam nodesep 30
-skinparam ranksep 40
+skinparam nodesep 40
+skinparam ranksep 26
 
 rectangle "<b>Trigger</b>\npush to main\npull request to main" as T <<external>>
 
@@ -12,6 +12,8 @@ package "job build-and-test · 20-minute timeout" as Job {
   rectangle "<b>1 · Architecture rules</b>\n-Dgroups=architecture\n<size:12>no Docker</size>" as S1 <<test>>
   rectangle "<b>2 · Fast tests</b>\n-Dgroups=fast\n<size:12>no Docker</size>" as S2 <<test>>
   rectangle "<b>3 · Full build</b>\nclean verify\n<size:12>Docker: MySQL + MongoDB</size>" as S3 <<test>>
+  rectangle "<b>4 · Lab checks</b>\nten starting checks\n<size:12>Docker: MySQL</size>" as S4 <<test>>
+  rectangle "<b>5 · One sale in Chrome</b>\nnpm run e2e\n<size:12>packaged app + MySQL</size>" as S5 <<test>>
   rectangle "<b>On failure</b>\nprint failing\nSurefire .txt reports" as F <<warning>>
   rectangle "<b>Always: upload</b>\n<b>test-results</b>\n<b>jacoco-reports</b>" as U <<highlight>>
 }
@@ -25,13 +27,19 @@ package "Hosted services, not in build.yml" as Hosted {
 
 T --> S0
 T --> Front
-S0 -right-> S1
-S1 -[$OK]right-> S2
-S2 -[$OK]right-> S3
-S1 -[$ERR]down-> F
-S2 -[$ERR]down-> F
-S3 -[$ERR]down-> F
-F -right-> U
-S3 -[$OK]down-> U
-S3 -[$KEY]up-> R : status check
+S0 -down-> S1
+S1 -[$OK]down-> S2
+S2 -[$OK]down-> S3
+S3 -[$OK]down-> S4
+S4 -[$OK]down-> S5
+S1 -[$ERR]right-> F
+S2 -[$ERR]right-> F
+S3 -[$ERR]right-> F
+S4 -[$ERR]right-> F
+S5 -[$ERR]right-> F
+S5 -[$OK]down-> U
+F -down-> U
+Job -[$KEY]down-> R : status check
+Front -[hidden]down-> Z
+R -[hidden]right- Z
 @enduml

@@ -4,7 +4,7 @@ description: Add an adapter for another stock price provider and prove that the 
 
 # Lab 1 · A new price provider
 
-**[Public checks](../LABS.md#public-checks)** · [Lab1Checks.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab1Checks.java) · `./mvnw test -Dtest=Lab1Checks`. The reference adapter passes all eight checks. Copy and adapt the provider setup for option B.
+**[Public checks](../LABS.md#public-checks)** · [Lab1Checks.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/Lab1Checks.java) · `./mvnw test -Dtest=Lab1Checks`. The reference adapter passes all eight checks. For test option B ([section 5](#5-tests-prove-the-adapter-works-without-breaking-the-hexagon)), copy it and adapt the provider setup.
 
 **About 3 hours**, plus about an hour and a half of reading: [stages 4 to 9](../../tutorial/sellStocks/SELL-STOCK-04-HTTP-AND-PORTS.md) of the Sell Stock Deep Dive show the ports and adapters this lab uses.
 
@@ -50,7 +50,7 @@ The selected provider must meet these criteria:
 
 {% hint style="warning" %}
 
-**A local demonstration is enough.** Choose a real provider and model its documented JSON in a local HTTP stub. You can complete this lab without a subscription or a real key. If you also try a live request, check the current plan and supported symbols first.
+**A local demonstration is enough.** Choose a real provider and model its documented JSON in a local HTTP stub. You can complete this lab without a subscription or a real key. If you also try a live request, check the current plan first and use a US stock such as `AAPL`: many free plans have no other markets.
 
 {% endhint %}
 
@@ -159,13 +159,15 @@ To set the variable, write `export TWELVE_DATA_API_KEY=your_key` before you star
 
 Your adapter must handle, at minimum:
 
-* a well-formed ticker that the provider does not recognise, including an error encoded in a successful HTTP response,
+* a well-formed ticker that the provider does not recognize, including an error encoded in a successful HTTP response,
 * rate limit exceeded (HTTP 429 or provider-specific message),
 * provider downtime or a network timeout.
 
 **Deliverable:** a short note, in a file `LAB-1-NOTES.md` at the root of your copy, describing how your adapter translates those cases into exceptions used by the application (or a consistent exception strategy already present in the codebase).
 
-Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503. The Finnhub and Alpha Vantage adapters translate unusable prices, including zero, into this provider error. Compare that with a malformed ticker rejected locally with 400.
+Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), and `MarketDataExceptionHandler` turns it into HTTP 503.
+
+**An unusable price is also a provider error.** `Price.of` rejects zero, and a value that rounds to zero such as 0.004, with an exception that becomes 400. The user did nothing wrong, so catch it in your adapter and throw `ExternalApiException`. Do the same when the answer is not valid JSON. A malformed ticker is different: HexaStock rejects it with 400 before it calls your adapter.
 
 ### 5) Tests (prove the adapter works without breaking the hexagon)
 
@@ -190,7 +192,7 @@ Write one of these. With either one, also test the three error cases in section 
 * If you copied `@Cacheable` from the other adapters, clear the cache `stockPrices` before you quote the same ticker at a new price. Otherwise the second quote returns the first price.
 * Verify the same sell flow and financial result through HTTP, including the external-provider mapping.
 
-Either test option earns the same credit. Use a local HTTP stub and a fictional key for the assessed run. Include a realistic success response and an error response in the format of your chosen provider. A live subscription is optional. Distinguish invalid input rejected before the provider call from a well-formed ticker that the provider cannot price. Record the expected error for each. If your adapter caches quotes, clear the cache between price changes.
+Either test option earns the same credit. Use a local HTTP stub and a fictional key for the assessed run. Include a realistic success response and an error response in the format of your chosen provider. A live subscription is optional. Distinguish invalid input rejected before the provider call from a well-formed ticker that the provider cannot price. Record the expected error for each.
 
 ## See your prices in the running application
 
@@ -212,7 +214,9 @@ The access token lasts 10 minutes. If a request answers 401, sign in again. If y
 
 For either option, demonstrate the following sale through your adapter. With A, a short manual record in `LAB-1-NOTES.md` is enough. With B, point to the automated assertions. Start with a deposit of 10,000. Buy 10 AAPL at 100 and 5 at 120, then sell 12 at 150. Expect proceeds of 1,800, cost of 1,240, profit of 560, a balance of 10,200 and three shares left at 120. Check the three quote requests at the stub before loading the holdings. Inspect the remaining quantity and history after the sale. Reading holdings can fetch another quote, so keep the last stub response available.
 
-Clear any cached quote and make the next quote fail. Show that the rejected sale creates no new movement. A malformed ticker rejected locally should never reach the provider. Include these observations alongside your error mapping.
+**Does your adapter have `@Cacheable`?** Then the second purchase gets the first price. For a manual sale, start the application with the argument `--spring.cache.type=none`. With Maven, add `-Dspring-boot.run.arguments=--spring.cache.type=none`, or, if you select by property, `"-Dspring-boot.run.arguments=--stock.price.provider=twelvedata --spring.cache.type=none"`. In a test, clear the cache `stockPrices` before each new quote.
+
+Now make the next quote fail. Show that the rejected sale creates no new movement. A malformed ticker rejected locally should never reach the provider. Include these observations alongside your error mapping.
 
 ## Proof of Hexagonal Architecture (mandatory explanation)
 
@@ -224,7 +228,7 @@ Write a short explanation (8–12 lines) in `LAB-1-NOTES.md`, answering:
 
 Also run `./mvnw test -Dgroups=architecture` and show that all architecture rules still pass.
 
-Support your answer with a test that would fail if your adapter were bypassed. What does the architecture check establish and what does it leave to your HTTP test?
+Show also that the application really used your adapter. With test option A, show the requests that your stub received. With option B, show the test that counts them. Then say in one sentence what the architecture rules cannot prove.
 
 ## Success criteria
 

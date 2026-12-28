@@ -8,11 +8,13 @@
 
 Use a `watchlist` table and child `alert_entry` rows. Match the watchlist ID and foreign key types. For UUID strings use `VARCHAR(36)` on both sides. Use a bounded ticker and a decimal threshold with scale two. Choose a precision that covers your documented range and validate it before storage.
 
-Enforce `UNIQUE(watchlist_id, ticker, threshold_price)` in addition to the aggregate check. Test a second save that retains existing alerts. Replacing all children can schedule inserts before deletes and cause a false duplicate. Choose one of the following strategies and justify it.
+Enforce `UNIQUE(watchlist_id, ticker, threshold_price)` in addition to the aggregate check. Test a second save that retains existing alerts. Replacing all children can schedule inserts before deletes and cause a false duplicate.
+
+**Two users can edit the same list at the same time.** Without protection, both load the same list and the second save can undo the first one. Choose a lock or a version, and justify your choice.
 
 For the locking option, acquire a write lock (`PESSIMISTIC_WRITE`) on the parent before reading the state used to decide the edit. Keep the read, business decision and save in one transaction. Follow the same protocol for every writer.
 
-For the version option, prove that a stale edit is detected even if only child rows change. Retry a transient conflict by starting a new transaction, reading fresh data and applying the command again with a bounded retry policy. Check which exceptions your adapter actually produces. A unique constraint can reject a duplicate before a version check. Handle that duplicate as a business conflict. `PESSIMISTIC_FORCE_INCREMENT` takes a pessimistic lock on a versioned entity.
+For the version option, prove that a stale edit is detected even if only child rows change. Retry a transient conflict by starting a new transaction, reading fresh data and applying the command again with a bounded retry policy: HexaStock already has one, `@RetryOnWriteConflict` ([stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md#mongodb-detect-conflicts-and-retry)). Check which exceptions your adapter actually produces. A unique constraint can reject a duplicate before a version check. Handle that duplicate as a business conflict. `PESSIMISTIC_FORCE_INCREMENT` locks the list and always raises its version, also when only an alert changes.
 
 Coordinate two independent transactions with a bounded wait. Commit the successful changes. For two simultaneous additions of the same alert, expect one creation (201) and one duplicate response (409), with one stored alert. For two distinct alerts, both must survive. Read back the committed result in a fresh transaction.
 
