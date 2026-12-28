@@ -46,7 +46,7 @@ Stop after each pass. No database setup is necessary to understand the first map
 | Artifact | Role | Limit |
 |---|---|---|
 | [Behavioral scenarios](../tutorial/README.md) | Examples of required behavior | Feature files are documents, not Cucumber executions. |
-| [API reference](../stock-portfolio-api-specification.md) and [OpenAPI](https://github.com/alfredorueda/HexaStock/blob/main/doc/openapi.yaml) | HTTP requests, responses and errors | Maintained separately from generated SpringDoc output; drift is possible. |
+| [API reference](../stock-portfolio-api-specification.md) and [OpenAPI](https://github.com/alfredorueda/HexaStock/blob/main/doc/openapi.yaml) | HTTP requests, responses and errors | Maintained separately from generated SpringDoc output. `OpenApiContractTest` compares paths and response codes; the bodies can still drift. |
 | [Diagrams](../tutorial/sellStocks/diagrams/README.md) | Explain structure and execution | Diagrams do not execute or enforce the architecture. |
 | [ADRs](adr/README.md) | Record decisions and consequences | Alternatives are analysis, not necessarily measured experiments. |
 | [Tests](../tutorial/TESTING-STRATEGY.md) | Check selected properties | Passing tests do not prove every possible input, race or architectural rule. |

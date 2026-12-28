@@ -21,7 +21,7 @@ We do not add new Java features just to show them. Clarity for students comes fi
 | Area | Change |
 |---|---|
 | Starters | `spring-boot-starter-webmvc` (was `-web`), `spring-boot-starter-aspectj` (was `-aop`). Each test slice has its own starter: `-webmvc-test`, `-data-jpa-test`, `-data-mongodb-test`. |
-| Retries | Spring Retry is no longer managed by Boot. `RetryOnWriteConflictAspect` now uses the retry support built into Spring Framework (`org.springframework.core.retry`). Same policy: total attempts from the annotation, 50 ms delay, last exception rethrown. |
+| Retries | Spring Retry is no longer managed by Boot. `RetryOnWriteConflictAspect` now uses the retry support built into Spring Framework (`org.springframework.core.retry`). Same policy: total attempts from the annotation, 50 ms delay, last exception rethrown. Since December 2026 a MongoDB write conflict that outlasts the attempts becomes a `ConcurrencyFailureException`, and the API answers 409. |
 | JSON | Jackson 3 (`tools.jackson`). Three Jackson 2 behaviors are kept on purpose so the API does not change: fields in declaration order; a missing or null quantity is read as 0, so the domain answers `400 Invalid Quantity`; and extra content after the request body is ignored (Jackson 3 would answer `400`). |
 | Errors | Spring Framework 7 no longer writes `"type": "about:blank"` in problem responses. RFC 9457 says a missing `type` means `about:blank`, so clients see the same meaning. Status, title and detail are unchanged. |
 | MongoDB | `spring.mongodb.uri` replaces `spring.data.mongodb.uri`. |

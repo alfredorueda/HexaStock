@@ -122,8 +122,10 @@ in|Input|Invalid ticker or quantity → 400
 app|Load and quote|Unknown portfolio → 404|Provider failure → 503
 domain|Trade rules|Missing holding → 404|Insufficient cash or shares → 409
 =Deposits and withdrawals
+in|Input|Missing or too large amount → 400
 app|Load|Unknown portfolio → 404
-domain|Cash rules|Invalid amount → 400|Insufficient cash → 409
+domain|Cash rules|Amount not positive → 400|Insufficient cash → 409
+=Two requests on one portfolio can also end in 409.
 
 testing-traceability-chain|flow|Traceability   /   US-07.FIFO-2|From acceptance criteria to assertions
 ext|Specification|US-07 → sale acceptance criteria

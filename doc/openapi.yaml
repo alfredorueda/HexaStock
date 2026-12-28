@@ -763,7 +763,7 @@ components:
                 detail: "Withdrawal amount must be positive"
 
     InsufficientFunds:
-      description: Insufficient funds in portfolio
+      description: Insufficient funds in portfolio, or concurrent update after retries
       content:
         application/problem+json:
           schema:

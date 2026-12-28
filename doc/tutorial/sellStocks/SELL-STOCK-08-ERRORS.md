@@ -26,6 +26,7 @@ Three `@ControllerAdvice` classes answer a failed sale, each in the web adapter 
 | Ticker not held | `Portfolio.sell(...)` | `HoldingNotFoundException` | 404 / Holding Not Found | Portfolio |
 | Not enough shares | `Holding.sell(...)` | `ConflictQuantityException` | 409 / Conflict Quantity | Portfolio |
 | Quote provider failure | Market data provider adapter | `ExternalApiException` | 503 / External API Error | Market data |
+| Another request keeps changing the same portfolio | Database, after the [retries](SELL-STOCK-07-CONSISTENCY.md#mongodb-detect-conflicts-and-retry) | `ConcurrencyFailureException` | 409 / Concurrent Update | Portfolio |
 
 A missing portfolio is an **application exception**: there is no aggregate to call yet. A missing holding or too few shares raise **domain exceptions** inside the aggregate.
 

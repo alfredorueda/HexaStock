@@ -53,7 +53,7 @@ Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) b
 
 The Finnhub and Alpha Vantage adapters cache by ticker; the two demonstration adapters do not. Buy, sell, `GET /api/stocks/{symbol}` and the holdings report all use the selected adapter, and so its cache. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
 
-Four handlers map 15 known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler`, `IdentityExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of its feature or of `shared`. `SecurityProblems`, in `bootstrap`, answers a request without a valid token with a 401 of the same shape, before any controller runs. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
+Four handlers map the known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler`, `IdentityExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of its feature or of `shared`. `SecurityProblems`, in `bootstrap`, answers a request without a valid token with a 401 of the same shape, before any controller runs. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
 
 ## Verification and its limits
 
