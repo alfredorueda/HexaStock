@@ -4,7 +4,7 @@ description: Distinguish business invariants, transactions and concurrency.
 
 # 7. Protect consistency
 
-![Stage 7 of 9](../../../.gitbook/assets/read-sell-path-7.png)
+![Stage 7 of 9](../../../.gitbook/assets/sell-path-7.png)
 
 **Time:** 15–20 min.
 
@@ -52,9 +52,9 @@ Optional<PortfolioJpaEntity> findByIdForUpdate(@Param("id") String id);
 
 For example, two requests both want the same 10 shares. They must not both succeed using the original state:
 
-![JPA makes the second seller wait for the lock; MongoDB makes it retry; then it gets 409](../../../.gitbook/assets/read-sell-two-sellers.png)
+![JPA makes the second seller wait for the lock; MongoDB makes it retry; then it gets 409](../../../.gitbook/assets/sell-two-sellers.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-two-sellers.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-two-sellers.svg)
 
 The quote is fetched while the lock is held, so a slow provider holds the lock longer.
 

@@ -6,9 +6,9 @@ The current baseline keeps history separate and coordinates writes synchronously
 
 ## Four options
 
-![Four alternatives for transaction history. The current version commits separate records together.](../../../.gitbook/assets/read-arch-history-options.png)
+![Options A to D in four panels, each with its main question; option B, separate records in one database transaction, is the baseline](../../../.gitbook/assets/arch-history-options.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-history-options.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-history-options.svg)
 
 | Option | When it may help | Main cost or question |
 |---|---|---|

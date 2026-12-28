@@ -2,13 +2,13 @@
 
 Editable PlantUML sources and their SVG/PNG renders should describe the same behavior. The book uses PNG copies under `.gitbook/assets`; SVG links provide a full-size view. Preserve each image's aspect ratio: do not force both width and height.
 
-## Figures for the reading column
+## Reading the diagrams
 
-For a dense diagram, show the key steps at book width and link to the detailed SVG underneath. On a 768 px column, aim for body labels of at least 16 px. Check the shortest side of the viewport when the reader opens a tall figure. Higher PNG resolution alone does not enlarge labels. Check the home cards separately at about 247 px wide.
+Keep the complete diagram in the chapter. For concurrent requests, keep the time axis or lifelines so readers can see which operations overlap, wait or retry. Check the figure in the page and in the enlarged viewer before changing it.
 
-The `read-*.png` assets have their own [editable sources](https://github.com/alfredorueda/HexaStock/tree/main/doc/diagrams/reading). Edit the lesson text files or the drawing functions, then run `python3 doc/diagrams/reading/render.py` with `rsvg-convert` installed. The script writes the SVG and PNG under `reading/Rendered` and copies the PNG to the book. Review the paired detail source whenever the content changes. The book’s five sale panels share a single domain step and retain both complete sequence diagrams as references.
+The [sale comparison](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) also offers a large-print walkthrough in a disclosure. To update those five optional panels, edit [sale.txt](https://github.com/alfredorueda/HexaStock/blob/main/doc/diagrams/reading/sale.txt) and run `python3 doc/diagrams/reading/render.py` with `rsvg-convert` installed. This leaves both original sequences intact.
 
-Run `python3 scripts/check-book-figures.py` from the repository root. It checks the PNG copies and estimates label sizes for the reading column, the six card covers and a 1360 × 800 viewer. These are editorial checks. Inspect screenshots, attributed bitmaps, Mermaid and mobile layouts separately.
+Run `python3 scripts/check-book-figures.py` to check the book copies and the label sizes of the large-print panels.
 
 ## Sources and exceptions
 
@@ -18,9 +18,9 @@ For a source `name.puml`, keep `Rendered/name.svg` and `Rendered/name.png` besid
 
 Every PlantUML diagram includes one shared style, [`style/hexastock-style.puml`](style/hexastock-style.puml), and tags each element with its role. The role sets the color, so a port or an adapter looks the same on every page. The tag itself is not printed.
 
-![Colours for the domain, application, ports, adapters, surrounding systems, tests, warnings and results.](../../.gitbook/assets/read-hexastock-legend.png)
+![HexaStock diagram legend: one color per role, and the arrow styles for calls, source dependencies, implementations, errors and key arrows](../../.gitbook/assets/hexastock-legend.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/style/Rendered/hexastock-legend.svg)
+[Open the full-size legend (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/style/Rendered/hexastock-legend.svg)
 
 | Tag | Color | Use it for |
 | --- | --- | --- |

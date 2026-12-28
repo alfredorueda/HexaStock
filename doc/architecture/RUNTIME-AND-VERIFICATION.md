@@ -41,9 +41,9 @@ When a use case fails, its transaction normally rolls back. `SessionService` nee
 
 JPA's single-portfolio lookup is also used by reading/reporting services; there is no distinct unlocked adapter lookup. MongoDB uses a transaction-scoped version map for loaded portfolios, with a current-version fallback when no original version is recorded. That fallback is not a universal stale-object check. Sessions in `identity` are protected in the same way: a locking query with JPA, conflict detection and a retry with MongoDB.
 
-![On a write conflict, rollback precedes a new attempt that loads the portfolio again.](../../.gitbook/assets/read-arch-retry-around-transaction.png)
+![The retry aspect wraps the transactional use case: load, quote, decide, save; a write conflict rolls back and tries again](../../.gitbook/assets/arch-retry-around-transaction.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-retry-around-transaction.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-retry-around-transaction.svg)
 
 The retry aspect in `bootstrap` recognizes concurrency errors from either adapter. It uses Spring Framework's built-in retry support (`org.springframework.core.retry`), not the Spring Retry library. Its normal service-entry ordering puts retry outside the transaction, allowing a fresh transaction per attempt. Three attempts are the default, not three retries after the first. A repeated attempt may get a different quote or reject the operation after re-reading state. Retry does not make repeated HTTP requests idempotent.
 
@@ -63,9 +63,9 @@ Run the fast tests first with `./mvnw test -Dgroups=fast`. They need no Docker. 
 
 {% endhint %}
 
-![Three nested test commands: clean verify runs everything, -Dgroups=fast runs tagged tests without Docker, -Dgroups=architecture runs only ArchUnit](../../.gitbook/assets/read-arch-test-commands.png)
+![Three nested test commands: clean verify runs everything, -Dgroups=fast runs tagged tests without Docker, -Dgroups=architecture runs only ArchUnit](../../.gitbook/assets/arch-test-commands.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-test-commands.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-test-commands.svg)
 
 Surefire runs every test class whose name ends in `Test` or `Tests`, so `*IntegrationTest` classes run there too; there is no Failsafe step. JUnit tags choose a subset. Tests without the `fast` tag run only in a build without `-Dgroups`, such as `./mvnw clean verify`.
 

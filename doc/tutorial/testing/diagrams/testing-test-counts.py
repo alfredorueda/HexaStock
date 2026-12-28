@@ -75,7 +75,7 @@ class Svg:
                  f'text-anchor="{anchor}" xml:space="preserve">{spans}</text>')
 
     def title(self, kicker, text, y=34):
-        self.text(self.w / 2, y, kicker.upper(), 16, BRAND, "bold", "middle")
+        self.text(self.w / 2, y, kicker.upper(), 13.5, BRAND, "bold", "middle")
         self.text(self.w / 2, y + 30, text, 24, TITLE, "bold", "middle")
 
     markers = set()
@@ -104,16 +104,16 @@ COUNTED_ON = "28 December 2026"
 ROWS = [  # label, tool, tests (as counted by Surefire), in the fast group?, note on what it starts
     ("Domain", "JUnit", 168, True, ""),
     ("Services and bootstrap", "Mockito", 79, True, ""),
-    ("Mappers and price adapters", "JUnit, WireMock", 56, True, ""),
+    ("Mappers, market-data adapters", "JUnit, WireMock", 56, True, ""),
     ("Architecture rules", "ArchUnit", 60, True, ""),
-    ("REST web slices", "@WebMvcTest", 40, False, "MVC, no Docker"),
+    ("REST web slices", "@WebMvcTest", 40, False, "starts Spring MVC, no Docker"),
     ("Database adapters", "Testcontainers", 40, False, "needs Docker"),
     ("Assembled application", "@SpringBootTest", 83, False, "needs Docker"),
 ]
 
 
 def main():
-    W = 740
+    W = 860
     total = sum(r[2] for r in ROWS)
     fast = sum(r[2] for r in ROWS if r[3])
     svg = Svg(W, 520)
@@ -122,30 +122,30 @@ def main():
 
     fast_fill, fast_border = "#7CC4C8", ROLE["test"][1]
     slow_fill, slow_border = "#F2B98A", ROLE["adapter_in"][1]
-    x0, scale, y = 308, 2.1, 128
+    x0, scale, y = 290, 3.0, 128
     for label, tool, n, is_fast, needs in ROWS:
         if not is_fast and label == "REST web slices":
             y += 16
             svg.line(28, y - 10, W - 28, y - 10, LINE_SOFT, 1, "3 4")
-        svg.text(x0 - 16, y + 20, label, 19, INK, "bold", "end")
-        svg.text(x0 - 16, y + 38, tool, 16, INK_SOFT, anchor="end")
+        svg.text(x0 - 16, y + 20, label, 16, INK, "bold", "end")
+        svg.text(x0 - 16, y + 38, tool, 13.5, INK_SOFT, anchor="end")
         bw = n * scale
         svg.rect(x0, y + 6, bw, 30, fast_fill if is_fast else slow_fill,
                  fast_border if is_fast else slow_border, 1.4, rx=4)
-        svg.text(x0 + bw + 10, y + 27, str(n), 19, TITLE, "bold")
+        svg.text(x0 + bw + 10, y + 27, str(n), 17, TITLE, "bold")
         if needs:
-            svg.text(538, y + 27, needs, 16, ROLE["adapter_in"][2])
+            svg.text(600, y + 27, needs, 14.5, ROLE["adapter_in"][2])
         y += 50
 
     ly = y + 26
-    lx = 54
+    lx = 150
     svg.rect(lx, ly - 14, 18, 18, fast_fill, fast_border, 1.4, rx=3)
     svg.rich(lx + 26, ly, [("-Dgroups=fast", INK, "bold"), (f"  {fast} tests", INK_SOFT, "normal")], 14.5)
     svg.rect(lx + 330, ly - 14, 18, 18, slow_fill, slow_border, 1.4, rx=3)
     svg.rich(lx + 356, ly, [("outside the fast group", INK, "bold"), (f"  {total - fast} tests", INK_SOFT, "normal")],
              14.5)
-    svg.text(W / 2, ly + 34, f"Counted in {COUNTED_ON}. See "
-             "target/surefire-reports for current counts.", 16, INK_SOFT, anchor="middle", style="italic")
+    svg.text(W / 2, ly + 34, f"Counted on {COUNTED_ON}. "
+             "See current counts in target/surefire-reports.", 13.5, INK_SOFT, anchor="middle", style="italic")
     svg.h = ly + 52
     svg.save(Path(__file__).resolve().parent / "Rendered", NAME)
 

@@ -25,9 +25,9 @@ A signal carries the watchlist ID, owner and list names, ticker, threshold, obse
 
 The two query methods only read. The sentinel use case as a whole has an effect: it sends notifications.
 
-![A cycle reads active tickers, fetches quotes and signals each matching alert.](../../../.gitbook/assets/read-market-sentinel-detection-flow.png)
+![Proposed detection cycle](../../../.gitbook/assets/market-sentinel-detection-flow.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
 The scheduler is an inbound adapter:
 
@@ -72,9 +72,9 @@ Also test a price equal to the threshold, no active alerts (no price call at all
 
 **Checkpoint:** a price dipped below the threshold between two polls but was above it at both. Can the sentinel see it?
 
-![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/read-watchlist-missed-between-polls.png)
+![An illustrative price dips below 140 between two polls; every observed quote is above 140](../../../.gitbook/assets/watchlist-missed-between-polls.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
+[Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/watchlist-missed-between-polls.svg)
 
 ## See a signal arrive
 

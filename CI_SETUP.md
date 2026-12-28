@@ -2,9 +2,9 @@
 
 **Goal:** understand which checks the repository runs and where their evidence is produced.
 
-![The Java job checks architecture, fast tests, the full build, the starting checks of the labs and one sale in Chrome. The frontend job runs in parallel.](.gitbook/assets/read-ci-pipeline.png)
+![The job build-and-test runs five test steps in order: architecture rules, fast tests, full build, lab checks and one sale in Chrome. The job frontend checks the React application. The ruleset and SonarCloud sit outside them](.gitbook/assets/ci-pipeline.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/Rendered/ci-pipeline.svg)
+[Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/diagrams/Rendered/ci-pipeline.svg)
 
 ## The checked-in workflow
 

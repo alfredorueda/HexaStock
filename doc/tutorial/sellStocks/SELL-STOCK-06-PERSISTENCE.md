@@ -4,7 +4,7 @@ description: Explain mapping, identity, FIFO order and query costs.
 
 # 6. Save and reload the aggregate
 
-![Stage 6 of 9](../../../.gitbook/assets/read-sell-path-6.png)
+![Stage 6 of 9](../../../.gitbook/assets/sell-path-6.png)
 
 **Time:** 15–20 min.
 
@@ -25,9 +25,9 @@ public void savePortfolio(Portfolio portfolio) {
 
 The adapter maps the domain object into a separate JPA object graph. Domain classes are not Hibernate entities, so Hibernate does not track their changes.
 
-![The JPA adapter maps the portfolio and calls Spring Data. Hibernate can defer SQL until flush.](../../../.gitbook/assets/read-sell-persistence-adapter.png)
+![JPA adapter maps Portfolio to PortfolioJpaEntity and saves through Spring Data; SQL reaches MySQL inside the surrounding transaction](../../../.gitbook/assets/sell-persistence-adapter.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-persistence-adapter.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-persistence-adapter.svg)
 
 ## Preserve meaning across the boundary
 

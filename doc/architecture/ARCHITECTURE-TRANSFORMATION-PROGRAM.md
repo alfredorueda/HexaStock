@@ -27,9 +27,9 @@ Finish each session by explaining the result to another reader. If the learner c
 
 ## Extension choices
 
-![Five choices for extending or comparing providers, storage, policy, input adapters and features.](../../.gitbook/assets/read-arch-extension-map.png)
+![Where extensions A to E land: a quote provider (Lab 1) and the watchlist (Lab 3) near market data; storage adapters, lot selection (Lab 2) and a new inbound adapter inside portfolio](../../.gitbook/assets/arch-extension-map.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-extension-map.svg)
+[Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-extension-map.svg)
 
 ### A. Add a quote provider (Lab 1)
 

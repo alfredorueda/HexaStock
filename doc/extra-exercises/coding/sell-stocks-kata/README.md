@@ -4,9 +4,9 @@
 
 In this kata you build one small application, a portfolio that sells shares with FIFO cost basis, in four exercises. You start with the domain in plain Java and finish with a REST API, a database and two sales at the same moment. Every exercise grows the same project and adds one architecture idea.
 
-![Four exercises, from the inside out: the domain, a hexagon of ports, real adapters, then two sales at once](../../../../.gitbook/assets/read-kata-four-exercises.png)
+![Four exercises, from the inside out: the domain, a hexagon of ports, real adapters, then two sales at once](../../../../.gitbook/assets/kata-four-exercises.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/coding/sell-stocks-kata/diagrams/Rendered/kata-four-exercises.svg)
+[Open the full-size roadmap (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/coding/sell-stocks-kata/diagrams/Rendered/kata-four-exercises.svg)
 
 | Exercise | You build | Architecture idea |
 |---|---|---|
@@ -27,9 +27,9 @@ Each exercise takes a first session of 2 h plus 2 to 5 more hours. Exercise 3 is
 
 The requirements are two files: the [sell-stocks specification](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/sell-stocks-spec.md), with the acceptance criteria AC-01 to AC-24, and its [class diagram](https://github.com/alfredorueda/HexaStock/blob/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.puml). Exercise 1 turns them into code. Exercises 2 to 4 keep every rule and build around it.
 
-![The domain of the kata: Portfolio, Holding and Lot, with their value objects](../../../../.gitbook/assets/read-kata-domain-class-diagram.png)
+![The domain of the kata: Portfolio, Holding and Lot, with their value objects](../../../../.gitbook/assets/kata-domain-class-diagram.png)
 
-[Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.svg)
+[Open the full-size class diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/extra-exercises/coding/sell-stocks-kata/docs/self-paced-assignments/spec/domain-class-diagram.svg)
 
 A `+` marks a public method and a `~` a package-private one. Only classes of the same package may call the `~` methods: `Portfolio` calls `Holding`, and `Holding` calls `Lot`.
 
