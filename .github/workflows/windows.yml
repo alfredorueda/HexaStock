@@ -1,0 +1,115 @@
+# The commands that students type on Windows. GitHub's Windows machines cannot run our
+# databases (Linux containers), so the tests that need Docker run only in build.yml.
+#
+# To start it: Actions > Windows check > Run workflow. It also runs by itself when a pull
+# request changes one of the files below.
+name: Windows check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/windows.yml
+      - .mvn/**
+      - mvnw*
+      - scripts/compare-sale-domains.sh
+
+permissions:
+  contents: read
+
+jobs:
+  windows-java:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      # Numbers as on a computer in Catalan: 1.234,50
+      JAVA_TOOL_OPTIONS: -Duser.language=ca -Duser.country=ES
+    defaults:
+      run:
+        shell: powershell   # Windows PowerShell 5.1, the one that Windows includes
+        working-directory: Pràctiques DSI
+
+    steps:
+      - name: Line endings, as Git for Windows installs them
+        working-directory: .
+        run: git config --global core.autocrlf true
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          path: Pràctiques DSI   # a space and an accent, as in many home folders
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Maven wrapper
+        run: .\mvnw.cmd -version
+
+      - name: Fast tests
+        run: .\mvnw.cmd -B -ntp test -Dgroups=fast
+
+      - name: Two test classes, with the quotes of the README
+        if: ${{ !cancelled() }}
+        run: .\mvnw.cmd -B -ntp test "-Dtest=PortfolioTest,HoldingTest"
+
+      # Without MySQL the application cannot start, but the log shows the profiles it received.
+      - name: Two Spring profiles, with the quotes of the README
+        if: ${{ !cancelled() }}
+        run: |
+          .\mvnw.cmd -B -ntp spring-boot:run "-Dspring-boot.run.profiles=jpa,mockfinhub" | Tee-Object run.log
+          if (-not (Select-String -SimpleMatch 'profiles are active: "jpa", "mockfinhub"' run.log)) { exit 1 }
+          exit 0
+
+      - name: Compare the sale in both versions, in Git Bash
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          # This checkout has only the last commit. Get the two that the script compares.
+          git fetch -q --depth=1 origin $(grep -oE '[0-9a-f]{40}' scripts/compare-sale-domains.sh)
+          bash scripts/compare-sale-domains.sh
+
+  windows-frontend:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+        working-directory: Pràctiques DSI/frontend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          path: Pràctiques DSI
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Pràctiques DSI/frontend/package-lock.json
+
+      - name: Install the dependencies
+        run: npm.cmd ci
+
+      - name: Code style
+        run: npm.cmd run lint
+
+      - name: Unit and component tests
+        if: ${{ !cancelled() }}
+        run: npm.cmd test
+
+      - name: Type check and production build
+        if: ${{ !cancelled() }}
+        run: npm.cmd run build
+
+      - name: The development server answers
+        if: ${{ !cancelled() }}
+        run: |
+          Start-Process npm.cmd "run dev" -NoNewWindow
+          curl.exe --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 http://localhost:5173 -o NUL

@@ -30,6 +30,18 @@ This job has a 20-minute timeout. A successful build is a test result, not a dep
 
 `frontend` checks the [React front end](doc/frontend/FRONTEND.md) with Node 24, in the `frontend/` folder: `npm ci`, `npm run lint`, `npm test` and `npm run build`. It needs neither Java nor Docker. The complete set of browser tests (three screen sizes, two themes, several sessions) runs only on your computer: [how to run it](https://github.com/alfredorueda/HexaStock/blob/main/frontend/README.md).
 
+## The check on Windows
+
+[windows.yml](https://github.com/alfredorueda/HexaStock/blob/main/.github/workflows/windows.yml) runs on Windows the commands that students type there:
+
+* in PowerShell, the Maven wrapper, the fast tests and the options between quotes;
+* in Git Bash, the [comparison of the two sales](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md);
+* the front end, with its tests and its development server.
+
+The project folder has a space and an accent in its name, like many home folders, and Java uses Catalan number formats. The tests that need Docker are not here: GitHub's Windows machines cannot run the Linux containers of MySQL and MongoDB.
+
+To start it, open **Actions**, choose **Windows check** and press **Run workflow**. It also runs when a pull request changes the wrapper, the comparison script or the check itself.
+
 ## Find the reports
 
 HexaStock is one Maven module, so every report is under the root `target/` folder.
