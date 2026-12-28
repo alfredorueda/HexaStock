@@ -46,4 +46,8 @@ class MongoPortfolioRepositoryContractTest extends AbstractPortfolioPortContract
     @Override @Test protected void getPortfoliosOf_returnsOnlyTheOwners()      { super.getPortfoliosOf_returnsOnlyTheOwners(); }
     @Override @Test protected void getPortfolioById_nonexistent_returnsEmpty() { super.getPortfolioById_nonexistent_returnsEmpty(); }
     @Override @Test protected void portfolioWithHoldingsAndLots_roundTrip()    { super.portfolioWithHoldingsAndLots_roundTrip(); }
+
+    @Override @Test protected void fifoSurvivesTimestampTiesAndPrecisionLoss() {
+        super.fifoSurvivesTimestampTiesAndPrecisionLoss();
+    }
 }

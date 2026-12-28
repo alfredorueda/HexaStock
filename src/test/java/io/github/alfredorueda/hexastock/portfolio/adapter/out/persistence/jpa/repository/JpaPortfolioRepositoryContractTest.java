@@ -116,4 +116,8 @@ class JpaPortfolioRepositoryContractTest extends AbstractPortfolioPortContractTe
         assertThat(foundMsft.getLots()).hasSize(1);
         assertThat(foundMsft.getTotalShares()).isEqualTo(ShareQuantity.of(15));
     }
+
+    @Override @Test protected void fifoSurvivesTimestampTiesAndPrecisionLoss() {
+        super.fifoSurvivesTimestampTiesAndPrecisionLoss();
+    }
 }
