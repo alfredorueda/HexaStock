@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="469" viewBox="0 0 640 469" font-family="Arial, Helvetica, sans-serif">
-<rect width="640" height="469" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="585" viewBox="0 0 640 585" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="585" fill="white"/>
 <title>GitHub Actions   /   build.yml · Two jobs run on a push or pull request</title>
 <text x="18" y="27" font-size="17" fill="#086F7D" font-weight="bold" text-anchor="start">GITHUB ACTIONS   /   BUILD.YML</text>
 <text x="18" y="61" font-size="26" fill="#102A43" font-weight="bold" text-anchor="start">Two jobs run on a push or pull request</text>
@@ -18,10 +18,18 @@
 <text x="106" y="290" font-size="19" fill="#1B4A90" font-weight="bold" text-anchor="middle">Full build</text>
 <text x="210" y="278" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">clean verify → MySQL and MongoDB</text>
 <text x="210" y="302" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">→ test and coverage reports</text>
-<text x="18" y="351" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Frontend job · Node.js</text>
-<rect x="18" y="367" width="604" height="48" rx="8" fill="#F3F7FA"/>
-<rect x="18" y="367" width="176" height="48" rx="8" fill="#FFE8D0"/>
-<text x="106" y="398" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">React</text>
-<text x="210" y="398" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Install → lint → test → build</text>
-<text x="18" y="447" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">The repository ruleset checks the required results on main.</text>
+<rect x="18" y="329" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="329" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="106" y="360" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">Lab checks</text>
+<text x="210" y="360" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Run the starting checks of the labs.</text>
+<rect x="18" y="387" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="387" width="176" height="48" rx="8" fill="#D8F1F2"/>
+<text x="106" y="418" font-size="19" fill="#0A5F64" font-weight="bold" text-anchor="middle">Chrome</text>
+<text x="210" y="418" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Buy and sell in the real application.</text>
+<text x="18" y="467" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">Frontend job · Node.js</text>
+<rect x="18" y="483" width="604" height="48" rx="8" fill="#F3F7FA"/>
+<rect x="18" y="483" width="176" height="48" rx="8" fill="#FFE8D0"/>
+<text x="106" y="514" font-size="19" fill="#8A4300" font-weight="bold" text-anchor="middle">React</text>
+<text x="210" y="514" font-size="19" fill="#102A43" font-weight="normal" text-anchor="start">Install → lint → test → build</text>
+<text x="18" y="563" font-size="18" fill="#086F7D" font-weight="bold" text-anchor="start">The repository ruleset checks the required results on main.</text>
 </svg>

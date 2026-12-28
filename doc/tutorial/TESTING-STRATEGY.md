@@ -84,7 +84,7 @@ A new test class runs under `-Dgroups=fast` only if it has `@Tag("fast")`. Leave
 
 For database-backed tests, start Docker. Testcontainers creates the databases; you do not need `docker compose`.
 
-CI runs the same steps in this order: `test -Dgroups=architecture`, `test -Dgroups=fast`, then `clean verify`.
+CI runs `test -Dgroups=architecture`, `test -Dgroups=fast` and `clean verify`, in this order. Then it runs the starting checks of the labs and one sale in Chrome ([CI configuration](../../CI_SETUP.md)).
 
 Surefire runs names matching `*Test` and `*Tests`, including `*IntegrationTest`. There is no Failsafe configuration. The Maven phase name alone does not describe a test's infrastructure needs. The `fast` tag does: a fast test needs no Docker, no Spring Boot application and no API key. (`StockPriceCacheTest` starts only a tiny Spring context to check the quote cache.)
 

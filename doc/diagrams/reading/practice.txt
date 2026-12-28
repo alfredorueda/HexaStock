@@ -137,6 +137,8 @@ ci-pipeline|map|GitHub Actions   /   build.yml|Two jobs run on a push or pull re
 test|Architecture|Check package dependencies.
 test|Fast|Run the tests tagged fast.
 app|Full build|clean verify → MySQL and MongoDB|→ test and coverage reports
+test|Lab checks|Run the starting checks of the labs.
+test|Chrome|Buy and sell in the real application.
 =Frontend job · Node.js
 in|React|Install → lint → test → build
 =The repository ruleset checks the required results on main.

@@ -36,7 +36,7 @@ Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so
    ./mvnw clean verify
    ```
 
-CI runs the same three steps in the same order. To run one test class, use `./mvnw test -Dtest=PortfolioTest`.
+CI runs the same three steps in the same order. Then it runs the [starting checks of the labs](doc/labs/LABS.md#public-checks) and one sale in Chrome ([CI configuration](CI_SETUP.md)). To run one test class, use `./mvnw test -Dtest=PortfolioTest`.
 
 Testcontainers starts its own databases. Starting Compose separately is unnecessary for the test suite.
 
