@@ -39,7 +39,8 @@ compare() (
     cd "$work/$name"
     mkdir empty classes
     find "$src/portfolio/domain" "$src/shared/domain" -name '*.java' > sources.txt
-    test_cp="classes:$junit"
+    # Git Bash changes this list into a Windows classpath only if the first part has a slash.
+    test_cp="./classes:$junit"
 
     # 1. Can javac build the production code with only the JDK?
     if javac -proc:none -cp empty -d classes @sources.txt 2>diagnostics; then

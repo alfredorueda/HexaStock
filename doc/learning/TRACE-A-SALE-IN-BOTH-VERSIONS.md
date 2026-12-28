@@ -84,7 +84,7 @@ The separate `AggregateRootOnlyTest` checks that callers outside the domain pack
 
 **Now remove the persistence libraries.** Maven normally puts the project’s dependencies on the classpath even when a test never calls them. Predict what happens if you take those libraries away **before compiling** the domain. Would taking them away **after compiling** give the same result?
 
-From the root of a full Git clone on `main`, run this command with Bash, Git, `tar` and JDK 25. The Maven wrapper downloads the required jars on first use.
+From the root of a full Git clone on `main`, run this command with Bash, Git, `tar` and JDK 25. The Maven wrapper downloads the required jars on first use. On Windows, run it in Git Bash, which is installed with Git.
 
 ```bash
 bash scripts/compare-sale-domains.sh
