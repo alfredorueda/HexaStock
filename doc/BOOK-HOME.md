@@ -2,7 +2,9 @@
 
 Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
-**[One sale, two architectures](learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
+**[One sale, two architectures](learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both versions use DDD. Follow Alice’s sale to see the business rules in a JPA entity and in a domain model independent of persistence.
+
+**[Starting a lab?](labs/LABS.md#public-checks)** Run the ten public starting checks first. Then use the examples for your lab to see what to build next.
 
 ![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../.gitbook/assets/hexastock-at-a-glance.png)
 
@@ -46,7 +48,7 @@ Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java 
 </tr>
 <tr>
 <td><strong>Labs</strong></td>
-<td>The three course labs, in order.</td>
+<td>Three labs, public checks and expected results.</td>
 <td><a href="labs/LABS.md">LABS.md</a></td>
 <td><a href="../.gitbook/assets/home-card-labs.png">home-card-labs.png</a></td>
 </tr>
@@ -83,7 +85,7 @@ HexaStock also has a front end, made with React. Create an account, buy and sell
 
 ## Labs
 
-Start with the [public checks for all three labs](labs/LABS.md#public-checks). Do the labs in this order.
+Each lab includes public tests and explains what already works on the starting revision. Do the labs in this order.
 
 1. [Lab 1 · A new price provider](labs/lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md): a new adapter behind an existing port.
 2. [Lab 2 · Lot selection policies](labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md): LIFO and HIFO next to FIFO, with the rules in the domain.
