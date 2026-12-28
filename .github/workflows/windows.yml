@@ -38,7 +38,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           path: Pràctiques DSI   # a space and an accent, as in many home folders
-          fetch-depth: 0   # the sale comparison reads two old commits
 
       - name: Set up JDK 25
         uses: actions/setup-java@v6
@@ -68,7 +67,10 @@ jobs:
       - name: Compare the sale in both versions, in Git Bash
         if: ${{ !cancelled() }}
         shell: bash
-        run: bash scripts/compare-sale-domains.sh
+        run: |
+          # This checkout has only the last commit. Get the two that the script compares.
+          git fetch -q --depth=1 origin $(grep -oE '[0-9a-f]{40}' scripts/compare-sale-domains.sh)
+          bash scripts/compare-sale-domains.sh
 
   frontend:
     runs-on: windows-latest
