@@ -2,6 +2,7 @@ package io.github.alfredorueda.hexastock.marketdata.infrastructure;
 
 import io.github.alfredorueda.hexastock.marketdata.domain.ExternalApiException;
 import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
+import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
 import io.github.alfredorueda.hexastock.shared.domain.Price;
 import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import org.springframework.beans.factory.annotation.Value;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import tools.jackson.databind.JsonNode;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
@@ -85,15 +87,15 @@ public class AlphaVantageStockPriceProvider implements StockPriceProvider {
         } catch (Exception e) {
             throw new ExternalApiException("Error communicating with Alpha Vantage API. Please check the value for alphaVantage.api.key in application.properties", e);
         }
-        double currentPrice;
+        Price price;
         try {
-            currentPrice = Double.parseDouble(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asString());
-        } catch (Exception e) {
+            price = Price.of(new BigDecimal(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asString()));
+        } catch (NumberFormatException | InvalidAmountException e) {
             throw new ExternalApiException("Could not parse price from Alpha Vantage response", e);
         }
         return new StockPrice(
                 ticker,
-                Price.of(currentPrice),
+                price,
                 LocalDateTime.now().atZone(ZoneId.of("Europe/Madrid")).toInstant()
         );
     }

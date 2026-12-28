@@ -167,8 +167,10 @@ public class Portfolio {
 
         Holding holding = findHolding(ticker)
                 .orElseThrow(() -> new HoldingNotFoundException("Holding not found in portfolio: " + ticker));
+        // Validate the resulting balance before any lot can be reduced.
+        Money balanceAfterSale = balance.add(price.multiply(quantity));
         SellResult result = holding.sell(quantity, price);
-        balance = balance.add(result.proceeds());
+        balance = balanceAfterSale;
 
         return result;
     }

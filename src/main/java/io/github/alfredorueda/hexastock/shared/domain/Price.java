@@ -33,10 +33,16 @@ public record Price(BigDecimal value) {
      */
     public Price {
         Objects.requireNonNull(value, "Price value must not be null");
-        if (value.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new InvalidAmountException("Price must be positive: " + value);
+        if (value.scale() < -1000 || value.scale() > 1000) {
+            throw new InvalidAmountException("The price has too many digits");
         }
         value = value.setScale(SCALE, ROUNDING_MODE);
+        if (value.precision() > 34) {
+            throw new InvalidAmountException("The price exceeds 32 whole digits and two decimals");
+        }
+        if (value.signum() <= 0) {
+            throw new InvalidAmountException("Price must be positive: " + value);
+        }
     }
 
     /**
