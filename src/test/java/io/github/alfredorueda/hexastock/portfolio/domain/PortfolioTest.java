@@ -376,4 +376,16 @@ class PortfolioTest {
             assertThrows(EntityExistsException.class, () -> portfolio.addHolding(holding2));
         }
     }
+
+    @Test
+    void balanceOverflowCannotConsumeLots() {
+        Portfolio account = Portfolio.create(ALICE, "Alice");
+        Money maximum = Money.of("9".repeat(32) + ".99");
+        account.deposit(maximum);
+        assertThrows(InvalidAmountException.class, () -> account.deposit(Money.of("0.01")));
+        account.buy(APPLE, ShareQuantity.of(1), Price.of(1));
+        assertThrows(InvalidAmountException.class, () -> account.sell(APPLE, ShareQuantity.of(1), Price.of(2)));
+        assertEquals(ShareQuantity.of(1), account.getHolding(APPLE).getTotalShares());
+        assertEquals(maximum.subtract(Money.of(1)), account.getBalance());
+    }
 }

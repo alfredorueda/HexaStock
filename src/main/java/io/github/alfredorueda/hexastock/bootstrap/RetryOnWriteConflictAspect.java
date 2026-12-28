@@ -29,7 +29,7 @@ import java.time.Duration;
  * <p>It uses the retry support built into Spring Framework
  * ({@code org.springframework.core.retry}). A write conflict is retried when it is
  * thrown directly or as the cause of another exception. When all attempts fail,
- * the last exception is rethrown unchanged.</p>
+ * MongoDB write conflicts become Spring concurrency failures. Other exceptions keep their type.</p>
  */
 @Aspect
 @Component
@@ -52,6 +52,12 @@ public class RetryOnWriteConflictAspect {
             return new RetryTemplate(policy).execute(joinPoint::proceed);
         } catch (RetryException ex) {
             Throwable last = ex.getLastException();
+            // The driver can report WriteConflict directly or inside a transaction failure.
+            for (Throwable cause = last; cause != null; cause = cause.getCause()) {
+                if (cause instanceof MongoException mongo && mongo.getCode() == 112) {
+                    throw new ConcurrencyFailureException("MongoDB write conflict", last);
+                }
+            }
             if (last instanceof RuntimeException runtimeException) {
                 throw runtimeException;
             }

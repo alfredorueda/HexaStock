@@ -10,21 +10,21 @@ import io.github.alfredorueda.hexastock.portfolio.application.port.in.PortfolioS
 import io.github.alfredorueda.hexastock.portfolio.application.port.in.ReportingUseCase;
 import io.github.alfredorueda.hexastock.portfolio.application.port.in.TransactionUseCase;
 import io.github.alfredorueda.hexastock.portfolio.application.port.in.ValueHistoryUseCase;
-import io.github.alfredorueda.hexastock.shared.domain.Ticker;
-import io.github.alfredorueda.hexastock.shared.domain.Money;
-import io.github.alfredorueda.hexastock.shared.domain.Price;
-import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
 import io.github.alfredorueda.hexastock.portfolio.domain.ConflictQuantityException;
 import io.github.alfredorueda.hexastock.portfolio.domain.HoldingNotFoundException;
-import io.github.alfredorueda.hexastock.portfolio.domain.reporting.ClosingValue;
-import io.github.alfredorueda.hexastock.portfolio.domain.reporting.HoldingPerformance;
 import io.github.alfredorueda.hexastock.portfolio.domain.InsufficientFundsException;
 import io.github.alfredorueda.hexastock.portfolio.domain.Portfolio;
 import io.github.alfredorueda.hexastock.portfolio.domain.PortfolioId;
 import io.github.alfredorueda.hexastock.portfolio.domain.SellResult;
+import io.github.alfredorueda.hexastock.portfolio.domain.reporting.ClosingValue;
+import io.github.alfredorueda.hexastock.portfolio.domain.reporting.HoldingPerformance;
 import io.github.alfredorueda.hexastock.portfolio.domain.transaction.DepositTransaction;
 import io.github.alfredorueda.hexastock.portfolio.domain.transaction.SaleTransaction;
 import io.github.alfredorueda.hexastock.portfolio.domain.transaction.TransactionId;
+import io.github.alfredorueda.hexastock.shared.domain.Money;
+import io.github.alfredorueda.hexastock.shared.domain.Price;
+import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
+import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import io.github.alfredorueda.hexastock.shared.domain.UserId;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -33,6 +33,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithAnonymousUser;
@@ -544,5 +545,15 @@ class PortfolioRestControllerTest {
             mockMvc.perform(get("/api/portfolios/{id}/value-history", PORTFOLIO_ID))
                     .andExpect(status().isNotFound());
         }
+    }
+
+    @Test
+    void exhaustedWriteConflictReturns409() throws Exception {
+        doThrow(new OptimisticLockingFailureException("conflict"))
+                .when(cashManagementUseCase).deposit(any(), any(), any());
+        mockMvc.perform(post("/api/portfolios/{id}/deposits", PORTFOLIO_ID)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"amount\":10}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.title").value("Concurrent Update"));
     }
 }

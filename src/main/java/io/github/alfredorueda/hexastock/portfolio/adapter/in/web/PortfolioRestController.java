@@ -27,12 +27,14 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.math.BigDecimal;
 import java.net.URI;
 import java.security.Principal;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -137,10 +139,11 @@ public class PortfolioRestController {
      */
     @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "400", description = "A portfolio ID is required", content = @Content)
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<PortfolioResponseDTO> getPortfolio(Principal principal, @PathVariable String id) {
-        Portfolio portfolio = portfolioLifecycleUseCase.getPortfolio(userOf(principal), PortfolioId.of(id));
+        Portfolio portfolio = portfolioLifecycleUseCase.getPortfolio(userOf(principal), PortfolioId.of(checkedId(id)));
         return ResponseEntity.ok(PortfolioResponseDTO.from(portfolio));
     }
 
@@ -176,10 +179,12 @@ public class PortfolioRestController {
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "409", description = "Concurrent update",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping("/{id}/deposits")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Void> deposit(Principal principal, @PathVariable String id, @RequestBody DepositRequestDTO request) {
-        cashManagementUseCase.deposit(userOf(principal), PortfolioId.of(id), requiredAmount(request.amount()));
+        cashManagementUseCase.deposit(userOf(principal), PortfolioId.of(checkedId(id)), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
 
@@ -204,7 +209,7 @@ public class PortfolioRestController {
     @PostMapping("/{id}/withdrawals")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Void> withdraw(Principal principal, @PathVariable String id, @RequestBody WithdrawalRequestDTO request) {
-        cashManagementUseCase.withdraw(userOf(principal), PortfolioId.of(id), requiredAmount(request.amount()));
+        cashManagementUseCase.withdraw(userOf(principal), PortfolioId.of(checkedId(id)), requiredAmount(request.amount()));
         return ResponseEntity.ok().build();
     }
     
@@ -239,7 +244,7 @@ public class PortfolioRestController {
     @PostMapping("/{id}/purchases")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Void> buyStock(Principal principal, @PathVariable String id, @RequestBody PurchaseDTO request) {
-        portfolioStockOperationsUseCase.buyStock(userOf(principal), PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+        portfolioStockOperationsUseCase.buyStock(userOf(principal), PortfolioId.of(checkedId(id)), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok().build();
     }
 
@@ -276,7 +281,7 @@ public class PortfolioRestController {
     @PostMapping("/{id}/sales")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<SaleResponseDTO> sellStock(Principal principal, @PathVariable String id, @RequestBody SaleRequestDTO request) {
-        SellResult result = portfolioStockOperationsUseCase.sellStock(userOf(principal), PortfolioId.of(id), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+        SellResult result = portfolioStockOperationsUseCase.sellStock(userOf(principal), PortfolioId.of(checkedId(id)), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
         return ResponseEntity.ok(new SaleResponseDTO(id, request.ticker(), request.quantity(), result));
     }
 
@@ -292,6 +297,7 @@ public class PortfolioRestController {
      */
     @ApiResponse(responseCode = "404", description = "Portfolio or holding not found",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "400", description = "A portfolio ID is required", content = @Content)
     @GetMapping("/{id}/transactions")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<TransactionDTO>> getTransactions(
@@ -302,7 +308,7 @@ public class PortfolioRestController {
 
         List<Transaction> transactions = transactionUseCase.getTransactions(
                 userOf(principal),
-                id,
+                checkedId(id),
                 Optional.ofNullable(type)
         );
 
@@ -313,11 +319,12 @@ public class PortfolioRestController {
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @ApiResponse(responseCode = "503", description = "Market data unavailable",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "400", description = "A portfolio ID is required", content = @Content)
     @GetMapping("/{id}/holdings")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<HoldingDTO>> getHoldings(Principal principal, @PathVariable String id) {
 
-        List<HoldingDTO> lHoldings = reportingUseCase.getHoldingsPerformance(userOf(principal), id).stream()
+        List<HoldingDTO> lHoldings = reportingUseCase.getHoldingsPerformance(userOf(principal), checkedId(id)).stream()
                 .map(hp -> new HoldingDTO(
                         hp.ticker(), hp.quantity(), hp.remaining(),
                         hp.averagePurchasePrice(), hp.currentPrice(),
@@ -342,10 +349,11 @@ public class PortfolioRestController {
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @ApiResponse(responseCode = "503", description = "Market data unavailable",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "400", description = "A portfolio ID is required", content = @Content)
     @GetMapping("/{id}/value-history")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<ClosingValueDTO>> getValueHistory(Principal principal, @PathVariable String id) {
-        List<ClosingValue> history = valueHistoryUseCase.getValueHistory(userOf(principal), PortfolioId.of(id));
+        List<ClosingValue> history = valueHistoryUseCase.getValueHistory(userOf(principal), PortfolioId.of(checkedId(id)));
         return ResponseEntity.ok(history.stream().map(ClosingValueDTO::from).toList());
     }
 
@@ -355,6 +363,15 @@ public class PortfolioRestController {
      */
     private static UserId userOf(Principal principal) {
         return UserId.of(principal.getName());
+    }
+
+    private static String checkedId(String id) {
+        if (id.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A portfolio ID is required");
+        }
+        // Both stores receive the same canonical spelling, including in the trade history.
+        return id.matches("(?i)[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+                ? id.toLowerCase(Locale.ROOT) : id;
     }
 
     private static Money requiredAmount(BigDecimal amount) {

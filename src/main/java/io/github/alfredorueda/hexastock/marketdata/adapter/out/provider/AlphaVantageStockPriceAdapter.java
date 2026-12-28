@@ -1,17 +1,20 @@
 package io.github.alfredorueda.hexastock.marketdata.adapter.out.provider;
 
 import io.github.alfredorueda.hexastock.marketdata.application.port.out.StockPriceProviderPort;
-import io.github.alfredorueda.hexastock.shared.domain.Price;
-import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
-import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import io.github.alfredorueda.hexastock.marketdata.domain.ExternalApiException;
+import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
+import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
+import io.github.alfredorueda.hexastock.shared.domain.Price;
+import io.github.alfredorueda.hexastock.shared.domain.Ticker;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.JsonNode;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.JsonNode;
+
+import java.math.BigDecimal;
 import java.time.Instant;
 
 /**
@@ -88,15 +91,15 @@ public class AlphaVantageStockPriceAdapter implements StockPriceProviderPort {
         } catch (Exception e) {
             throw new ExternalApiException("Error communicating with Alpha Vantage API. Check the environment variable ALPHA_VANTAGE_API_KEY", e);
         }
-        double currentPrice;
+        Price price;
         try {
-            currentPrice = Double.parseDouble(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asString());
-        } catch (Exception e) {
+            price = Price.of(new BigDecimal(responseJson.get(GLOBAL_QUOTE_FIELD).get("05. price").asString()));
+        } catch (NumberFormatException | InvalidAmountException e) {
             throw new ExternalApiException("Could not parse price from Alpha Vantage response", e);
         }
         return new StockPrice(
                 ticker,
-                Price.of(currentPrice),
+                price,
                 Instant.now()
         );
     }

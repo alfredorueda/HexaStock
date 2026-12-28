@@ -39,7 +39,7 @@ The concurrency reasoning therefore relies on the normal transactional use-case 
 
 `@RetryOnWriteConflict` is a custom annotation in `shared.application`. It has no framework imports; the use cases also use Jakarta `@Transactional`. `RetryOnWriteConflictAspect`, in the `bootstrap` package, implements the retry and orders it outside the transaction interceptor. It uses `RetryPolicy` and `RetryTemplate` from Spring Framework 7 (`org.springframework.core.retry`). The project does not use the separate Spring Retry library.
 
-The default is **three total attempts**, with **50 ms fixed backoff**. The exception families include Spring concurrency failures and all `MongoException` instances, also when they are the cause of another exception. This is broader than retrying only transient write-conflict labels. When all attempts fail, the last exception is rethrown unchanged.
+The default is **three total attempts**, with **50 ms fixed backoff**. The exception families include Spring concurrency failures and all `MongoException` instances, also when they are the cause of another exception. This is broader than retrying only transient write-conflict labels. After the last attempt MongoDB write conflicts (112) become Spring concurrency failures. Other failures retain their type.
 
 An annotation does not establish replay safety on its own. Review external effects, quote freshness, transaction propagation and the behavior when attempts are exhausted. The current mechanism is not HTTP request deduplication.
 

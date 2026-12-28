@@ -691,6 +691,15 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetail"];
                 };
             };
+            /** @description Concurrent update */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
         };
     };
     signOut: {
@@ -954,6 +963,13 @@ export interface operations {
                     "*/*": components["schemas"]["PortfolioResponseDTO"];
                 };
             };
+            /** @description A portfolio ID is required */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Sign in required */
             401: {
                 headers: {
@@ -993,6 +1009,13 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["ClosingValueDTO"][];
                 };
+            };
+            /** @description A portfolio ID is required */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Sign in required */
             401: {
@@ -1054,6 +1077,13 @@ export interface operations {
                     "*/*": components["schemas"]["TransactionDTO"][];
                 };
             };
+            /** @description A portfolio ID is required */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Sign in required */
             401: {
                 headers: {
@@ -1093,6 +1123,13 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["HoldingDTO"][];
                 };
+            };
+            /** @description A portfolio ID is required */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Sign in required */
             401: {
