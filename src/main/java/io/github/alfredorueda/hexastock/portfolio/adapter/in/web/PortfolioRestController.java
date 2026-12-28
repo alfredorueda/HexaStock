@@ -281,8 +281,9 @@ public class PortfolioRestController {
     @PostMapping("/{id}/sales")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<SaleResponseDTO> sellStock(Principal principal, @PathVariable String id, @RequestBody SaleRequestDTO request) {
-        SellResult result = portfolioStockOperationsUseCase.sellStock(userOf(principal), PortfolioId.of(checkedId(id)), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
-        return ResponseEntity.ok(new SaleResponseDTO(id, request.ticker(), request.quantity(), result));
+        String portfolioId = checkedId(id);
+        SellResult result = portfolioStockOperationsUseCase.sellStock(userOf(principal), PortfolioId.of(portfolioId), Ticker.of(request.ticker()), ShareQuantity.positive(request.quantity()));
+        return ResponseEntity.ok(new SaleResponseDTO(portfolioId, request.ticker(), request.quantity(), result));
     }
 
     /**

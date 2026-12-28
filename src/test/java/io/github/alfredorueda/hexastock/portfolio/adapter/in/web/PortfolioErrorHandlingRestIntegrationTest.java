@@ -131,10 +131,13 @@ class PortfolioErrorHandlingRestIntegrationTest extends AbstractPortfolioRestInt
     }
 
     @Test
-    void uppercaseUuidUsesTheOriginalIdentityInCashAndHistory() {
+    void uppercaseUuidUsesTheOriginalIdentityInCashHistoryAndSales() {
         String id = createPortfolio("Alice");
-        deposit(id.toUpperCase(java.util.Locale.ROOT), 100);
-        getPortfolio(id).body("balance", equalTo(100.0f));
+        String uppercaseId = id.toUpperCase(java.util.Locale.ROOT);
+        deposit(uppercaseId, 10_000);
+        getPortfolio(id).body("balance", equalTo(10_000.0f));
         getTransactions(id).body("[0].portfolioId", equalTo(id));
+        buy(uppercaseId, "AAPL", 1);
+        sell(uppercaseId, "AAPL", 1).statusCode(200).body("portfolioId", equalTo(id));
     }
 }
