@@ -98,7 +98,7 @@ class Lab1Checks extends AbstractPortfolioRestIntegrationTest {
                 .post("/api/portfolios/" + id + "/purchases").then().statusCode(503);
         provider.verify(getRequestedFor(urlPathEqualTo("/quote")));
         org.junit.jupiter.api.Assertions.assertTrue(provider.findAllUnmatchedRequests().isEmpty(),
-                "The provider did not recognise the request. Check the URL, symbol and credentials.");
+                "The provider did not recognize the request. Check the URL, symbol and credentials.");
         getPortfolio(id).body("balance", is(10000f));
         getTransactions(id).body("$", hasSize(1));
         getHoldings(id).body("$", hasSize(0));

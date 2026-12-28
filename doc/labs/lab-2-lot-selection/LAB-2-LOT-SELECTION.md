@@ -72,7 +72,7 @@ Put new domain tests in `src/test/java/.../portfolio/domain` and tag the class `
 
 Today a portfolio is created with `POST /api/portfolios` and `{"name": "Savings"}`. The controller takes the owner from the [signed-in user](../../frontend/02-SIGNING-IN.md), calls `PortfolioLifecycleUseCase.createPortfolio(user, name)`, and the domain runs `Portfolio.create(owner, name)`. The persistence adapters rebuild a stored portfolio with the constructor `Portfolio(id, owner, name, balance, createdAt)`. Your policy follows the same two paths.
 
-Use `{"name":"Savings","lotSelectionPolicy":"HIFO"}` for a new portfolio. Omission selects FIFO. Reject explicit `null` and unknown names with 400 before creating a portfolio. Older stored portfolios without the field still load as FIFO. Return the policy on creation, lookup and listing. Include an HTTP test of the existing request with just `name`.
+Use `{"name":"Savings","lotSelectionPolicy":"HIFO"}` for a new portfolio. Omission selects FIFO. Reject explicit `null` and unknown names with 400 before creating a portfolio. A `String` field of a Java record is `null` in both cases, so it cannot tell a missing policy from an explicit `null`. A class with a setter can, and so can a `JsonNode` field. Older stored portfolios without the field still load as FIFO. Return the policy on creation, lookup and listing. Include an HTTP test of the existing request with just `name`.
 
 The domain chooses and consumes lots (the note below the table says where each part can live). You may use a strategy interface, enum behavior or another cohesive design; justify the abstraction with the policies it supports. Avoid repeating policy switches in controllers, services and mappers.
 
@@ -88,7 +88,7 @@ A sub-package inside a layer, such as `portfolio/domain/lotselection`, is fine: 
 
 A business change can legitimately affect DTOs and persistence mappings when it adds state. “Rules belong in the domain” does not mean that every other file must remain unchanged. Define how old persisted portfolios receive FIFO and how new data remains readable; the local `create-drop` setup is not a data migration strategy.
 
-When you change a constructor or a use case, some existing tests stop compiling. Updating those calls is part of the lab, but the results that they expect must not change. Keep the documented response codes for the existing portfolio routes in the core exercise. If the optional selection extension adds codes, document and test those too. `OpenApiContractTest` checks those codes. Updating request and response schemas in `doc/openapi.yaml` is outside this lab.
+When you change a constructor or a use case, some existing tests stop compiling. Updating those calls is part of the lab, but the results that they expect must not change. Keep the documented response codes for the existing portfolio routes in the core exercise. If the optional extension adds a route or a code, add the path and its codes to `doc/openapi.yaml` and test them: `OpenApiContractTest` fails if they are missing. You do not need to describe the request and response bodies there.
 
 The domain must not acquire Spring, JPA or MongoDB dependencies. Code that uses them would still compile, but `./mvnw test -Dgroups=architecture` fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
 

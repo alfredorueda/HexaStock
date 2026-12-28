@@ -34,7 +34,7 @@ Write the ports **on day one**, together, with the types they name (`WatchlistId
 | 2 | Persistence and both queries pass their contract tests; the sentinel runs one full cycle against MySQL; the second channel works |
 | 3 | Optional items, the README justification, clean-up and hand-in |
 
-In a two-week lab, use week 2 for integration, tests, the README and the tagged hand-in. Finish R1–R8 before considering any extension. A complete core is a valid submission on its own.
+In a two-week lab there is no week 3: do the work of week 2, the README and the tag in week 2, and skip the optional items. Finish R1–R8 before considering any extension. A complete core is a valid submission on its own.
 
 ## Work in git so that everyone's part is visible
 

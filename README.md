@@ -142,7 +142,7 @@ HexaStock is a personal project I developed in my own time. My use of it has alw
 
 The idea of using a stock portfolio to teach software design came from my experience as an instructor with [Neueda](https://neueda.com/). In HexaStock, students can follow the same sale through two architectures and see how each design affects the code they write and test.
 
-I am grateful to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/) and to [AGAUR](https://agaur.gencat.cat/ca/inici). The [book acknowledgments](doc/ACKNOWLEDGEMENTS.md) also recognise the colleagues and students who helped shape the project.
+I am grateful to [Francisco José Nebrera](https://www.linkedin.com/in/francisco-jose-nebrera/) and to [AGAUR](https://agaur.gencat.cat/ca/inici). The [book acknowledgments](doc/ACKNOWLEDGEMENTS.md) also recognize the colleagues and students who helped shape the project.
 
 ## License
 

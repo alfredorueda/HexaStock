@@ -89,7 +89,7 @@ Errors use `ProblemDetail`, like the rest of HexaStock (see [API errors](../../a
 | Watchlist not found | 404 | Watchlist Not Found |
 | Alert to remove not found | 404 | Alert Not Found |
 | Blank, missing or null owner or list name | 400 | Invalid Watchlist |
-| Missing, null or nonpositive threshold after rounding | 400 | Invalid Amount |
+| Threshold missing, null, above your maximum, or not positive after rounding | 400 | Invalid Amount |
 | Exact duplicate alert | 409 | Duplicate Alert |
 
 Check missing values before constructing `Money`. After `HALF_UP` rounding, 0.004 becomes zero and is rejected, while 0.005 becomes 0.01. Ensure the stored decimal and domain agree. Test both outcomes and verify that rejection leaves the list unchanged.

@@ -29,7 +29,12 @@ The two query methods only read. The sentinel use case as a whole has an effect:
 
 [Explore the detailed diagram (zoomable SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/market-sentinel-detection-flow.svg)
 
-The scheduler lives in `watchlist/adapter/in/scheduler` and keeps the Spring scheduling annotations. Read its interval from a property such as `watchlist.sentinel.interval`, and switch it off in tests. Enable scheduling explicitly with `@EnableScheduling` on a configuration class in `bootstrap`. For example, use `@Scheduled(fixedDelayString = "${watchlist.sentinel.interval}")` on the inbound adapter and configure `watchlist.sentinel.interval=5s` for a demonstration. Make scheduler registration conditional on `watchlist.sentinel.enabled=true` and keep it off in automated tests. Without O3, disable the entire feature under `mongodb`. Prove a cycle runs in the enabled application. Test cycle logic directly with a fixed clock and fakes, without waiting for wall time.
+The scheduler is an inbound adapter:
+
+* **Where.** The class lives in `watchlist/adapter/in/scheduler`. Put `@EnableScheduling` on a configuration class in `bootstrap`.
+* **How often.** Read the interval from a property, for example `@Scheduled(fixedDelayString = "${watchlist.sentinel.interval}")` with `watchlist.sentinel.interval=5s` for a demonstration.
+* **On and off.** Register it only with `watchlist.sentinel.enabled=true`. Prove that a cycle runs in the enabled application. Without O3, the whole feature is off under `mongodb`.
+* **In tests.** Keep it off. Call the use case directly, with fakes and a fixed clock.
 
 {% hint style="info" %}
 
