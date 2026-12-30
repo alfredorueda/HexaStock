@@ -204,7 +204,7 @@ Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), 
 
 **An unusable price is also a provider error.** `Price.of` rejects zero, and a value that rounds to zero such as 0.004, with an exception that becomes 400. The user did nothing wrong, so catch it in your adapter and throw `ExternalApiException`. Do the same when the answer is not valid JSON. A malformed ticker is different: HexaStock rejects it with 400 before it calls your adapter.
 
-### Step 5. Test the adapter
+### Step 5) Test the adapter
 
 Write one of these. With either one, also test the three error cases in section 4 just above: each must end in the exception you chose.
 
