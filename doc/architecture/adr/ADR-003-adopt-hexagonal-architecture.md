@@ -29,10 +29,10 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 ## Consequences
 
 **Positive:**
-- Domain model is fully portable: zero framework dependencies, testable with plain JUnit.
+- The domain compiles with the JDK alone. Its tests can run with JUnit without a database.
 - Adapters are interchangeable: multiple stock price providers (Finnhub, AlphaVantage, mock) implement the same port.
-- Architectural rules are enforced automatically: ArchUnit tests prevent regressions.
-- Module boundaries make dependency violations visible at build time (compilation fails when an imported type is absent from the resolved classpath).
+- ArchUnit detects regressions covered by its rules when the tests run.
+- In the original multi-module build, a type missing from the compile classpath caused compilation to fail. Today the [boundary lesson](../../learning/LESSON-GUARD-THE-BOUNDARIES.md) shows a forbidden dependency that compiles.
 
 **Negative:**
 - More packages and more files than a flat structure (before issue #50, also more Maven modules).
