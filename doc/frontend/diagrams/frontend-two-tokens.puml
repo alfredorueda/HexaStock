@@ -18,7 +18,7 @@ deactivate S
 A --> B : JSON: <b>access token</b>, 10 minutes\ncookie: <b>refresh token</b>, HttpOnly
 deactivate A
 
-== Every request ==
+== A protected portfolio request ==
 B -> P : Authorization: Bearer <access token>
 activate P
 P --> B : 200 OK
@@ -29,7 +29,7 @@ B -> A : the cookie, sent by the browser itself
 activate A
 A -> S : refresh(...)
 activate S
-S -> S : replace the refresh token:\neach one works once
+S -> S : rotate the refresh token\nallow a 10 s retry of the previous one
 S --> A : two new tokens
 deactivate S
 A --> B : a new access token and a new cookie

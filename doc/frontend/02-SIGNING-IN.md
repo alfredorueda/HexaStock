@@ -17,17 +17,19 @@ You know JSON Web Tokens (JWT) from IAL. Here you see where they fit in a hexago
 | | Access token | Refresh token |
 |---|---|---|
 | What it is | A signed JWT with the user's id | A long random secret |
-| What it is for | Every request to the API | Asking for the next access token |
-| How long it lasts | 10 minutes | One use; the session ends after 7 days |
-| Where the browser keeps it | In memory, never on disk | In an `HttpOnly` cookie that no script can read |
+| What it is for | Requests to protected endpoints | Asking for the next access token |
+| How long it lasts | 10 minutes by default | Rotates on refresh. The session lasts 7 days by default |
+| Where the browser keeps it | In a JavaScript variable that a reload clears | In an `HttpOnly` cookie that no script can read |
 
-![Sign in and receive both tokens, send the access token with every request, and use the cookie to get a new pair](../../.gitbook/assets/frontend-two-tokens.png)
+![Sign in and receive both tokens, send the access token with portfolio requests, and use the cookie to get a new pair](../../.gitbook/assets/frontend-two-tokens.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/frontend/diagrams/Rendered/frontend-two-tokens.svg)
 
-Why two? The access token travels all the time, so it must expire soon. The refresh token lasts longer, so it travels little and works **once**. If an old one comes back, somebody has a copy, and the session ends for both. (The last one replaced still works for 10 seconds, because a page that reloads may repeat its request.)
+The front end sends a bearer token when it asks for a portfolio. It leaves that header off the four `/api/auth` requests. On a reload the access token is gone, so the browser uses the cookie to get a new pair.
 
-The database never holds a password or a refresh token, only a hash of the password and a fingerprint of the token.
+What if the server already rotated the cookie but the page reloaded before the response arrived? For 10 seconds, the session also accepts the refresh token it just replaced. A retry does not extend that window. Presenting an older token, or retrying too late, ends the session. A previously issued access token can still work until its expiry, subject to clock tolerance.
+
+The database stores a password hash and refresh token fingerprints. It does not store the plaintext password or the refresh secret.
 
 ## Two questions before every sale
 
@@ -36,7 +38,7 @@ The database never holds a password or a refresh token, only a hash of the passw
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/frontend/diagrams/Rendered/frontend-two-questions.svg)
 
 1. **Who are you?** A technical question. Spring Security checks the token before any controller runs.
-2. **Is this portfolio yours?** A question for the application. Every portfolio use case receives the user first, and loads the portfolio through one small class:
+2. **Is this portfolio yours?** A question for the application. Every portfolio use case takes the signed-in user first. When a use case needs a particular portfolio, it calls `OwnedPortfolios.load`. Creating a portfolio sets the owner, and listing portfolios queries by owner.
 
 ```java
 Portfolio load(UserId user, PortfolioId portfolioId) {
@@ -61,7 +63,7 @@ Accounts and sessions are not part of a portfolio, so they live in a separate fe
 | Outbound ports | `UserPort`, `SessionPort`, `PasswordHasherPort`, `AccessTokenPort`, `RefreshSecretPort` |
 | Adapters | REST controller, MySQL and MongoDB, and the ones that use Spring Security to hash passwords and sign tokens |
 
-JWT is a detail behind `AccessTokenPort`. The only thing the two features share is a small value: `UserId`.
+JWT is a detail behind `AccessTokenPort`. The portfolio feature identifies the caller by the shared value `UserId` without importing the identity feature.
 
 {% hint style="warning" %}
 
