@@ -4,9 +4,11 @@ description: The main lab of the first part of the course. Teams of 4 build a wa
 
 # Lab 3 · Watchlists and Market Sentinel
 
-**Setup only** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) in IntelliJ IDEA. **10/10 green? You are ready. Stop here until class.**
+**Before class** · Use JDK 25, start Docker and run [00 - Check my environment](../LABS.md#public-checks) from a terminal or any Java IDE with Maven support. **All ten checks pass? Stop here until class.**
 
-**During class** · Select **03 - Lab 3 - Watchlists** and click ▶ **Run**. On the starter, **BUILD FAILURE** with 1 pass and 9 failures is expected. Sign-in works. The missing creation route explains all nine 404s. Aim for **10/10** with the example API. Use [Lab3CycleContract.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/Lab3CycleContract.java) for the sentinel.
+**During class** · Run `./mvnw test "-Dtest=Lab3Checks"` from the repository root (on Windows, use `.\mvnw.cmd`). The optional IntelliJ IDEA shortcut for ISD is **03 - Lab 3 - Watchlists**.
+
+On the starter, **BUILD FAILURE** with 1 pass and 9 failures is expected. Sign-in works. The missing creation route explains all nine 404s. Aim for **10/10** with the example API. Use [Lab3CycleContract.java](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/Lab3CycleContract.java) for the sentinel.
 
 <!-- handout: omit -->
 
@@ -32,7 +34,7 @@ If your team uses different routes or field names, adapt the examples to your do
 
 <details>
 
-<summary>Where is the Run selector? See the IntelliJ screenshot</summary>
+<summary>Using IntelliJ IDEA in class? Find the optional Run shortcut</summary>
 
 ![Expand All Configurations beside the green Run button and select 03](../../../.gitbook/assets/intellij-lab-runs.jpg)
 
@@ -119,7 +121,7 @@ Before you start:
 1. Get prices only through `marketdata`'s public contract, `GetStockPriceUseCase`. Rule 9 fails if you use `StockPriceProviderPort` or a provider adapter.
 2. Wire the new services with `@Bean` methods in `SpringAppConfig` (`bootstrap`).
 3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules`, one line per layer, as for the other features: a single line for the whole of `watchlist` would let classes outside the layers escape the other rules. Add each one to `ArchitectureCoverageTest` together with its first class: that test fails while a package is empty. Rules 9 and 10 check the new feature automatically. Rule 14 is only about `portfolio`, so your use cases do not need a `UserId`.
-4. Run **05 - Architecture rules** often. Code that uses a forbidden class still compiles; these tests catch it.
+4. Run `./mvnw test -Dgroups=architecture` (05) often. Code that uses a forbidden class still compiles; these tests catch it.
 5. Leave `SecurityConfig` as it is. It closes every new route to anyone who has not signed in; page 1 shows how to [call and test your routes](01-WATCHLIST-COMMANDS.md#call-your-routes).
 
 ## Attribution

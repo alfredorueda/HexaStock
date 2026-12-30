@@ -2,7 +2,9 @@
 
 Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
-**[Starting a lab?](labs/LABS.md#public-checks)** In IntelliJ IDEA, run **00 - Check my environment** with Docker running. All ten checks should pass.
+Run the Java tests from the command line with the included Maven wrapper or in any Java IDE that supports Maven. In ISD classes we use optional IntelliJ IDEA shortcuts to repeat the same commands with one click.
+
+**[Starting a lab?](labs/LABS.md#public-checks)** Start Docker and run just **00 - Check my environment**. Once all ten checks pass, you’re ready for class.
 
 ![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../.gitbook/assets/hexastock-at-a-glance.png)
 

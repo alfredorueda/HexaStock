@@ -6,6 +6,8 @@
 
 ## Start with one question
 
+Run the commands below from the repository root, or import `pom.xml` into your Java IDE and run the same Maven goals and options there. For individual tests you can also use your IDE’s JUnit runner.
+
 If 12 shares are sold from lots of 10 at 100.00 and 5 at 120.00, is the cost basis 1240.00? A domain test can answer this without starting a database or web server:
 
 ```bash

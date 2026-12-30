@@ -53,7 +53,7 @@ The [complete learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) give
 
 ### Install JDK 25 and Git
 
-No Maven install is needed: the project includes a Maven wrapper.
+The project includes a Maven wrapper. You can run the tests from a terminal or import `pom.xml` in any Java IDE with Maven support. The [numbered IntelliJ IDEA shortcuts](../labs/LABS.md#public-checks) are optional for ISD classes.
 
 {% endstep %}
 {% step %}
