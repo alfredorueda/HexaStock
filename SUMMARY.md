@@ -6,7 +6,6 @@
 
 * [Start Here: Your First Steps](doc/learning/START-HERE.md)
   * [From IAL to ISD](doc/architecture/LAI-TO-DSI.md)
-  * [Trace a sale through both versions (optional)](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)
   * [Lesson: let the build guard the boundaries](doc/learning/LESSON-GUARD-THE-BOUNDARIES.md)
 * [Sell Stock Deep Dive](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)
   * [Sell Stock — Domain Layer Only](doc/tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)
@@ -111,6 +110,7 @@
 
 ## Going further (optional)
 
+* [Trace a sale through both versions](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)
 * [Holdings performance and scale](doc/tutorial/portfolioReporting/HOLDINGS-PERFORMANCE-AT-SCALE.md)
   * [1. Calculate one report](doc/tutorial/portfolioReporting/01-CURRENT-CALCULATION.md)
   * [2. Measure the request](doc/tutorial/portfolioReporting/02-MEASUREMENT.md)

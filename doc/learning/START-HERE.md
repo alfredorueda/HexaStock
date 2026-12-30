@@ -20,8 +20,6 @@ The application must answer three questions:
 
 Cash, shares and history must change together. The architecture organizes that work so you can test each rule.
 
-**[One sale, two architectures](TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
-
 ## Learn the vocabulary when you need it
 
 | Word | Meaning | In this project |
@@ -55,7 +53,7 @@ The [complete learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) give
 
 ### Install JDK 25 and Git
 
-No Maven install is needed: the project includes a Maven wrapper.
+The project includes a Maven wrapper. You can run the tests from a terminal or import `pom.xml` in any Java IDE with Maven support. The [numbered IntelliJ IDEA shortcuts](../labs/LABS.md#public-checks) are optional for ISD classes.
 
 {% endstep %}
 {% step %}

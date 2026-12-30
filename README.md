@@ -7,23 +7,17 @@
 
 # HexaStock
 
-> **First class? Start here in IntelliJ IDEA.** Open this folder with JDK 25, wait for Maven to finish loading and start Docker. Beside the green ▶ select **00 - Check my environment** and click **Run**. [Show me the menu](doc/labs/LABS.md#public-checks).
->
-> **10 tests, 0 failures, 0 errors, 0 skipped? You are ready. Stop here.** If 00 fails, check Docker and the JDK before editing any Java files.
->
-> **In class, choose only your lab.** Run 01 tests the existing provider (8/8). Runs 02 and 03 each show **BUILD FAILURE** with nine failures on a fresh clone. Those tests describe features you will build. [See which tests fail, why and where to start](doc/labs/LABS.md#during-class-run-just-your-assigned-lab).
-
 Learn to separate business rules from databases and HTTP by building a stock portfolio application. The example is small enough to study, but includes meaningful problems: cash balances, purchases, FIFO sales and concurrent updates. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
 You need basic Java and unit-testing knowledge to begin. You do not need prior experience with Domain-Driven Design (DDD) or hexagonal architecture.
 
-**[Start the learning path](doc/learning/START-HERE.md)** · **[Read the book](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs)** · **[Follow a sale in nine stages](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)**
+**[Start the learning path](doc/learning/START-HERE.md)** · **[Read the book](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs)** · **[Follow a sale in nine stages](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)** · **[Prepare for class](#before-your-first-isd-lab)**
 
-**[One sale, two architectures](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
+**Advanced reading** · [One sale, two architectures](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Follow Alice’s sale through the layered and hexagonal versions to see who saves the result. If you’re following the tutorial, read this after [Stage 6](doc/tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md).
 
 ## First run: business rules only
 
-Install **JDK 25** and Git. Use the included Maven wrapper; a separate Maven installation and a paid IDE are unnecessary.
+Install **JDK 25** and Git. You can run all Java tests from the command line with the included Maven wrapper or from any Java IDE with Maven support. No IDE license or separate Maven installation is required.
 
 ```bash
 git clone https://github.com/alfredorueda/HexaStock.git
@@ -32,11 +26,23 @@ cd HexaStock
 ./mvnw test -Dgroups=fast
 ```
 
-Expected result: `BUILD SUCCESS` with about 350 tests in under a minute. These are the **fast tests**: business rules, use cases with test doubles, and the architecture rules. They need no Docker, no Spring application startup and no market-data keys. The first `mvnw` command must show `Java version: 25`. If it shows another version, set `JAVA_HOME` to the folder of JDK 25.
+Look for `BUILD SUCCESS`. The **fast tests** cover business rules, use cases with test doubles and the architecture rules. The first run also downloads dependencies. They need no Docker, no Spring application startup and no market-data keys. The first `mvnw` command must show `Java version: 25`. If it shows another version, set `JAVA_HOME` to the folder of JDK 25.
 
 On Windows, use `.\mvnw.cmd` in place of `./mvnw`. In PowerShell, put an option that contains a dot or a comma between double quotes, as in `"-Dtest=PortfolioTest,HoldingTest"`.
 
 Then read [the sale requirements](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) and [the first domain test](doc/tutorial/sellStocks/SELL-STOCK-02-DOMAIN-TEST.md). The key question is concrete: if shares were bought at different prices, what is the cost of the shares sold?
+
+## Before your first ISD lab
+
+With JDK 25 installed, start Docker and run only [00 - Check my environment](doc/labs/LABS.md#public-checks) from the project root. On Windows, use `.\mvnw.cmd` in place of `./mvnw`.
+
+```bash
+./mvnw test "-Dtest=Lab1Checks,Lab2Checks#existingClientsUseFifo,Lab3Checks#anonymousRequestsNeedSignIn"
+```
+
+**All ten tests passed? You’re ready for class.** If a check fails, verify JDK 25 and Docker first.
+
+ISD students have access to IntelliJ IDEA, so we provide [optional numbered shortcuts](doc/labs/LABS.md#public-checks) to run the same Maven commands in class. When your lab starts, [check the expected results](doc/labs/LABS.md#during-class-run-just-your-assigned-lab). On a fresh clone, Lab 1 passes all eight checks. Labs 2 and 3 each report nine failures for features you’ll build.
 
 ## Run the HTTP application
 
@@ -51,7 +57,7 @@ The first command waits until MySQL is ready. The second starts the application 
 
 With an empty database, the log shows two long errors, `Table ... doesn't exist`. They are harmless: Hibernate deletes the old tables before it creates the new ones. The application is ready when you read `Started HexaStockApplication`.
 
-Now send some requests, with [Swagger UI](http://localhost:8081/swagger-ui.html) or with [the HTTP request collection](doc/calls.http) (for the HTTP client of IntelliJ IDEA):
+Send requests from your browser with [Swagger UI](http://localhost:8081/swagger-ui.html). If you use IntelliJ IDEA’s HTTP Client, you can also run [the request collection](doc/calls.http).
 
 1. **Sign in.** `calls.http` does it by itself with its first two requests; in Swagger UI, register, sign in, copy the `accessToken`, press *Authorize* and paste it. A password needs at least 10 characters.
 2. **Create a portfolio.** In Swagger UI, copy the returned `id` into the next requests. `calls.http` remembers it.
@@ -108,7 +114,9 @@ With Docker running:
 ./mvnw clean verify
 ```
 
-This runs all the tests (about 500), including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
+This runs the standard test suite, including Spring tests and real MySQL and MongoDB databases in containers, and writes a coverage report to `target/site/jacoco/`. Run the [lab checks](doc/labs/LABS.md#public-checks) separately because Maven skips classes ending in `Checks` by default.
+
+Testcontainers creates the test databases; you do not need to start the Compose services for these tests. The command matches the lifecycle used by CI. If Docker discovery fails, first check `docker version`, `docker info` and the active Docker context. Investigate local socket or environment configuration before changing global Docker settings.
 
 ## Find your way through the code
 

@@ -4,13 +4,15 @@ description: Add an adapter for another stock price provider and prove that the 
 
 # Lab 1 · A new price provider
 
-**Setup only** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) in IntelliJ IDEA. **10/10 green? You are ready. Stop here until class.**
+**Before class** · Use JDK 25, start Docker and run [00 - Check my environment](../LABS.md#public-checks) from a terminal or any Java IDE with Maven support. **All ten checks pass? Stop here until class.**
 
-**During class** · Select **01 - Lab 1 - Price provider** and click ▶ **Run**. The reference adapter passes all eight checks. For test option B ([section 5](#5-tests-prove-the-adapter-works-without-breaking-the-hexagon)), copy `Lab1Checks` and adapt the provider setup.
+**During class** · Run `./mvnw test "-Dtest=Lab1Checks"` from the repository root (on Windows, use `.\mvnw.cmd`). The optional IntelliJ IDEA shortcut for ISD is **01 - Lab 1 - Price provider**.
+
+The reference adapter passes all eight checks. For test option B ([section 5](#5-tests-prove-the-adapter-works-without-breaking-the-hexagon)), copy `Lab1Checks` and adapt the provider setup.
 
 <!-- handout: omit -->
 
-**Where to start.** Configuration 01 tests the existing Finnhub adapter. Keep those eight tests green. For option A, write one adapter test with a fixed price. For option B, run `threeQuotesReachTheSale` in your adapted `MyProviderTest`. Check that your new provider receives the requests.
+**Where to start.** `Lab1Checks` tests the existing Finnhub adapter. Keep those eight tests green. For option A, write one adapter test with a fixed price. For option B, run `threeQuotesReachTheSale` in your adapted `MyProviderTest`. Check that your new provider receives the requests.
 
 **When to ask for help.** If 00 fails, check JDK 25 and Docker. If you are stuck, show your teacher the first error and the **Results** line. A compilation error means the tests could not start.
 
@@ -29,7 +31,7 @@ description: Add an adapter for another stock price provider and prove that the 
 
 <details>
 
-<summary>Where is the Run selector? See the IntelliJ screenshot</summary>
+<summary>Using IntelliJ IDEA in class? Find the optional Run shortcut</summary>
 
 ![Expand All Configurations beside the green Run button and select 01](../../../.gitbook/assets/intellij-lab-runs.jpg)
 
@@ -209,7 +211,7 @@ Write one of these. With either one, also test the three error cases in section 
 **Option A · Adapter unit test with mocked HTTP**
 
 * Use WireMock / MockWebServer. `FinhubStockPriceAdapterTest` (WireMock, tagged `fast`) is a good model.
-* Run it alone with the green arrow beside your test class.
+* Run your test class in your IDE or use `./mvnw test "-Dtest=MyAdapterTest"`, replacing `MyAdapterTest` with your class name.
 * Verify:
 
     * correct URL is called,
@@ -218,7 +220,7 @@ Write one of these. With either one, also test the three error cases in section 
 
 **Option B: Add a dedicated full-stack test with a stubbed provider**
 
-* Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so start Docker and run **06 - Full verification**.
+* Reuse the REST helpers and MySQL setup from `AbstractPortfolioRestIntegrationTest` (in `src/test/java/.../portfolio/adapter/in/web/`). The base class is package-private, so put your test in that package. It uses Testcontainers, so start Docker and run `./mvnw clean verify` (06).
 * Activate your adapter instead of `mockfinhub`. The base class turns `mockfinhub` on, and profiles are inherited, so replace them: `@ActiveProfiles(value = {"test", "jpa", "twelvedata"}, inheritProfiles = false)`. If you select by property, use the profiles `test` and `jpa` only, and give the property in `@TestPropertySource`. Then point your adapter at a local HTTP stub with deterministic quotes.
 * Do not import the `@Primary` fixed-price configuration from `PortfolioTradingRestIntegrationTest`: it would bypass your adapter.
 * The base class registers a user and signs in before each test, so its helper methods already send an access token.
@@ -259,7 +261,7 @@ Write a short explanation (8–12 lines) in `LAB-1-NOTES.md`, answering:
 2. What did not change? (name concrete packages/classes)
 3. Why does the port make this possible?
 
-Also run **05 - Architecture rules** and show that all architecture rules still pass.
+Also run `./mvnw test -Dgroups=architecture` (05) and show that all architecture rules still pass.
 
 Show also that the application really used your adapter. With test option A, show the requests that your stub received. With option B, show the test that counts them. Then say in one sentence what the architecture rules cannot prove.
 

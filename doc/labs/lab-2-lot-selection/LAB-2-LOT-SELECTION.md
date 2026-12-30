@@ -4,9 +4,11 @@ description: Let each portfolio choose how a sale picks its lots (FIFO, LIFO or 
 
 # Lab 2 · Lot selection policies
 
-**Setup only** · Start Docker and run [00 - Check my environment](../LABS.md#public-checks) in IntelliJ IDEA. **10/10 green? You are ready. Stop here until class.**
+**Before class** · Use JDK 25, start Docker and run [00 - Check my environment](../LABS.md#public-checks) from a terminal or any Java IDE with Maven support. **All ten checks pass? Stop here until class.**
 
-**During class** · Select **02 - Lab 2 - Lot selection** and click ▶ **Run**. On the starter, **BUILD FAILURE** with 2 passes and 9 failures is expected. Only FIFO works. Aim for **11/11**.
+**During class** · Run `./mvnw test "-Dtest=Lab2Checks"` from the repository root (on Windows, use `.\mvnw.cmd`). The optional IntelliJ IDEA shortcut for ISD is **02 - Lab 2 - Lot selection**.
+
+On the starter, **BUILD FAILURE** with 2 passes and 9 failures is expected. Only FIFO works. Aim for **11/11**.
 
 <!-- handout: omit -->
 
@@ -31,7 +33,7 @@ If only the two sales stay red, check whether the sale actually uses the saved p
 
 <details>
 
-<summary>Where is the Run selector? See the IntelliJ screenshot</summary>
+<summary>Using IntelliJ IDEA in class? Find the optional Run shortcut</summary>
 
 ![Expand All Configurations beside the green Run button and select 02](../../../.gitbook/assets/intellij-lab-runs.jpg)
 
@@ -95,7 +97,7 @@ After saving and reloading, sell one more share at 150. Its cost should be 130, 
 
 Add tests for a single lot, partial consumption, a sale spanning lots, exact depletion, ordering ties, an unknown policy at the input boundary, a missing holding, and an excessive quantity. A rejected sale must leave cash and lots unchanged. Do not remove a partially consumed lot or mutate the stored list's canonical order accidentally while selecting candidates.
 
-Run **04 - Fast tests** to check the domain without Docker.
+Run `./mvnw test -Dgroups=fast` (04) to check the domain without Docker.
 
 Put new domain tests in `src/test/java/.../portfolio/domain` and tag the class `@Tag("fast")`, like `PortfolioTest`. Without the tag, `-Dgroups=fast` skips it.
 
@@ -121,7 +123,7 @@ A business change can legitimately affect DTOs and persistence mappings when it 
 
 When you change a constructor or a use case, some existing tests stop compiling. Updating those calls is part of the lab, but the results that they expect must not change. Keep the documented response codes for the existing portfolio routes in the core exercise. If the optional extension adds a route or a code, declare each code with `@ApiResponse` in the controller, add the path and its codes to `doc/openapi.yaml`, and test them: `OpenApiContractTest` fails if the two lists differ. You do not need to describe the request and response bodies in the file.
 
-The domain must not acquire Spring, JPA or MongoDB dependencies. Code that uses them would still compile, but **05 - Architecture rules** fails (rule 1). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
+The domain must not acquire Spring, JPA or MongoDB dependencies. Code that uses them would still compile, but rule 1 fails when you run `./mvnw test -Dgroups=architecture` (05). Production port interfaces are in `portfolio/application/port/in` and `portfolio/application/port/out`, not in the domain package. Preserve the current transaction and concurrency mechanisms when connecting the new behavior.
 
 REST tests already have a signed-in user: follow `PortfolioRestControllerTest`, or extend `AbstractPortfolioRestIntegrationTest` as the other tests in its package do. To try your policy in the running application, sign in [as in Lab 1](../lab-1-price-provider/LAB-1-NEW-PRICE-PROVIDER.md#see-your-prices-in-the-running-application) and use Swagger UI or `calls.http`. The front end cannot choose a policy, and its texts speak only of FIFO. The exact numbers of section 2 belong in tests with fixed prices. In the running application, use `mockfinhub` to get lots at different prices.
 
@@ -141,7 +143,7 @@ This is an optional extension. Assess it separately from the mandatory three-pol
 
 `main` already contains JPA/MySQL and MongoDB adapters, and section 3 has extended both mappings. In this part you prove that both keep the policy, and compare their save/reload behavior.
 
-Choose one persistence profile at runtime: `jpa` or `mongodb`. Reuse the existing portfolio and transaction ports, keep technology-specific types in adapters and run the relevant shared contracts (for example `JpaPortfolioRepositoryContractTest` and `MongoPortfolioRepositoryContractTest`) with **06 - Full verification**; Docker must be running. If you add a test to `AbstractPortfolioPortContractTest`, override it in the JPA subclass, as that class does with the others. Without the override, it runs outside the transaction of `@DataJpaTest` and fails with `No EntityManager with actual transaction available`. Domain tests remain independent of the selected storage technology.
+Choose one persistence profile at runtime: `jpa` or `mongodb`. Reuse the existing portfolio and transaction ports, keep technology-specific types in adapters and run the relevant shared contracts (for example `JpaPortfolioRepositoryContractTest` and `MongoPortfolioRepositoryContractTest`) with `./mvnw clean verify` (06); Docker must be running. If you add a test to `AbstractPortfolioPortContractTest`, override it in the JPA subclass, as that class does with the others. Without the override, it runs outside the transaction of `@DataJpaTest` and fails with `No EntityManager with actual transaction available`. Domain tests remain independent of the selected storage technology.
 
 Also explain the different concurrency mechanisms: JPA uses a locking portfolio lookup; MongoDB uses version checks and transactions, with bounded application retry. Passing the same round-trip contract does not prove identical locking behavior. See [the concurrency lessons](../../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md).
 
