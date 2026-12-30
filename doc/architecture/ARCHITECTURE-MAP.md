@@ -15,7 +15,7 @@ Open `src/main/java/io/github/alfredorueda/hexastock`. The folders are business 
 | `portfolio` | Portfolios, cash, buying and selling, transaction history, reports of holdings and of value over time |
 | `marketdata` | Stock prices from Finnhub, Alpha Vantage or a demonstration provider |
 | `identity` | User accounts, sessions, and the tokens that prove who is calling |
-| `shared` | Small values any feature can use: `Money`, `Price`, `ShareQuantity`, `Ticker`, `UserId` |
+| `shared` | Values such as `Money`, `Price`, `ShareQuantity`, `Ticker` and `UserId`, shared exceptions and the `RetryOnWriteConflict` annotation |
 | `bootstrap` | The composition root: creates services, plugs in adapters and configures security |
 
 Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains why.

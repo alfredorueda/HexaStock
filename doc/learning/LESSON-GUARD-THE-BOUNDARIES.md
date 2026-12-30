@@ -6,11 +6,11 @@
 
 ## 1. The problem
 
-Alice owns a portfolio. Bob knows its ID and submits a sell order. What stops him from selling Alice's shares?
+Alice owns a portfolio. Bob signs in with his own account and submits a valid sell order using Alice’s portfolio ID. What stops him from selling Alice's shares?
 
 `PortfolioRestController` passes the signed-in user's ID and the portfolio ID to `PortfolioStockOperationsUseCase.sellStock`. The service checks ownership through `OwnedPortfolios.load` before it asks for a price or calls `Portfolio.sell`. Bob gets the same `404` he would get for an unknown portfolio.
 
-Now suppose a teammate wants to skip the use case and inject `JpaPortfolioSpringDataRepository` into the controller. A call to `findById(id)` alone would find Alice's portfolio without checking who is asking. The controller would have to repeat the ownership check.
+Now suppose a teammate wants to skip the use case and inject `JpaPortfolioSpringDataRepository` into the controller. A call to `findById(id)` alone would find Alice's portfolio without checking who is asking. The new path would need its own ownership check.
 
 **What would the controller depend on?** Compare two changes.
 

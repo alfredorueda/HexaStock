@@ -2,7 +2,7 @@
 
 **Goal:** distinguish an expected business rejection from an infrastructure failure.
 
-![Each request stops at the first gate that fails: first the access token, then the input, the portfolio, the quote and the domain rule](../../.gitbook/assets/api-validation-gates.png)
+![Trades and cash operations check the token, input and ownership. Only trades need a quote before the domain rule runs.](../../.gitbook/assets/api-validation-gates.png)
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/api/diagrams/Rendered/api-validation-gates.svg)
 
@@ -40,7 +40,7 @@ Four exception handlers, one each in `portfolio`, `marketdata`, `identity` and `
 
 `Portfolio Not Found` is also the answer when the portfolio belongs to somebody else. [Signing in, step by step](../frontend/02-SIGNING-IN.md#two-questions-before-every-sale) explains why.
 
-Each handler lives in the `adapter.in.web` package of its feature, or of `shared`. Spring applies each handler to every controller, so a purchase that cannot get a quote still returns 503 from `MarketDataExceptionHandler`.
+Each handler lives in the `adapter.in.web` package of its feature, or of `shared`. These handlers use the global scope of `@ControllerAdvice`. A provider failure during a purchase therefore reaches `MarketDataExceptionHandler`, which returns 503.
 
 For example, a zero-quantity sale produces:
 
