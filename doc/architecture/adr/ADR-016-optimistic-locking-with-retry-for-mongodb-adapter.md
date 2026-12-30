@@ -12,7 +12,7 @@ The MongoDB adapter implements the same portfolio and transaction ports as JPA. 
 
 `PortfolioDocument` carries Spring Data `@Version`. The adapter remembers a loaded version in a transaction-scoped context and uses it when mapping the domain object back to a document. A stale version can cause `OptimisticLockingFailureException`; concurrent MongoDB transactions can also fail with write conflicts.
 
-`MongoTransactionManager` supplies the transaction across document writes and requires a replica set. This is not a MongoDB equivalent of the JPA `SELECT FOR UPDATE` protocol.
+`MongoTransactionManager` coordinates the document writes in one transaction. HexaStock uses a replica set. MongoDB also supports [multi-document transactions on sharded clusters](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/). A standalone server is insufficient. Concurrency here relies on detecting conflicts and retrying, unlike the JPA adapter’s `SELECT FOR UPDATE`.
 
 Cash and trading operations, and most operations of `identity`, carry the application-owned `@RetryOnWriteConflict`. The bootstrap aspect surrounds the transaction interceptor. For an ordinary call entering the proxied service without an existing transaction, a failed attempt rolls back before a fresh attempt begins. Existing outer transactions can change propagation behavior and must be analyzed separately.
 

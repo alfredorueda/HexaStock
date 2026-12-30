@@ -12,7 +12,7 @@ When a portfolio holds multiple purchase lots of the same stock (bought at diffe
 
 Implement FIFO lot accounting as a core domain rule within the `Holding.sell()` method:
 
-1. Iterate lots in insertion order (oldest first).
+1. Walk the holding’s lot list from the front. New purchases append to the list. When restoring lots, `addLotFromPersistence` orders them by `purchasedAt` and preserves the order it receives for ties.
 2. From each lot, take `min(remaining shares of the lot, shares still to sell)`, until nothing is left to sell.
 3. Accumulate cost basis from each lot's purchase price proportional to consumed shares.
 4. Reduce each lot's remaining quantity.
@@ -23,7 +23,7 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 ## Alternatives considered
 
-- **LIFO (Last-In-First-Out):** Consumes the most recently purchased lots first. Produces a different cost basis. The Gherkin specification explicitly specifies FIFO. Standard alternative.
+- **LIFO (Last-In-First-Out):** Consumes the most recently purchased lots first. The cost basis can differ if the selected lots have different prices. The Gherkin specification explicitly specifies FIFO. Standard alternative.
 - **Specific lot identification:** Let the user choose which lots to sell. More flexible but more complex. Not specified in current requirements. Standard alternative.
 - **Average cost basis:** Average the cost across all lots. Produces a different accounting result; suitability depends on the specified policy. Standard alternative.
 
@@ -36,7 +36,7 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 - Fully testable without infrastructure.
 
 **Negative:**
-- Only one lot selection policy is supported. Adding alternatives would require refactoring to a strategy pattern.
+- The base application supports FIFO. Lab 2 explores how to choose among policies. A strategy per policy is one way to implement that choice.
 - Lot order must survive persistence. JPA uses `@OrderBy("purchasedAt ASC, purchaseOrder ASC")`. The JPA adapter records the relative position within the holding on each save. MongoDB uses array order. The domain keeps this order for tied timestamps. The timestamp has no time zone, so in the hour that is repeated when summer time ends, two lots can end up in the wrong order.
 - The example recreates its MySQL schema. A retained database needs a migration before deploying this mapping. Populate `purchase_order` per holding from recorded purchase order. Where that evidence is absent, document a fallback for old ties. Sorting random IDs cannot recover the original order.
 

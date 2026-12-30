@@ -77,7 +77,7 @@ A wrong import **still compiles**; these ArchUnit tests fail the build ([why](..
 3. The application layer uses only Java, domain and application code, plus `jakarta.transaction` for `@Transactional`.
 4. The application layer does not know adapters or bootstrap.
 5. Inbound adapters call use cases (`port.in`), never services, `port.out` or outbound adapters.
-6. Outbound adapters only implement ports; they never call inbound adapters, use cases or services. 6b: outbound adapters never use each other. For example, JPA never uses MongoDB, and persistence never uses security. The rule compares packages: it does not see one price provider that uses another inside the `provider` package.
+6. Classes in `adapter.out` cannot depend on classes in `adapter.in`, `application.port.in` or `application.service`. This check does not require each class to implement a port. Rule 6b checks dependencies between outbound adapter packages. For example, JPA never uses MongoDB, and persistence never uses security. The rule compares packages: it does not see one price provider that uses another inside the `provider` package.
 7. Nothing depends on bootstrap.
 
 **Between features** (`FeatureBoundariesTest`):

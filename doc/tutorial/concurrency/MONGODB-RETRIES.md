@@ -36,7 +36,7 @@ For the normal service entry path, each attempt enters the transaction intercept
 
 This depends on runtime wiring and call context. The annotation alone does not prove safe retry, and an existing outer transaction can change propagation behavior. Do not move the retry inside an already failed transaction or bypass the proxy and expect the same semantics.
 
-The MongoDB profile supplies `MongoTransactionManager`. The local Compose and Testcontainers setups use a replica set, required for the multi-document transaction that updates the portfolio and its separate transaction record.
+The MongoDB profile supplies `MongoTransactionManager`. A sale writes both the portfolio and a separate transaction record. A standalone MongoDB server cannot run that multi-document transaction. HexaStock uses a replica set in Compose and Testcontainers. MongoDB also supports these transactions on sharded clusters.
 
 ## Retry is not request idempotency
 
