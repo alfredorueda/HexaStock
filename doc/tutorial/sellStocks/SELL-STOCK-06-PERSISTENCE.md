@@ -8,8 +8,6 @@ description: Explain mapping, identity, FIFO order and query costs.
 
 **Time:** 15–20 min.
 
-**[One sale, two architectures](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
-
 ## Follow the JPA adapter
 
 `PortfolioPort` lives in `portfolio.application.port.out`, not in the domain. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates to `JpaPortfolioSpringDataRepository`.
@@ -84,6 +82,8 @@ After selling 12 shares, list the state that must survive save and reload. Expla
 Cash must include **1800.00** proceeds; Lot 1 must be absent; Lot 2 must keep its identity, price **120.00** and **3 remaining shares**. A mapper-only test cannot verify cascade/orphan removal, SQL ordering, transaction boundaries or database concurrency.
 
 </details>
+
+**Going further (optional)** · What if JPA tracked changes to the portfolio directly? [Trace Alice’s sale through the layered and hexagonal versions](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) to see which one needs an explicit save and why.
 
 ---
 

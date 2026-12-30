@@ -13,7 +13,7 @@ HexaStock is the project of the course Information Systems Design (ISD in Englis
 | Inside each feature | **Layers** | **Hexagon** (ports and adapters) |
 | Platform | Java 25, Spring Boot 4.1, Maven | Java 25, Spring Boot 4.2, Maven |
 
-To compare architectures while keeping the business problem fixed, use the [two versions of the same HexaStock sale](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Both use tactical patterns from Domain-Driven Design (DDD). The portfolio and its holdings enforce the rules in both versions, including when those objects are JPA entities.
+HexaStock also has a layered teaching version that uses the IAL structure. In both versions, the portfolio and its holdings enforce the same trading rules. What changes is how the application saves the result.
 
 ## The picture
 
@@ -69,6 +69,6 @@ On `main`, the application defines the interface it needs, `PortfolioPort`. The 
 
 </details>
 
-More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) · [layered vs hexagonal](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md).
+More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md).
 
-After the optional sale comparison, [let the build guard the boundaries](../learning/LESSON-GUARD-THE-BOUNDARIES.md).
+Next, [let the build guard the boundaries](../learning/LESSON-GUARD-THE-BOUNDARIES.md).

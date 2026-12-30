@@ -20,8 +20,6 @@ The application must answer three questions:
 
 Cash, shares and history must change together. The architecture organizes that work so you can test each rule.
 
-**[One sale, two architectures](TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
-
 ## Learn the vocabulary when you need it
 
 | Word | Meaning | In this project |

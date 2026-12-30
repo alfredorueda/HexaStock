@@ -6,8 +6,6 @@ description: See the use cases at work in the browser.
 
 HexaStock also has a front end, made with React. Create an account, open a portfolio, buy and sell shares, and watch what happens.
 
-**[One sale, two architectures](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
-
 ![The home page of HexaStock on a computer, with the value of two portfolios, and one of the portfolios on a phone](../../.gitbook/assets/frontend-hero.png)
 
 [Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-hero.png)
@@ -84,6 +82,8 @@ npm run demo
 The front end stands outside the hexagon, next to Swagger UI and the REST tests. All of them send the same requests to the same controllers. You could replace React with a mobile app, and no Java class would change.
 
 Try it: with a portfolio open in the browser, sign in to Swagger UI as the same user and buy a share there. The page shows it within 15 seconds.
+
+**Further reading** · Once the browser sends a sale request, who saves the result? [Compare the layered and hexagonal backends](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md).
 
 ## Have a look around
 

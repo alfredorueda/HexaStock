@@ -215,4 +215,4 @@ Before adding a port, name a change you expect and a business test you want to k
 
 More: [the teaching branch, class by class](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md).
 
-Next: [let the build guard the boundaries](LESSON-GUARD-THE-BOUNDARIES.md).
+Following the sell-stock tutorial? Continue with [Stage 7, protecting consistency](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md).

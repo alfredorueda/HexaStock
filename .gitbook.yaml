@@ -3,3 +3,6 @@ root: ./
 structure:
   readme: doc/BOOK-HOME.md
   summary: SUMMARY.md
+
+redirects:
+  learn/start-here/trace-a-sale-in-both-versions: doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md

@@ -2,8 +2,6 @@
 
 Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
 
-**[One sale, two architectures](learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both versions use DDD. Follow Alice’s sale to see the business rules in a JPA entity and in a domain model independent of persistence.
-
 **[Starting a lab?](labs/LABS.md#public-checks)** In IntelliJ IDEA, run **00 - Check my environment** with Docker running. All ten checks should pass.
 
 ![Three features, identity, portfolio and marketdata, each a hexagon between clients, databases and price APIs](../.gitbook/assets/hexastock-at-a-glance.png)
@@ -103,6 +101,10 @@ Optional practice for more depth. Start with the questions; add a coding exercis
 * Coding: [maximum sale percentage](extra-exercises/coding/MAX-SALE-PERCENTAGE.md), [API extensions](extra-exercises/coding/API-EXTENSIONS.md) and the [sell stocks kata](extra-exercises/coding/sell-stocks-kata/README.md).
 
 [About the extra exercises](extra-exercises/EXTRA-EXERCISES.md) explains how they fit together.
+
+## Going further (optional)
+
+After [Stage 6](tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md), [trace Alice’s sale through both versions](learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). The layered and hexagonal designs apply the same trading rules. What changes when you save the portfolio?
 
 ## Keep the code at hand
 

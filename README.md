@@ -19,7 +19,7 @@ You need basic Java and unit-testing knowledge to begin. You do not need prior e
 
 **[Start the learning path](doc/learning/START-HERE.md)** · **[Read the book](https://alfredo-rueda-unsain.gitbook.io/alfredo-rueda-unsain-docs)** · **[Follow a sale in nine stages](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)**
 
-**[One sale, two architectures](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md)** — Compare layered and hexagonal HexaStock. Both put the trading rules in the domain. Follow Alice’s sale to see who saves the result.
+**Advanced reading** · [One sale, two architectures](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md). Follow Alice’s sale through the layered and hexagonal versions to see who saves the result. If you’re following the tutorial, read this after [Stage 6](doc/tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md).
 
 ## First run: business rules only
 
