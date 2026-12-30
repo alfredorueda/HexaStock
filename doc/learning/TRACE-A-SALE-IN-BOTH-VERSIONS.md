@@ -73,7 +73,9 @@ The loop follows the same FIFO rule ([main](https://github.com/alfredorueda/Hexa
 
 ### Try the sale without a database
 
-**First, test the business rule.** On either branch, run `./mvnw test -Dtest=PortfolioTest`. The tests create real domain objects and supply the price directly. The tests run without starting Spring, a database or Docker, and without contacting a price provider.
+**First, test the business rule.** On either branch, run `./mvnw test -Dtest=PortfolioTest` from the repository root or open `PortfolioTest` in any Java IDE and run it with JUnit. In Windows PowerShell, use `.\mvnw.cmd` in place of `./mvnw`.
+
+The tests create real domain objects and supply the price directly. They run without starting Spring, a database or Docker, and without contacting a price provider.
 
 Find these two cases in [the hexagonal PortfolioTest](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java) and [the layered PortfolioTest](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java).
 
@@ -114,7 +116,7 @@ A mock can confirm that a call happened. It cannot tell you whether the lots com
 To run this last check on `main`, start Docker and use the following command. Testcontainers supplies MySQL and MongoDB.
 
 ```bash
-./mvnw test -Dtest=JpaPortfolioRepositoryContractTest,MongoPortfolioRepositoryContractTest
+./mvnw test "-Dtest=JpaPortfolioRepositoryContractTest,MongoPortfolioRepositoryContractTest"
 ```
 
 ## The service owns the transaction
