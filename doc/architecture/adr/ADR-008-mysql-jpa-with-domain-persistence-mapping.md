@@ -22,9 +22,9 @@ Key implementation decisions:
 
 ## Alternatives considered
 
-- **PostgreSQL:** Functionally equivalent for this use case. MySQL was chosen as the target database. Standard alternative.
+- **PostgreSQL:** Spring Data JPA can also run on PostgreSQL with a suitable JPA provider. HexaStock ships the MySQL driver and tests this adapter against MySQL. A PostgreSQL migration would need its own driver and configuration, plus checks of the schema, mappings and locking under concurrent sales.
 - **H2 (in-memory for tests):** Many Spring projects use H2 for tests. The project uses Testcontainers with real MySQL instead, for higher-fidelity testing. See ADR-009.
-- **JPA annotations directly on domain entities:** Would eliminate the mapper layer but would introduce infrastructure coupling in the domain (violating ADR-007).
+- **JPA annotations directly on domain entities:** This removes the separate domain-to-JPA mapping step and introduces a persistence dependency in the domain (see ADR-007). The [layered example](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) keeps business rules in those entities.
 - **jOOQ or JDBC Template:** Would give more SQL control but loses automatic dirty-checking and cascade management that simplifies aggregate persistence.
 
 ## Consequences
@@ -32,7 +32,7 @@ Key implementation decisions:
 **Positive:**
 - Domain model remains free of JPA annotations.
 - Cascades propagate saves to child entities. Locking and transaction boundaries supply the separate concurrency and atomicity guarantees.
-- Profile-gated activation allows swapping the persistence implementation.
+- The active profile selects a persistence adapter at startup. Changing profiles does not migrate stored data.
 - Mapper classes serve as an anti-corruption layer, preventing persistence concerns from leaking into the domain.
 - `orphanRemoval = true` ensures that depleted lots (removed during FIFO sell) are deleted from the database.
 

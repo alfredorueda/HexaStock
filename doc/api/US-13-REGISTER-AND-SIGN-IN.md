@@ -1,6 +1,6 @@
 # US-13: Register and Sign In
 
-**Purpose:** Create an account and get the access token that every other request needs.
+**Purpose:** Create an account and get an access token for protected endpoints.
 
 **Endpoints:** four requests under `/api/auth`, the only ones of the API that work without an access token. The default local base URL is `http://localhost:8081`.
 
@@ -37,9 +37,9 @@ The criterion identifiers are stable. Read these alongside the [error contract](
 - **US-13.AC-4:** Signing in returns **200 OK** with `accessToken`, `accessTokenExpiresAt`, `sessionExpiresAt` and `user`. The refresh token travels only in the cookie.
 - **US-13.AC-5:** A wrong password and an unknown e-mail address give the same answer: **401**, title `Invalid Credentials`, and no cookie.
 - **US-13.AC-6:** A refresh returns **200 OK** with a new access token and a new cookie.
-- **US-13.AC-7:** A refresh without a good cookie returns **401**, title `Session Ended`. A refresh token that was replaced more than 10 seconds ago also ends the session.
+- **US-13.AC-7:** A refresh without a good cookie returns **401**, title `Session Ended`. Only the most recently replaced token gets a retry window. An older token or a retry at or after 10 seconds ends the session.
 - **US-13.AC-8:** Signing out returns **204**, ends the session and removes the cookie. Without a cookie, the answer is also 204.
-- **US-13.AC-9:** Any other request without a valid access token returns **401**, title `Sign In Required`.
+- **US-13.AC-9:** A request to a protected endpoint without a valid access token returns **401**, title `Sign In Required`.
 
 ## Response example
 
@@ -58,7 +58,7 @@ The answer to sign-in and to refresh:
 }
 ```
 
-Send the token with every other request:
+Send the token with requests to protected endpoints.
 
 ```http
 GET /api/portfolios
@@ -67,12 +67,12 @@ Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9…
 
 ## Details and limits
 
-The access token lasts **10 minutes** and the session **7 days**. The refresh token is in the cookie `hexastock_refresh`, with four protections:
+By default, the access token lasts **10 minutes** and the session **7 days**. The refresh token is in the cookie `hexastock_refresh`, with four protections:
 
 - `HttpOnly`: no script can read it.
-- `Secure`: it travels only over HTTPS.
-- `SameSite=Strict`: another website cannot make the browser send it.
-- `Path=/api/auth`: it goes only to these four requests.
+- `Secure`: the default setting requires HTTPS. Some clients make an exception for localhost.
+- `SameSite=Strict`: the browser omits the cookie on cross-site requests.
+- `Path=/api/auth`: the browser matches this path and its subpaths, regardless of the HTTP method.
 
 {% hint style="info" %}
 
@@ -86,7 +86,7 @@ E-mail addresses are not confirmed, and passwords cannot be recovered. For the r
 
 ## Trace to the code
 
-`AuthRestController.register` → `RegistrationService.register` → `User.register`. The methods `signIn`, `refresh` and `signOut` → `SessionService` → `Session`. `SecurityConfig` checks the access token of every other request, and `SecurityProblems` writes the 401.
+`AuthRestController.register` → `RegistrationService.register` → `User.register`. The methods `signIn`, `refresh` and `signOut` → `SessionService` → `Session`. `SecurityConfig` requires a valid access token for protected endpoints, and `SecurityProblems` writes the 401.
 
 [Canonical Gherkin](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/register-and-sign-in.feature) describes the examples. It is not executed by Cucumber; `@SpecificationRef` links selected JUnit tests to requirements and does not guarantee complete coverage.
 

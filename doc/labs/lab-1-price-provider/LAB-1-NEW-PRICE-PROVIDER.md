@@ -8,7 +8,7 @@ description: Add an adapter for another stock price provider and prove that the 
 
 **During class** · Run `./mvnw test "-Dtest=Lab1Checks"` from the repository root (on Windows, use `.\mvnw.cmd`). The optional IntelliJ IDEA shortcut for ISD is **01 - Lab 1 - Price provider**.
 
-The reference adapter passes all eight checks. For test option B ([section 5](#5-tests-prove-the-adapter-works-without-breaking-the-hexagon)), copy `Lab1Checks` and adapt the provider setup.
+The reference adapter passes all eight checks. For test option B ([step 5](#step-5-test-the-adapter)), copy `Lab1Checks` and adapt the provider setup.
 
 <!-- handout: omit -->
 
@@ -204,7 +204,7 @@ Hint: the existing adapters throw `ExternalApiException` (`marketdata.domain`), 
 
 **An unusable price is also a provider error.** `Price.of` rejects zero, and a value that rounds to zero such as 0.004, with an exception that becomes 400. The user did nothing wrong, so catch it in your adapter and throw `ExternalApiException`. Do the same when the answer is not valid JSON. A malformed ticker is different: HexaStock rejects it with 400 before it calls your adapter.
 
-### 5) Tests (prove the adapter works without breaking the hexagon)
+### Step 5. Test the adapter
 
 Write one of these. With either one, also test the three error cases in section 4 just above: each must end in the exception you chose.
 

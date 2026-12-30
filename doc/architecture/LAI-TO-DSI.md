@@ -45,7 +45,7 @@ On `main`, the application defines the interface it needs, `PortfolioPort`. The 
 ### What you can check in HexaStock
 
 * Both versions test `PortfolioStockOperationsService` without a database. The layered test substitutes the Spring Data repositories. On `main` the test substitutes the application’s ports.
-* You can switch from MySQL to MongoDB with a profile; the service does not change.
+* A Spring profile selects the MySQL or MongoDB adapter at startup. The service stays the same. You still need the selected database running, and switching profiles does not copy your data.
 * Both branches run `PortfolioTest` without a database. On `main` we also keep the domain free of JPA annotations. That choice adds a mapper between domain objects and JPA entities.
 
 ## Two smaller changes

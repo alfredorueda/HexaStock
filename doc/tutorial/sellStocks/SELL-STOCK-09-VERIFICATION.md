@@ -80,7 +80,7 @@ The REST adapter slice test, with mocked use cases and no database:
 ./mvnw test -Dtest=PortfolioRestControllerTest
 ```
 
-For the full build (all tests), start Docker first:
+For the standard Maven build, start Docker first. The [lab checks](../../labs/LABS.md#public-checks) run separately.
 
 ```bash
 ./mvnw clean verify

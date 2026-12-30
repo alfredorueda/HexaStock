@@ -11,10 +11,10 @@ A portfolio is private, so the application must know who is calling. The front e
 ## Decision
 
 1. **A feature called `identity`.** Its domain has two small aggregates, `User` and `Session`. Hashing passwords and signing tokens are details behind outbound ports, which `adapter.out.security` implements with Spring Security.
-2. **`identity` and `portfolio` share only `UserId`.** It lives in `shared.domain`. The two features do not import each other.
-3. **A short access token.** It is a signed JWT with the user's id. It lasts 10 minutes and travels in the `Authorization` header. The server checks it without reading the database, and the front end keeps it only in memory.
-4. **A refresh token that rotates.** It is a random secret in an `HttpOnly`, `SameSite=Strict` cookie that the browser sends only to `/api/auth`. Each use replaces it. If an old one comes back, the session ends. (The last one replaced still works for 10 seconds: a page that reloads may repeat its request.) A session ends 7 days after signing in. The database keeps a fingerprint of the token, never the token.
-5. **Every portfolio use case receives the user first.** ArchUnit rule 14 checks it. The services load a portfolio through `OwnedPortfolios`, and somebody else's portfolio answers 404, like one that does not exist.
+2. **`portfolio` knows the owner by `UserId`.** Neither feature imports the other. Both import `UserId` and `DomainException` from `shared.domain` and `RetryOnWriteConflict` from `shared.application`.
+3. **A short access token.** It is a signed JWT with the user's id. By default it lasts 10 minutes and travels in the `Authorization` header. The server checks it without reading the database, and the front end keeps it only in memory.
+4. **A refresh token that rotates.** The browser sends an `HttpOnly`, `SameSite=Strict` cookie scoped to `/api/auth`. Each successful refresh issues a new secret. A reload can repeat a request, so the session accepts the immediately preceding token for 10 seconds after replacement. A retry does not restart the timer. The database stores fingerprints of the current and, when present, previous secrets. By default the session expires 7 days after sign-in.
+5. **Every portfolio use case receives the user first.** ArchUnit rule 14 checks it. For operations on an existing portfolio, `OwnedPortfolios.load` checks ownership. A stranger gets the same 404 as for a missing portfolio.
 
 See [signing in, step by step](../../frontend/02-SIGNING-IN.md).
 
@@ -30,15 +30,15 @@ See [signing in, step by step](../../frontend/02-SIGNING-IN.md).
 **Positive:**
 
 * `Portfolio.sell(...)` and its tests know nothing about tokens or passwords.
-* A new feature needs only `UserId` to have private data.
-* A stolen access token is useful for minutes, and a copied refresh token ends the session when both copies are used.
+* A new feature can use `UserId` without importing account details. It still has to enforce ownership on reads and writes.
+* Reusing a refresh token outside the permitted retry window ends that session. Within the window, the server cannot distinguish a legitimate retry from a second caller using the same token.
 
 **Negative:**
 
 * To try the API by hand you must register and sign in first.
-* **Signing out does not cancel an access token.** It deletes the session, but the server checks only the signature, the issuer and the dates of a token. A copy works until it expires, 10 minutes at most plus a small tolerance for clocks that differ.
+* **Signing out does not cancel an access token.** It deletes the session, but the server checks only the signature, the issuer and the dates of a token. A copy can still work for the remainder of its lifetime plus the clock tolerance.
 * There is no e-mail confirmation, no password recovery and no limit of attempts. A real application needs all three.
-* With MySQL, expired sessions stay in their table; MongoDB deletes them.
+* Session expiry is checked in the domain. The MongoDB adapter also uses a TTL index to remove expired sessions in the background. The MySQL adapter has no equivalent cleanup job.
 * Without `HEXASTOCK_SIGNING_KEY`, each run signs with its own key. Several copies of the application need the same one.
 
 ## Repository evidence

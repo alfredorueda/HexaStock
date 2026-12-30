@@ -5,7 +5,7 @@ top to bottom direction
 skinparam nodesep 22
 skinparam ranksep 34
 
-rectangle "<b>Every request except /api/auth</b>\nAuthorization: Bearer <access token>" as RQ <<external>>
+rectangle "<b>A protected API request</b>\nAuthorization: Bearer <access token>" as RQ <<external>>
 rectangle "<b>1 · Who are you?</b>\nSecurityConfig, before any controller" as WHO <<bootstrap>>
 rectangle "<b>401</b> Sign In Required\n<size:12>SecurityProblems</size>" as WE <<warning>>
 

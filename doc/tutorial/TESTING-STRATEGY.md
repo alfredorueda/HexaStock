@@ -73,16 +73,18 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 
 | Command | What runs | Docker? |
 |---|---|---|
-| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (about 360 tests). | No |
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (366 in the snapshot below). | No |
 | `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (a few seconds). | No |
-| `./mvnw test -Dtest=HoldingTest` | One test class. | Only for Testcontainers classes |
-| `./mvnw verify` | All tests, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
+| `./mvnw test -Dtest=HoldingTest` | Just the holding domain tests. | No |
+| `./mvnw verify` | The standard Maven suite, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
 ![Tests per boundary, as counted by Surefire: 366 of 529 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
 [Open the full-size chart (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/testing/diagrams/Rendered/testing-test-counts.svg)
 
-A new test class runs under `-Dgroups=fast` only if it has `@Tag("fast")`. Leave the tag off any test that needs Docker; `./mvnw verify` runs every test either way.
+Tag a new fast test class with `@Tag("fast")` so the fast run picks it up. Leave that tag off tests that need Docker. The standard build includes both groups.
+
+**Working on a lab?** The names `Lab1Checks`, `Lab2Checks` and `Lab3Checks` fall outside the default name patterns in this project's `pom.xml`. Run [your lab check](../labs/LABS.md#public-checks) separately, even when `verify` is green.
 
 For database-backed tests, start Docker. Testcontainers creates the databases; you do not need `docker compose`.
 

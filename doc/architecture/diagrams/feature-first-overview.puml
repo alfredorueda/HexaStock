@@ -21,7 +21,7 @@ Market .down.> Shared
 
 legend bottom
   Arrows are source-code dependencies. marketdata never depends on portfolio; shared depends on no feature.
-  identity and portfolio do not know each other: they share only the value UserId.
+  identity and portfolio both use UserId without importing each other.
   ArchUnit rules 8 to 11b watch these borders.
 endlegend
 @enduml

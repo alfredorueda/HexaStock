@@ -109,7 +109,7 @@ Test every route and every error row. Include a request without a token and asse
 | Controller alone, `@WebMvcTest` | `PortfolioRestControllerTest` | Put `@WithApiSecurity` and `@WithMockUser` on the class |
 | Whole application, `@SpringBootTest` | `AbstractPortfolioRestIntegrationTest` | Call `ApiUser.signUp().useForEveryRequest()` before each test and `ApiUser.stopUsingAnyUser()` after it |
 
-`AbstractPortfolioRestIntegrationTest` is package-private, so copy its set-up instead of extending it. If your controller exists only under the `jpa` profile, add `@ActiveProfiles("jpa")` to its `@WebMvcTest`; without it, every route answers 404.
+`AbstractPortfolioRestIntegrationTest` is package-private, so copy its set-up instead of extending it. If your controller exists only under the `jpa` profile, add `@ActiveProfiles("jpa")` to its `@WebMvcTest`. If the profile is inactive, the controller is missing from the test context. Even an authenticated request to the right URL can then return 404.
 
 **Checkpoint:** adding AAPL at 150 twice fails with 409; adding it at 140 succeeds. Explain why using the ticker alone as the uniqueness key would break that rule.
 

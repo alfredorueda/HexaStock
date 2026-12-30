@@ -53,7 +53,7 @@ Read [the concurrency lessons](../tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md) b
 
 The Finnhub and Alpha Vantage adapters cache by ticker; the two demonstration adapters do not. Buy, sell, `GET /api/stocks/{symbol}` and the holdings report all use the selected adapter, and so its cache. A cache entry may be reused for five minutes after insertion, and its underlying quote may already be older. This is a teaching trade-off, not an execution-price guarantee.
 
-Four handlers map the known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler`, `IdentityExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of its feature or of `shared`. `SecurityProblems`, in `bootstrap`, answers a request without a valid token with a 401 of the same shape, before any controller runs. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
+Four handlers map the known exceptions to Problem Detail responses: `PortfolioExceptionHandler`, `MarketDataExceptionHandler`, `IdentityExceptionHandler` and `SharedExceptionHandler`. Each lives in the `adapter.in.web` package of its feature or of `shared`. `SecurityProblems`, in `bootstrap`, answers a request to a protected endpoint without a valid token with a 401 of the same shape, before any controller runs. Do not infer that every malformed request or unexpected framework exception has the same shape. [The error reference](../api/ERRORS.md) lists the exact mappings and validation order.
 
 ## Verification and its limits
 
@@ -63,11 +63,13 @@ Run the fast tests first with `./mvnw test -Dgroups=fast`. They need no Docker. 
 
 {% endhint %}
 
-![Three nested test commands: clean verify runs everything, -Dgroups=fast runs tagged tests without Docker, -Dgroups=architecture runs only ArchUnit](../../.gitbook/assets/arch-test-commands.png)
+![Three nested test commands: clean verify runs the standard Maven suite, -Dgroups=fast runs tagged tests without Docker, -Dgroups=architecture runs only ArchUnit](../../.gitbook/assets/arch-test-commands.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/architecture/diagrams/Rendered/arch-test-commands.svg)
 
-Surefire runs every test class whose name ends in `Test` or `Tests`, so `*IntegrationTest` classes run there too; there is no Failsafe step. JUnit tags choose a subset. Tests without the `fast` tag run only in a build without `-Dgroups`, such as `./mvnw clean verify`.
+The project's Surefire configuration selects `*Test` and `*Tests`, including `*IntegrationTest`. There is no Failsafe step. The two tag filters shown above select subsets of that suite. You can also run a single class, for example `./mvnw test -Dtest=PortfolioRestControllerTest`, without running the full build.
+
+The [lab checks](../labs/LABS.md#public-checks) end in `Checks`. Run them separately. A green `clean verify` on the starter tells you the existing application passes its suite, even before you implement a lab.
 
 Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. All code is in one module, so a forbidden import still compiles; the ArchUnit rules make the build fail when the tests run (see [the architecture map](ARCHITECTURE-MAP.md)). None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
 

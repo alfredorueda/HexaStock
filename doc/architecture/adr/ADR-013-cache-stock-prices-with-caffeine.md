@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Stock price lookups are frequent operations (every buy, sell, and performance calculation requires a provider quote, potentially served from cache). External API calls to Finnhub or AlphaVantage have latency, rate limits, and quota constraints. Redundant API calls for the same ticker within a short window waste resources and risk hitting rate limits.
+A buy or sale requests a quote after the ownership check. A performance report requests one quote per distinct ticker in the holdings. A portfolio with no holdings needs none. Repeated lookups for the same ticker can consume Finnhub or Alpha Vantage quota and add latency.
 
 ## Decision
 
@@ -15,13 +15,13 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 - **Cache name:** `stockPrices`
 - **Time-to-live:** 5 minutes (`expireAfterWrite=5m`)
 - **Maximum entries:** 1,000
-- **Cache annotation:** `@Cacheable("stockPrices")` on the stock price provider adapter method
+- **Cache annotation:** The Finnhub and Alpha Vantage adapters use `@Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)`. The demo adapters run without this cache.
 - **Placement:** Adapter annotations use Spring Cache; `SpringAppConfig` in the `bootstrap` package enables caching, and `application.properties` supplies the settings
 
 ## Alternatives considered
 
 - **Redis:** Distributed cache suitable for multi-instance deployments. Adds infrastructure complexity for a single-instance educational project. Standard alternative.
-- **No caching:** Every request hits the external API. Would exhaust free-tier API quotas quickly. Rejected.
+- **No caching:** Repeated lookups against an external provider would consume more quota. Rejected.
 - **EhCache:** Another popular Java cache. This repository does not benchmark it against Caffeine. Standard alternative.
 - **Provider batch quotes:** The paid plans of some providers return many tickers in one request (Alpha Vantage's realtime bulk quotes, for example). This complements the cache: a production deployment on such a plan could send the tickers missing from the cache in one request. Deferred: the course uses the free plans, which quote one ticker per request.
 - **Longer TTL:** Would reduce API calls further but increase the staleness of price data. 5 minutes is a balance between freshness and API quota preservation for a non-HFT use case.

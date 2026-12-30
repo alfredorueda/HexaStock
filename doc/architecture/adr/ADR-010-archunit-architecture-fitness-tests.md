@@ -14,7 +14,7 @@ Hexagonal architecture dependency rules (ADR-003) must be continuously enforced,
 
 Use ArchUnit to express and enforce architectural rules as JUnit tests. These tests run as part of the standard `mvn verify` cycle and fail the build on any violation.
 
-Seven rules are currently enforced, organized into three groups:
+The original design grouped seven rules into three sets.
 
 **Domain independence:**
 
@@ -32,7 +32,7 @@ Seven rules are currently enforced, organized into three groups:
 6. Inbound adapters do not depend on outbound adapters
 7. Outbound adapters do not depend on inbound adapters
 
-All rules operate on package patterns matching the project's naming convention (e.g. `..model..` for domain, `..adapter.in..` for inbound).
+Those rules used package patterns matching the original naming convention (e.g. `..model..` for domain, `..adapter.in..` for inbound).
 
 ## Alternatives considered
 
@@ -43,7 +43,7 @@ All rules operate on package patterns matching the project's naming convention (
 ## Consequences
 
 **Positive:**
-- Architectural violations are detected immediately and automatically in every build.
+- The architecture tests fail on dependencies forbidden by their rules. Compiling alone does not run those tests.
 - Rules are expressed alongside other tests, making them visible and maintainable.
 - The JUnit-based API is familiar to developers.
 - New rules can be added incrementally (e.g. "no `System.out` in production code", "all entities must have a no-arg constructor").
@@ -51,7 +51,7 @@ All rules operate on package patterns matching the project's naming convention (
 **Negative:**
 - ArchUnit adds a test-scope dependency.
 - Rules must be updated if package naming conventions change.
-- Static analysis cannot catch all architectural violations (e.g. runtime reflection). These seven rules also do not prohibit dependencies between every pair of outbound adapters.
+- Static analysis cannot catch all architectural violations (e.g. runtime reflection). The original seven rules left gaps between outbound adapters. The current rule 6b checks dependencies between adapter packages.
 
 ## Repository evidence
 
