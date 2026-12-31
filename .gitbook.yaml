@@ -6,3 +6,4 @@ structure:
 
 redirects:
   learn/start-here/trace-a-sale-in-both-versions: doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md
+  learn/concurrency-locks-and-retries: doc/tutorial/CONCURRENCY-PESSIMISTIC-LOCKING.md
