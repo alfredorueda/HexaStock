@@ -69,7 +69,7 @@ After a successful commit, both controllers return `200 OK`.
 
 On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
 
-Both implementations follow the same FIFO rule ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it. In production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`. On `main`, the first pass calculates the cost before a second pass changes any lot. This protects the in-memory portfolio if the total cost exceeds the supported range.
+Both implementations follow the same FIFO rule ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it. In production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
 
 ### Try the sale without a database
 

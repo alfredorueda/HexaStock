@@ -8,6 +8,7 @@ import io.github.alfredorueda.hexastock.marketdata.application.port.in.GetStockP
 import io.github.alfredorueda.hexastock.portfolio.application.port.out.TransactionPort;
 import io.github.alfredorueda.hexastock.marketdata.domain.StockPrice;
 import io.github.alfredorueda.hexastock.shared.domain.Ticker;
+import io.github.alfredorueda.hexastock.shared.domain.InvalidAmountException;
 import io.github.alfredorueda.hexastock.shared.domain.Money;
 import io.github.alfredorueda.hexastock.shared.domain.Price;
 import io.github.alfredorueda.hexastock.shared.domain.ShareQuantity;
@@ -174,6 +175,28 @@ class PortfolioStockOperationsServiceTest {
             assertEquals(Price.of("120.00"), recorded.unitPrice());
             assertEquals(result.proceeds(), recorded.totalAmount());
             assertEquals(result.profit(), recorded.profit());
+        }
+
+        @Test
+        @DisplayName("a sale whose total cost exceeds the Money limit writes nothing")
+        void costBasisOverflowSkipsBothWrites() {
+            Portfolio portfolio = Portfolio.create(ALICE, "Savings");
+            // Each purchase fits in Money. The cost of the two lots together does not.
+            Price price = Price.of("6" + "0".repeat(31));
+            for (int i = 0; i < 2; i++) {
+                portfolio.deposit(price.toMoney());
+                portfolio.buy(AAPL, ShareQuantity.of(1), price);
+            }
+            PortfolioId id = portfolio.getId();
+            when(portfolioPort.getPortfolioById(id)).thenReturn(Optional.of(portfolio));
+            when(getStockPriceUseCase.getPrice(AAPL))
+                    .thenReturn(new StockPrice(AAPL, Price.of("1.00"), Instant.now()));
+
+            assertThrows(InvalidAmountException.class,
+                    () -> service.sellStock(ALICE, id, AAPL, ShareQuantity.of(2)));
+
+            verify(portfolioPort, never()).savePortfolio(any());
+            verifyNoInteractions(transactionPort);
         }
 
         @Test
