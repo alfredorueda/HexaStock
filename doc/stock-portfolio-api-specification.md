@@ -28,6 +28,8 @@ Read [API errors and validation order](api/ERRORS.md) for the handled exception/
 
 ## 2. User Stories
 
+The examples below are independent, so use `doc/calls.http` to follow one portfolio from creation through a sale.
+
 ### 2.1 US-01 — Create Portfolio
 
 `POST /api/portfolios` → [read the contract](api/US-01-CREATE-PORTFOLIO.md)

@@ -33,7 +33,7 @@ These checks restrict direct calls by code outside the package. Other classes in
 
 **Try it: explain the guard.** Work on a practice branch and undo each change afterwards.
 
-1. In `PortfolioStockOperationsService.sellStock`, get a holding with `portfolio.getHolding(ticker)` and call `holding.sell(quantity, price)` on it. Run `./mvnw compile` and read the error.
+1. In `PortfolioStockOperationsService.sellStock`, temporarily replace `portfolio.sell(ticker, quantity, price)` with `portfolio.getHolding(ticker).sell(quantity, price)`. Run `./mvnw compile` and read the error.
 2. Explain what would break if that call compiled.
 3. Explain why these methods are package-private and not private.
 4. Now add a method to the same service that receives a `Portfolio`, a `Ticker` and a `Lot` and calls `portfolio.getHolding(ticker).addLotFromPersistence(lot)`. It compiles. Run `./mvnw test -Dgroups=architecture` and read the rule 13 failure.

@@ -59,6 +59,8 @@ Finally, check that every new `watchlist` package is in rule 12 and in `Architec
 
 [Open the full-size diagram (SVG)](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/labs/lab-3-watchlists/diagrams/Rendered/cqrs-read-vs-write-overview.svg)
 
+To finish the required work, continue with [the design review (R7)](MARKET-SENTINEL-ARCHITECTURAL-REVIEW.md) and [the hand-in checklist (R8)](TEAM-PLAN-AND-HAND-IN.md#what-to-hand-in). The remaining sections are optional.
+
 ## MongoDB adapters
 
 > **Optional** · O3

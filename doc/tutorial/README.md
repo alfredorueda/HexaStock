@@ -21,7 +21,7 @@ The **Sell Stocks use case (US-07)** was the reference pilot. Its FIFO examples 
 The pilot established the patterns that were then extended to the other use cases:
 
 1. **Gherkin specification** — [`doc/features/sell-stocks.feature`](../features/sell-stocks.feature) defines two detailed FIFO scenarios with exact numeric expectations.
-2. **Domain-level tests** — `HoldingTest` and `PortfolioTest` verify FIFO mechanics and financial calculations, annotated with `@SpecificationRef`.
+2. **Domain-level tests** — `HoldingTest` and `PortfolioTest` verify FIFO mechanics and financial calculations, annotated with `@SpecificationRef`. In [`PortfolioTest`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/PortfolioTest.java), find `US-07.FIFO-2` and the assertion that checks the 1800.00 increase in Alice’s cash balance.
 3. **Integration-level tests** — `PortfolioTradingRestIntegrationTest` and `PortfolioErrorHandlingRestIntegrationTest` verify REST endpoint behavior end-to-end.
 4. **Operation reference** — The US-07 API page links to the canonical `.feature` file and explains its current request, response, and failure contract.
 
