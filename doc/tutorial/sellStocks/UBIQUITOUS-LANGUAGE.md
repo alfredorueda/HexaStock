@@ -35,17 +35,17 @@ An **entity** has an identity that persists as its state changes. A lot remains 
 
 A **value object** represents a value rather than an independent identity. `Money`, `Price`, `ShareQuantity` and `Ticker` make meanings explicit at method boundaries. Their constructors and factories validate particular conditions; the types alone do not guarantee every rule of a sale.
 
-An **aggregate** is a group of objects updated together to protect business rules. Here, `Portfolio` is its **root**, and `Holding` and `Lot` are children. Every business update begins at the root, and the build checks it: code outside `portfolio.domain` cannot buy or sell on a `Holding` or reduce a `Lot` ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)).
+An **aggregate** is a consistency boundary around one or more domain objects. Its root controls changes that must preserve the rules inside that boundary. In HexaStock, `Portfolio` is the root. `Holding` and `Lot` are children. The package limits who can call their business methods (Stage 3).
 
 ![Domain model: Portfolio contains holdings and lots; Transaction is a separate historical aggregate](../../../.gitbook/assets/sell-domain-model.png)
 
 [Open the full-size diagram](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-model.svg)
 
-An **invariant** is a condition that must hold after a successful operation. For example, a sale must not make the remaining share quantity negative.
+An **invariant** is a condition that must hold in every valid state observable at the aggregate boundary. For example, a completed sale must leave each remaining quantity nonnegative.
 
 A **use case** is an action the application offers, such as selling shares. A **port** is an interface describing an interaction with the application or a capability it needs. An **adapter** connects such an interface to HTTP, a database or another external technology.
 
-Where to find these terms in the code: `Money`, `Price`, `ShareQuantity`, `Ticker` and `UserId` live in the **shared kernel** (`shared.domain`), a small set of types that every feature may use. `Portfolio`, `Holding`, `Lot` and `SellResult` live in `portfolio.domain`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout.
+Where to find these terms in the code: `Money`, `Price`, `ShareQuantity`, `Ticker` and `UserId` live in `shared.domain`, a small set of types that every feature may use. `Portfolio`, `Holding`, `Lot` and `SellResult` live in `portfolio.domain`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) shows the full layout.
 
 ## Why call this a ubiquitous language?
 

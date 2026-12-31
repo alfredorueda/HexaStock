@@ -2,7 +2,7 @@
 
 HexaStock is an educational portfolio application. It demonstrates a rich domain model, ports and adapters, two persistence implementations and automated checks. It is not a complete brokerage platform: users are part of the baseline, but fees, orders to a real market and production operations are not.
 
-The code is one Maven module (Java 25, Spring Boot 4.2.1). Packages are organized by feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature. Next to the features sit the `shared` kernel and the `bootstrap` package, which wires everything together. See [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md), [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) and [ADR-019](adr/ADR-019-users-in-their-own-feature.md).
+The code is one Maven module (Java 25, Spring Boot 4.2.1). Packages are organized by feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature. Next to the features sit the `shared` package and the `bootstrap` package, which wires everything together. See [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md), [ADR-018](adr/ADR-018-java-25-and-spring-boot-4.md) and [ADR-019](adr/ADR-019-users-in-their-own-feature.md).
 
 This reference describes **`main`**. The labs, the extra exercises and the design proposals elsewhere in the book describe work to build, not additional runtime capabilities. For a first encounter, start with [one sale in nine stages](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 

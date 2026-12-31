@@ -90,7 +90,7 @@ The build keeps business changes in `Portfolio`. `Holding.buy`, `Holding.sell` a
 
 ## What the structure does and does not guarantee
 
-All code shares one Maven module, so a wrong import still compiles. ArchUnit rules check package dependencies, that every class sits in a known package, and that only the persistence adapters rebuild a portfolio. They run with the tests and fail the build if one is broken; `./mvnw test -Dgroups=architecture` runs only them. They do not prove business correctness. They check only the dependencies they name (rule 6b, for example, keeps the JPA and MongoDB adapters apart), and they cannot see reflection, class names in strings or compile-time constants.
+All code shares one Maven module. Even a forbidden dependency on a public type can compile. ArchUnit checks selected dependencies, package coverage and access to specific reconstruction operations. Rule 6b, for example, keeps the JPA and MongoDB adapters apart. Run `./mvnw test -Dgroups=architecture` to check these constraints. Passing does not establish business correctness. ArchUnit checks compiled dependencies. It can miss a class loaded by name through reflection or the source of a constant that `javac` inlined.
 
 The three features are parts of one application, not microservices. `portfolio` asks `marketdata` for prices only through its use cases, such as `GetStockPriceUseCase`. Until issue #50 the same code was split into seven Maven modules, one per technical layer; [ADR-017](../../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains the change.
 

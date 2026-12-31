@@ -17,21 +17,21 @@ Apply Domain-Driven Design (DDD) tactical patterns with a rich domain model:
 - **Value objects:** `Money`, `Price`, `ShareQuantity`, `Ticker`, `PortfolioId`, `HoldingId`, `LotId`, `SellResult`, `HoldingPerformance`, `StockPrice` are immutable records. Validation differs: `Money` permits negative values, `ShareQuantity.of(0)` is valid, and `SellResult`, `HoldingPerformance` and `StockPrice` have no checks of their own. The public `SellResult` constructor does not derive profit.
 - **Domain service:** `HoldingPerformanceCalculator` encapsulates computation that spans aggregate and transaction data.
 - **Domain exceptions:** Typed exceptions (`InsufficientFundsException`, `InvalidAmountException`, etc.) express business rule violations.
-- **Application services:** Orchestrate use cases by coordinating ports and delegating to the domain; they do not contain business logic.
+- **Application services:** Coordinate the workflow, including access checks and transaction boundaries. The aggregate decides how to consume lots and update cash.
 
 The [layered teaching version](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) applies the same modeling decision to the sale. Its JPA entities enforce the rules directly. We chose [ports and adapters](ADR-003-adopt-hexagonal-architecture.md) and a [framework-free domain](ADR-007-domain-module-zero-framework-dependencies.md) separately on `main`. Those choices explain the separate JPA classes and mappers here.
 
 ## Alternatives considered
 
-- **Anemic domain model:** Entities as data carriers with business logic in application services. Rejected: the rules would spread across services, and nothing would stop a caller from breaking them.
-- **Transaction Script:** Procedural services operating on raw data. Simpler for trivial domains but leads to scattered business rules in complex domains. Standard alternative.
-- **Event-sourced model:** Store domain events rather than current state. Would support auditability but adds complexity. Not discussed as an alternative in the repository.
+- **Anemic domain model:** Keeping the rules in services would require every writer to use the right service. Here we want a sale to enforce FIFO even in a direct domain test.
+- **[Transaction Script](https://martinfowler.com/eaaCatalog/transactionScript.html):** A procedure per operation can work well for simple workflows. In this example we want several operations to share rules about quantities, holdings and cash.
+- **[Event sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)** is a separate persistence decision. A rich model could rebuild state from a sequence of events. HexaStock persists current state and a history that omits details such as lot allocations.
 
 ## Consequences
 
 **Positive:**
 - Business rules (FIFO sell, funds validation, quantity checks) live inside the aggregate, making them testable without infrastructure.
-- The build keeps business changes inside `Portfolio`: the compiler stops code outside `portfolio.domain` from calling the business methods of holdings and lots, and ArchUnit rule 13 leaves rebuilds to the persistence adapters.
+- Package visibility restricts calls to the child entities’ business methods. Rule 13 limits direct use of the listed reconstruction operations to the portfolio domain and its persistence adapters.
 - Value objects make units and selected constraints explicit; they do not prove every business invariant.
 - The rich domain model is explicit about what operations are valid and what states are reachable.
 - Domain tests verify business logic in isolation.

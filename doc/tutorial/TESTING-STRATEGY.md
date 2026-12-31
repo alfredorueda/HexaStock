@@ -61,7 +61,7 @@ Allow about 10 minutes per session, plus time to run the examples. The sessions 
 | Market-data adapters | WireMock | Requests and parsing against controlled HTTP responses. | Yes |
 | Persistence adapters | Mapper tests, Testcontainers | Representation round trips and selected database behavior. | Mappers yes, database tests no |
 | Assembled application | `@SpringBootTest`, RestAssured | Wiring and complete request flows in a configured environment. | No |
-| Architecture | ArchUnit | Rules 1–14: layers inside each feature, borders between features, no class outside a known layer, only the persistence adapters rebuild a stored portfolio, every portfolio use case takes the user first. | Yes |
+| Architecture | ArchUnit | Rules 1–14: layers inside each feature, borders between features, no class outside a known layer, only the portfolio domain and its persistence adapters may use the listed reconstruction operations, every portfolio use case takes the user first. | Yes |
 
 Test classes live in the same feature package as the code they test. For example, `PortfolioTest` is in `src/test/java/.../portfolio/domain/`.
 

@@ -59,7 +59,7 @@ This test needs no database or external API. It also cannot prove database rollb
 
 ## Extend the adapter without overstating the guarantee
 
-A new provider may fit the existing port if it can satisfy the same semantic contract. Put it in `marketdata/adapter/out/provider` and implement `StockPriceProviderPort`. Add its configuration and adapter tests, and verify that the expected profile selects it. The portfolio feature does not change: it still sees only `GetStockPriceUseCase`.
+A new provider may fit the existing port if it can satisfy the same semantic contract. Put it in `marketdata/adapter/out/provider` and implement `StockPriceProviderPort`. Add its configuration and adapter tests, and verify that the expected profile selects it. The sale still calls `GetStockPriceUseCase`. A provider that also supports price history needs the separate `ClosingPriceProviderPort`.
 
 If the new requirement introduces quote currencies, exchange timestamps or freshness constraints not represented by the port, the contract may need to evolve too. An interface reduces coupling to protocol details; it does not eliminate the need to coordinate semantic changes.
 

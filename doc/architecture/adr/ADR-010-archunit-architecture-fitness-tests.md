@@ -6,11 +6,11 @@ Accepted. Superseded in part by [ADR-017](ADR-017-feature-first-packages-in-one-
 
 ## Context
 
-Hexagonal architecture dependency rules (ADR-003) must be continuously enforced, not just at code review time. Without automated enforcement, architectural erosion occurs as developers add convenient but rule-violating imports. The project needs a mechanism that fails the build when architectural constraints are violated.
+Hexagonal architecture dependency rules (ADR-003) must be continuously enforced, not just at code review time. A developer can introduce an unintended dependency even when a change passes its functional tests. The project needs a mechanism that fails the build when architectural constraints are violated.
 
 ## Decision
 
-> **Update (issue #50):** The seven rules below are the old list. Today fourteen numbered rules (plus rules 6b and 11b) check the layers inside each feature, the borders between features, cycles, package coverage, who may rebuild a stored portfolio (rule 13: only the persistence adapters) and that every portfolio use case takes the user first (rule 14). They are listed in [the architecture map](../ARCHITECTURE-MAP.md) and explained in [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). Everything is now one Maven module, so a forbidden import compiles. These tests are what fail the build. Run them alone with `./mvnw test -Dgroups=architecture`; CI runs them as its own "Architecture rules" step.
+> **Update (issue #50):** The seven rules below are the old list. Today fourteen numbered rules (plus rules 6b and 11b) check the layers inside each feature, the borders between features, cycles, package coverage, who may rebuild a stored portfolio (rule 13: the portfolio domain and its persistence adapters) and that every portfolio use case takes the user first (rule 14). They are listed in [the architecture map](../ARCHITECTURE-MAP.md) and explained in [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). Everything is now one Maven module, so a forbidden reference to a public type can compile and then fail a test. Run them alone with `./mvnw test -Dgroups=architecture`; CI runs them as its own "Architecture rules" step.
 
 Use ArchUnit to express and enforce architectural rules as JUnit tests. These tests run as part of the standard `mvn verify` cycle and fail the build on any violation.
 
@@ -36,8 +36,8 @@ Those rules used package patterns matching the original naming convention (e.g. 
 
 ## Alternatives considered
 
-- **Code review only:** Human-mediated enforcement that does not scale and is error-prone. Insufficient for a team project. Standard practice, but not sufficient alone.
-- **Java Platform Module System (JPMS):** Provides compile-time and runtime encapsulation. More powerful but harder to configure with Spring Boot, which relies on classpath scanning. Before issue #50, the Maven multi-module structure also gave build-level separation; today ArchUnit's package-level static analysis is the only automatic architecture check. Standard alternative.
+- **Code review only:** Useful for assessing intent. A repeatable check can catch dependencies a reviewer might miss.
+- **Java Platform Module System (JPMS):** Provides compile-time and runtime encapsulation. Would require us to define modules and configure access for frameworks that use reflection. Before issue #50, the Maven multi-module structure also gave build-level separation; today ArchUnit checks package dependencies and separate tests also check method visibility. Standard alternative.
 - **Custom Maven Enforcer rules:** Would provide build-time checks but requires writing custom plugins. ArchUnit provides a more expressive, JUnit-integrated DSL. Standard alternative.
 
 ## Consequences

@@ -21,7 +21,7 @@ Key design decisions within the API:
 - One controller per feature: `PortfolioRestController` (`/api/portfolios`), `StockRestController` (`/api/stocks`) and `AuthRestController` (`/api/auth`).
 - Controllers depend only on input port interfaces (`*UseCase`), not on service implementations.
 - Resource creation (portfolio) returns HTTP 201 with a `Location` header.
-- One `@ControllerAdvice` per feature, plus one for the shared kernel, maps exceptions to HTTP status codes. Each handler sits in the `adapter.in.web` package of the code that owns its exceptions.
+- One `@ControllerAdvice` per feature, plus one for the `shared` package, maps exceptions to HTTP status codes. Each handler sits in the `adapter.in.web` package of the code that owns its exceptions.
 - API documentation is auto-generated via SpringDoc OpenAPI and served at `/swagger-ui.html`.
 
 ## Alternatives considered

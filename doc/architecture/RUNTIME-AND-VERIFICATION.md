@@ -71,7 +71,7 @@ The project's Surefire configuration selects `*Test` and `*Tests`, including `*I
 
 The [lab checks](../labs/LABS.md#public-checks) end in `Checks`. Run them separately. A green `clean verify` on the starter tells you the existing application passes its suite, even before you implement a lab.
 
-Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. All code is in one module, so a forbidden import still compiles; the ArchUnit rules make the build fail when the tests run (see [the architecture map](ARCHITECTURE-MAP.md)). None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
+Shared port contracts check selected persistence behaviors for both adapters. HTTP tests exercise controller-to-database paths. ArchUnit checks structure. All code is in one module, so a dependency on a public type can compile even if a rule forbids it; the ArchUnit rules make the build fail when the tests run (see [the architecture map](ARCHITECTURE-MAP.md)). None substitutes for a concurrent test when the claim is that a second writer waits or a stale version is rejected.
 
 <details>
 

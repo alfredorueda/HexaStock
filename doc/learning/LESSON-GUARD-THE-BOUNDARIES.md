@@ -36,7 +36,7 @@ A Kafka consumer could extract the user, portfolio ID, ticker and quantity from 
 
 ### A well-designed layered application can do this too
 
-A layered architecture can keep the workflow in a reusable application service. In HexaStock’s [layered version](TRACE-A-SALE-IN-BOTH-VERSIONS.md), the controller already delegates to a service and the JPA entities themselves enforce the sale rules. Both versions use a rich domain model. Both support Domain-Driven Design.
+A [service layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) gives both inputs a place to call. This is possible in a layered architecture. In HexaStock’s [layered version](TRACE-A-SALE-IN-BOTH-VERSIONS.md), the controller already delegates to a service and the JPA entities themselves enforce the sale rules. Both versions use a rich domain model. Both support Domain-Driven Design. Evans describes [layered architecture as a way to isolate the domain](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=17). Putting JPA annotations on those entities keeps the rules there but introduces a dependency on mapping types.
 
 Compare the shortcut with the two versions you can inspect in this repository.
 
@@ -52,6 +52,8 @@ Consider two different changes to storage.
 
 * **MySQL to PostgreSQL.** Spring Data JPA can work with either. The repository API might stay the same. You would still need to configure the driver and verify mappings, schema and locking on PostgreSQL. HexaStock tests its JPA adapter on MySQL.
 * **JPA to MongoDB.** HexaStock’s `mongodb` profile disables JPA repositories. Spring could not construct a controller that required `JpaPortfolioSpringDataRepository`. On `main` the selected adapter supplies the persistence operations, so the controller and the sale workflow stay the same.
+
+[Cockburn’s ports and adapters](https://alistair.cockburn.us/hexagonal-architecture) let different technologies drive the same application or provide a capability it needs. In HexaStock, rule 5 enforces our particular Java package convention.
 
 If all you need is a second way to submit orders, extracting a service may be enough. In HexaStock, two different persistence technologies must also honor the same sale contract. That gives the ports and the extra mapping code a concrete job.
 
@@ -171,7 +173,7 @@ In the **Try it** activity, rules 3, 4 and 9 fail. Rule 9 guards the border betw
 
 * [Trace a sale through both versions](TRACE-A-SALE-IN-BOTH-VERSIONS.md) and compare what the two service tests mock.
 * [Explore all the rules in the architecture map](../architecture/ARCHITECTURE-MAP.md).
-* Some boundaries live in the compiler. `Holding.sell` is package-private, so a call from `PortfolioStockOperationsService` does not compile. Rule 13 guards what the compiler cannot reach: only the persistence adapters rebuild a stored portfolio.
+* Some boundaries live in the compiler. `Holding.sell` is package-private, so a call from `PortfolioStockOperationsService` does not compile. Rule 13 limits access to specific public reconstruction methods and constructors. Outside `portfolio.domain`, only portfolio persistence code may use them.
 * [Integration and architecture tests](../tutorial/testing/03-INTEGRATION-AND-ARCHITECTURE.md).
 * [ADR-017](../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md): why one module with feature packages.
 * `ArchitectureRulesCatchViolationsTest`: runs most of the rules on broken example classes to prove they catch violations.

@@ -99,7 +99,7 @@ Why not `private`? `Portfolio` and `Holding` are different classes. A `private` 
 Two checks keep the design in place:
 
 * `AggregateRootOnlyTest` fails the build if one of these methods becomes public again.
-* Rebuilding a stored portfolio uses public methods, because the mappers live in `portfolio.adapter.out.persistence` ([Stage 6](SELL-STOCK-06-PERSISTENCE.md#preserve-meaning-across-the-boundary)): `addHolding`, `addLotFromPersistence` and the constructors that take an id. A rebuild skips the business rules, so ArchUnit rule 13 lets only the persistence adapters call them (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
+* Rebuilding a stored portfolio uses public methods, because the mappers live in `portfolio.adapter.out.persistence` ([Stage 6](SELL-STOCK-06-PERSISTENCE.md#preserve-meaning-across-the-boundary)): `addHolding`, `addLotFromPersistence` and the constructors that take an id. A rebuild skips the business rules, so ArchUnit rule 13 limits their use in production to `portfolio.domain` and `portfolio.adapter.out.persistence` (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
 
 So every business change goes through `Portfolio`, and the build checks it. Two sales of the same portfolio at the same moment need one more guard: the concurrency control in [Stage 7](SELL-STOCK-07-CONSISTENCY.md). The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) lists the limits that remain.
 

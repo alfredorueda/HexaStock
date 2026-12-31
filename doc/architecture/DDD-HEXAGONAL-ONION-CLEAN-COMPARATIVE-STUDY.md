@@ -13,7 +13,7 @@ These terms answer related but different questions. Domain-Driven Design helps a
 | Onion Architecture | How can dependencies protect an inner domain model? | Domain center, application services, outer infrastructure |
 | Clean Architecture | How can source dependencies protect policy from mechanisms? | Entities, use cases, interface adapters, frameworks and drivers |
 
-A **bounded context** is a boundary within which a model and its language have a specific meaning. An **aggregate** is a consistency boundary for changes to related domain objects. These are different concepts: a context can contain many aggregates.
+A **bounded context** is a boundary within which a model and its language have a specific meaning. An **aggregate** is a consistency boundary for changes to related domain objects. These are different concepts: a context can contain many aggregates. In HexaStock the package names describe code organization. To claim a [Shared Kernel](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=38), you would also need evidence of which model elements teams have agreed to maintain together.
 
 A **port** describes an interaction. A **source dependency** means one piece of code refers to another. A runtime call can go outward to a database adapter while the adapter's source depends inward on a core-owned interface. That distinction explains [dependency inversion](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md).
 
@@ -41,7 +41,7 @@ From a hexagonal perspective, the HTTP controller invokes `PortfolioStockOperati
 
 Onion: the domain sits inside application coordination, with infrastructure outside. Clean Architecture: the domain and use cases express policy; transport and persistence are mechanisms. These are readings of the same code, not four independent architectures.
 
-The concrete [architecture map](ARCHITECTURE-MAP.md) is the authoritative description of HexaStock: one Maven module, feature packages first, a hexagon inside each feature. It includes Jakarta transaction declarations in application code, explicit Spring wiring in the `bootstrap` package, and a small set of narrowly defined ArchUnit rules. Students coming from a layered project in the Internet Applications Laboratory course (IAL in English, LAI in Catalan) can compare the two shapes in [From IAL to ISD](LAI-TO-DSI.md) (ISD: Information Systems Design). The build also guards the aggregate: business changes go through `Portfolio`, and ArchUnit rule 13 leaves rebuilding a stored portfolio to the persistence adapters.
+The concrete [architecture map](ARCHITECTURE-MAP.md) is the authoritative description of HexaStock: one Maven module, feature packages first, a hexagon inside each feature. It includes Jakarta transaction declarations in application code, explicit Spring wiring in the `bootstrap` package, and a small set of narrowly defined ArchUnit rules. Students coming from a layered project in the Internet Applications Laboratory course (IAL in English, LAI in Catalan) can compare the two shapes in [From IAL to ISD](LAI-TO-DSI.md) (ISD: Information Systems Design). Rule 13 restricts access to specific reconstruction operations to the portfolio domain and its persistence adapters.
 
 **Checkpoint:** replacing a quote provider should preserve FIFO. Adding a new lot-selection rule changes the domain even if the database remains the same. Explain the different change boundaries.
 
