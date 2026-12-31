@@ -10,9 +10,7 @@ description: Calculate the result before reading implementation code.
 
 ## Start with observable behavior
 
-A sale changes both shares and cash, so specify what a successful sale must produce before choosing controllers or repositories. The canonical source is [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../api/US-07-SELL-STOCKS.md).
-
-The feature file is a readable specification, written in Gherkin (Given/When/Then). **No tool runs it here.** JUnit tests are the executable checks, and `@SpecificationRef` names the scenario a test covers.
+Alice bought 10 shares at 100.00 each and another 5 at 120.00 each. She sells 8 at 150.00 each, starting with the oldest shares. How much cash comes in? How many shares remain? Write down your answers before checking the table below.
 
 ## Use one vocabulary
 
@@ -54,6 +52,10 @@ profit     = 1800.00 − 1240.00             =  560.00
 {% endhint %}
 
 ## Read the scenario
+
+The same calculation appears in [sell-stocks.feature](https://github.com/alfredorueda/HexaStock/blob/main/doc/features/sell-stocks.feature), linked to [US-07 in the API specification](../../api/US-07-SELL-STOCKS.md). The file uses Gherkin to describe the starting conditions (Given), the action (When) and the expected result (Then).
+
+**No tool runs the feature file here.** JUnit tests check the results. The `@SpecificationRef` label tells you which scenario a test covers.
 
 A shortened version of `US-07.FIFO-2`:
 
