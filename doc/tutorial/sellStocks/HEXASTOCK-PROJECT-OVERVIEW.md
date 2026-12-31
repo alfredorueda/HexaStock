@@ -86,7 +86,7 @@ The domain classes live in six packages:
 | `identity.domain` | Users and their sessions |
 | `shared.domain` | Value objects for money, unit price, share quantity, ticker and user id |
 
-The build keeps business changes in `Portfolio`. `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private, so only classes in `portfolio.domain` itself, not its sub-packages, can call them; a service that calls `holding.sell(...)` does not compile ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)). `getHoldings()` and `getLots()` return copies, so a caller cannot add or remove a holding or a lot through the list. Rebuilding a stored portfolio uses a few public methods, such as `addHolding` and `addLotFromPersistence`, because the mappers live in the persistence adapters. ArchUnit rule 13 lets only those adapters call them.
+The build helps protect `Portfolio` as the entry point for changes. `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private, so only classes in `portfolio.domain` itself, not its sub-packages, can call them; a service that calls `holding.sell(...)` does not compile ([Stage 3](SELL-STOCK-03-FIFO.md#let-the-compiler-guard-the-root)). `getHoldings()` and `getLots()` return copies, so a caller cannot add or remove a holding or a lot through the list. Rebuilding a stored portfolio uses a few public methods, such as `addHolding` and `addLotFromPersistence`, because the mappers live in the persistence adapters. ArchUnit rule 13 allows calls from the domain and the designated persistence adapters.
 
 ## What the structure does and does not guarantee
 

@@ -6,6 +6,8 @@
 
 The current request loads a portfolio graph and full transaction history, obtains quotes and computes results. Its latency may be dominated by database access, mapping, a cache miss, quote latency, allocation, contention or calculation. Source inspection identifies candidates; it cannot identify the bottleneck for every workload.
 
+For example, `Holding.addLotFromPersistence` checks the IDs of all earlier lots before inserting a new one. Rebuilding one holding with n distinct lots therefore takes n(n − 1)/2 ID comparisons, even for sorted input. This quadratic mapping cost comes **before** the report calculation. Vary lots per holding separately from transaction count when you measure.
+
 There is no measured threshold in this tutorial at which 20,000 or 100,000 transactions becomes safe or unsafe. Likewise, neither database aggregation nor a snapshot gives unlimited capacity.
 
 ## Two different memory questions

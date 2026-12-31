@@ -28,7 +28,7 @@ A plain Spring `@EventListener` does not by itself provide asynchronous executio
 
 Define what readers can rely on:
 
-- A projection version or processed sequence identifies which committed changes it includes.
+- A processed sequence can identify the last change included if every earlier change has also been applied. With out-of-order delivery, track gaps or keep a separate position for each ordered stream.
 - A timestamp can communicate age but does not, on its own, prove all earlier events were processed.
 - Read-your-writes may require waiting for a version, returning command results directly, or using another read path.
 - A stale-report fallback needs its own capacity budget; an outage must not trigger unlimited expensive recalculation.

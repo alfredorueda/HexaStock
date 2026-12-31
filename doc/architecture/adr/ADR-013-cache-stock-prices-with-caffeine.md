@@ -23,8 +23,8 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 - **Redis:** Distributed cache suitable for multi-instance deployments. Adds infrastructure complexity for a single-instance educational project. Standard alternative.
 - **No caching:** Repeated lookups against an external provider would consume more quota. Rejected.
 - **EhCache:** Another popular Java cache. This repository does not benchmark it against Caffeine. Standard alternative.
-- **Provider batch quotes:** The paid plans of some providers return many tickers in one request (Alpha Vantage's realtime bulk quotes, for example). This complements the cache: a production deployment on such a plan could send the tickers missing from the cache in one request. Deferred: the course uses the free plans, which quote one ticker per request.
-- **Longer TTL:** Would reduce API calls further but increase the staleness of price data. 5 minutes is a balance between freshness and API quota preservation for a non-HFT use case.
+- **Provider batch quotes:** A provider with a bulk endpoint could take several cache misses in one request. That would require a batch operation on the provider port or a different strategy inside market data. The current port takes one ticker.
+- **Longer TTL:** Can save calls at the cost of older quotes. Five minutes is a teaching choice. A production system would need freshness and quota requirements.
 
 ## Consequences
 
@@ -46,7 +46,7 @@ Cache stock price responses using Spring Cache backed by Caffeine. Configuration
 - `application.properties`: `spring.cache.type=caffeine`, `spring.cache.cache-names=stockPrices`, `spring.cache.caffeine.spec=expireAfterWrite=5m,maximumSize=1000`
 - `SpringAppConfig.java`: `@EnableCaching`
 - `FinhubStockPriceAdapter.java` and `AlphaVantageStockPriceAdapter.java` (package `marketdata.adapter.out.provider`): `@Cacheable(cacheNames = "stockPrices", key = "#ticker.value()", sync = true)`. The two demonstration adapters (`mockfinhub` and `demomarket`) are not cached.
-- `GetStockPriceService.getPrices` calls the provider port once per ticker, so each lookup of the holdings report goes through the cache proxy. Until issue #50 a default method on the port called the adapter from the inside and the report skipped the cache.
+- `GetStockPriceService.getPrices` calls the provider port once per ticker, so the Finnhub and Alpha Vantage implementations receive each lookup through the cache proxy. Until issue #50 a default method on the port called the adapter from the inside and the report skipped the cache.
 - `StockPriceCacheTest`: the Finnhub adapter behind Spring's cache, against WireMock; single and set-based lookups reach the provider once per ticker.
 - `README.md`: provider profile setup
 

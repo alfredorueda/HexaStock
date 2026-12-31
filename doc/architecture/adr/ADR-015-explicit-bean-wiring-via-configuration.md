@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-In Spring Boot, dependency injection can be configured in two ways: annotation-based auto-discovery (e.g. `@Service`, `@Component` on classes in scanned packages) or explicit `@Bean` methods in a `@Configuration` class. The choice affects how tightly application services are coupled to the Spring framework and how visible the wiring is to developers.
+This decision compares two ways of registering beans in Spring Boot, annotation-based auto-discovery (e.g. `@Service`, `@Component` on classes in scanned packages) or explicit `@Bean` methods in a `@Configuration` class. The choice affects how tightly application services are coupled to the Spring framework and how visible the wiring is to developers.
 
 For a hexagonal architecture project, keeping application services free of Spring annotations strengthens the boundary between the application layer and the framework.
 

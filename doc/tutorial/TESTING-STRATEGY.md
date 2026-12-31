@@ -78,7 +78,7 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 | `./mvnw test -Dtest=HoldingTest` | Just the holding domain tests. | No |
 | `./mvnw verify` | The standard Maven suite, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
 
-The chart is a historical snapshot. To reproduce the totals, use [the revision before the cost-basis regression test](https://github.com/alfredorueda/HexaStock/commit/dbcbfeddbbb2f1c792cd48efb12912dcb6c88c7c). The new domain and retry policy tests run in both groups. The two rollback scenarios need Docker and run only in the standard suite.
+The chart is a historical snapshot. To reproduce the totals, use [the revision before the cost-basis regression test](https://github.com/alfredorueda/HexaStock/commit/dbcbfeddbbb2f1c792cd48efb12912dcb6c88c7c). Adding one domain test and three retry policy tests brought the fast count to 370. Two more rollback scenarios need Docker, bringing the standard suite to 535 at that point. Counts will change as tests are added.
 
 ![Tests per boundary, as counted by Surefire: 366 of 529 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
