@@ -25,7 +25,7 @@ Inspect [Portfolio.java](https://github.com/alfredorueda/HexaStock/blob/main/src
 - **The compiler.** `Holding.create`, `buy` and `sell`, and `Lot.create` and `reduce`, are package-private. Only code in `portfolio.domain` can call them. Outside that package, code can read a holding, for example with `getTotalShares()` and `getLots()`, but cannot buy or sell on it. [`AggregateRootOnlyTest`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/domain/AggregateRootOnlyTest.java) fails the build if one of these methods becomes public again.
 - **ArchUnit rule 13.** Rebuilding a stored portfolio uses public methods: `addHolding`, `addLotFromPersistence` and the constructors that take an id. They are public because the mappers live in `portfolio.adapter.out.persistence`. [Rule 13](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/architecture/ArchitectureRules.java) fails the build if production code outside `portfolio.domain` and the persistence adapters calls them.
 
-So every business change goes through `Portfolio`, and the build checks it.
+These checks restrict direct calls by code outside the package. Other classes in `portfolio.domain` still have package access.
 
 ![Selling through Portfolio moves cash; a service that sells on a fetched Holding does not compile, and a service that adds a stored lot fails rule 13](../../.gitbook/assets/review-leaky-boundary.png)
 

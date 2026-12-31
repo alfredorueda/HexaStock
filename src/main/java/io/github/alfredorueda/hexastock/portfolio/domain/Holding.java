@@ -65,21 +65,29 @@ public class Holding {
 
         Money proceeds = sellPrice.multiply(quantity);
         Money costBasis = Money.ZERO;
+        List<ShareQuantity> takes = new ArrayList<>();
         ShareQuantity remaining = quantity;
-
-        Iterator<Lot> iterator = lots.iterator();
-        while (remaining.isPositive() && iterator.hasNext()) {
-            Lot lot = iterator.next();
+        for (Lot lot : lots) {
+            if (remaining.isZero()) {
+                break;
+            }
             ShareQuantity take = lot.getRemainingShares().min(remaining);
             costBasis = costBasis.add(lot.calculateCostBasis(take));
-            lot.reduce(take);
+            takes.add(take);
             remaining = remaining.subtract(take);
+        }
+
+        // Finish all monetary calculations before changing the first lot.
+        SellResult result = SellResult.of(proceeds, costBasis);
+        Iterator<Lot> iterator = lots.iterator();
+        for (ShareQuantity take : takes) {
+            Lot lot = iterator.next();
+            lot.reduce(take);
             if (lot.isEmpty()) {
                 iterator.remove();
             }
         }
-
-        return SellResult.of(proceeds, costBasis);
+        return result;
     }
 
     public ShareQuantity getTotalShares() {

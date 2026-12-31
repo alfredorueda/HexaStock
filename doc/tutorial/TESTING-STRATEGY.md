@@ -73,10 +73,12 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 
 | Command | What runs | Docker? |
 |---|---|---|
-| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (366 in the snapshot below). | No |
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (366 at the revision shown below). | No |
 | `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (a few seconds). | No |
 | `./mvnw test -Dtest=HoldingTest` | Just the holding domain tests. | No |
 | `./mvnw verify` | The standard Maven suite, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
+
+The chart is a historical snapshot. To reproduce the totals, use [the revision before the cost-basis regression test](https://github.com/alfredorueda/HexaStock/commit/dbcbfeddbbb2f1c792cd48efb12912dcb6c88c7c). The additional test in `PortfolioTest` counts in both the fast and standard runs.
 
 ![Tests per boundary, as counted by Surefire: 366 of 529 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
