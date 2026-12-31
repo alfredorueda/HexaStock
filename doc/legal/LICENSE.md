@@ -1,6 +1,6 @@
 # Licensing
 
-This project uses a dual-license model.
+The code and the book have different licenses.
 
 | Scope                      | License                                                                                     |
 | -------------------------- | ------------------------------------------------------------------------------------------- |

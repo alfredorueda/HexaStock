@@ -6,9 +6,9 @@
 
 This book and its editorial written content are licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 
-You are welcome to read, share, and adapt this material for non-commercial purposes, provided that appropriate credit is given.
+You may share and adapt the book for non-commercial purposes under CC BY-NC 4.0. Give appropriate credit, link to the license, indicate changes and retain notices of earlier modifications. Do not imply endorsement.
 
-For commercial use, including commercial training, paid courses, corporate programs, commercial publishing, or reuse within paid products or services, prior permission is required.
+The license defines non-commercial use as use not primarily directed toward commercial advantage or monetary compensation. For commercial reuse, including commercial training or publishing, seek permission unless an exception or limitation applies. Check separate credits for third-party material.
 
 ## What This Covers
 
