@@ -36,7 +36,7 @@ Every PlantUML diagram includes one shared style, [`style/hexastock-style.puml`]
 | `<<warning>>` | red | errors, forbidden dependencies, defects |
 | `<<highlight>>` | yellow | the one result the figure is about |
 
-Arrows follow the same rule everywhere. A solid arrow (`-->`) is a call at run time. A dashed arrow (`..>`) is a source-code dependency, and `..|>` means "implements". Three tokens add color: `$OK` (green), `$ERR` (red) and `$KEY` (teal, thicker). Sequence diagrams take a color only, so use `$OK_COLOR`, `$ERR_COLOR` or `$KEY_COLOR` there. Put `$PROPOSED` after an element that is not built yet to give it a dashed border. `$title(kicker, text)` writes the small teal heading above the title.
+Use this convention for the architecture diagrams. A solid arrow (`-->`) is a call at run time. A dashed arrow (`..>`) is a source-code dependency, and `..|>` means "implements". Three tokens add color: `$OK` (green), `$ERR` (red) and `$KEY` (teal, thicker). Sequence diagrams take a color only, so use `$OK_COLOR`, `$ERR_COLOR` or `$KEY_COLOR` there. Put `$PROPOSED` after an element that is not built yet to give it a dashed border. `$title(kicker, text)` writes the small teal heading above the title.
 
 ```plantuml
 @startuml my-diagram
@@ -73,7 +73,7 @@ cp doc/tutorial/sellStocks/diagrams/Rendered/sell-domain-fifo.png \
   .gitbook/assets/sell-domain-fifo.png
 ```
 
-The PlantUML sources have been rendered with different versions, including 1.2025.4 and 1.2026.2. Rendering with another version can change layout; inspect the output. The shared style sets 180 DPI. PlantUML cuts PNGs at 4,096 pixels, so the largest reference diagrams set a lower DPI in their own source. Keep relative includes resolvable. Without a local PlantUML, `scripts/render-diagram.sh` renders one diagram with Docker, and `scripts/render-diagrams.sh` renders all of them, presentation resources included. Neither copies the PNG to `.gitbook/assets`.
+The PlantUML sources have been rendered with different versions, including 1.2025.4 and 1.2026.2. Rendering with another version can change layout; inspect the output. The shared style sets 180 DPI. PlantUML has a default size limit of 4,096 pixels per dimension, so the largest reference diagrams set a lower DPI in their own source. Keep relative includes resolvable. Without a local PlantUML, `scripts/render-diagram.sh` renders one diagram with Docker, and `scripts/render-diagrams.sh` renders all of them, presentation resources included. Neither copies the PNG to `.gitbook/assets`.
 
 There is no automatic diagram-rendering workflow in the current `.github/workflows` directory. Commit the source, both renders, and the GitBook PNG together after inspection.
 

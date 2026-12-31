@@ -30,7 +30,7 @@ Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so
    ./mvnw test -Dgroups=fast
    ```
 
-3. Everything, including the Testcontainers tests. Docker must be running.
+3. The standard Maven suite, including the Testcontainers tests. Docker must be running.
 
    ```bash
    ./mvnw clean verify

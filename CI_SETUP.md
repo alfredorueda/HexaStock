@@ -18,7 +18,7 @@
 | Fast tests | `./mvnw -B -ntp test -Dgroups=fast` | No |
 | Full build and tests | `./mvnw -B -ntp clean verify` | Yes |
 | Student lab starting checks | The command of the [public checks](doc/labs/LABS.md#public-checks) | Yes |
-| Buy and sell in Chrome | `npm run e2e --prefix frontend -- --project=desktop-light` | Yes |
+| Buy and sell in Chrome | `npm run e2e --prefix frontend -- --project=desktop-light --workers=1 --timeout=90000` | Yes |
 
 If a step fails, the later test steps do not run.
 
@@ -38,7 +38,7 @@ This job has a 20-minute timeout. A successful build is a test result, not a dep
 * in Git Bash, the [comparison of the two sales](doc/learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md);
 * the front end, with its tests and its development server.
 
-The project folder has a space and an accent in its name, like many home folders, and Java uses Catalan number formats. The tests that need Docker are not here: GitHub's Windows machines cannot run the Linux containers of MySQL and MongoDB.
+The project folder has a space and an accent in its name, like many home folders, and Java uses Catalan number formats. This Windows job does not set up a Linux container runtime. The Linux job runs the MySQL and MongoDB tests.
 
 To start it, open **Actions**, choose **Windows check** and press **Run workflow**. It also runs when a pull request changes the wrapper, the comparison script or the check itself.
 
