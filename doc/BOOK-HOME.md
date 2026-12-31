@@ -1,6 +1,8 @@
 # Welcome to HexaStock
 
-Learn Domain-Driven Design (DDD) and Hexagonal Architecture with one small Java application: a personal stock portfolio. Create a portfolio, add cash, buy shares and sell them. It is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
+Alice buys a share for 100.00 and sells it for 150.00. How much money comes in? How much has she earned? [Start with Alice’s sale](learning/START-HERE.md) and check your answer in Java.
+
+HexaStock is a personal stock portfolio application for the Information Systems Design course (ISD in English, DSI in Catalan and Spanish). You will learn Domain-Driven Design (DDD) and Hexagonal Architecture by following a sale from the business rules to the running application.
 
 Run the Java tests from the command line with the included Maven wrapper or in any Java IDE that supports Maven. In ISD classes we use optional IntelliJ IDEA shortcuts to repeat the same commands with one click.
 
@@ -24,13 +26,13 @@ Run the Java tests from the command line with the included Maven wrapper or in a
 <tbody>
 <tr>
 <td><strong>Start here</strong></td>
-<td>Alice's sale, the key words and the fast tests.</td>
+<td>Work out Alice’s sale and run your first test.</td>
 <td><a href="learning/START-HERE.md">START-HERE.md</a></td>
 <td><a href="../.gitbook/assets/home-card-start-here.png">home-card-start-here.png</a></td>
 </tr>
 <tr>
 <td><strong>From IAL to ISD</strong></td>
-<td>Map the layers you know to ports and adapters.</td>
+<td>See where the responsibilities of your IAL ticketing app fit in HexaStock.</td>
 <td><a href="architecture/LAI-TO-DSI.md">LAI-TO-DSI.md</a></td>
 <td><a href="../.gitbook/assets/home-card-lai-to-dsi.png">home-card-lai-to-dsi.png</a></td>
 </tr>
@@ -62,6 +64,10 @@ Run the Java tests from the command line with the included Maven wrapper or in a
 </table>
 
 ## How to use this book
+
+**In the first class**, work out [Alice’s sale](learning/START-HERE.md) and [connect it to the layers you used in IAL](architecture/LAI-TO-DSI.md).
+
+**Over the next sessions**, follow [the sale tutorial](tutorial/sellStocks/SELL-STOCK-TUTORIAL.md) in steps 4 and 5 of the diagram. Save [the exercise in step 3](learning/LESSON-GUARD-THE-BOUNDARIES.md) until you have studied [the architecture map in step 6](architecture/ARCHITECTURE-MAP.md).
 
 ![Seven core steps in order. Lab 1, a new price provider, and Lab 2, lot selection, after step 5; Lab 3, watchlists, after step 6. Two separate boxes hold the optional material: extra exercises and go deeper](../.gitbook/assets/book-route.png)
 

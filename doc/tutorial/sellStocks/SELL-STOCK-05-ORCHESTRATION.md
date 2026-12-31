@@ -10,6 +10,8 @@ description: Separate application orchestration from domain decisions.
 
 ## Read the use-case contract
 
+The browser supplied the ticker and quantity. Look for the line below that obtains a price before calling `portfolio.sell`.
+
 The sell member of [PortfolioStockOperationsUseCase.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/port/in/PortfolioStockOperationsUseCase.java) is:
 
 ```java
@@ -80,15 +82,17 @@ Use the single call `portfolio.sell(ticker, quantity, price)`: it keeps both upd
 
 ## Checkpoint
 
-If `transactionPort.save(...)` fails after `savePortfolio(...)` returns, is the sale safely complete? Identify the domain responsibility and the infrastructure responsibility.
+Which call obtains the price? Which call decides which lots to sell? Find the two calls that save the results.
 
 <details>
 
 <summary>Check your answer</summary>
 
-The domain has calculated and applied the in-memory sale, but completion depends on the surrounding transaction. The persistence writes must commit together or roll back together; a successful repository method return alone does not mean commit.
+The service asks `getStockPriceUseCase.getPrice(ticker)` for a quote. It calls `portfolio.sell(...)`, which delegates lot selection to `Holding.sell`. Then `portfolioPort.savePortfolio(portfolio)` saves the portfolio and `transactionPort.save(transaction)` records the sale.
 
 </details>
+
+**Looking ahead.** What if the second write fails? [Stage 7](SELL-STOCK-07-CONSISTENCY.md) explains how the two writes commit or roll back together.
 
 ---
 

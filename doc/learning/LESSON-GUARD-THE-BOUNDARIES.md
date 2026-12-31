@@ -1,5 +1,7 @@
 # Lesson: let the build guard the boundaries
 
+**Before you start**, follow the sale through the [application service](../tutorial/sellStocks/SELL-STOCK-05-ORCHESTRATION.md) and the [persistence adapter](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md). Find the controller and the repository on the [architecture map](../architecture/ARCHITECTURE-MAP.md).
+
 **Time** · About 45 minutes. Use the `main` branch with JDK 25. You can do the whole lesson without Docker.
 
 **Goal** · Decide where a sale should be coordinated, explain what a persistence port buys you and make ArchUnit catch a dependency that Java accepts.
@@ -178,4 +180,4 @@ In the **Try it** activity, rules 3, 4 and 9 fail. Rule 9 guards the border betw
 * [ADR-017](../architecture/adr/ADR-017-feature-first-packages-in-one-maven-module.md): why one module with feature packages.
 * `ArchitectureRulesCatchViolationsTest`: runs most of the rules on broken example classes to prove they catch violations.
 
-Next: [the sell-stock learning path](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
+Next, [explore dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md).

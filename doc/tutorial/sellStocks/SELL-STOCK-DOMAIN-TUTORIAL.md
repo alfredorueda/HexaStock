@@ -7,7 +7,7 @@ icon: cube
 
 This path covers Stages 1–3 of the [Sell Stock Deep Dive](SELL-STOCK-TUTORIAL.md). No database, web server or API key is needed.
 
-**Prerequisites:** Java classes, interfaces and basic assertions. If the business terms are new, read the [shared vocabulary](UBIQUITOUS-LANGUAGE.md) first.
+You will need Java classes, interfaces and basic assertions. If the business terms are new, [try a sale of one share](../../learning/START-HERE.md) first. Use the [shared vocabulary](UBIQUITOUS-LANGUAGE.md) when you need a definition.
 
 ## 1. Calculate the expected behavior
 
@@ -45,7 +45,7 @@ Depleted lots are removed during the loop. The empty holding itself remains in t
 
 {% hint style="success" %}
 
-**Stop here for a first lesson.** You can explain and test the business operation without studying HTTP or persistence. When ready, [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) connects this model to the rest of the application.
+**Stop here for a first lesson.** You can now explain and test the sale in plain Java. Your test supplied the price of 150.00. When Alice sells through the web app, who supplies that price? [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md) starts with what her browser sends.
 
 {% endhint %}
 

@@ -97,4 +97,4 @@ A sale is rolled back after a write conflict. Which objects must be reloaded on 
 
 **Source evidence:** [configuration](https://github.com/alfredorueda/HexaStock/tree/main/src/main/resources), [JPA adapter](https://github.com/alfredorueda/HexaStock/tree/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa), [MongoDB adapter](https://github.com/alfredorueda/HexaStock/tree/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/mongodb), [retry aspect](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/RetryOnWriteConflictAspect.java), [pom.xml](https://github.com/alfredorueda/HexaStock/blob/main/pom.xml).
 
-Return to [the technical reference](TECHNICAL-ARCHITECTURE-SPECIFICATION.md) or continue to [decision records](adr/README.md).
+Next, [try breaking an architecture rule](../learning/LESSON-GUARD-THE-BOUNDARIES.md). You can also return to [the technical reference](TECHNICAL-ARCHITECTURE-SPECIFICATION.md) or explore the [decision records](adr/README.md).

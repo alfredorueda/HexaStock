@@ -10,6 +10,8 @@ description: Explain mapping, identity, FIFO order and query costs.
 
 ## Follow the JPA adapter
 
+Alice closes the app and opens it again. She should still have three shares from the second lot. How does the application save enough information to reconstruct that lot?
+
 `PortfolioPort` lives in `portfolio.application.port.out`, not in the domain. [JpaPortfolioRepository.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it and delegates to `JpaPortfolioSpringDataRepository`.
 
 The save method is short:
@@ -82,6 +84,8 @@ After selling 12 shares, list the state that must survive save and reload. Expla
 Cash must include **1800.00** proceeds; Lot 1 must be absent; Lot 2 must keep its identity, price **120.00** and **3 remaining shares**. A mapper-only test cannot verify cascade/orphan removal, SQL ordering, transaction boundaries or database concurrency.
 
 </details>
+
+**From IAL to ISD** · Now that you have seen both the port and its adapter, [revisit the direction of the persistence dependency](../../architecture/LAI-TO-DSI.md#the-one-big-change-the-persistence-arrow-turns-around).
 
 **Going further (optional)** · What if JPA tracked changes to the portfolio directly? [Trace Alice’s sale through the layered and hexagonal versions](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md) to see which one needs an explicit save and why.
 
