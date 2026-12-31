@@ -91,7 +91,7 @@ No. That balance was calculated from old state. Reload the portfolio and rerun t
 
 * Berenson, H., Bernstein, P. A., Gray, J., Melton, J., O’Neil, E., and O’Neil, P. _A Critique of ANSI SQL Isolation Levels._ Proceedings of the 1995 ACM SIGMOD International Conference on Management of Data, 1995.
 * Gray, J. and Reuter, A. _Transaction Processing: Concepts and Techniques._ Morgan Kaufmann, 1993.
-* Haerder, T. and Reuter, A. _Principles of Transaction-Oriented Database Recovery._ ACM Computing Surveys, 15(4):287–317, December 1983.
+* Haerder, T. and Reuter, A. _Principles of Transaction-Oriented Database Recovery._ ACM Computing Surveys, 15(4):287–317, December 1983. <https://doi.org/10.1145/289.291>
 
 ### Framework and platform references
 

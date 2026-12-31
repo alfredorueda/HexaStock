@@ -32,9 +32,9 @@ The percentage is calculated using the number of shares **held before the sale**
 
 > **Formal rule:**
 >
-> - If `sharesToSell.value() <= 10` -> allowed
-> - If `sharesToSell.value() > 10` -> must satisfy: 
->   sharesToSell.value() <= holdingSharesBefore.value() * 0.50
+> - First apply the existing checks. The quantity must be positive and the holding must cover it.
+> - The new limit allows up to 10 shares regardless of the percentage.
+> - Above 10, require `sharesToSell.value() <= holdingSharesBefore.value() / 2`. With positive integer counts, integer division rounds down, as needed for an odd holding.
 
 ![Allowed and forbidden sales by shares held and shares to sell, with Examples 1 to 4 plotted; FIFO-2 (12 of 15) falls in the forbidden region](../../../.gitbook/assets/sell-max-sale-rule.png)
 

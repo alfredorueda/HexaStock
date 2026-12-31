@@ -48,7 +48,7 @@ A `+` marks a public method and a `~` a package-private one. Only classes of the
 
 ## Where the kata meets HexaStock
 
-When you finish, your packages match HexaStock's `portfolio` feature.
+Compare your package structure with HexaStock's `portfolio` feature. The kata uses a smaller set of packages.
 
 | In the kata (`cat.tecnocampus.sellstocks`) | In HexaStock (`io.github.alfredorueda.hexastock`) |
 |---|---|

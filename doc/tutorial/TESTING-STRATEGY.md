@@ -109,7 +109,7 @@ Start with [session 1: test rules and orchestration](testing/01-RULES-AND-ORCHES
 - Fowler, Martin. \"TestPyramid.\" *martinfowler.com*, 2012. <https://martinfowler.com/bliki/TestPyramid.html>
 - Fowler, Martin. \"TestDouble.\" *martinfowler.com*, 2006. <https://martinfowler.com/bliki/TestDouble.html>
 - Meszaros, Gerard. *xUnit Test Patterns: Refactoring Test Code.* Addison-Wesley, 2007.
-- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. <https://dannorth.net/introducing-bdd/>
+- North, Dan. "Introducing BDD." *Better Software*, March 2006. <https://dannorth.net/blog/introducing-bdd/>
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 
 ### Testing Framework Documentation

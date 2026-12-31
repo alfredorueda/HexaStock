@@ -84,12 +84,12 @@ The API behavior is specified in project documents; SpringDoc generates the runt
 * Fowler, Martin. "Ubiquitous Language." _martinfowler.com_, 2006. <https://martinfowler.com/bliki/UbiquitousLanguage.html>
 * Fowler, Martin. _Refactoring: Improving the Design of Existing Code._ 2nd ed., Addison-Wesley, 2018. (Primitive Obsession code smell.)
 * Gray, Jim and Reuter, Andreas. _Transaction Processing: Concepts and Techniques._ Morgan Kaufmann, 1993.
-* Haerder, Theo and Reuter, Andreas. "Principles of Transaction-Oriented Database Recovery." _ACM Computing Surveys_, 15(4):287–317, December 1983. (Original statement of the ACID properties.)
+* Haerder, Theo and Reuter, Andreas. "Principles of Transaction-Oriented Database Recovery." _ACM Computing Surveys_, 15(4):287–317, December 1983. <https://doi.org/10.1145/289.291>
 * Hombergs, Tom. _Get Your Hands Dirty on Clean Architecture._ Packt Publishing, 2019. Reference implementation: [BuckPal](https://github.com/thombergs/buckpal).
 * Graça, Herberto. "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." _herbertograca.com_, 2017. <https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/>
 * Martin, Robert C. [_Clean Architecture: A Craftsman’s Guide to Software Structure and Design._](https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494326) Pearson, 2017. Chapters 11 and 22.
 * Meszaros, Gerard. _xUnit Test Patterns: Refactoring Test Code._ Addison-Wesley, 2007.
-* North, Dan. "Introducing BDD." _Better Software_, March 2006. <https://dannorth.net/introducing-bdd/>
+* North, Dan. "Introducing BDD." _Better Software_, March 2006. <https://dannorth.net/blog/introducing-bdd/>
 * Vernon, Vaughn. _Implementing Domain-Driven Design._ Addison-Wesley, 2013.
 
 ### Framework and Platform References

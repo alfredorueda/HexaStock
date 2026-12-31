@@ -22,7 +22,7 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 **What to deliver:**
 - [ ] A written explanation (300-500 words) answering:
   - Why is `Portfolio` the aggregate root instead of `Holding` or `Lot`?
-  - What invariants would break if `Holding` were exposed as a separate aggregate?
+  - If `Holding` became a separate aggregate, which rules would require coordination with `Portfolio`? How would you enforce them?
   - Why must balance (`Money`) updates and holding modifications happen together atomically?
   - What stops a service from calling `holding.sell(...)` directly, and why is that method package-private rather than `private`?
 - [ ] Use concrete examples from the sell operation to support your reasoning
@@ -103,7 +103,7 @@ For coding practice, see the other [extra exercises](../EXTRA-EXERCISES.md).
 - Cockburn, Alistair. "Hexagonal Architecture." 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
 - Fowler, Martin. "AnemicDomainModel." *martinfowler.com*, 2003. <https://martinfowler.com/bliki/AnemicDomainModel.html>
-- Haerder, Theo, and Andreas Reuter. "Principles of Transaction-Oriented Database Recovery." *ACM Computing Surveys*, vol. 15, no. 4, 1983, pp. 287–317.
+- Haerder, Theo, and Andreas Reuter. "Principles of Transaction-Oriented Database Recovery." *ACM Computing Surveys*, vol. 15, no. 4, 1983, pp. 287–317. <https://doi.org/10.1145/289.291>
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 
 ---

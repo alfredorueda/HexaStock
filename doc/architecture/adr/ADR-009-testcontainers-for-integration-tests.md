@@ -18,19 +18,19 @@ jdbc:tc:mysql:8.4.13:///testdb
 
 This URL delegates container lifecycle to Testcontainers. Lifecycle and reuse depend on the JDBC connections and test configuration.
 
-Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in test properties to avoid schema conflicts when multiple Spring contexts share the same container instance in a test run.
+In tests, `spring.jpa.hibernate.ddl-auto=create` avoids the extra schema drop when a context closes with `create-drop`. It still recreates the schema on startup. Contexts sharing a database must not rely on earlier data surviving that step.
 
 ## Alternatives considered
 
 - **H2 in MySQL compatibility mode:** Cheaper to run (no Docker required) but imperfect MySQL compatibility. Differences in stored procedure support, character sets, locking, and edge-case SQL behavior reduce test fidelity. Standard alternative.
-- **Embedded MySQL (e.g. MariaDB4j):** Provides closer compatibility than H2 but is not identical to MySQL 8.4. Testcontainers offers the exact target version. Standard alternative.
+- **Embedded MariaDB (MariaDB4j):** Runs MariaDB, a different engine. Testcontainers lets these tests run the target MySQL version.
 - **Shared MySQL test server:** Would provide the correct database but introduces external dependency, mutable state, and test isolation issues. Avoided.
 
 ## Consequences
 
 **Positive:**
 - Tests run against the MySQL version pinned in the local Compose configuration.
-- SQL dialect, type coercion, locking behavior, and constraint enforcement are tested faithfully.
+- Tests can exercise the MySQL dialect, coercion, locks and constraints for the cases they cover.
 - No need for H2-specific workarounds or compatibility mode configuration.
 - Container lifecycle is automatic and transparent to test code.
 
@@ -51,6 +51,6 @@ Additionally, use `spring.jpa.hibernate.ddl-auto=create` (not `create-drop`) in 
 
 ## Relation to other specifications
 
-- **Gherkin:** Gherkin scenarios are verified through integration tests that use Testcontainers. This ADR ensures the tests exercise the real database, giving Gherkin scenarios high-fidelity verification.
-- **OpenAPI:** Integration tests validate the API contract endpoints against the real database.
+- **Gherkin:** Some scenarios have integration tests against real engines. Others have domain tests that need no database.
+- **OpenAPI:** Endpoint tests exercise selected requests and responses with a real database. Full conformance would require checking the entire contract.
 - **PlantUML:** Not directly related.

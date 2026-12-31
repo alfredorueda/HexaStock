@@ -16,14 +16,14 @@ Use Spring Boot 3.5.0 (with Spring Framework 6.x) as the application framework. 
 
 - **Quarkus:** Offers an alternative runtime and native compilation model. Standard alternative for cloud-native Java applications. Not discussed in the repository.
 - **Micronaut:** Compile-time dependency injection. Standard alternative. Not discussed in the repository.
-- **Plain Java (no framework):** Would achieve maximum domain purity but would require selecting and integrating those facilities separately.
+- **Plain Java (no application framework):** The team would select and integrate those facilities separately. A framework-free domain is also possible when Spring Boot handles the infrastructure.
 
 ## Consequences
 
 **Positive:**
 - Mature ecosystem with extensive documentation and community support.
 - Spring profiles enable swappable adapters (`jpa` or `mongodb`, and `finhub`, `alphaVantage` or `mockfinhub`).
-- `@SpringBootTest` with Testcontainers provides comprehensive integration testing.
+- `@SpringBootTest` with Testcontainers lets tests exercise Spring wiring and real database engines together.
 - `spring-boot-starter-*` modules simplify dependency management.
 - The application layer has no compile-time coupling to Spring. Transactional demarcation uses the standard Jakarta `@Transactional` annotation; Spring's transaction infrastructure recognizes it at runtime.
 
