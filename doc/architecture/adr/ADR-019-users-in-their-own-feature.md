@@ -36,8 +36,8 @@ See [signing in, step by step](../../frontend/02-SIGNING-IN.md).
 **Negative:**
 
 * To try the API by hand you must register and sign in first.
-* **Signing out does not cancel an access token.** It deletes the session, but the server checks only the signature, the issuer and the dates of a token. A copy can still work for the remainder of its lifetime plus the clock tolerance.
-* There is no e-mail confirmation, no password recovery and no limit of attempts. A real application needs all three.
+* **Signing out does not cancel an access token.** It deletes the session, but the server checks the signature, the issuer and the dates of a token. A copy can still work for the remainder of its lifetime plus the clock tolerance.
+* There is no e-mail confirmation, no password recovery and no limit of attempts. For a production deployment, assess abuse controls and account recovery against the threat model and decide whether an external provider should handle them.
 * Session expiry is checked in the domain. The MongoDB adapter also uses a TTL index to remove expired sessions in the background. The MySQL adapter has no equivalent cleanup job.
 * Without `HEXASTOCK_SIGNING_KEY`, each run signs with its own key. Several copies of the application need the same one.
 

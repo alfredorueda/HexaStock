@@ -52,7 +52,7 @@ For example, a zero-quantity sale produces:
 }
 ```
 
-There is no `type` member: Spring Framework 7 leaves out the default value, and RFC 9457 says a missing `type` means `about:blank` (see [ADR-018](../architecture/adr/ADR-018-java-25-and-spring-boot-4.md)).
+HexaStock omits `type` in this example. [RFC 9457, Section 3.1.1](https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1) assigns the default `about:blank`. [Section 4.2.1](https://www.rfc-editor.org/rfc/rfc9457#section-4.2.1) recommends the HTTP status phrase as the title in that case, here `Bad Request`. HexaStock departs from that recommendation with titles such as `Invalid Quantity`. If clients need to distinguish errors with the same status, a distinct problem type URI would give them a stable identifier. See [ADR-018](../architecture/adr/ADR-018-java-25-and-spring-boot-4.md).
 
 `detail` comes from the exception; provider-specific messages vary. Parse the status and documented structure rather than treating every message as a permanent machine identifier.
 
@@ -60,7 +60,7 @@ The handlers do not handle every possible exception. Malformed JSON, missing fie
 
 ## Why validation order matters
 
-Who you are comes first: without a valid access token the answer is **401**, whatever else is wrong with the request.
+For a request to a protected endpoint that reaches the security filter chain, a missing or invalid access token normally leads to **401** before MVC validates the input. The HTTP server can reject malformed requests earlier.
 
 For a purchase or sale, the controller then constructs `PortfolioId`, `Ticker` and a positive `ShareQuantity` before invoking the service. Ticker and quantity conversion failures therefore happen before the portfolio lookup.
 

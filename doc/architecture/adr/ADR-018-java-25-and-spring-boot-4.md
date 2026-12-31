@@ -26,7 +26,7 @@ We do not add new Java features just to show them. Clarity for students comes fi
 | Errors | Spring Framework 7 no longer writes `"type": "about:blank"` in problem responses. RFC 9457 says a missing `type` means `about:blank`, so clients see the same meaning. Status, title and detail are unchanged. |
 | MongoDB | `spring.mongodb.uri` replaces `spring.data.mongodb.uri`. |
 | Profiles | Auto-configuration class names used by the `jpa` and `mongodb` profiles changed. Boot ignores unknown names silently, so `AutoConfigurationExclusionsTest` checks that each name exists. |
-| Tests | Testcontainers 2 (new artifact and package names; the Mongo container asks for a replica set explicitly), REST Assured 6.3, WireMock 3.13, ArchUnit 1.5.1, JaCoCo 0.8.16. Mockito's agent is loaded at JVM start (`-javaagent` in the Surefire `argLine`): since JDK 21 the JVM warns when Mockito attaches itself at runtime, and a future JDK will block it. |
+| Tests | Testcontainers 2 (new artifact and package names; the Mongo container asks for a replica set explicitly), REST Assured 6.3, WireMock 3.13, ArchUnit 1.5.1, JaCoCo 0.8.16. Mockito's agent is loaded at JVM start (`-javaagent` in the Surefire `argLine`): since JDK 21 the JVM warns when Mockito attaches itself at runtime, and [JEP 451](https://openjdk.org/jeps/451) prepares for a future default that disallows dynamic agent loading. |
 
 ## Alternatives considered
 

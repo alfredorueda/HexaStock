@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. The title retains the original RFC number. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) now defines Problem Details.
 
 ## Context
 
@@ -19,7 +19,7 @@ Expose all functionality via a REST API implemented as a primary (driving) adapt
 Key design decisions within the API:
 
 - One controller per feature: `PortfolioRestController` (`/api/portfolios`), `StockRestController` (`/api/stocks`) and `AuthRestController` (`/api/auth`).
-- Controllers depend only on input port interfaces (`*UseCase`), not on service implementations.
+- Controllers invoke application operations through input ports. They also use types such as `Ticker` to translate requests. They do not refer to concrete application services.
 - Resource creation (portfolio) returns HTTP 201 with a `Location` header.
 - One `@ControllerAdvice` per feature, plus one for the `shared` package, maps exceptions to HTTP status codes. Each handler sits in the `adapter.in.web` package of the code that owns its exceptions.
 - API documentation is auto-generated via SpringDoc OpenAPI and served at `/swagger-ui.html`.
@@ -33,9 +33,9 @@ Key design decisions within the API:
 ## Consequences
 
 **Positive:**
-- REST is universally understood and toolable (Swagger UI, curl, REST-Assured, IntelliJ HTTP client).
-- `ProblemDetail` (RFC 7807) provides consistent, structured error responses with title, detail, and status fields.
-- DTO layer prevents domain model leakage into the API contract.
+- We can exercise the HTTP API with Swagger UI, curl, REST Assured and the IntelliJ HTTP client.
+- The exception handlers return structured fields such as `title`, `detail` and `status`. See the [error contract](../../api/ERRORS.md) for the distinction between our titles and the recommendation in RFC 9457.
+- DTOs let us choose the public fields independently of the domain object layout. We still have to review what the mappers expose.
 - Input port dependency ensures the controller is testable by substituting port implementations.
 
 **Negative:**
@@ -62,5 +62,5 @@ Key design decisions within the API:
 ## Relation to other specifications
 
 - **Gherkin:** Gherkin scenarios reference HTTP status codes and response fields (e.g. "I receive 400 Bad Request with ProblemDetail"). The REST adapter implements these behaviors.
-- **OpenAPI:** `doc/openapi.yaml` is the formal API contract. This ADR documents the decision to use REST and RFC 7807; OpenAPI specifies the exact endpoints, schemas, and error responses.
+- **OpenAPI:** `doc/openapi.yaml` specifies paths, schemas and documented responses. Test the response bodies separately.
 - **PlantUML:** Sequence diagrams (e.g. `sell-http-to-port.puml`) trace HTTP requests through the REST adapter to the application port.
