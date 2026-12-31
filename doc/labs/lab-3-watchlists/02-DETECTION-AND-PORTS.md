@@ -66,9 +66,10 @@ Test one cycle with fakes for the query port, the price use case and the notific
 * Exactly the 150 alert is notified, with the right ticker, price and observation time.
 * A second cycle sends the same notification again: the core detects a condition, not a crossing.
 * A price failure sends no notification. Also simulate two active tickers where the second lookup fails. Check that the first produces no partial notification.
-* Commit a deactivation between the two queries. Use a fresh read for the second query and verify that the list contributes no signal. A transaction that reuses the first snapshot can hide the change. A later deactivation, after the second read, can still race with delivery.
 
 Also test a price equal to the threshold, no active alerts (no price call at all) and a price that fires every alert.
+
+A fake can simulate a watchlist becoming inactive between queries. To check what the database actually returns, use the [query adapter](03-PERSISTENCE-AND-TESTS.md#adapter-contract-tests) and commit a deactivation between the two queries. Use a fresh read for the second query and verify that the list contributes no signal. A transaction that reuses the first snapshot can hide the change. A later deactivation, after the second read, can still race with delivery.
 
 **Checkpoint:** a price dipped below the threshold between two polls but was above it at both. Can the sentinel see it?
 

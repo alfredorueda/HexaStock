@@ -10,13 +10,13 @@ description: Follow the two tokens, and see who checks what.
 
 [Open the full-resolution screenshot](https://raw.githubusercontent.com/alfredorueda/HexaStock/main/.gitbook/assets/frontend-sign-in.png)
 
-You know JSON Web Tokens (JWT) from IAL. Here you see where they fit in a hexagonal application.
+When Alice opens her portfolio, how does the server know who is asking? If you used signed tokens in IAL, look for the same idea in the access token below.
 
 ## Two tokens, two jobs
 
 | | Access token | Refresh token |
 |---|---|---|
-| What it is | A signed JWT with the user's id | A long random secret |
+| What it is | A signed JSON Web Token (JWT) with the user's ID | A long random secret |
 | What it is for | Requests to protected endpoints | Asking for the next access token |
 | How long it lasts | 10 minutes by default | Rotates on refresh. The session lasts 7 days by default |
 | Where the browser keeps it | In a JavaScript variable that a reload clears | In an `HttpOnly` cookie whose value page JavaScript cannot read directly |
