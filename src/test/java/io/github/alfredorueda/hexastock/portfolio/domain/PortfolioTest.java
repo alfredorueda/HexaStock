@@ -388,24 +388,4 @@ class PortfolioTest {
         assertEquals(ShareQuantity.of(1), account.getHolding(APPLE).getTotalShares());
         assertEquals(maximum.subtract(Money.of(1)), account.getBalance());
     }
-
-    @Test
-    void costBasisOverflowCannotConsumeAnEarlierLot() {
-        Portfolio account = Portfolio.create(ALICE, "Savings");
-        Price expensive = Price.of("6" + "0".repeat(31));
-        ShareQuantity one = ShareQuantity.of(1);
-        for (int i = 0; i < 2; i++) {
-            account.deposit(expensive.toMoney());
-            account.buy(APPLE, one, expensive);
-        }
-        Holding holding = account.getHolding(APPLE);
-        var originalLots = holding.getLots();
-
-        assertThrows(InvalidAmountException.class,
-                () -> account.sell(APPLE, ShareQuantity.of(2), Price.of("1.00")));
-
-        assertEquals(Money.ZERO, account.getBalance());
-        assertEquals(originalLots, holding.getLots());
-        originalLots.forEach(lot -> assertEquals(one, lot.getRemainingShares()));
-    }
 }

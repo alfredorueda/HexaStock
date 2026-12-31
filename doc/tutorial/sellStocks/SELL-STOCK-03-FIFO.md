@@ -26,6 +26,7 @@ public SellResult sell(Ticker ticker, ShareQuantity quantity, Price price) {
     }
 
     Holding holding = holdings.get(ticker);
+    // Validate the resulting balance before any lot can be reduced.
     Money balanceAfterSale = balance.add(price.multiply(quantity));
     SellResult result = holding.sell(quantity, price);
     balance = balanceAfterSale;
@@ -50,37 +51,29 @@ SellResult sell(ShareQuantity quantity, Price sellPrice) {
 
     Money proceeds = sellPrice.multiply(quantity);
     Money costBasis = Money.ZERO;
-    List<ShareQuantity> takes = new ArrayList<>();
     ShareQuantity remaining = quantity;
-    for (Lot lot : lots) {
-        if (remaining.isZero()) {
-            break;
-        }
+
+    Iterator<Lot> iterator = lots.iterator();
+    while (remaining.isPositive() && iterator.hasNext()) {
+        Lot lot = iterator.next();
         ShareQuantity take = lot.getRemainingShares().min(remaining);
         costBasis = costBasis.add(lot.calculateCostBasis(take));
-        takes.add(take);
-        remaining = remaining.subtract(take);
-    }
-
-    // Finish all monetary calculations before changing the first lot.
-    SellResult result = SellResult.of(proceeds, costBasis);
-    Iterator<Lot> iterator = lots.iterator();
-    for (ShareQuantity take : takes) {
-        Lot lot = iterator.next();
         lot.reduce(take);
+        remaining = remaining.subtract(take);
         if (lot.isEmpty()) {
             iterator.remove();
         }
     }
-    return result;
+
+    return SellResult.of(proceeds, costBasis);
 }
 ```
 
 `sell` has no access modifier, so it is package-private: only classes in `portfolio.domain` can call it ([see below](#let-the-compiler-guard-the-root)).
 
-The first loop plans the sale without changing any lot. Each entry in `takes` corresponds to a lot in FIFO order. Even when each purchase fits in `Money`, their combined cost can exceed its limit. If this happens, the first lot must still be there. Run `PortfolioTest.costBasisOverflowCannotConsumeAnEarlierLot` to check that property.
+First, `Holding.sell` compares the requested quantity with `getTotalShares()`. A request for 16 shares when Alice owns 15 fails before the first lot changes.
 
-The second loop applies the plan. For Alice it takes 10 and then 2. The diagram pairs each reduction with the cost already calculated for it.
+For Alice’s sale of 12 shares, the FIFO loop takes 10 from the oldest lot and 2 from the next. In each iteration it adds the cost of the shares taken, reduces the lot and removes it if empty.
 
 ![Iteration 1 takes all 10 shares of Lot 1 and removes it; iteration 2 takes 2 from Lot 2, leaving 3; cost basis 1240.00](../../../.gitbook/assets/sell-fifo-lot-by-lot.png)
 
@@ -122,6 +115,16 @@ Trace a request for 16 shares from the initial 15-share holding. Then explain wh
 The 16-share request throws `ConflictQuantityException` before any lot or balance changes. Selling 15 removes both lots, credits **2250.00**, and leaves an empty holding in the portfolio.
 
 </details>
+
+## What happens if a domain operation fails halfway through?
+
+**Optional.** Imagine two lots whose individual costs fit in `Money`. Alice sells both. The loop removes the first lot. When it adds the cost of the second lot, the total exceeds the limit and `Money` throws `InvalidAmountException`.
+
+**What would Alice see on her next request?** Her original shares. On `main`, the exception leaves [`sellStock`](SELL-STOCK-05-ORCHESTRATION.md) before the service saves the portfolio or records the sale. Spring rolls back the transaction. The service discards that Java object and a new request loads the portfolio again.
+
+**What if we caught the exception and kept using the same object?** The first lot would still be missing. A database rollback cannot undo changes to an ordinary Java object. If callers needed to reuse the aggregate after this failure, `Holding.sell` could calculate the quantities and total cost first, then change the lots only once the calculation succeeds.
+
+Try [`costBasisOverflowSkipsBothWrites`](https://github.com/alfredorueda/HexaStock/blob/main/src/test/java/io/github/alfredorueda/hexastock/portfolio/application/service/PortfolioStockOperationsServiceTest.java). It checks that neither write is attempted. [Stage 7](SELL-STOCK-07-CONSISTENCY.md) explains what happens when a write has already been attempted.
 
 ---
 

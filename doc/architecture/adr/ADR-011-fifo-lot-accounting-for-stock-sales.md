@@ -42,7 +42,7 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 ## Repository evidence
 
-- `Holding.java`: `sell()` method implements the FIFO algorithm - plans the quantities and calculates the cost oldest-first, then reduces quantities and removes depleted lots
+- `Holding.java`: `sell()` visits lots oldest first. Each iteration adds the cost of the shares taken, reduces the lot and removes it if empty.
 - `sell-stocks.feature`: Two worked scenarios, US-07.FIFO-1 and US-07.FIFO-2, illustrate FIFO; they are not an exhaustive proof
 - `PortfolioTradingRestIntegrationTest.java`: `GherkinFifoScenarios` nested class with `@SpecificationRef` values `US-07.FIFO-1` and `US-07.FIFO-2`, using `FixedPriceStockPriceAdapter` for deterministic price control
 - `SellResult.java`: record containing `proceeds`, `costBasis`, `profit` returned from sell operations
