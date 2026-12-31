@@ -79,9 +79,40 @@ class RetryOnWriteConflictAspectTest {
         assertThatThrownBy(() -> probeService.mongoFailure(11000))
                 .isInstanceOf(IllegalStateException.class)
                 .hasRootCauseInstanceOf(MongoException.class);
+        assertThat(probeService.attempts()).isEqualTo(1);
+    }
+
+    @Test
+    void retriesAnAbortedMongoTransaction() {
+        MongoException failure = new MongoException("transaction aborted");
+        failure.addLabel(MongoException.TRANSIENT_TRANSACTION_ERROR_LABEL);
+        assertThatThrownBy(() -> probeService.wrapped(failure)).hasCause(failure);
+        assertThat(probeService.attempts()).isEqualTo(3);
+    }
+
+    @Test
+    void neverReplaysTheUseCaseWhenTheCommitOutcomeIsUnknown() {
+        MongoException failure = new MongoException("commit outcome unknown");
+        failure.addLabel(MongoException.UNKNOWN_TRANSACTION_COMMIT_RESULT_LABEL);
+        assertThatThrownBy(() -> probeService.wrapped(failure)).hasCause(failure);
+        assertThat(probeService.attempts()).isEqualTo(1);
+    }
+
+    @Test
+    void unknownCommitTakesPrecedenceOverAnOuterConcurrencyException() {
+        MongoException failure = new MongoException("commit outcome unknown");
+        failure.addLabel(MongoException.UNKNOWN_TRANSACTION_COMMIT_RESULT_LABEL);
+        var wrapper = new ConcurrencyFailureException("database failure", failure);
+        assertThatThrownBy(() -> probeService.wrapped(wrapper)).hasCause(wrapper);
+        assertThat(probeService.attempts()).isEqualTo(1);
     }
 
     static class RetryProbeService {
+        @RetryOnWriteConflict
+        void wrapped(RuntimeException failure) {
+            attempts.incrementAndGet();
+            throw new IllegalStateException("transaction", failure);
+        }
 
         @RetryOnWriteConflict
         void mongoFailure(int code) {

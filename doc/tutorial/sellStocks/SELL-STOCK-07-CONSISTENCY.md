@@ -34,7 +34,7 @@ The import is `jakarta.transaction.Transactional`. Spring applies it only to the
 
 {% hint style="warning" %}
 
-**`save(...)` is not the commit.** The portfolio and transaction writes commit together when the use-case method returns, or roll back together if an unchecked exception escapes. The quote request is not part of that commit: a rollback cannot undo a provider call.
+In a normal request with no enclosing transaction, Spring tries to commit after the target method returns. Either both writes commit or neither does. An unchecked exception escaping this sale normally triggers rollback. A repository `save` can return before the SQL is sent, and a rollback cannot undo the quote request.
 
 {% endhint %}
 
@@ -62,7 +62,7 @@ The quote is fetched while the lock is held, so a slow provider holds the lock l
 
 The MongoDB adapter uses `@Version` on `PortfolioDocument` and remembers the version it loaded, so a stale write fails instead of silently replacing newer state. `MongoPersistenceConfig` supplies a `MongoTransactionManager`.
 
-`@RetryOnWriteConflict` (a plain annotation in `shared.application`) marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save. It makes **3 total attempts** by default, 50 ms apart. If the conflict is still there, the client gets **409** `Concurrent Update`.
+`@RetryOnWriteConflict` (a plain annotation in `shared.application`) marks the use-case method. [RetryOnWriteConflictAspect.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/bootstrap/RetryOnWriteConflictAspect.java) wraps the transaction, so a retry repeats the **whole** operation in a new transaction: reload, fetch price, evaluate rules and save. It allows **up to 3 attempts** by default, with a 50 ms delay between attempts. For a persistent MongoDB write conflict (112), the client gets **409** `Concurrent Update`.
 
 A retry may use a different market price. Sending the same request again after a commit can sell again.
 
@@ -76,7 +76,7 @@ Describe the outcome when two clients each try to sell all 15 initial shares. Wh
 
 <summary>Check your answer</summary>
 
-With the concurrency protocol, one sale can commit and the other must evaluate the depleted state, or retry and then reject it. A transaction alone does not prevent two read–modify–write operations from making decisions on the same original inventory and losing an update.
+Given successful quotes and no other activity, only one sale can commit. In the illustrated schedule the other sees the depleted holding, either on its first read or after a retry. A transaction at an isolation level that permits lost updates would not by itself protect a read–modify–write sequence. Serializable execution can also prevent that anomaly, though it may require a retry.
 
 </details>
 

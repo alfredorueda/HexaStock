@@ -89,9 +89,9 @@ A sale is rolled back after a write conflict. Which objects must be reloaded on 
 
 <summary>Check your answer</summary>
 
-* **Reload:** the whole `Portfolio` aggregate (cash, holdings and lots). The retry starts a new transaction and reuses nothing from the failed attempt.
+* **Reload:** the portfolio, including cash, holdings and lots. Start a new transaction and discard the failed attempt’s aggregate. The request arguments remain the same and a cached quote may still be available.
 * **Can change:** the quote. The retry asks `GetStockPriceUseCase` again, so the price may differ.
-* **Test:** an integration test against a real database (Testcontainers). Make the sale fail after the portfolio write, then reload the portfolio and the transaction history and check that neither changed. `RetryOnWriteConflictJpaIntegrationTest` and `RetryOnWriteConflictMongoIntegrationTest` use that kind of setup for concurrent writes. A service test with mocks cannot show a rollback.
+* **Test:** `SaleRollbackContract` runs in `RetryOnWriteConflictJpaIntegrationTest` and `RetryOnWriteConflictMongoIntegrationTest`. A spy calls the real history adapter, then throws before commit. Independent calls reload cash, shares, lots and transaction history. The concurrent deposit tests in the same classes answer a different question about attempts and final balances.
 
 </details>
 

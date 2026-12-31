@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ActiveProfiles({"test", "jpa", "mockfinhub"})
 @Import(RetryAttemptCountingTestConfig.class)
 @DisplayName("RetryOnWriteConflict integration with JPA")
-class RetryOnWriteConflictJpaIntegrationTest {
+class RetryOnWriteConflictJpaIntegrationTest extends SaleRollbackContract {
 
     private static final UserId ALICE = UserId.of("user-alice");
 
