@@ -1,8 +1,10 @@
 # From IAL to ISD: same features, a new shape inside
 
-**Prerequisite:** you built a feature-first, layered Spring Boot app in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). **Outcome:** you can map each IAL layer to HexaStock and explain the one big change.
+Think back to the ticketing application you built in Internet Applications Laboratory (IAL in English, LAI in Catalan). Which layer handled an HTTP request? Where did you put the business rules? Find those two responsibilities in HexaStock first.
 
-HexaStock is the project of the course Information Systems Design (ISD in English, DSI in Catalan and Spanish).
+This term in Information Systems Design (ISD in English, DSI in Catalan and Spanish), you will use HexaStock to explore a different way to connect those parts.
+
+If you are reading independently and have never seen the IAL project, you can start with [Alice’s sale](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md).
 
 ## The two projects are different apps
 
@@ -31,6 +33,18 @@ HexaStock also has a layered teaching version that uses the IAL structure. In bo
 | `persistence` | `application/port/out` (interface owned by the core) + `adapter/out/persistence` (implementation) | `PortfolioPort` + `JpaPortfolioRepository` |
 | `configuration` | `bootstrap` | `SpringAppConfig`, `SecurityConfig` |
 | `shared` | `shared` | `Money`, `Ticker`, `UserId` |
+
+**First check.** Alice tries to sell 16 shares when she owns 15. The web controller receives the request. Which part rejects the sale even in a Java test that never starts the web application?
+
+<details>
+
+<summary>Check your answer</summary>
+
+The rule lives in `portfolio.domain`. `Portfolio.sell` asks `Holding.sell` to sell the shares, and the holding checks how many are available.
+
+</details>
+
+You can now [follow the sale in Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md). Come back to the comparison below after [Stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md), when you have seen how the application saves a portfolio.
 
 ## The one big change: the persistence arrow turns around
 
@@ -71,4 +85,4 @@ On `main`, the application defines the interface it needs, `PortfolioPort`. The 
 
 More: [architecture map](ARCHITECTURE-MAP.md) · [dependency inversion in the sale](../tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md) · [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md).
 
-Next, [let the build guard the boundaries](../learning/LESSON-GUARD-THE-BOUNDARIES.md).
+Continue with [Stage 1](../tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md) on your first visit, or [Stage 7](../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md) if you came back after studying persistence.

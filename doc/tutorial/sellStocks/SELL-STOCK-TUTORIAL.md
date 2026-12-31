@@ -5,7 +5,9 @@ icon: route
 
 # Sell Stock Deep Dive
 
-The tutorial uses HexaStock's code to teach Domain-Driven Design, Hexagonal Architecture and requirements traceability. Each stage stops at one part of the hexagon:
+How does Alice’s order to sell 12 shares become a cash payment and a record in her portfolio? Start with [the numbers on paper](SELL-STOCK-01-BEHAVIOUR.md). Then check them in Java and follow the code that updates her shares.
+
+The diagram maps all nine stages. For your first session, follow just the first three stops in [the domain](SELL-STOCK-DOMAIN-TUTORIAL.md). The web application and database come later.
 
 ![The nine stages placed on the hexagon, with tests around it all](../../../.gitbook/assets/sell-journey-map.png)
 

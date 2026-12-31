@@ -62,6 +62,8 @@ Details: [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 
 ## 4. The rules that keep it this way
 
+On your first pass, focus on rule 5. Which interface does the controller call when Alice sells her shares?
+
 A reference to a public type can **still compile** even when an ArchUnit test will fail the build ([why](../learning/LESSON-GUARD-THE-BOUNDARIES.md)). An import that the code never uses leaves no trace in the compiled class, so the rules do not see it: to watch a rule fail, use the type, for example in a field. Run them alone:
 
 ```bash

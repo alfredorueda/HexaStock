@@ -8,9 +8,11 @@ description: Map a request onto the ports and feature packages.
 
 **Time:** 10–15 min.
 
+Alice’s browser sends the stock symbol `AAPL` and the quantity `12`. The price of 150.00 that you supplied in the Java test is missing. Follow the [request](#translate-one-request) to see what the controller passes on. Stage 5 will show where the price comes from.
+
 ## Map the packages to responsibilities
 
-The sale uses these packages under `io.github.alfredorueda.hexastock` (full tree: [architecture map](../../architecture/ARCHITECTURE-MAP.md)):
+On your first pass, locate `portfolio.adapter.in.web` and `portfolio.application`. The other rows are here for reference. All these packages sit under `io.github.alfredorueda.hexastock` in the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
 | Package | Responsibility in the sale |
 | --- | --- |
@@ -39,7 +41,7 @@ Endpoint: **`POST /api/portfolios/{id}/sales`**. Assume the portfolio holds our 
 }
 ```
 
-The sell endpoint in [PortfolioRestController.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioRestController.java):
+This excerpt from [PortfolioRestController.java](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/in/web/PortfolioRestController.java) assumes a valid portfolio ID and omits the `checkedId` call.
 
 ```java
 @PostMapping("/{id}/sales")

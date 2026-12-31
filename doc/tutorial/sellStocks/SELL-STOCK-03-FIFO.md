@@ -85,6 +85,8 @@ When the last lot is sold, the loop removes the lot. `Portfolio.sell(...)` does 
 
 ## Where does FIFO order come from?
 
+For a first reading, remember that each purchase adds a lot at the end of the list. You can [try the checkpoint](#checkpoint) now and return to the storage details after [Stage 6](SELL-STOCK-06-PERSISTENCE.md).
+
 The sale walks the list in order. A purchase appends its lot. JPA loads lots by `purchasedAt`, then by `purchaseOrder` for equal times. MongoDB preserves their order in the array. When the domain rebuilds the list, `addLotFromPersistence(...)` inserts by purchase time and keeps the supplied order for ties. See [invariants and their limits](../../domain-review/01-INVARIANTS-AND-LIMITS.md).
 
 ## Let the compiler guard the root
@@ -118,7 +120,7 @@ The 16-share request throws `ConflictQuantityException` before any lot or balanc
 
 ## What happens if a domain operation fails halfway through?
 
-**Optional.** Imagine two lots whose individual costs fit in `Money`. Alice sells both. The loop removes the first lot. When it adds the cost of the second lot, the total exceeds the limit and `Money` throws `InvalidAmountException`.
+**Optional after [Stage 7](SELL-STOCK-07-CONSISTENCY.md).** Imagine two lots whose individual costs fit in `Money`. Alice sells both. The loop removes the first lot. When it adds the cost of the second lot, the total exceeds the limit and `Money` throws `InvalidAmountException`.
 
 **What would Alice see on her next request?** Her original shares. On `main`, the exception leaves [`sellStock`](SELL-STOCK-05-ORCHESTRATION.md) before the service saves the portfolio or records the sale. Spring rolls back the transaction. The service discards that Java object and a new request loads the portfolio again.
 

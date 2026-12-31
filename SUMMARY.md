@@ -6,7 +6,6 @@
 
 * [Start Here: Your First Steps](doc/learning/START-HERE.md)
   * [From IAL to ISD](doc/architecture/LAI-TO-DSI.md)
-  * [Lesson: let the build guard the boundaries](doc/learning/LESSON-GUARD-THE-BOUNDARIES.md)
 * [Sell Stock Deep Dive](doc/tutorial/sellStocks/SELL-STOCK-TUTORIAL.md)
   * [Sell Stock — Domain Layer Only](doc/tutorial/sellStocks/SELL-STOCK-DOMAIN-TUTORIAL.md)
   * [1. Specify the sale](doc/tutorial/sellStocks/SELL-STOCK-01-BEHAVIOUR.md)
@@ -23,6 +22,7 @@
 * [Technical architecture](doc/architecture/TECHNICAL-ARCHITECTURE-SPECIFICATION.md)
   * [1. Map the features and ports](doc/architecture/ARCHITECTURE-MAP.md)
   * [2. Understand runtime guarantees](doc/architecture/RUNTIME-AND-VERIFICATION.md)
+  * [Lesson: let the build guard the boundaries](doc/learning/LESSON-GUARD-THE-BOUNDARIES.md)
 * [Dependency inversion](doc/tutorial/DEPENDENCY-INVERSION-STOCK-SELLING.md)
   * [Wiring and testing](doc/tutorial/dependencyInversion/WIRING-AND-TESTING.md)
 * [Aggregates: Portfolio and Transactions](<doc/DDD Portfolio and Transactions.md>)
