@@ -6,7 +6,7 @@ Superseded by [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md). 
 
 ## Context
 
-Hexagonal architecture requires strict dependency direction between layers. Convention-based enforcement (package naming, code reviews) is fragile and prone to drift. A build-level mechanism is needed to prevent accidental dependency violations at compile time, complementing the static dependency checks executed by ArchUnit tests.
+HexaStock wanted to enforce its dependency rules at compile time. Package names and code reviews alone cannot prevent an accidental dependency. Separate build modules can restrict the compile classpath, complementing ArchUnit checks on compiled classes.
 
 ## Decision
 
@@ -29,8 +29,8 @@ Additionally, the `domain` module publishes a `test-jar` containing shared test 
 ## Alternatives considered
 
 - **Single module with package-only separation:** Simpler build but no compile-time enforcement of dependency rules. A developer could accidentally import a persistence class in the domain. Standard alternative.
-- **Gradle with feature variants or project isolation:** Gradle offers more flexible dependency configuration but Maven is the standard in the Java enterprise ecosystem and integrates naturally with Spring Boot. Standard alternative.
-- **Java Platform Module System (JPMS):** Would provide compile-time encapsulation but adds complexity to Spring Boot applications and is not widely adopted in Spring projects. Standard alternative.
+- **Gradle multi-project build:** Could also restrict compile dependencies between projects. The team would need to change build tooling.
+- **Java Platform Module System (JPMS):** Can enforce module readability and package exports. Reflective access by frameworks may require opening selected packages.
 
 ## Consequences
 

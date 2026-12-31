@@ -10,7 +10,7 @@ Follow Alice’s sale, [run the experiment](#try-the-sale-without-a-database) or
 
 **Optional.** Best after [Sell stage 6](../tutorial/sellStocks/SELL-STOCK-06-PERSISTENCE.md) or Exercise 3 of the [sell stocks kata](../extra-exercises/coding/sell-stocks-kata/README.md). **Prerequisite:** [From IAL to ISD](../architecture/LAI-TO-DSI.md) (ISD: Information Systems Design). **Outcome:** you can explain who makes the decision, who stores the result and which dependencies you would accept.
 
-HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both sell with the same business rules. Only `main` has [users who sign in](../frontend/02-SIGNING-IN.md).
+HexaStock exists twice. Branch `main` is hexagonal. Branch [`teaching/lai-to-dsi-layered`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/TEACHING-BRANCH.md) is layered, as in the Internet Applications Laboratory course (IAL in English, LAI in Catalan). Both apply FIFO to the same example. Only `main` has [users who sign in](../frontend/02-SIGNING-IN.md).
 
 We follow one request on each branch: Alice sells 12 AAPL at 150.00. She holds lot 1 (10 at 100.00) and lot 2 (5 at 120.00).
 
@@ -62,14 +62,14 @@ After a successful commit, both controllers return `200 OK`.
 | Where is FIFO? | `Holding.sell`, plain Java | `Holding.sell`, inside a JPA entity |
 | Who owns the transaction? | The service: Jakarta `@Transactional` on the class | The service: Spring `@Transactional` on each method |
 | How is the portfolio loaded? | Port → adapter → mapper | Spring Data returns the entity |
-| How is it saved? | `savePortfolio`: mapper → entity → `save` | No call: JPA writes the changes at commit |
-| Who keeps the lots in order? | `@OrderBy` **and** the domain | `@OrderBy` only |
+| How is it saved? | `savePortfolio` maps to a JPA entity and calls `save` | JPA tracks the managed entity and writes changes at flush |
+| How is lot order restored? | `@OrderBy` followed by stable insertion by purchase time | `@OrderBy` on purchase time and purchase order |
 
 ## FIFO lives in the same method
 
 On both branches the service calls `portfolio.sell(AAPL, 12, 150.00)`. The portfolio finds the AAPL holding, and `Holding.sell` walks the lots oldest first: 10 shares from lot 1, then 2 from lot 2. Proceeds 1800.00, cost basis 1240.00, profit 560.00.
 
-The loop follows the same FIFO rule ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it. In production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`.
+Both implementations follow the same FIFO rule ([main](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java), [teaching](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java)). On both branches `sell` is package-private, so only classes in `portfolio.domain` can call it. In production only `Portfolio` does. On the teaching branch, `Holding` is also an `@Entity`. On `main`, the first pass calculates the cost before a second pass changes any lot. This protects the in-memory portfolio if the total cost exceeds the supported range.
 
 ### Try the sale without a database
 
@@ -99,6 +99,8 @@ The [experiment script](https://github.com/alfredorueda/HexaStock/blob/main/scri
 | Compile the domain with the JDK alone | Compiles | Missing JPA and Hibernate types |
 | Add the mapping jars for compilation | Unnecessary | Compiles |
 | Run `PortfolioTest` without either mapping jar | 24 passed | 22 passed |
+
+These counts belong to the two fixed snapshots. Running the tests in a newer checkout can give different totals.
 
 The first compilation failure on the teaching branch is **expected**. Look at [Holding](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/domain/Holding.java). The compiler must resolve `@Entity` and Hibernate’s `@BatchSize`. Once compiled, the operations exercised here never ask a persistence provider to interpret those annotations. The test counts differ because the suites differ. Both cover Alice’s successful and rejected sales.
 
@@ -146,12 +148,12 @@ portfolioPort.savePortfolio(portfolio);                          // mapper -> en
 Portfolio portfolio = portfolios.findByIdForUpdate(portfolioId)    // the entity itself
         .orElseThrow(() -> new PortfolioNotFoundException(portfolioId));
 SellResult result = portfolio.sell(ticker, quantity, price);
-// no save: JPA writes the changes at commit
+// no explicit save for the managed portfolio: Hibernate writes changes at flush
 ```
 
 On `main`, `load` gets the portfolio from [`PortfolioPort`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/application/port/out/PortfolioPort.java), an interface the core owns, and checks that it belongs to the user. [`JpaPortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/repository/JpaPortfolioRepository.java) implements it. It locks the row, then [`PortfolioMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/PortfolioMapper.java) copies the JPA entity into a new domain `Portfolio`. JPA does not track that copy. So the service must call `savePortfolio`, which maps it back and calls Spring Data `save`.
 
-On the teaching branch, [`PortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/persistence/PortfolioRepository.java) is a Spring Data interface on the `Portfolio` entity itself, with the same row lock. JPA tracks the entity it returned. At commit, Hibernate sees what changed (dirty checking): it updates the balance and lot 2, and deletes the empty lot 1.
+On the teaching branch, [`PortfolioRepository`](https://github.com/alfredorueda/HexaStock/blob/teaching/lai-to-dsi-layered/src/main/java/io/github/alfredorueda/hexastock/portfolio/persistence/PortfolioRepository.java) is a Spring Data interface on the `Portfolio` entity itself, with the same row lock. JPA tracks the entity it returned. At flush, Hibernate detects changes (dirty checking), updates the balance and lot 2, and deletes the empty lot 1. A flush can occur before commit. The transaction can still roll back.
 
 The history row is saved with an explicit call on both branches.
 
@@ -159,7 +161,7 @@ The history row is saved with an explicit call on both branches.
 
 FIFO only works if the lots are in purchase order. Both branches put `@OrderBy("purchasedAt ASC, purchaseOrder ASC")` on a JPA mapping: on [`HoldingJpaEntity`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/entity/HoldingJpaEntity.java) on `main`, on `Holding` itself on the teaching branch.
 
-`main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. The domain does not trust the adapter, and the [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
+`main` adds a second guard inside the domain. [`HoldingMapper`](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/jpa/mapper/HoldingMapper.java) hands each lot to `Holding.addLotFromPersistence`, which inserts it by purchase time. It keeps the input order for ties, so the adapter still matters. The [MongoDB mapper](https://github.com/alfredorueda/HexaStock/blob/main/src/main/java/io/github/alfredorueda/hexastock/portfolio/adapter/out/persistence/mongodb/mapper/HoldingDocumentMapper.java) uses the same method.
 
 If purchase times tie, JPA preserves purchase order and MongoDB keeps the array order. The shared repository tests verify FIFO after reload. [Lab 2](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md) builds on this rule.
 

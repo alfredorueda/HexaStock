@@ -42,11 +42,11 @@ The example is AC-2, requested on Tuesday, January 6, 2026. The gain on Monday i
 | `value` | Cash plus shares at their closing price. A day without trading uses the last close before it. |
 | `netDeposits` | Money put in until that day, minus money taken out. |
 
-Today is missing because it has not closed. Nothing is stored day by day: the list is calculated from the transactions and the [closing prices](US-12-GET-CLOSING-PRICES.md). In the front end, it draws the chart [*Value over time*](../frontend/01-SCREENS-AND-USE-CASES.md).
+The service stops at yesterday in the server’s time zone, even if today’s market has already closed. Nothing is stored day by day: the list is calculated from the transactions and the [closing prices](US-12-GET-CLOSING-PRICES.md). In the front end, it draws the chart [*Value over time*](../frontend/01-SCREENS-AND-USE-CASES.md).
 
 {% hint style="warning" %}
 
-**Past prices need the `demomarket` profile.** With any other price provider, a portfolio that bought shares before today returns **501**, title `Price History Unavailable`. A portfolio with only cash works with all of them.
+**Past prices need the `demomarket` profile.** With any other price provider, a portfolio that bought shares before today returns **501**, title `Price History Unavailable`. A portfolio with no purchases before today needs no quotes. Selling every share does not remove the need for historical prices.
 
 {% endhint %}
 

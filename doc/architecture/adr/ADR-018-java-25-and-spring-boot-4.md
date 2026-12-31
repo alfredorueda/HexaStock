@@ -21,12 +21,12 @@ We do not add new Java features just to show them. Clarity for students comes fi
 | Area | Change |
 |---|---|
 | Starters | `spring-boot-starter-webmvc` (was `-web`), `spring-boot-starter-aspectj` (was `-aop`). Each test slice has its own starter: `-webmvc-test`, `-data-jpa-test`, `-data-mongodb-test`. |
-| Retries | Spring Retry is no longer managed by Boot. `RetryOnWriteConflictAspect` now uses the retry support built into Spring Framework (`org.springframework.core.retry`). Same policy: total attempts from the annotation, 50 ms delay, last exception rethrown. Since December 2026 a MongoDB write conflict that outlasts the attempts becomes a `ConcurrencyFailureException`, and the API answers 409. |
+| Retries | `RetryOnWriteConflictAspect` uses Spring Framework (`org.springframework.core.retry`). The annotation sets the maximum total attempts, with 50 ms between them. [ADR-016](ADR-016-optimistic-locking-with-retry-for-mongodb-adapter.md) describes the current exception policy. |
 | JSON | Jackson 3 (`tools.jackson`). Three Jackson 2 behaviors are kept on purpose so the API does not change: fields in declaration order; a missing or null quantity is read as 0, so the domain answers `400 Invalid Quantity`; and extra content after the request body is ignored (Jackson 3 would answer `400`). |
 | Errors | Spring Framework 7 no longer writes `"type": "about:blank"` in problem responses. RFC 9457 says a missing `type` means `about:blank`, so clients see the same meaning. Status, title and detail are unchanged. |
 | MongoDB | `spring.mongodb.uri` replaces `spring.data.mongodb.uri`. |
 | Profiles | Auto-configuration class names used by the `jpa` and `mongodb` profiles changed. Boot ignores unknown names silently, so `AutoConfigurationExclusionsTest` checks that each name exists. |
-| Tests | Testcontainers 2 (new artifact and package names; the Mongo container asks for a replica set explicitly), REST Assured 6.3, WireMock 3.13, ArchUnit 1.5.1, JaCoCo 0.8.16. Mockito's agent is loaded at JVM start (`-javaagent` in the Surefire `argLine`): since JDK 21 the JVM warns when Mockito attaches itself at runtime, and a future JDK will block it. |
+| Tests | Testcontainers 2 (new artifact and package names; the Mongo container asks for a replica set explicitly), REST Assured 6.3, WireMock 3.13, ArchUnit 1.5.1, JaCoCo 0.8.16. Mockito's agent is loaded at JVM start (`-javaagent` in the Surefire `argLine`): since JDK 21 the JVM warns when Mockito attaches itself at runtime, and [JEP 451](https://openjdk.org/jeps/451) prepares for a future default that disallows dynamic agent loading. |
 
 ## Alternatives considered
 

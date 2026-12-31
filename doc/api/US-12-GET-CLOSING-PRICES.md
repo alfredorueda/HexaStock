@@ -14,11 +14,11 @@ GET /api/stocks/AAPL/closing-prices?from=2026-01-02&to=2026-01-05
 
 The criterion identifiers are stable. Read these alongside the [error contract](ERRORS.md).
 
-- **US-12.AC-1:** A valid symbol and period return **200 OK** with one entry per trading day, oldest first. Each entry has `date` and `price`. The days `from` and `to` are included.
-- **US-12.AC-2:** When `from` is a day without trading, the first entry is the last close before it. From Sunday, January 4, 2026, the first price is the one of Friday, January 2.
+- **US-12.AC-1:** For a valid symbol and period with available data, return **200 OK** with `date` and `price` for each available close, oldest first. Both boundaries are inclusive when a close exists on that date.
+- **US-12.AC-2:** If `from` has no close, include the latest earlier close found in the preceding ten calendar days. For Sunday, January 4, 2026, the first price in the demo is Friday’s, January 2. Later gaps have no entry.
 - **US-12.AC-3:** A period that ends before it starts, or that lasts 30 years or more, returns **400**, title `Invalid Period`.
-- **US-12.AC-4:** When the price provider has no past prices, the answer is **501**, title `Price History Unavailable`.
-- **US-12.AC-5:** When the provider does not know the price at the start of the period, the answer is **503**, title `External API Error`.
+- **US-12.AC-4:** When the price provider does not support price history, the answer is **501**, title `Price History Unavailable`.
+- **US-12.AC-5:** When the provider supports history but returns no close on `from` or in the ten preceding days, the answer is **503**, title `External API Error`.
 
 ## Response example
 
@@ -31,7 +31,7 @@ The criterion identifiers are stable. Read these alongside the [error contract](
 
 ## Details and limits
 
-The dates in the example are a Friday and a Monday: the weekend has no entry. Prices are in US dollars.
+These example dates are a Friday and a Monday. The demo generates synthetic US dollar prices on weekdays at 21:00 UTC, up to the current instant. It does not model exchange holidays or daylight saving time.
 
 {% hint style="info" %}
 
@@ -39,9 +39,9 @@ The dates in the example are a Friday and a Monday: the weekend has no entry. Pr
 
 {% endhint %}
 
-Why 501 and not 503? A 503 may work later. A 501 will not, until the application runs with another provider.
+Here **501** describes an unsupported feature of the active provider. **503** can also mean missing data for the requested period. Retrying the same dates may still fail.
 
-An invalid symbol returns **400**, title `Invalid Ticker`. Dates have the form `2026-01-02`. Spring rejects a missing or malformed date before the controller runs: also **400**, but without a `title`.
+An invalid symbol returns **400**, title `Invalid Ticker`. Dates have the form `2026-01-02`. Spring rejects a missing or malformed date before the controller runs: also **400**, but with no guarantee of a particular `title`.
 
 ## Trace to the code
 

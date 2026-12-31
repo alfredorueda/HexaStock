@@ -61,7 +61,7 @@ Allow about 10 minutes per session, plus time to run the examples. The sessions 
 | Market-data adapters | WireMock | Requests and parsing against controlled HTTP responses. | Yes |
 | Persistence adapters | Mapper tests, Testcontainers | Representation round trips and selected database behavior. | Mappers yes, database tests no |
 | Assembled application | `@SpringBootTest`, RestAssured | Wiring and complete request flows in a configured environment. | No |
-| Architecture | ArchUnit | Rules 1–14: layers inside each feature, borders between features, no class outside a known layer, only the persistence adapters rebuild a stored portfolio, every portfolio use case takes the user first. | Yes |
+| Architecture | ArchUnit | Rules 1–14: layers inside each feature, borders between features, no class outside a known layer, only the portfolio domain and its persistence adapters may use the listed reconstruction operations, every portfolio use case takes the user first. | Yes |
 
 Test classes live in the same feature package as the code they test. For example, `PortfolioTest` is in `src/test/java/.../portfolio/domain/`.
 
@@ -73,10 +73,12 @@ Use JDK 25. HexaStock is one Maven module, so there is no `install` step and no 
 
 | Command | What runs | Docker? |
 |---|---|---|
-| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (366 in the snapshot below). | No |
+| `./mvnw test -Dgroups=fast` | Tests tagged `@Tag("fast")`: domain, services with Mockito, mappers, market-data adapters with WireMock, the retry aspect and the architecture rules (366 at the revision shown below). | No |
 | `./mvnw test -Dgroups=architecture` | Only the ArchUnit rules (a few seconds). | No |
 | `./mvnw test -Dtest=HoldingTest` | Just the holding domain tests. | No |
 | `./mvnw verify` | The standard Maven suite, including web slices, Testcontainers and REST integration tests, plus the JaCoCo report. | Yes |
+
+The chart is a historical snapshot. To reproduce the totals, use [the revision before the cost-basis regression test](https://github.com/alfredorueda/HexaStock/commit/dbcbfeddbbb2f1c792cd48efb12912dcb6c88c7c). Adding one domain test and three retry policy tests brought the fast count to 370. Two more rollback scenarios need Docker, bringing the standard suite to 535 at that point. Counts will change as tests are added.
 
 ![Tests per boundary, as counted by Surefire: 366 of 529 are in the fast group](../../.gitbook/assets/testing-test-counts.png)
 
@@ -107,7 +109,7 @@ Start with [session 1: test rules and orchestration](testing/01-RULES-AND-ORCHES
 - Fowler, Martin. \"TestPyramid.\" *martinfowler.com*, 2012. <https://martinfowler.com/bliki/TestPyramid.html>
 - Fowler, Martin. \"TestDouble.\" *martinfowler.com*, 2006. <https://martinfowler.com/bliki/TestDouble.html>
 - Meszaros, Gerard. *xUnit Test Patterns: Refactoring Test Code.* Addison-Wesley, 2007.
-- North, Dan. \"Introducing BDD.\" *Better Software*, March 2006. <https://dannorth.net/introducing-bdd/>
+- North, Dan. "Introducing BDD." *Better Software*, March 2006. <https://dannorth.net/blog/introducing-bdd/>
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 
 ### Testing Framework Documentation

@@ -1,6 +1,6 @@
 @startuml feature-first-overview
 !include ../../diagrams/style/hexastock-style.puml
-$title("FEATURE FIRST", "One application, three features, one shared kernel")
+$title("FEATURE FIRST", "One application, three features, one shared package")
 
 top to bottom direction
 skinparam defaultTextAlignment center
@@ -8,7 +8,7 @@ rectangle "<b>bootstrap</b>\n<size:12>composition root</size>\nCreates the servi
 hexagon "<b>identity</b>\n<size:12>feature</size>\nUsers, sessions\nand tokens" as Identity <<feature>>
 hexagon "<b>portfolio</b>\n<size:12>feature</size>\nPortfolios, cash,\nbuy and sell, history" as Portfolio <<feature>>
 hexagon "<b>marketdata</b>\n<size:12>feature</size>\nStock prices\n<size:12>public contract:</size>\n<size:12><b>GetStockPriceUseCase</b></size>\n<size:12><b>GetClosingPricesUseCase</b></size>" as Market <<feature>>
-rectangle "<b>shared</b>\n<size:12>shared kernel</size>\nMoney · Price · ShareQuantity\nTicker · UserId" as Shared <<domain>>
+rectangle "<b>shared</b>\n<size:12>common types</size>\nMoney · Price · ShareQuantity\nTicker · UserId" as Shared <<domain>>
 
 Boot .down.> Identity
 Boot .down.> Portfolio

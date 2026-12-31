@@ -4,7 +4,7 @@
 
 ## B: database aggregation
 
-Instead of hydrating every transaction, a query can return one row per historical stock ticker. This reduces transaction-result transfer and JVM retention from O(T) to O(K), where K is the number of distinct tickers. It is not O(1) memory, and loading the full portfolio can still add substantial work.
+Instead of hydrating every transaction, a query can return one row per historical stock ticker. This changes the transaction result from T rows to K rows, one per distinct ticker. The saving can be substantial when K is small relative to T. There is no row-count saving when every transaction has a different ticker. It is not O(1) memory, and loading the full portfolio can still add substantial work.
 
 ![Proposed database reporting path](../../../.gitbook/assets/approachB-sequence.png)
 

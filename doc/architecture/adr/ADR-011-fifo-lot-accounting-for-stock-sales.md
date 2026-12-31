@@ -25,12 +25,12 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 - **LIFO (Last-In-First-Out):** Consumes the most recently purchased lots first. The cost basis can differ if the selected lots have different prices. The Gherkin specification explicitly specifies FIFO. Standard alternative.
 - **Specific lot identification:** Let the user choose which lots to sell. More flexible but more complex. Not specified in current requirements. Standard alternative.
-- **Average cost basis:** Average the cost across all lots. Produces a different accounting result; suitability depends on the specified policy. Standard alternative.
+- **Average cost basis:** Average the cost across all lots. Can produce a different accounting result. Suitability depends on the specified policy. Standard alternative.
 
 ## Consequences
 
 **Positive:**
-- Cost basis and profit/loss are deterministic given a known purchase history.
+- For a fixed ordered set of remaining lots, quantity and sale price, the result is deterministic.
 - The FIFO algorithm is well-understood, auditable, and documented by Gherkin scenarios.
 - Business rule is encapsulated in the domain entity, not scattered across services.
 - Fully testable without infrastructure.
@@ -42,7 +42,7 @@ This logic is entirely within the domain layer, with no infrastructure dependenc
 
 ## Repository evidence
 
-- `Holding.java`: `sell()` method implements the FIFO algorithm - loops through lots oldest-first, reduces quantities, accumulates cost basis, removes depleted lots
+- `Holding.java`: `sell()` method implements the FIFO algorithm - plans the quantities and calculates the cost oldest-first, then reduces quantities and removes depleted lots
 - `sell-stocks.feature`: Two worked scenarios, US-07.FIFO-1 and US-07.FIFO-2, illustrate FIFO; they are not an exhaustive proof
 - `PortfolioTradingRestIntegrationTest.java`: `GherkinFifoScenarios` nested class with `@SpecificationRef` values `US-07.FIFO-1` and `US-07.FIFO-2`, using `FixedPriceStockPriceAdapter` for deterministic price control
 - `SellResult.java`: record containing `proceeds`, `costBasis`, `profit` returned from sell operations

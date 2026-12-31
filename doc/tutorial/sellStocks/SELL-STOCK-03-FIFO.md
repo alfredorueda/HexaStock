@@ -50,29 +50,37 @@ SellResult sell(ShareQuantity quantity, Price sellPrice) {
 
     Money proceeds = sellPrice.multiply(quantity);
     Money costBasis = Money.ZERO;
+    List<ShareQuantity> takes = new ArrayList<>();
     ShareQuantity remaining = quantity;
-
-    Iterator<Lot> iterator = lots.iterator();
-    while (remaining.isPositive() && iterator.hasNext()) {
-        Lot lot = iterator.next();
+    for (Lot lot : lots) {
+        if (remaining.isZero()) {
+            break;
+        }
         ShareQuantity take = lot.getRemainingShares().min(remaining);
         costBasis = costBasis.add(lot.calculateCostBasis(take));
-        lot.reduce(take);
+        takes.add(take);
         remaining = remaining.subtract(take);
+    }
+
+    // Finish all monetary calculations before changing the first lot.
+    SellResult result = SellResult.of(proceeds, costBasis);
+    Iterator<Lot> iterator = lots.iterator();
+    for (ShareQuantity take : takes) {
+        Lot lot = iterator.next();
+        lot.reduce(take);
         if (lot.isEmpty()) {
             iterator.remove();
         }
     }
-
-    return SellResult.of(proceeds, costBasis);
+    return result;
 }
 ```
 
 `sell` has no access modifier, so it is package-private: only classes in `portfolio.domain` can call it ([see below](#let-the-compiler-guard-the-root)).
 
-The availability check runs **before any mutation**, so a rejected sale changes no lot.
+The first loop plans the sale without changing any lot. Each entry in `takes` corresponds to a lot in FIFO order. Even when each purchase fits in `Money`, their combined cost can exceed its limit. If this happens, the first lot must still be there. Run `PortfolioTest.costBasisOverflowCannotConsumeAnEarlierLot` to check that property.
 
-For the 12-share example, each iteration takes from one lot:
+The second loop applies the plan. For Alice it takes 10 and then 2. The diagram pairs each reduction with the cost already calculated for it.
 
 ![Iteration 1 takes all 10 shares of Lot 1 and removes it; iteration 2 takes 2 from Lot 2, leaving 3; cost basis 1240.00](../../../.gitbook/assets/sell-fifo-lot-by-lot.png)
 
@@ -90,7 +98,7 @@ The sale walks the list in order. A purchase appends its lot. JPA loads lots by 
 
 {% hint style="info" %}
 
-**Only the root sells.** `Portfolio.sell(...)` is the only public way to sell. `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private. `getHolding()` returns the real `Holding`, but code outside `portfolio.domain` cannot buy or sell on it. A call to `holding.sell(...)` in `PortfolioStockOperationsService` is a compile error, so no service can reduce shares without crediting cash.
+**Only the root sells.** `Portfolio.sell(...)` is the only public way to sell. `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private. `getHolding()` returns the real `Holding`, but code outside `portfolio.domain` cannot buy or sell on it. A call to `holding.sell(...)` in `PortfolioStockOperationsService` is a compile error, which blocks that particular shortcut.
 
 {% endhint %}
 
@@ -99,9 +107,9 @@ Why not `private`? `Portfolio` and `Holding` are different classes. A `private` 
 Two checks keep the design in place:
 
 * `AggregateRootOnlyTest` fails the build if one of these methods becomes public again.
-* Rebuilding a stored portfolio uses public methods, because the mappers live in `portfolio.adapter.out.persistence` ([Stage 6](SELL-STOCK-06-PERSISTENCE.md#preserve-meaning-across-the-boundary)): `addHolding`, `addLotFromPersistence` and the constructors that take an id. A rebuild skips the business rules, so ArchUnit rule 13 lets only the persistence adapters call them (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
+* Rebuilding a stored portfolio uses public methods, because the mappers live in `portfolio.adapter.out.persistence` ([Stage 6](SELL-STOCK-06-PERSISTENCE.md#preserve-meaning-across-the-boundary)): `addHolding`, `addLotFromPersistence` and the constructors that take an id. A rebuild skips the business rules, so ArchUnit rule 13 limits their use in production to `portfolio.domain` and `portfolio.adapter.out.persistence` (see the [architecture map](../../architecture/ARCHITECTURE-MAP.md)).
 
-So every business change goes through `Portfolio`, and the build checks it. Two sales of the same portfolio at the same moment need one more guard: the concurrency control in [Stage 7](SELL-STOCK-07-CONSISTENCY.md). The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) lists the limits that remain.
+Package access still lets other classes in `portfolio.domain` call those methods. The tests guard specific entry points. Two sales of the same portfolio at the same moment need one more guard: the concurrency control in [Stage 7](SELL-STOCK-07-CONSISTENCY.md). The [invariants page](../../domain-review/01-INVARIANTS-AND-LIMITS.md) lists the limits that remain.
 
 ## Checkpoint
 

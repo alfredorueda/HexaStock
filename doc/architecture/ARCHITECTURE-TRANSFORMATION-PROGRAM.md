@@ -45,7 +45,7 @@ JPA/MySQL and MongoDB already exist. Trace one shared contract test through both
 
 ### C. Extend lot selection (Lab 2)
 
-This is [Lab 2 · Lot selection policies](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md): specify a policy other than FIFO. State which policies the lab supports and retain the baseline behavior by default.
+This is [Lab 2 · Lot selection policies](../labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md). Add LIFO and HIFO and keep FIFO as the default. Specific-lot selection is optional.
 
 **Acceptance evidence:** deterministic ordering, partial-lot arithmetic, insufficient-quantity rejection and a justified home for the policy. This is an educational accounting lab, not tax guidance.
 

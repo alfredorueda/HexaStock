@@ -25,7 +25,7 @@ Some companion studies introduce extensions or alternative implementations. Use 
 
 ## Source map
 
-All links below target `main`. The code is one Maven module, organized by feature first (`portfolio`, `marketdata`, `identity`), plus the `shared` kernel and the `bootstrap` wiring package. Package names are relative to `io.github.alfredorueda.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
+All links below target `main`. The code is one Maven module, organized by feature first (`portfolio`, `marketdata`, `identity`), plus the `shared` package and the `bootstrap` wiring package. Package names are relative to `io.github.alfredorueda.hexastock`. The [architecture map](../../architecture/ARCHITECTURE-MAP.md) explains the layout.
 
 | Concern | Package |
 | --- | --- |
@@ -78,19 +78,18 @@ The API behavior is specified in project documents; SpringDoc generates the runt
 * Cockburn, Alistair. "Hexagonal Architecture (Ports and Adapters)." _alistair.cockburn.us_, 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 * Cohn, Mike. _Succeeding with Agile: Software Development Using Scrum._ Addison-Wesley, 2009. (Source of the test-pyramid model.)
 * Evans, Eric. _Domain-Driven Design: Tackling Complexity in the Heart of Software._ Addison-Wesley, 2003.
-* Evans, Eric. _Domain-Driven Design Reference: Definitions and Pattern Summaries._ Dog Ear Publishing, 2014.
+* Evans, Eric. [_Domain-Driven Design Reference: Definitions and Pattern Summaries._](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf) Domain Language, 2015. See pp. 10, 16 and 31 for layered architecture, aggregates and Shared Kernel.
 * Fowler, Martin. _Patterns of Enterprise Application Architecture._ Addison-Wesley, 2002. (Unit of Work, Repository, Domain Model, Data Mapper.)
 * Fowler, Martin. "AnemicDomainModel." _martinfowler.com_, 2003. <https://martinfowler.com/bliki/AnemicDomainModel.html>
 * Fowler, Martin. "Ubiquitous Language." _martinfowler.com_, 2006. <https://martinfowler.com/bliki/UbiquitousLanguage.html>
 * Fowler, Martin. _Refactoring: Improving the Design of Existing Code._ 2nd ed., Addison-Wesley, 2018. (Primitive Obsession code smell.)
 * Gray, Jim and Reuter, Andreas. _Transaction Processing: Concepts and Techniques._ Morgan Kaufmann, 1993.
-* Haerder, Theo and Reuter, Andreas. "Principles of Transaction-Oriented Database Recovery." _ACM Computing Surveys_, 15(4):287–317, December 1983. (Original statement of the ACID properties.)
+* Haerder, Theo and Reuter, Andreas. "Principles of Transaction-Oriented Database Recovery." _ACM Computing Surveys_, 15(4):287–317, December 1983. <https://doi.org/10.1145/289.291>
 * Hombergs, Tom. _Get Your Hands Dirty on Clean Architecture._ Packt Publishing, 2019. Reference implementation: [BuckPal](https://github.com/thombergs/buckpal).
 * Graça, Herberto. "DDD, Hexagonal, Onion, Clean, CQRS, … How I Put It All Together." _herbertograca.com_, 2017. <https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/>
-* Martin, Robert C. "The Dependency Inversion Principle." _C++ Report_, 8(6), May 1996.
-* Martin, Robert C. _Clean Architecture: A Craftsman's Guide to Software Structure and Design._ Prentice Hall, 2017.
+* Martin, Robert C. [_Clean Architecture: A Craftsman’s Guide to Software Structure and Design._](https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494326) Pearson, 2017. Chapters 11 and 22.
 * Meszaros, Gerard. _xUnit Test Patterns: Refactoring Test Code._ Addison-Wesley, 2007.
-* North, Dan. "Introducing BDD." _Better Software_, March 2006. <https://dannorth.net/introducing-bdd/>
+* North, Dan. "Introducing BDD." _Better Software_, March 2006. <https://dannorth.net/blog/introducing-bdd/>
 * Vernon, Vaughn. _Implementing Domain-Driven Design._ Addison-Wesley, 2013.
 
 ### Framework and Platform References
@@ -98,7 +97,7 @@ The API behavior is specified in project documents; SpringDoc generates the runt
 * Bauer, Christian, King, Gavin, and Gregory, Gary. _Java Persistence with Hibernate._ 2nd ed., Manning, 2015.
 * _Hibernate ORM User Guide._ Red Hat. [Hibernate 7.4 · Fetching](https://github.com/hibernate/hibernate-orm/blob/7.4/documentation/src/main/asciidoc/userguide/chapters/fetching/Fetching.adoc) (cited for batch fetching and fetching strategies).
 * _MySQL 8.4 Reference Manual._ Oracle. <https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html> (cited for InnoDB transaction isolation levels).
-* _Spring Framework Reference Documentation — Data Access._ Pivotal/VMware. <https://docs.spring.io/spring-framework/reference/data-access/transaction.html> (cited for declarative transaction management).
+* _Spring Framework Reference Documentation — Data Access._ Spring. <https://docs.spring.io/spring-framework/reference/data-access/transaction.html> (cited for declarative transaction management).
 
 ### Standards and Specifications
 

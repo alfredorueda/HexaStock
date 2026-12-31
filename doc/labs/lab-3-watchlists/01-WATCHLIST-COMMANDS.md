@@ -106,7 +106,7 @@ Test every route and every error row. Include a request without a token and asse
 
 | Test | Model | Signed-in user |
 |---|---|---|
-| Controller alone, `@WebMvcTest` | `PortfolioRestControllerTest` | Put `@WithApiSecurity` and `@WithMockUser` on the class |
+| Controller alone, `@WebMvcTest` | `PortfolioRestControllerTest` | Put `@WithApiSecurity` and `@WithMockUser` on the class. Use `@WithAnonymousUser` on the 401 test so it overrides the class default. |
 | Whole application, `@SpringBootTest` | `AbstractPortfolioRestIntegrationTest` | Call `ApiUser.signUp().useForEveryRequest()` before each test and `ApiUser.stopUsingAnyUser()` after it |
 
 `AbstractPortfolioRestIntegrationTest` is package-private, so copy its set-up instead of extending it. If your controller exists only under the `jpa` profile, add `@ActiveProfiles("jpa")` to its `@WebMvcTest`. If the profile is inactive, the controller is missing from the test context. Even an authenticated request to the right URL can then return 404.

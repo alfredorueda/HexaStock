@@ -86,7 +86,7 @@ The lab practices the two ideas of the first part of the course on a feature you
 
 * **Domain-driven design.** A `Watchlist` aggregate guards its rules every time a user changes it.
 * **Hexagonal architecture.** The watchlist is a new feature with its own hexagon: REST, the scheduler, MySQL and the notification channels reach its core only through ports.
-* **When the domain does not fit in memory.** The sentinel checks every alert every minute, so it cannot load every watchlist into memory. It needs another pattern for reading: it asks the database only for the rows it needs, through its own query port. Both sides share one database, without events or a second store. This is a light form of CQRS.
+* **A separate read model.** A scheduled scan only needs tickers and matching alerts. Loading every watchlist would also build aggregates the scan never uses. Instead, the query port returns rows designed for detection. Compare this with [Fowler’s description of CQRS](https://martinfowler.com/bliki/CQRS.html). The models can share a database. The volume of matching rows still matters.
 
 This read side follows the design Alfredo Rueda wrote for the first version of this page.
 
@@ -121,12 +121,12 @@ Before you start:
 1. Get prices only through `marketdata`'s public contract, `GetStockPriceUseCase`. Rule 9 fails if you use `StockPriceProviderPort` or a provider adapter.
 2. Wire the new services with `@Bean` methods in `SpringAppConfig` (`bootstrap`).
 3. Add the new `watchlist` packages to rule 12's list in `ArchitectureRules`, one line per layer, as for the other features: a single line for the whole of `watchlist` would let classes outside the layers escape the other rules. Add each one to `ArchitectureCoverageTest` together with its first class: that test fails while a package is empty. Rules 9 and 10 check the new feature automatically. Rule 14 is only about `portfolio`, so your use cases do not need a `UserId`.
-4. Run `./mvnw test -Dgroups=architecture` (05) often. Code that uses a forbidden class still compiles; these tests catch it.
-5. Leave `SecurityConfig` as it is. It closes every new route to anyone who has not signed in; page 1 shows how to [call and test your routes](01-WATCHLIST-COMMANDS.md#call-your-routes).
+4. Run `./mvnw test -Dgroups=architecture` (05) often. A reference to a public type may compile even when a rule forbids it.
+5. Leave `SecurityConfig` as it is. The existing configuration protects `/api/watchlists` and its subpaths. Page 1 shows how to [call and test your routes](01-WATCHLIST-COMMANDS.md#call-your-routes).
 
 ## Attribution
 
-The alert ideas in this lab (several alerts per ticker, percentage drops and cooldowns) were inspired by [Stock Alarm's *How to Set Stock Price Alerts*](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts), contributed by Lluna de Gea. The engineering contracts in this lab are teaching proposals, not recommendations for an investment strategy.
+[Stock Alarm’s guide to price alerts](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) illustrates target prices and percentage changes. The team exercise defines its own trigger, polling and cooldown rules. These are software requirements for the lab.
 
 ## Special Acknowledgment
 
@@ -134,7 +134,7 @@ This lab benefited from the proactive contribution of **Lluna de Gea** (LinkedIn
 
 Lluna worked on this project with seriousness and dedication, completing the assigned work with a level of commitment that went well beyond the scope set by the professor. Her engagement with the subject was genuine and sustained throughout.
 
-Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. That recommendation proved directly valuable: it provided the conceptual foundation for the alert-design practices in this lab, from several alerts per ticker to percentage drops and cooldowns. Without her initiative, that dimension of the lab would not exist in its current form.
+Most notably, she independently identified and recommended the article [_How to Set Stock Price Alerts_](https://pro.stockalarm.io/blog/how-to-set-stock-price-alerts) published by Stock Alarm Pro. Her recommendation helped us turn the example of price alerts into a design exercise for this course.
 
 Proactive contributions of this kind — where a student brings external knowledge into the learning process and improves the shared resource for everyone — are precisely what make a course richer. They deserve to be recognized explicitly.
 

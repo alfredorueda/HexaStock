@@ -30,7 +30,7 @@ docker compose up -d --wait mysql
 
 `demomarket` is a price provider for demonstrations. Its prices are invented, but they move smoothly and have a past, so the charts work.
 
-The backend is ready when you read `Started HexaStockApplication`. Before that line, the log may show two long errors, `Table ... doesn't exist`. They are harmless.
+Look for `Started HexaStockApplication`. In a fresh local MySQL database, Hibernate can report missing `holding` or `lot` tables while dropping the previous schema. Check that startup completes and tables are created. A missing table during an API request needs investigation.
 
 {% endstep %}
 {% step %}
@@ -50,14 +50,14 @@ npm run dev
 
 ### Open it
 
-Go to <http://localhost:5173> in Chrome, Edge or Firefox, and create an account. Any e-mail address will do: HexaStock never writes to it. (For Safari, see the [front end's README](https://github.com/alfredorueda/HexaStock/blob/main/frontend/README.md#run-it).)
+Go to <http://localhost:5173> in Chrome, Edge or Firefox, and create an account. Use a fictional address such as `alice@example.com`. The application checks its format but sends no email. (For Safari, see the [front end's README](https://github.com/alfredorueda/HexaStock/blob/main/frontend/README.md#run-it).)
 
 {% endstep %}
 {% step %}
 
 ### Optional: bring a year of history
 
-An empty portfolio has no charts. If the backend uses `demomarket`, this command in a third terminal creates a user with two portfolios and a year of movements, and prints how to sign in:
+An empty portfolio has no charts. Use a disposable local MySQL database for this step. The script rewrites the demo account’s transaction dates and amounts using SQL. With `jpa,demomarket`, this command in a third terminal creates a user with two portfolios and a year of movements, and prints how to sign in:
 
 ```bash
 cd frontend
@@ -81,7 +81,7 @@ npm run demo
 
 The front end stands outside the hexagon, next to Swagger UI and the REST tests. All of them send the same requests to the same controllers. You could replace React with a mobile app, and no Java class would change.
 
-Try it: with a portfolio open in the browser, sign in to Swagger UI as the same user and buy a share there. The page shows it within 15 seconds.
+With a portfolio open, sign in to Swagger UI as the same user and buy a share. Return to the portfolio tab. While the page has focus it requests fresh data about every 15 seconds. The time it takes to see the change also depends on the network and server.
 
 **Further reading** · Once the browser sends a sale request, who saves the result? [Compare the layered and hexagonal backends](../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md).
 

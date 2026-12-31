@@ -18,7 +18,7 @@ A sale needs a stock price. The core should express that need without describing
 
 `GetStockPriceUseCase` is market data's public contract: the portfolio feature may use it. `StockPriceProviderPort` is market data's own outbound port: it says what market data needs from a quote provider.
 
-`Ticker` is in `shared.domain` and `StockPrice` is in `marketdata.domain`. `GetStockPriceUseCase` also has `getPrices(Set<Ticker>)`. `GetStockPriceService` answers it by calling `fetchStockPrice` once per ticker: there is no provider-side batch request, and every lookup can use the quote cache.
+`Ticker` is in `shared.domain` and `StockPrice` is in `marketdata.domain`. `GetStockPriceUseCase` also has `getPrices(Set<Ticker>)`. `GetStockPriceService` answers it by calling `fetchStockPrice` once per ticker: the service sends no batch request. Calls to the two external adapters go through the quote cache when wired by Spring. The demo adapters do not use it.
 
 ## Follow the two directions
 
@@ -79,7 +79,6 @@ No. `GetStockPriceService` would then import an interface from an adapter packag
 
 - Cockburn, Alistair. "Hexagonal Architecture." 2005. <https://alistair.cockburn.us/hexagonal-architecture/>
 - Evans, Eric. *Domain-Driven Design: Tackling Complexity in the Heart of Software.* Addison-Wesley, 2003.
-- Martin, Robert C. "The Dependency Inversion Principle." *C++ Report*, vol. 8, no. 6, 1996, pp. 61–66. (Original statement of DIP.)
-- Martin, Robert C. *Clean Architecture: A Craftsman's Guide to Software Structure and Design.* Prentice Hall, 2017. (Chs. 11 and 22.)
+- Martin, Robert C. [*Clean Architecture: A Craftsman’s Guide to Software Structure and Design*](https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494326). Pearson, 2017. Chapters 11 (dependency inversion) and 22 (Clean Architecture).
 - Vernon, Vaughn. *Implementing Domain-Driven Design.* Addison-Wesley, 2013.
 

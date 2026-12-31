@@ -32,7 +32,7 @@ The two query methods only read. The sentinel use case as a whole has an effect:
 The scheduler is an inbound adapter:
 
 * **Where.** The class lives in `watchlist/adapter/in/scheduler`. Put `@EnableScheduling` on a configuration class in `bootstrap`.
-* **How often.** Read the interval from a property, for example `@Scheduled(fixedDelayString = "${watchlist.sentinel.interval}")` with `watchlist.sentinel.interval=5s` for a demonstration.
+* **How often.** Read the interval from a property, for example `@Scheduled(fixedDelayString = "${watchlist.sentinel.interval}")` with `watchlist.sentinel.interval=5s` for a demonstration. Fixed delay measures the time from the end of one execution to the start of the next. If a cycle takes three seconds, a five-second delay means about eight seconds between starts.
 * **On and off.** Register it only with `watchlist.sentinel.enabled=true`. Prove that a cycle runs in the enabled application. Without O3, the whole feature is off under `mongodb`.
 * **In tests.** Keep it off. Call the use case directly, with fakes and a fixed clock.
 
@@ -53,7 +53,7 @@ The core sends each signal through `NotificationPort` and never knows where it g
 
 Configuration selects one channel or both, for example `watchlist.notification.channels=log,email`. Switching channels must not change a single line of the domain, the application services or the service test. With both channels on, give the service a list of `NotificationPort`, or a small composite that knows only the port: rule 6b forbids one adapter package from using another. Put that composite in `notification` itself, next to the packages of the channels.
 
-Read passwords and tokens from environment variables; never commit them. Test the second adapter against a local stub, such as a fake mail server or a local HTTP server (see [adapter contract tests](../../tutorial/testing/02-ADAPTER-CONTRACTS.md)), never a real account. Decide what happens when one channel fails, and test it.
+Read passwords and tokens from environment variables; never commit them. Test the second adapter against a local stub, such as a fake mail server or a local HTTP server (see [adapter contract tests](../../tutorial/testing/02-ADAPTER-CONTRACTS.md)), never a real account. Decide what happens when one channel fails, and test it. Test the log channel alone, the other channel alone and both together, including one unavailable channel. Two useful safeguards are a timeout on external calls and keeping log entries on one line even if user-supplied names contain line breaks.
 
 ## A deterministic service test
 
@@ -66,7 +66,7 @@ Test one cycle with fakes for the query port, the price use case and the notific
 * Exactly the 150 alert is notified, with the right ticker, price and observation time.
 * A second cycle sends the same notification again: the core detects a condition, not a crossing.
 * A price failure sends no notification. Also simulate two active tickers where the second lookup fails. Check that the first produces no partial notification.
-* A list deactivated between the two queries contributes no signal. Test log only, the second channel only and both together, including one unavailable channel.
+* Commit a deactivation between the two queries. Use a fresh read for the second query and verify that the list contributes no signal. A transaction that reuses the first snapshot can hide the change. A later deactivation, after the second read, can still race with delivery.
 
 Also test a price equal to the threshold, no active alerts (no price call at all) and a price that fires every alert.
 

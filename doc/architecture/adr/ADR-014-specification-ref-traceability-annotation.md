@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The project follows a specification-first workflow where Gherkin scenarios define expected behavior before implementation. Tests verify these scenarios. Without an explicit link between scenarios and tests, it is difficult to determine which tests verify which specification, whether all scenarios have test coverage, or which scenario a failing test represents.
+The project links Gherkin examples and acceptance criteria to tests. An explicit reference helps readers locate the relevant tests and spot missing links. It cannot tell us whether the assertions cover every condition in an example.
 
 ## Decision
 
@@ -43,7 +43,7 @@ Gherkin scenario identifiers follow the convention `US-XX.AC-N` or `US-XX.FIFO-N
 **Positive:**
 - Every test can declare its specification origin with structured metadata.
 - The traceability chain is maintained in code, not in external documentation.
-- IDE navigation: developers can search for the identifier `US-07.FIFO-1` to find all tests verifying that scenario.
+- IDE navigation: search for `US-07.FIFO-1` to find tests that cite this example.
 - The same Gherkin scenario can be verified at multiple levels (DOMAIN and INTEGRATION).
 
 **Negative:**

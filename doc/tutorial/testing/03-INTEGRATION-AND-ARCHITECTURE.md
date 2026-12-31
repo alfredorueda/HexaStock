@@ -20,14 +20,14 @@ The rules are written once in `ArchitectureRules`. Four test classes in the `arc
 
 | Test class | What it checks |
 |---|---|
-| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the persistence adapters rebuild a stored portfolio. Rule 14: every portfolio use case takes the signed-in user first. |
+| `HexagonalArchitectureTest` | Rules 1–7 and 6b: the layers inside every feature. Example: the domain is plain Java. Rule 13: only the portfolio domain and its persistence adapters may use the listed reconstruction operations. Rule 14: every portfolio use case takes the signed-in user first. |
 | `FeatureBoundariesTest` | Rules 8–11b: the borders between features. Example: `portfolio` uses `marketdata` only through its public contract (use cases such as `GetStockPriceUseCase` and domain types such as `StockPrice`). |
 | `ArchitectureCoverageTest` | Rule 12: every production class lives in a known layer, so no class escapes the other rules. |
 | `ArchitectureRulesCatchViolationsTest` | Small, deliberately broken classes prove that most of the rules really fail. |
 
 The full list of rules is in the [architecture map](../../architecture/ARCHITECTURE-MAP.md).
 
-HexaStock is one Maven module, so a forbidden import still compiles. These tests make the build fail when they run. They are specific static dependency rules: they do not forbid every dependency, see reflection, class names in strings or compile-time constants, or prove runtime behavior.
+A reference to a public type can compile even when an ArchUnit test will fail the build. These tests inspect compiled dependencies. They cannot establish runtime behavior and may miss a class loaded by name or the source of an inlined constant.
 
 Run the architecture checks without a database or Docker:
 

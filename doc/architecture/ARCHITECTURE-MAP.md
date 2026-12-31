@@ -18,6 +18,8 @@ Open `src/main/java/io/github/alfredorueda/hexastock`. The folders are business 
 | `shared` | Values such as `Money`, `Price`, `ShareQuantity`, `Ticker` and `UserId`, shared exceptions and the `RetryOnWriteConflict` annotation |
 | `bootstrap` | The composition root: creates services, plugs in adapters and configures security |
 
+**Is `shared` a DDD Shared Kernel?** A package name alone cannot tell you. In [Evans’s Shared Kernel pattern](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=38), teams agree on a small part of their models to maintain together and coordinate changes to it. Here `shared` names a Java package. Likewise, a feature package does not by itself establish a bounded context.
+
 Everything is **one Maven module**: one `pom.xml`, one `src` folder. [ADR-017](adr/ADR-017-feature-first-packages-in-one-maven-module.md) explains why.
 
 ## 2. Second level: a hexagon inside each feature
@@ -60,7 +62,7 @@ Details: [sell-stock tutorial](../tutorial/sellStocks/SELL-STOCK-TUTORIAL.md).
 
 ## 4. The rules that keep it this way
 
-A wrong import **still compiles**; these ArchUnit tests fail the build ([why](../learning/LESSON-GUARD-THE-BOUNDARIES.md)). An import that the code never uses leaves no trace in the compiled class, so the rules do not see it: to watch a rule fail, use the type, for example in a field. Run them alone:
+A reference to a public type can **still compile** even when an ArchUnit test will fail the build ([why](../learning/LESSON-GUARD-THE-BOUNDARIES.md)). An import that the code never uses leaves no trace in the compiled class, so the rules do not see it: to watch a rule fail, use the type, for example in a field. Run them alone:
 
 ```bash
 ./mvnw test -Dgroups=architecture
@@ -99,7 +101,7 @@ A new feature such as `watchlist` is checked automatically: rules 9 and 10 spot 
 
 **The Portfolio aggregate** (`HexagonalArchitectureTest`):
 
-13. Only the persistence adapters rebuild a stored portfolio. `Portfolio.addHolding`, `Holding.addLotFromPersistence` and the constructors that take an id skip the business rules: `addLotFromPersistence` adds shares without taking any cash. Only production code in `portfolio.domain` and `portfolio.adapter.out.persistence` may call them; tests may build portfolios with them.
+13. Reconstruction has a narrower set of callers than Java visibility alone allows. `Portfolio.addHolding`, `Holding.addLotFromPersistence` and the constructors that take an id skip the business rules: `addLotFromPersistence` adds shares without taking any cash. Only production code in `portfolio.domain` and `portfolio.adapter.out.persistence` may call them; tests may build portfolios with them.
 
 The compiler guards buying and selling. `Holding.create`, `buy` and `sell`, and `Lot.create` and `reduce`, are package-private, so only classes in the `portfolio.domain` package itself can call them. `AggregateRootOnlyTest` fails the build if one becomes public. So every business change goes through `Portfolio`.
 

@@ -30,7 +30,7 @@ Use **JDK 25** and the included Maven wrapper. HexaStock is one Maven module, so
    ./mvnw test -Dgroups=fast
    ```
 
-3. Everything, including the Testcontainers tests. Docker must be running.
+3. The standard Maven suite, including the Testcontainers tests. Docker must be running.
 
    ```bash
    ./mvnw clean verify
@@ -55,11 +55,11 @@ Code is grouped by feature first (`portfolio`, `marketdata`, `identity`), with a
 | External protocol | Adapter: `<feature>/adapter/in/...` or `<feature>/adapter/out/...` | Translate JSON, JPA entities or provider responses. |
 | Object assembly | `bootstrap` package (`SpringAppConfig`) | Build the use-case services and pass them their ports. Spring profiles choose the adapter. |
 
-Domain packages use plain Java only, with no Spring or persistence frameworks. Application services may use Jakarta `@Transactional` and nothing else from a framework. Everything is one Maven module, so a wrong import still compiles. The ArchUnit rules make the build fail when the tests run.
+Domain packages use plain Java only, with no Spring or persistence frameworks. Application services may use Jakarta `@Transactional` and nothing else from a framework. Everything is one Maven module, so a dependency on a public type can compile even if a rule forbids it. The ArchUnit rules make the build fail when the tests run.
 
 A feature uses another feature only through its public contract: `application/port/in` and `domain`. For example, `portfolio` gets prices through `GetStockPriceUseCase`.
 
-Use existing value objects such as `Money`, `Price` and `ShareQuantity` when their semantics fit. Keep business updates behind `Portfolio`, the aggregate root. The business methods of `Holding` and `Lot` (create, buy, sell, reduce) are package-private, so only code in `portfolio.domain` can call them; `AggregateRootOnlyTest` fails the build if one becomes public. `addHolding`, `addLotFromPersistence` and the constructors that take an id are public for the persistence mappers only, and ArchUnit rule 13 checks this.
+Use existing value objects such as `Money`, `Price` and `ShareQuantity` when their semantics fit. Keep business updates behind `Portfolio`, the aggregate root. The business methods of `Holding` and `Lot` (create, buy, sell, reduce) are package-private, so only code in `portfolio.domain` can call them; `AggregateRootOnlyTest` fails the build if one becomes public. `addHolding`, `addLotFromPersistence` and the constructors that take an id are public so persistence mappers can use them. Rule 13 restricts access to the portfolio domain and its persistence adapters.
 
 The ArchUnit rules, listed in the [architecture map](doc/architecture/ARCHITECTURE-MAP.md), check selected dependency directions, where classes live, who rebuilds a stored portfolio, and that every portfolio use case takes the signed-in `UserId` first. Passing them is useful evidence, not proof that all architectural or domain requirements are satisfied.
 

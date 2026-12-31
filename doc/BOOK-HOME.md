@@ -93,7 +93,7 @@ Each lab includes public tests and explains what already works on the starting r
 2. [Lab 2 · Lot selection policies](labs/lab-2-lot-selection/LAB-2-LOT-SELECTION.md): LIFO and HIFO next to FIFO, with the rules in the domain.
 3. [Lab 3 · Watchlists and Market Sentinel](labs/lab-3-watchlists/LAB-3-WATCHLISTS.md): the main software architecture lab of the first part of the course, for teams of 4, with a required core and optional parts.
 
-[The three labs](labs/LABS.md) gives the team size, the effort and what to read before each one.
+See [The three labs](labs/LABS.md) for team sizes, estimated effort and suggested reading.
 
 ## Extra exercises (optional)
 
@@ -116,13 +116,13 @@ Read the book next to the [source code](https://github.com/alfredorueda/HexaStoc
 
 ## License
 
-This project uses a dual-license model.
+The code and the book have different licenses.
 
 * **Source code** is licensed under [Apache License 2.0](legal/LICENSE.md).
 * **Book and editorial written content** are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 [![License: CC BY-NC 4.0](https://licensebuttons.net/l/by-nc/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-You are welcome to read, share, and adapt this material for non-commercial purposes, provided that appropriate credit is given. For commercial use, including commercial training, paid courses, corporate programs, commercial publishing, or reuse within paid products or services, prior permission is required.
+You may share and adapt the book for non-commercial purposes under CC BY-NC 4.0. Give appropriate credit, link to the license, indicate changes and retain notices of earlier modifications. Do not imply endorsement. The license defines non-commercial use by its primary purpose. For commercial reuse, including commercial training or publishing, seek permission unless an exception or limitation applies. Check separate credits for third-party material.
 
 See the [Licensing](legal/LICENSE.md) page for full details.

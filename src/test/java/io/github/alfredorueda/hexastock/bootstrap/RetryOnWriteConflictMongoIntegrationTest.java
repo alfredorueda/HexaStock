@@ -39,7 +39,7 @@ import static org.mockito.Mockito.doAnswer;
 @ActiveProfiles({"test", "mongodb", "mockfinhub"})
 @Import(RetryAttemptCountingTestConfig.class)
 @DisplayName("RetryOnWriteConflict integration with MongoDB")
-class RetryOnWriteConflictMongoIntegrationTest {
+class RetryOnWriteConflictMongoIntegrationTest extends SaleRollbackContract {
 
     private static final UserId ALICE = UserId.of("user-alice");
 

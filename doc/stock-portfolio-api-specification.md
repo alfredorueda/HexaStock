@@ -2,6 +2,8 @@
 
 **Goal:** find any endpoint, its user story and its acceptance criteria. This reference describes the REST behavior implemented on `main`: start with an account, a portfolio and cash, then purchases and sales. Each operation has its own short page; use-case and acceptance-criterion identifiers are unchanged.
 
+Here “REST API” is shorthand for the resource-oriented HTTP interface. [Fielding’s uniform interface](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_5) also requires hypermedia to guide application state transitions. HexaStock clients learn the available operations from the contract.
+
 {% hint style="info" %}
 
 **New to the project?** Follow [Start Here](learning/START-HERE.md) before using this as a reference. For an executable local exploration, use the [README setup](https://github.com/alfredorueda/HexaStock/blob/main/README.md#run-the-http-application) and [HTTP request collection](https://github.com/alfredorueda/HexaStock/blob/main/doc/calls.http).

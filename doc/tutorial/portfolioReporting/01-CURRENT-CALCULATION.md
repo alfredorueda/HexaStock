@@ -37,17 +37,17 @@ Average historical purchase price is **not** the cost basis per remaining share.
 
 `GetStockPriceUseCase` is market data's public contract, so the portfolio feature never sees a provider adapter. Inside market data, `getPrices` calls the provider port once per ticker, in sequence. Sequential execution alone does not enforce a requests-per-minute quota.
 
-The real provider adapters cache each ticker's quote for five minutes with `@Cacheable`. Spring's cache only sees calls that come in through the Spring proxy, and `getPrices` makes one such call per ticker, so a repeated report reuses recent quotes, just like a sale. The demonstration adapters have no cache.
+The Finnhub and Alpha Vantage adapters cache quotes by ticker with a five-minute expiry after write. Here `getPrices` makes one call per ticker through the Spring proxy. A later report or sale can reuse a quote if the entry is still present. The demonstration adapters have no cache.
 
 {% hint style="warning" %}
 
-**A classic Spring trap.** Before issue #50, the set of tickers went to a default method inside the adapter, which then called its own cached method. A call from an object to itself never passes through the proxy, so reports were never cached. `StockPriceCacheTest` now checks that a repeated report reaches the provider only once per ticker.
+**A classic Spring trap.** Before issue #50, the set of tickers went to a default method inside the adapter, which then called its own cached method. That internal call bypassed the proxy, so quotes requested through this path missed the cache. `StockPriceCacheTest` repeats a call to `getPrices` for the same two tickers and verifies one request per ticker against WireMock. It tests the quote lookup used by the report.
 
 {% endhint %}
 
 {% hint style="info" %}
 
-**Batch quotes in production.** The paid plans of some providers quote many tickers in one request; Alpha Vantage's realtime bulk quotes, for example, are a premium endpoint. HexaStock uses the free plans, which quote one ticker per request, so `getPrices` asks once per ticker. On a paid plan, market data could read the cache ticker by ticker and send only the missing tickers in one batch request. That change stays inside market data: the use case and the portfolio feature do not move.
+**Batch quotes as an alternative.** If the provider offers bulk quotes, the service could collect cache misses and request them together. The current provider port accepts one ticker. Adding a batch operation would change that port and its implementations. The portfolio feature could keep calling the same market data use case.
 
 {% endhint %}
 
@@ -57,7 +57,7 @@ A `LinkedHashMap<Ticker, TickerAccumulator>` stores three totals per historical 
 
 For each ticker, a second loop combines those totals with the holding's remaining lots and the supplied price. The domain returns `List<HoldingPerformance>`, not a web DTO list. Average purchase price is divided to scale 2 using `HALF_UP`; this is different from `HALF_EVEN`, often called banker's rounding.
 
-Let T be transaction count, K distinct stock tickers in history, and L the remaining lots visited while calculating results. The transaction scan is O(T); the whole calculator is approximately O(T + K + L), assuming usual map access costs and bounded numeric sizes. Accumulators and results add O(K) space. Inputs have already been loaded and consume additional memory.
+Let T be transaction count, K distinct stock tickers in history, and L the remaining lots visited while calculating results. The transaction scan is O(T); the calculator alone is O(T + K + L), assuming usual map access costs and bounded numeric sizes. Accumulators and results add O(K) space. Inputs have already been loaded and consume additional memory.
 
 ## Empty holdings and missing prices
 

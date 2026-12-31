@@ -14,7 +14,7 @@ Enforce `UNIQUE(watchlist_id, ticker, threshold_price)` in addition to the aggre
 
 For the locking option, acquire a write lock (`PESSIMISTIC_WRITE`) on the parent before reading the state used to decide the edit. Keep the read, business decision and save in one transaction. Follow the same protocol for every writer.
 
-For the version option, prove that a stale edit is detected even if only child rows change. Retry a transient conflict by starting a new transaction, reading fresh data and applying the command again with a bounded retry policy: HexaStock already has one, `@RetryOnWriteConflict` ([stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md#mongodb-detect-conflicts-and-retry)). Check which exceptions your adapter actually produces. A unique constraint can reject a duplicate before a version check. Handle that duplicate as a business conflict. `PESSIMISTIC_FORCE_INCREMENT` locks the list and always raises its version, also when only an alert changes.
+For the version option, prove that a stale edit is detected even if only child rows change. Retry a transient conflict by starting a new transaction, reading fresh data and applying the command again with a bounded retry policy: HexaStock already has one, `@RetryOnWriteConflict` ([stage 7](../../tutorial/sellStocks/SELL-STOCK-07-CONSISTENCY.md#mongodb-detect-conflicts-and-retry)). Check which exceptions your adapter actually produces. A unique constraint can reject a duplicate before a version check. Handle that duplicate as a business conflict. On a versioned parent, `PESSIMISTIC_FORCE_INCREMENT` combines a pessimistic lock with a forced version increment. It is not a purely optimistic strategy.
 
 Coordinate two independent transactions with a bounded wait. Commit the successful changes. For two simultaneous additions of the same alert, expect one creation (201) and one duplicate response (409), with one stored alert. For two distinct alerts, both must survive. Read back the committed result in a fresh transaction.
 
@@ -41,7 +41,7 @@ Declare indexes in the JPA mapping, because Hibernate creates the schema here. L
 
 Follow the portfolio pattern: an abstract contract test (like `AbstractPortfolioPortContractTest`) and one subclass per database (like `JpaPortfolioRepositoryContractTest`). They use Testcontainers, so run `./mvnw clean verify` with Docker running.
 
-In the JPA subclass, override every inherited test, as the portfolio class does. Otherwise it runs outside the transaction of `@DataJpaTest` and leaves its rows behind. The test of two concurrent edits is the exception: it needs committed transactions, so it must delete its own rows.
+If you use the project’s JPA contract pattern, repeat the `@Test` overrides and delegate to `super` as in `JpaPortfolioRepositoryContractTest`. In that setup, an inherited method can run without the test transaction required by `flush()`. Verify transaction boundaries in your own setup. For concurrent edits use independent committed transactions and clean up their rows.
 
 | Check | Evidence |
 |---|---|
@@ -63,7 +63,7 @@ Finally, check that every new `watchlist` package is in rule 12 and in `Architec
 
 > **Optional** · O3
 
-Write the repository adapter and the query adapter for MongoDB in `persistence/mongodb`. They must pass the **same** contract tests: add one MongoDB subclass for each abstract test. One document per watchlist with its alerts inside is a natural shape; the queries then filter inside the alert list. Add an index that serves both queries and explain it. Once this works, the feature runs under the `mongodb` profile too.
+Write the repository adapter and the query adapter for MongoDB in `persistence/mongodb`. They must pass the **same** contract tests: add one MongoDB subclass for each abstract test. One document per watchlist with its alerts inside is a natural shape; the queries then filter inside the alert list. Propose indexes for the two queries and justify whether one index can serve both. Once this works, the feature runs under the `mongodb` profile too.
 
 ## Measure the queries
 

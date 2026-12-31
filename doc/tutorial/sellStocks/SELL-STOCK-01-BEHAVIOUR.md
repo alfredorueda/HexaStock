@@ -26,7 +26,7 @@ The feature file is a readable specification, written in Gherkin (Given/When/The
 | Cost basis | Original purchase cost of the shares consumed |
 | Profit | Proceeds minus cost basis; a negative result is a loss |
 
-The same words appear in the specification, the Java methods and the JSON: that is the ubiquitous language.
+A trader, a developer and a tester should agree on what a sale consumes and what a lot means. Using and refining that shared model in conversation, specifications and code is the point of **Ubiquitous Language**. Matching names alone cannot establish that agreement.
 
 ## Work the example on paper
 

@@ -4,13 +4,13 @@ description: The original source of Hexagonal Architecture and two community dia
 
 # Hexagonal Architecture — Reference Sources and Diagrams
 
-This companion to the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md) presents the original source of Hexagonal Architecture together with two widely cited community diagrams that help visualize and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities).
+This companion to the [Sell Stock Tutorial](SELL-STOCK-TUTORIAL.md) presents the original source of Hexagonal Architecture together with two community diagrams that help visualize and teach the architectural style. For HexaStock's current dependency map, see [Stage 4](SELL-STOCK-04-HTTP-AND-PORTS.md#map-the-packages-to-responsibilities).
 
 ---
 
 ## The Original Source: Alistair Cockburn
 
-Hexagonal Architecture — also known as **Ports and Adapters** — was introduced by Alistair Cockburn in his original 2005 article. That article defines the core structural idea: an application core surrounded by ports (technology-neutral boundaries) and adapters (technology-specific implementations), with all dependencies pointing inward toward the domain. Every subsequent interpretation of this architecture — including the community diagrams reproduced below — builds upon the concepts articulated in that article.
+In his 2005 article, Alistair Cockburn describes **Ports and Adapters** as a way to separate the application inside from technologies outside it. A port expresses a conversation with the application. An adapter translates between that conversation and a particular technology. For example, a test and an HTTP controller can both drive a sale.
 
 This tutorial and the HexaStock codebase treat Cockburn's article as the primary conceptual source and historical foundation for the architectural style they describe. The community diagrams that follow are later explanatory interpretations that help visualize and teach the idea; they do not replace the original work.
 
@@ -33,7 +33,7 @@ This tutorial and the HexaStock codebase treat Cockburn's article as the primary
 > *– Article: [Hexagonal Architecture with Java and Spring](https://reflectoring.io/spring-hexagonal/)*
 > *– Reference implementation: [BuckPal – A Hexagonal Architecture Example](https://github.com/thombergs/buckpal)*
 
-This widely cited diagram presents Cockburn's Ports and Adapters idea in a simplified visual form suited to teaching. Driving (primary) adapters on the left send requests into the application core through inbound ports; driven (secondary) adapters on the right implement outbound ports that the core uses to interact with external systems. All dependencies point inward toward the domain — the central rule established by Cockburn's original article.
+In this drawing, a driving adapter invokes an input port. A driven adapter implements an output port. Read the arrows carefully. An adapter can depend on an application interface in the source code even when the application calls the adapter at runtime. The explicit inward **source dependency rule** appears in [Martin’s account of Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html). HexaStock applies that idea to the boundaries shown here.
 
 ---
 
@@ -47,7 +47,7 @@ This widely cited diagram presents Cockburn's Ports and Adapters idea in a simpl
 > *Diagram by **Herberto Graça**, reproduced for educational purposes with proper attribution.*
 > *Source: [Explicit Architecture #01: DDD, Hexagonal, Onion, Clean, CQRS, … How I put it all together](https://herbertograca.com/2017/11/16/explicit-architecture-01-ddd-hexagonal-onion-clean-cqrs-how-i-put-it-all-together/)*
 
-This diagram extends Cockburn's foundational model into a richer environment where multiple inbound and outbound ports coexist and where architectural styles such as DDD, Hexagonal, Onion, and Clean Architecture are combined into a single coherent view. It is a valuable pedagogical resource for understanding how the original Ports and Adapters idea scales to more complex systems.
+Graça combines ports and adapters with DDD, Onion, Clean Architecture and CQRS. Use the picture to identify possible collaborators. HexaStock does not implement every component in it, and the number of boxes tells us nothing about throughput.
 
 ---
 

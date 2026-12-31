@@ -39,7 +39,7 @@ The concurrency reasoning therefore relies on the normal transactional use-case 
 
 `@RetryOnWriteConflict` is a custom annotation in `shared.application`. It has no framework imports; the use cases also use Jakarta `@Transactional`. `RetryOnWriteConflictAspect`, in the `bootstrap` package, implements the retry and orders it outside the transaction interceptor. It uses `RetryPolicy` and `RetryTemplate` from Spring Framework 7 (`org.springframework.core.retry`). The project does not use the separate Spring Retry library.
 
-The default is **three total attempts**, with **50 ms fixed backoff**. The exception families include Spring concurrency failures and all `MongoException` instances, also when they are the cause of another exception. This is broader than retrying only transient write-conflict labels. After the last attempt MongoDB write conflicts (112) become Spring concurrency failures. Other failures retain their type.
+By default the aspect makes **up to three attempts**, waiting **50 ms** between them. It inspects nested causes for Spring concurrency failures, MongoDB write conflict 112 or `TransientTransactionError`. An `UnknownTransactionCommitResult` label takes precedence and stops replay. A write conflict (112) that exhausts the attempts becomes a Spring concurrency failure. Other runtime exceptions retain their type. See the [retry lesson](tutorial/concurrency/MONGODB-RETRIES.md).
 
 An annotation does not establish replay safety on its own. Review external effects, quote freshness, transaction propagation and the behavior when attempts are exhausted. The current mechanism is not HTTP request deduplication.
 
@@ -51,7 +51,7 @@ Activate `mongodb` with one price-provider profile, for example `mongodb,mockfin
 mongodb://localhost:27017/hexaStock?replicaSet=rs0
 ```
 
-Override it with the `SPRING_DATA_MONGODB_URI` environment variable. On another port, use `?directConnection=true` in place of `?replicaSet=rs0`. The bundled Compose service uses MongoDB 7.0 and initializes `rs0`; tests use a Testcontainers replica set. These learning configurations are distinct from a deployment and availability design.
+Override it with the `SPRING_DATA_MONGODB_URI` environment variable. For a local single-node replica set whose advertised address is unreachable from the host, `directConnection=true` can help. Changing ports alone does not require changing the topology options. The bundled Compose service uses MongoDB 7.0 and initializes `rs0`; tests use a Testcontainers replica set. These learning configurations are distinct from a deployment and availability design.
 
 ## Evidence to inspect
 

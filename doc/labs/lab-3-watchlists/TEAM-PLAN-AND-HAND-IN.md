@@ -24,7 +24,7 @@ Write the ports **on day one**, together, with the types they name (`WatchlistId
 
 {% endhint %}
 
-**Merge the adapters before the code that needs them:** persistence, commands, REST, sentinel. Every `@SpringBootTest` starts the whole application, and Spring does not start while a bean is missing. If a service with its `@Bean` method, a controller or the scheduler reaches `main` before the adapters behind its ports, the tests of `portfolio` fail too. Until then, test your part with fakes or `@WebMvcTest`.
+**Merge the adapters before the code that needs them:** persistence, commands, REST, sentinel. The full-context tests in this project need a consistent set of beans for each active profile. A missing required dependency can prevent the context from starting. If a service with its `@Bean` method, a controller or the scheduler reaches `main` before the adapters behind its ports, the tests of `portfolio` fail too. Until then, test your part with fakes or `@WebMvcTest`.
 
 ## A suggested calendar
 
@@ -55,7 +55,7 @@ Grading looks at the **git history of each member**. Make that history honest an
 
 ### Check the build
 
-`./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`). Without O3, demonstrate a signed-in 404 for watchlists and no scheduler under `mongodb`. With O3, run both storage contracts. Under `jpa` you have [seen a signal arrive](02-DETECTION-AND-PORTS.md#see-a-signal-arrive) in both channels.
+Run [the public Lab 3 checks](../LABS.md#public-checks) separately. The standard build does not select `Lab3Checks` and `OpenApiContractTest` only covers the original API families. Confirm that `./mvnw clean verify` passes with Docker running, and the application starts with both the `jpa` and the `mongodb` profile (each one next to a price provider, for example `jpa,mockfinhub` and `mongodb,mockfinhub`). Without O3, demonstrate a signed-in 404 for watchlists and no scheduler under `mongodb`. With O3, run both storage contracts. Under `jpa` you have [seen a signal arrive](02-DETECTION-AND-PORTS.md#see-a-signal-arrive) in both channels.
 
 {% endstep %}
 {% step %}

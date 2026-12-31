@@ -33,7 +33,7 @@ The criterion identifiers are stable. Read these alongside the [error contract](
 
 - **US-13.AC-1:** Registering returns **201 Created** with `id`, `email` and `displayName`, and never the password.
 - **US-13.AC-2:** Registering an e-mail address that already has an account returns **409**, title `Email Already Registered`. Capital letters make no difference.
-- **US-13.AC-3:** An invalid e-mail address, a name that is empty or longer than 60 characters, or a password of fewer than 10 characters or more than 72 bytes returns **400**, title `Invalid User Data`. The `detail` says how to correct it.
+- **US-13.AC-3:** Registration returns **400**, title `Invalid User Data`, if the address fails the application’s format check, the stripped display name falls outside 1–60 characters or the password is shorter than 10 characters or exceeds 72 UTF-8 bytes. The two character counts use [Java `String.length()`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#length()), which counts UTF-16 code units. A single emoji can count as two.
 - **US-13.AC-4:** Signing in returns **200 OK** with `accessToken`, `accessTokenExpiresAt`, `sessionExpiresAt` and `user`. The refresh token travels only in the cookie.
 - **US-13.AC-5:** A wrong password and an unknown e-mail address give the same answer: **401**, title `Invalid Credentials`, and no cookie.
 - **US-13.AC-6:** A refresh returns **200 OK** with a new access token and a new cookie.
@@ -80,7 +80,7 @@ By default, the access token lasts **10 minutes** and the session **7 days**. Th
 
 {% endhint %}
 
-The refresh token that was replaced last still works for 10 seconds, so that a page reloaded at a bad moment stays signed in. Signing out does not cancel an access token: it works until it expires, plus one minute for clocks that differ.
+During an active session the server accepts the last replaced refresh token for up to 10 seconds. A retry does not extend that window. Signing out ends the session but does not revoke an issued access token. Validation allows [Spring Security’s default clock skew of 60 seconds](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html#oauth2resourceserver-jwt-validation-clockskew) beyond its expiry.
 
 E-mail addresses are not confirmed, and passwords cannot be recovered. For the reasons behind the two tokens, read [Signing in, step by step](../frontend/02-SIGNING-IN.md).
 

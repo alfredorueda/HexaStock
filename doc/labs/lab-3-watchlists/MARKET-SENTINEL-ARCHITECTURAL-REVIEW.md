@@ -8,19 +8,19 @@ This page reviews your team's [watchlist lab](LAB-3-WATCHLISTS.md), not a deploy
 
 Explain your design in `TEAM-README.md`, in 500 to 800 words, in three parts. Name real classes and tests from your code.
 
-**1. The aggregate.** Which rules does your `Watchlist` guard? Name two, and the test that proves each one. Why do the alerts live inside the watchlist, and not in an aggregate of their own?
+**1. The aggregate.** Which rules does your `Watchlist` guard? Name two, and a test that exercises each one. Why do the alerts live inside the watchlist, and not in an aggregate of their own?
 
 **2. The hexagon.** List your feature's ports, and for each one the adapters that implement it or call it. Take one change that touched only adapters, for example your second notification channel, and say why the core did not change. Say which architecture rules protect this boundary.
 
 **3. The read side.**
 
 1. **Why does the sentinel not load every watchlist?** Compare your design with a simple loop that loads every active `Watchlist` and checks each alert against a fresh price. Say what each version keeps in memory, and how many price lookups each one makes when 1,000 users watch the same ticker.
-2. **What does one cycle cost?** Let *T* be the number of distinct tickers in active watchlists, *R* the number of alerts that fire and *C* the number of enabled channels. For one successful cycle of your code, write how many (a) database queries, (b) calls to the provider port and (c) messages it makes. Repeat it for *T* = 0. The price cache does not change (b), but it saves HTTP requests: say how many. Back it with evidence: a test, a log or a query counter.
+2. **What does one cycle cost?** Let *T* be the number of distinct tickers in active watchlists, *R* the number of alerts that fire and *C* the number of enabled channels. For one successful cycle of your code, write how many (a) database queries, (b) calls to the provider port and (c) messages it makes. Repeat it for *T* = 0. Count logical calls separately from SQL statements and HTTP requests. Compare a cold cache with a warm one. State the provider and your assumptions about cache hits. Back it with evidence: a test, a log or a query counter.
 3. **When would this design stop being enough?** Name a sign you could measure, for example a cycle that lasts longer than the polling interval, and the first change you would try. Say why one shared database is enough here, and what would justify a separate read store.
 
 {% hint style="info" %}
 
-Good answers match the code you handed in, point to the tests that prove each claim, compare the two read designs with numbers, and back the limit with a measurement rather than a guess.
+Good answers match the code you handed in, point to the tests that support each claim, compare the two read designs with numbers, and back the limit with a measurement rather than a guess.
 
 {% endhint %}
 

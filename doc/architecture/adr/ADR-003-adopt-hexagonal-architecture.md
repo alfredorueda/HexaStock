@@ -10,7 +10,7 @@ The project models a financial domain with multiple external dependencies (REST 
 
 ## Decision
 
-> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature (`domain`, `application`, `adapter`), plus the `shared` kernel and the `bootstrap` wiring package. All code shares one classpath, so a forbidden import now compiles. ArchUnit rules catch it when the tests run and fail the build. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
+> **Update (issue #50):** Point 1 and the `..model..` pattern in point 2 describe the old layout; domain packages are now `..domain..`. Today there is one Maven module. Packages are feature first (`portfolio`, `marketdata`, `identity`), with a hexagon inside each feature (`domain`, `application`, `adapter`), plus the `shared` package and the `bootstrap` wiring package. A reference to a public type in another package can compile even if a rule forbids the dependency. ArchUnit checks the resulting class files. An unused import alone does not create that dependency. The compile-time check in the last positive consequence below is therefore history. See [ADR-017](ADR-017-feature-first-packages-in-one-maven-module.md) and [the architecture map](../ARCHITECTURE-MAP.md).
 
 Adopt Hexagonal Architecture (Ports and Adapters) as the primary architectural style. Enforce the dependency rule at three levels:
 
@@ -23,8 +23,8 @@ Dependencies flow strictly inward: adapters depend on ports, ports are defined b
 ## Alternatives considered
 
 - **Layered architecture with Spring Data repositories.** In the [teaching version](../../learning/TRACE-A-SALE-IN-BOTH-VERSIONS.md), application services depend on the persistence layer. Rich JPA entities apply the same trading rules. Choosing ports on `main` lets the application own the persistence interface while retaining the [domain model decision](ADR-004-rich-domain-model-with-ddd.md).
-- **Clean Architecture (Uncle Bob):** Similar intent with concentric circles. The difference is largely terminological; the project uses Hexagonal Architecture terminology (ports, adapters, driving, driven). Standard alternative.
-- **Modular monolith without explicit ports:** Would still benefit from module separation but without the formal port/adapter contract. Loses the ability to swap adapters cleanly.
+- **Clean Architecture:** Martin’s [dependency rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) distinguishes levels of policy and requires source dependencies to point inward. Cockburn emphasizes the application boundary and the conversations at its ports. Both ideas inform our design.
+- **Modular monolith:** This describes module boundaries within a deployment. HexaStock can be deployed as one application while still using ports inside its features. Without an explicit port, replacing a concrete dependency may require changing its callers.
 
 ## Consequences
 

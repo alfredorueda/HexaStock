@@ -14,7 +14,7 @@ Use Java 21 as the baseline language level and runtime for all modules.
 
 ## Alternatives considered
 
-- **Java 17:** Would satisfy Spring Boot 3.x requirements but lacks newer language features and performance improvements present in Java 21. Standard alternative, not discussed in the repository.
+- **Java 17:** Meets the Java baseline for Spring Boot 3.x but lacks features such as final record patterns introduced in Java 21. Alternative considered here for comparison.
 - **Another JDK baseline:** Would require checking source compatibility, dependencies and CI together. This record describes the repository baseline, not a claim about the latest Java release or every vendor’s support policy.
 
 ## Consequences

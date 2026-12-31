@@ -31,11 +31,11 @@ HexaStock is one Maven module. The job `build-and-test` runs five test steps (a 
 
 1. **Architecture rules:** the ArchUnit tests, in seconds.
 2. **Fast tests:** domain, services, mappers and provider adapters. No database, no Docker.
-3. **Full build and tests:** everything, including the Testcontainers database tests.
+3. **Full build and tests:** the standard Maven suite, including the Testcontainers database tests.
 4. **Starting checks of the labs:** the [public checks](doc/labs/LABS.md#public-checks) that must pass before a student writes any code.
 5. **One sale in Chrome:** a new user signs up, buys and sells in the packaged application, with MySQL.
 
-The job stops at the first failing step. So an arithmetic regression in the domain fails in step 2, before any database container starts. A defect at a database boundary only shows up in step 3. Step 5 can find what no Java test sees: a page that no longer understands the API.
+If a test step fails, the remaining test steps are skipped. Diagnostics and report uploads can still run. A domain calculation error covered by a fast test fails in step 2, before a database container starts. Step 3 exercises the databases. Step 5 can reveal a mismatch between the browser and the API.
 
 Timings depend on dependencies, image downloads, runners and workload. In December 2026 this job took between three and a half and five minutes, and its first two steps less than one minute. Treat that as an observation, not a guaranteed duration.
 

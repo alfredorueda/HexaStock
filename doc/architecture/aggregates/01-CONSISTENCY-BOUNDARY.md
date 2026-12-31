@@ -32,11 +32,13 @@ A database transaction groups writes so that they commit or roll back together. 
 
 The two persisted representations can participate in one database transaction without belonging to one in-memory aggregate. See [the service walkthrough](../../tutorial/sellStocks/SELL-STOCK-05-ORCHESTRATION.md) for the actual code.
 
+**A deliberate trade-off.** [Evans recommends asynchronous updates across aggregate boundaries](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=23). HexaStock instead writes the portfolio and a separate financial record synchronously. That choice lets a failed record insertion roll back the portfolio change in the same database. It couples both writes to one transaction manager. Moving history to a separate service would require a new consistency design.
+
 Saving the portfolio first does not mean it has already committed. The surrounding transaction completes after the service invocation. A persistence failure must roll back both writes; database integration tests are needed to establish that behavior.
 
 ## See how the build guards the boundary
 
-Every business change goes through `Portfolio`, and the build checks it:
+The intended entry point for business changes is `Portfolio`. The build checks specific parts of that design.
 
 - `Holding.buy`, `Holding.sell` and `Lot.reduce` are package-private, so only code in `portfolio.domain` can call them. A service can get a holding with `getHolding(...)` and read it, but `holding.sell(...)` does not compile there.
 - `getHoldings()` and `getLots()` return unmodifiable copies, so callers cannot add or remove entries through them.

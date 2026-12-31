@@ -24,11 +24,13 @@ The annotation `@RetryOnWriteConflict` (in `shared.application`, with no framewo
 |---|---|
 | Attempt limit | Three total attempts by default: one initial attempt and up to two retries. |
 | Delay | Fixed 50 ms between retry attempts. |
-| Exceptions | `OptimisticLockingFailureException`, `ConcurrencyFailureException` and `MongoException`, also when one is the cause of another exception. |
+| Retry the whole use case | Spring `ConcurrencyFailureException` (including optimistic locking), MongoDB write conflict 112 or `TransientTransactionError`. The aspect inspects the cause chain. |
 | Ordering | Highest precedence, outside the transaction interceptor. |
 | Attempts used up | A MongoDB write conflict (112) becomes a Spring concurrency failure. Other errors retain their type. Portfolio conflicts return 409. |
 
-The exception policy is broader than write conflicts: it includes all `MongoException` instances. It does not inspect only retryable labels or particular conflict codes. Document this behavior accurately before proposing a narrower policy.
+**What if the connection fails during commit?** A failed reply can mean “the server committed, but we lost the answer”. Repeating a deposit could credit it twice. The [MongoDB transaction guide](https://www.mongodb.com/docs/manual/core/transactions-in-applications/) distinguishes retrying an aborted transaction from retrying its commit. If the driver reports `UnknownTransactionCommitResult`, HexaStock’s aspect stops, even if an outer exception suggests a retry. The aspect does not implement commit recovery. An ordinary duplicate-key error (11000) also does not trigger a retry.
+
+Run `RetryOnWriteConflictAspectTest` to see how exceptions affect the attempt count. The test simulates driver signals. The database tests below exercise real competing writes.
 
 ## Why the transaction must be inside the retry
 
