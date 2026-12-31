@@ -8,7 +8,7 @@
 
 Alice sells 12 shares of AAPL through the web app. The sale works. The portfolio balance, the remaining lots and the transaction history are all correct.
 
-Now imagine a teammate proposes a shortcut. Let `PortfolioRestController` coordinate the sale itself. Inject the Spring Data JPA repositories directly and let the controller handle the mapping between JPA entities and domain objects. Keep the transaction, ownership check and domain rules intact. Assume the HTTP tests still pass.
+Now imagine a teammate proposes a shortcut. Move the sale workflow from the application service into `PortfolioRestController` and let the controller call the Spring Data JPA repositories directly. Keep the transaction, ownership check and domain rules intact. Assume the HTTP tests still pass.
 
 **Six months later, the team wants to accept sell orders through Kafka too. Which method should the consumer call?**
 
