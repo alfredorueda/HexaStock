@@ -19,7 +19,7 @@ You know JSON Web Tokens (JWT) from IAL. Here you see where they fit in a hexago
 | What it is | A signed JWT with the user's id | A long random secret |
 | What it is for | Requests to protected endpoints | Asking for the next access token |
 | How long it lasts | 10 minutes by default | Rotates on refresh. The session lasts 7 days by default |
-| Where the browser keeps it | In a JavaScript variable that a reload clears | In an `HttpOnly` cookie that no script can read |
+| Where the browser keeps it | In a JavaScript variable that a reload clears | In an `HttpOnly` cookie whose value page JavaScript cannot read directly |
 
 ![Sign in and receive both tokens, send the access token with portfolio requests, and use the cookie to get a new pair](../../.gitbook/assets/frontend-two-tokens.png)
 
@@ -67,7 +67,7 @@ JWT is a detail behind `AccessTokenPort`. The portfolio feature identifies the c
 
 {% hint style="warning" %}
 
-**This is a learning application.** It does not confirm e-mail addresses, recover passwords or limit the number of attempts. A real one needs all three.
+**This is a learning application.** It does not confirm e-mail addresses, recover passwords or limit the number of attempts. In a production design, review account verification, recovery and abuse controls with your identity provider.
 
 {% endhint %}
 
@@ -81,7 +81,7 @@ Bob signs in and, by chance, learns the ID of Alice's portfolio. He sends `GET /
 
 <summary>Check your answer</summary>
 
-He receives **404**, title `Portfolio Not Found`: the same answer as for an ID that nobody uses. With 403 he would learn that the portfolio exists.
+He receives **404**, title `Portfolio Not Found`, just as he would for a missing ID. If this API returned 403 only for existing portfolios owned by someone else, the difference would reveal which IDs exist. [HTTP allows 404 in this situation](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4).
 
 The first question passes, because his token is genuine. The second one stops him: `belongsTo(bob)` is false, so `OwnedPortfolios` finds nothing for him.
 

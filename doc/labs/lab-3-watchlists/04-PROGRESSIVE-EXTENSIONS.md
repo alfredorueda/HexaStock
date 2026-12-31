@@ -1,6 +1,6 @@
 # 4. Optional alert extensions
 
-**Goal:** extend the alert model without breaking the core. Start only when R1 to R6 pass their tests.
+**Goal:** extend the alert model without breaking the core. Start only when the core requirements R1–R8 are complete.
 
 Each extension changes a contract. Keep its rules, schema changes and tests together, and list it in your team README.
 
@@ -35,7 +35,7 @@ In the core, an alert fires again in every cycle while the price stays low. A **
 
 * Each alert may carry its own cooldown, chosen by the user. Without one, a global default from configuration applies, for example `watchlist.alert.default-cooldown`.
 * At exactly the end of the cooldown the alert is eligible again. Inject the `Clock` bean that `SpringAppConfig` already has, so tests control time.
-* The alerts-that-fire query also **leaves out alerts that are still cooling down**, so only alerts that will really be sent come back.
+* Filter out alerts still cooling down in the query. These are candidates for delivery. Another worker may claim one first.
 * Give each alert a stable ID, so its delivery can be tracked.
 
 **Keep delivery state apart from the aggregate**, for example in its own table keyed by alert ID. Saving a watchlist writes the whole aggregate, so a time stored inside it could be erased by any user edit. Reserving and recording a delivery are commands: put them behind their own delivery-state port, not inside the query port.

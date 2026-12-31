@@ -166,7 +166,7 @@ Then activate via:
 
 * `stock.price.provider=twelvedata`
 
-Then put `@ConditionalOnProperty` on your adapter class, in place of `@Profile`. For this option you may also change the `@Profile` line of the two existing adapters, and nothing else in them.
+Put `@ConditionalOnProperty(name = "stock.price.provider", havingValue = "twelvedata")` on the new adapter instead of `@Profile`. Keep the existing adapters on their profiles so the Finnhub checks still work. With this property, activate only a persistence profile. A file named `application-twelvedata.properties` will not load just because this property is set, so supply the URL and key separately.
 
 Give the property when you start the application:
 
@@ -241,7 +241,7 @@ The access token lasts 10 minutes. If a request answers 401, sign in again. If y
 
 {% hint style="info" %}
 
-**Few calls in your free plan?** The front end asks for the prices again every 15 seconds. The Finnhub and Alpha Vantage adapters have an `@Cacheable` line that keeps each price for five minutes; you can copy it.
+**Few calls in your free plan?** The front end can poll every 15 seconds. The existing external adapters use `@Cacheable`. The five-minute expiry comes from `spring.cache.caffeine.spec` in `application.properties`. Eviction or a restart can cause an earlier lookup.
 
 {% endhint %}
 
